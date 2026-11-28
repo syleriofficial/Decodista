@@ -996,15 +996,20 @@ for (const sample of [
     const reviewsResponse = await page.goto(base + "/reviews", { waitUntil: "domcontentloaded", timeout: 45000 });
     assert.equal(reviewsResponse?.status(), 200, "Reviews archive must load");
     assert.equal(await page.locator(".reviews-editorial h1").innerText(), "Reviews");
-    assert.equal(await page.locator(".reviews-scope-grid > div").count(), 9, "Reviews must retain the nine approved product categories");
+    assert.equal(await page.locator('.reviews-nav[aria-label="Review categories"] > :is(a,span)').count(), 10, "Top category submenu must show All and nine product categories");
+    assert.equal(await page.locator('.reviews-nav[aria-label="Review formats"] > :is(a,span)').count(), 5, "Top format submenu must show Latest and four formats");
+    assert.equal(await page.locator(".reviews-masthead + .reviews-submenu").count(), 1, "Submenu must immediately follow the Reviews masthead");
+    assert.equal(await page.locator(".reviews-scope-grid").count(), 0, "Do not repeat category navigation below content");
     assert.equal(await page.locator('.reviews-masthead a[href="/review-methodology"]').count(), 1);
     assert((await page.locator('head link[rel="canonical"]').getAttribute("href"))?.endsWith("/reviews"));
     const reviewsOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(reviewsOverflow <= 1, "Reviews must reflow without horizontal overflow");
     if (await page.locator(".reviews-empty").count()) {
       assert.equal(await page.locator(".reviews-feature").count(), 0, "Empty Reviews must not invent a featured review");
-      assert.equal(await page.locator(".reviews-nav").count(), 0, "Empty Reviews must not advertise unavailable filters");
-      assert.equal(await page.locator(".reviews-scope-grid a").count(), 0, "Unpublished categories are editorial scope, not links");
+      assert.equal(await page.locator(".reviews-nav").count(), 2, "Empty Reviews must keep both submenu rows visible");
+      assert.equal(await page.locator(".reviews-submenu [aria-disabled=true]").count(), 13, "Unpublished categories and formats must remain disabled");
+      assert.equal(await page.locator(".reviews-submenu a").count(), 2, "Only All and Latest are linked before publication");
+      assert.equal(await page.locator(".reviews-submenu + .reviews-empty").count(), 1, "Submenu must precede editorial empty state");
       assert((await page.locator('head meta[name="robots"]').getAttribute("content"))?.includes("noindex"));
       assert((await page.locator(".reviews-editorial .cross-section-note").innerText()).includes("not reviews coverage"));
     }
