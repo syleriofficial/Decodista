@@ -4,6 +4,7 @@ import Link from "@/components/app-link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ArticleBody, RichTextContent } from "@/components/article-body";
+import { CommerceOffers } from "@/components/commerce-offers";
 import { ArticleCard } from "@/components/article-card";
 import { articles, formatDate, getArticle, getArticleTopicHubs, getRelatedArticles } from "@/lib/content";
 import { CATEGORY_MAP, CONTENT_TYPE_MAP, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -174,6 +175,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </aside>
             {introBlocks.length > 0 && <ArticleBody blocks={introBlocks} className="article-prose--intro" />}
             {takeawayBlocks.length > 0 && <ArticleBody blocks={takeawayBlocks} className="article-prose--takeaways" />}
+            {article.category === "reviews" && Boolean(article.commerceProductIds?.length) && <CommerceOffers key={article.slug} articleSlug={article.slug} />}
 
           </div>
 
