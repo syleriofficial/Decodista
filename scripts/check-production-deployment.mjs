@@ -31,6 +31,25 @@ const snapshots = {};
 function check(name, condition, details) {
   checks.push({ name, status: condition ? "passed" : "failed", details });
 }
+// Verify the actual production runtime carries trusted Cloudflare market metadata.
+try {
+  const endpoint = new URL("/api/commerce/market", base);
+  const response = await fetch(endpoint, { cache: "no-store", signal: AbortSignal.timeout(20000) });
+  const data = await response.json();
+  check("Commerce market runtime metadata", response.ok && typeof data.market === "string" && /^[A-Z]{2}$/.test(data.market) && Object.keys(data).length === 1,
+    "A supported market must be detected from the production QA runner; no other location data is returned");
+  check("Commerce market response is private and uncached",
+    /private/i.test(response.headers.get("cache-control") ?? "") && /no-store/i.test(response.headers.get("cache-control") ?? "") &&
+    !/^(HIT|STALE|UPDATING|REVALIDATED)$/i.test(response.headers.get("cf-cache-status") ?? ""), "No shared cache for country-specific data");
+  const spoof = data.market === "GB" ? "US" : "GB";
+  const altered = await fetch(endpoint, { cache: "no-store", headers: { "CF-IPCountry": spoof }, signal: AbortSignal.timeout(20000) });
+  const alteredData = await altered.json();
+  check("Commerce market ignores client country header", altered.ok && alteredData.market === data.market, "Same runner must retain the trusted runtime market");
+  const unknown = await fetch(new URL("/api/commerce?article=nonexistent-commerce-audit-article", base), { signal: AbortSignal.timeout(20000) });
+  check("Commerce missing article does not expose offers", unknown.status === 404 && (await unknown.json()).error === "Not found", "Unknown article returns JSON 404");
+} catch (error) {
+  check("Commerce production runtime verification", false, String(error));
+}
 const articlePath = "/articles/gmail-not-receiving-emails-google-storage-full";
 const chromeExperimentPath = "/articles/chrome-enhanced-protection-vs-standard-protection";
 const icloudExperimentPath = "/articles/does-icloud-backup-include-photos";
