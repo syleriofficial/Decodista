@@ -24,14 +24,11 @@ export function getReviewArchive(query: ReviewQuery) {
   if (page === null ||
       (category !== undefined && (typeof category !== "string" || !categories.some(([slug]) => slug === category))) ||
       (format !== undefined && (typeof format !== "string" || !formats.some(([slug]) => slug === format)))) return null;
-  const available = categories.filter(([slug]) => all.some(a => tagged(a, "review-category", slug)));
-  const availableFormats = formats.filter(([slug]) => all.some(a => (!category || tagged(a, "review-category", category)) && tagged(a, "review-format", slug)));
   const selected = all.filter(a => (!category || tagged(a, "review-category", category)) && (!format || tagged(a, "review-format", format)));
-  // Unpublished or impossible filter combinations must not create soft-404 archives.
-  if ((category || format) && selected.length === 0) return null;
+  // Valid filters may be empty; only malformed filters and out-of-range pages are rejected.
   const pages = Math.max(1, Math.ceil(Math.max(0, selected.length - 1) / PAGE_SIZE));
   if (page > pages) return null;
-  return { all, available, availableFormats, selected, category, format, page, pages };
+  return { all, selected, category, format, page, pages };
 }
 
 export function reviewHref(category?: string, format?: string, page = 1) {
@@ -44,7 +41,8 @@ export function reviewHref(category?: string, format?: string, page = 1) {
 }
 
 export function ReviewsPage({ archive }: { archive: NonNullable<ReturnType<typeof getReviewArchive>> }) {
-  const { all, available, availableFormats, selected, category, format, page, pages } = archive;
+  const { all, selected, category, format, page, pages } = archive;
+  const filterLabel = [categories.find(([slug]) => slug === category)?.[1], formats.find(([slug]) => slug === format)?.[1]].filter(Boolean).join(" · ");
   const lead = page === 1 ? selected[0] : undefined;
   const rest = selected.slice(1 + (page - 1) * PAGE_SIZE, 1 + page * PAGE_SIZE);
   const breadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Reviews", item: SITE_URL + "/reviews" }] };
@@ -58,18 +56,13 @@ export function ReviewsPage({ archive }: { archive: NonNullable<ReturnType<typeo
     </header>
     <div className="reviews-submenu">
       <nav className="reviews-nav" aria-label="Review categories" tabIndex={0}>
-        <Link href={reviewHref()} aria-current={!category && !format ? "page" : undefined}>All</Link>
-        {categories.map(([slug,label]) => available.some(([value]) => value === slug)
-          ? <Link key={slug} href={reviewHref(slug)} aria-current={category === slug ? "page" : undefined}>{label}</Link>
-          : <span key={slug} aria-disabled="true" role="link">{label}</span>)}
+        <Link href={reviewHref(undefined,format)} aria-current={!category ? "page" : undefined}>All</Link>
+        {categories.map(([slug,label]) => <Link key={slug} href={reviewHref(slug,format)} aria-current={category === slug ? "page" : undefined}>{label}</Link>)}
       </nav>
       <nav className="reviews-nav reviews-formats" aria-label="Review formats" tabIndex={0}>
         <Link href={reviewHref(category)} aria-current={!format ? "page" : undefined}>Latest</Link>
-        {formats.map(([slug,label]) => availableFormats.some(([value]) => value === slug)
-          ? <Link key={slug} href={reviewHref(category,slug)} aria-current={format === slug ? "page" : undefined}>{label}</Link>
-          : <span key={slug} aria-disabled="true" role="link">{label}</span>)}
+        {formats.map(([slug,label]) => <Link key={slug} href={reviewHref(category,slug)} aria-current={format === slug ? "page" : undefined}>{label}</Link>)}
       </nav>
-      {(available.length < categories.length || availableFormats.length < formats.length) && <p className="reviews-menu-note">Categories and formats become available as stories are published.</p>}
     </div>
     {lead && <section className="reviews-feature" aria-labelledby="reviews-lead">
       <Link className="reviews-feature-image" href={"/articles/"+lead.slug} aria-label={"Read "+lead.title}><ResponsiveImage src={lead.featuredImage} alt={lead.featuredImageAlt} fill priority sizes="(max-width: 760px) 100vw, 60vw" /></Link>
@@ -80,9 +73,13 @@ export function ReviewsPage({ archive }: { archive: NonNullable<ReturnType<typeo
       <div className="reviews-grid">{rest.map(article => <ArticleCard key={article.slug} article={article} imageSizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" />)}</div>
       {pages > 1 && <nav className="pagination" aria-label="Reviews pagination">{page > 1 && <Link href={reviewHref(category,format,page-1)}>Previous</Link>}<span>Page {page} of {pages}</span>{page < pages && <Link href={reviewHref(category,format,page+1)}>Next</Link>}</nav>}
     </section>}
-    {all.length === 0 && <section className="reviews-empty" aria-labelledby="reviews-empty-title">
-      <span className="eyebrow">Our editorial approach</span><h2 id="reviews-empty-title">Good advice takes good evidence.</h2><p>Our product coverage is in development. We publish only when our reporting is ready, and distinguish firsthand testing from research-based analysis.</p><Link className="read-link" href="/review-methodology">Read our review methodology →</Link>
+    {selected.length === 0 && <section className="reviews-empty" aria-labelledby="reviews-empty-title">
+      {filterLabel ? <>
+        <span className="eyebrow">{filterLabel}</span><h2 id="reviews-empty-title">No reviews published yet.</h2><p>There are no published stories for this selection. Check all reviews or choose another category or format.</p><Link className="read-link" href="/reviews">Browse all reviews →</Link>
+      </> : <>
+        <span className="eyebrow">Our editorial approach</span><h2 id="reviews-empty-title">Good advice takes good evidence.</h2><p>Our product coverage is in development. We publish only when our reporting is ready, and distinguish firsthand testing from research-based analysis.</p><Link className="read-link" href="/review-methodology">Read our review methodology →</Link>
+      </>}
     </section>}
-    {all.length === 0 && articles.length > 0 && <section className="reviews-list" aria-labelledby="reviews-elsewhere"><span className="eyebrow">Elsewhere in DECODISTA</span><h2 id="reviews-elsewhere">Latest published across DECODISTA</h2><p className="cross-section-note">These articles are from other published sections, not reviews coverage.</p><div className="reviews-grid">{articles.slice(0,3).map(article => <ArticleCard key={article.slug} article={article} imageSizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" />)}</div><p><Link className="read-link" href="/latest">View all published stories →</Link></p></section>}
+    {all.length === 0 && !category && !format && articles.length > 0 && <section className="reviews-list" aria-labelledby="reviews-elsewhere"><span className="eyebrow">Elsewhere in DECODISTA</span><h2 id="reviews-elsewhere">Latest published across DECODISTA</h2><p className="cross-section-note">These articles are from other published sections, not reviews coverage.</p><div className="reviews-grid">{articles.slice(0,3).map(article => <ArticleCard key={article.slug} article={article} imageSizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" />)}</div><p><Link className="read-link" href="/latest">View all published stories →</Link></p></section>}
   </main>;
 }
