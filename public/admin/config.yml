@@ -108,6 +108,13 @@ collections:
         max: 20
         field: { label: Topic, name: topic, widget: string }
         hint: Use the established title casing for existing topics (for example Photo Backup, Data Protection and Account Security). Add focused labels such as Google Account, iCloud Photos, Privacy, Scams & Fraud, Phishing, Fake Messages, Account Takeover, Voice Cloning, Deepfake Scams, Fake Support, QR Scams or Recovery After Hacking.
+      - label: Commerce Product IDs (Reviews only)
+        name: commerceProductIds
+        widget: list
+        required: false
+        max: 10
+        field: { label: Approved product ID, name: productId, widget: string }
+        hint: Use only reviewed product IDs from the commerce catalog. Leave empty for articles without purchase links.
       - label: Hero Image
         name: heroImage
         widget: image
