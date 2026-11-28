@@ -633,10 +633,10 @@ html[data-theme="dark"] .theme-sun { display: block; }
 .reviews-masthead h1 { font: 500 clamp(3rem,6.5vw,6rem)/.98 var(--font-editorial); letter-spacing: -.065em; margin: .7rem 0 1rem; }
 .reviews-masthead p { max-width: 44rem; color: var(--muted); font-size: clamp(1rem,2vw,1.35rem); margin: 0 0 1rem; }
 .reviews-nav { display: flex; gap: 1.7rem; overflow-x: auto; padding: 0 4px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
-.reviews-nav a, .reviews-nav span { flex: none; padding: .9rem .1rem; border-bottom: 3px solid transparent; font-size: .86rem; font-weight: 750; }
+.reviews-nav a { flex: none; padding: .9rem .1rem; border-bottom: 3px solid transparent; font-size: .86rem; font-weight: 750; }
 .reviews-nav a[aria-current="page"] { color: var(--signal); border-color: var(--signal); }
 .reviews-nav a:hover { color: var(--signal); }
-.reviews-formats a, .reviews-formats span { font-size: .78rem; }
+.reviews-formats a { font-size: .78rem; }
 .reviews-feature { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: clamp(1.5rem,4vw,4rem); align-items: center; padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
 .reviews-feature-image { display: block; position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--surface); }
 .reviews-feature-image img { object-fit: cover; }
@@ -662,6 +662,4 @@ html[data-theme="dark"] .theme-sun { display: block; }
 
 /* Keep Reviews navigation immediately below the masthead, including planned coverage. */
 .reviews-submenu { min-width: 0; }
-.reviews-nav span[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .reviews-nav:focus-visible { outline-offset: -2px; }
-.reviews-menu-note { color: var(--muted); font-size: .8rem; margin: .65rem 4px 0; }
