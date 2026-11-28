@@ -44,3 +44,12 @@ test("market endpoint exposes only supported country, never IP or request header
   assert.deepEqual(await marketResponse(req()).json(), { market: null });
   assert.deepEqual(await marketResponse(req("", "XX")).json(), { market: null });
 });
+
+test("multi-retailer response includes only validated selected-market offers", async () => {
+  const ebay = {merchant:"ebay",market:"US",itemId:"000000000000",matchVerified:true,affiliateApproved:true,url:"https://www.ebay.com/itm/000000000000?mkevt=1&mkcid=1&mkrid=711-53200-19255-0&campid=0000000000&toolid=10001"};
+  const combined = [{...catalog[0],offers:[...catalog[0].offers,ebay]}];
+  const result = await commerceResponse(req("market=US"),combined,article).json();
+  assert.deepEqual(result.products[0].offers.map(offer=>offer.merchant),["Amazon","eBay"]);
+  const gb = await commerceResponse(req("market=GB"),combined,article).json();
+  assert.deepEqual(gb.products[0].offers.map(offer=>offer.merchant),["Amazon"]);
+});
