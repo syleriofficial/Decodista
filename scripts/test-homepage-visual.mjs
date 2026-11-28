@@ -1000,7 +1000,10 @@ for (const sample of [
     assert.equal(await page.locator('.reviews-nav[aria-label="Review formats"]').count(), 0, "The format submenu must not appear");
     assert.equal(await page.locator(".reviews-masthead + .reviews-submenu").count(), 1, "Submenu must immediately follow the Reviews masthead");
     assert.equal(await page.locator(".reviews-scope-grid").count(), 0, "Do not repeat category navigation below content");
-    assert.equal(await page.locator('.reviews-masthead a[href="/review-methodology"]').count(), 1);
+    assert.match(await page.locator(".reviews-masthead .eyebrow").innerText(), /^DECODISTA \/ CONSUMER TECHNOLOGY$/i, "Keep the editorial eyebrow");
+    assert.equal(await page.locator(".reviews-masthead p").count(), 0, "No redundant introductory paragraph");
+    assert.equal(await page.locator('.reviews-masthead a[href="/review-methodology"]').count(), 0, "No repeated methodology link in masthead");
+    assert((await page.locator('footer a[href="/review-methodology"]').count()) > 0, "Methodology stays discoverable in footer");
     assert((await page.locator('head link[rel="canonical"]').getAttribute("href"))?.endsWith("/reviews"));
     const reviewsOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(reviewsOverflow <= 1, "Reviews must reflow without horizontal overflow");
