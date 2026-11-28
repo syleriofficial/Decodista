@@ -30,3 +30,16 @@ Reviews may reference approved product IDs in Decap. The article shell stays sta
 
 ## Phase 3A: runtime verification candidate
 The market endpoint exposes only the caller's supported shopping-country code (or null), never IP, city, coordinates, or tracking identifiers. The production QA runner checks the real deployed runtime, no-store response, spoofed country header resistance, and unknown article behavior. A runner in an unsupported country or a runtime that drops Request.cf causes a failed gate rather than a guessed market. This verifies only the runner's observed market; multi-region and real-offer activation still require separate tests. Retailer onboarding, affiliate account approval and consent-aware click analytics remain deferred. No affiliate links or products are activated.
+
+## Phase 3B candidate — multiple retailers
+One editorial product ID can now resolve multiple approved offers in the same country, with stable Amazon/eBay display order independent of compensation. The eBay adapter accepts only direct item URLs for US and Germany with the documented tracking format and region rotation values. Reject all extra parameters (nonempty custom IDs are intentionally disallowed), redirects, mismatches and duplicate merchant/market entries. Links must originate from the approved partner's generator; do not manufacture campaign IDs. Verify exact listing, variant, condition, availability and destination before catalog admission. eBay listings expire; recheck before publication and periodically. Production catalog stays empty. No real partner approvals or link validity implied.
+
+### Partner onboarding queue (verified program pages 2026-11-29)
+- eBay Partner Network: https://partnernetwork.ebay.com/ ; https://partnerhelp.ebay.com/helpcenter/s/article/Mobile-Deep-Linking?language=en_US ; https://partnernetwork.ebay.com/solutions/step-5-knowing-the-rules
+- Best Buy (US): https://www.bestbuy.com/site/misc/best-buy-affiliate-program/pcmcat198500050002.c?id=pcmcat198500050002 — Impact publisher application; review graphic/disclosure requirement.
+- Walmart (US): https://affiliates.walmart.com/faqs
+- B&H Photo (US): https://www.bhphotovideo.com/c/find/shared/affiliates.jsp
+- Newegg: https://www.newegg.com/promotions/affiliate_program/affiliate.html ; https://kb.newegg.com/knowledge-base/affiliate-link-generator
+- Currys (UK): https://ui.awin.com/merchant-profile/1599
+
+Best Buy, Walmart, B&H, Newegg and Currys are onboarding candidates only. Their approved link formats, permitted domains, regional eligibility, tracking terms and disclosure requirements must be reviewed after acceptance. No generic redirect adapter or guessed tracking parameters. Account owner must apply and supply approved public links, not credentials. Other markets and brands remain future extensions.
