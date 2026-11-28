@@ -45,6 +45,7 @@ export interface Article {
   editorsPick?: boolean;
   shortAnswer: RichText;
   relatedArticleSlugs?: string[];
+  commerceProductIds?: string[];
   content: ContentBlock[];
 }
 
