@@ -629,9 +629,8 @@ html[data-theme="dark"] .theme-sun { display: block; }
 
 /* Reviews: a dedicated, theme-aware editorial section. */
 .reviews-editorial { padding-block: clamp(2rem,5vw,5rem); min-width: 0; }
-.reviews-masthead { padding-bottom: clamp(1.5rem,3vw,3rem); border-bottom: 3px solid var(--ink); }
+.reviews-masthead { padding-bottom: clamp(1rem,2vw,1.5rem); border-bottom: 3px solid var(--ink); }
 .reviews-masthead h1 { font: 500 clamp(3rem,6.5vw,6rem)/.98 var(--font-editorial); letter-spacing: -.065em; margin: .7rem 0 1rem; }
-.reviews-masthead p { max-width: 44rem; color: var(--muted); font-size: clamp(1rem,2vw,1.35rem); margin: 0 0 1rem; }
 .reviews-nav { display: flex; gap: 1.7rem; overflow-x: auto; padding: 0 4px; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
 .reviews-nav a { flex: none; padding: .9rem .1rem; border-bottom: 3px solid transparent; font-size: .86rem; font-weight: 750; }
 .reviews-nav a[aria-current="page"] { color: var(--signal); border-color: var(--signal); }

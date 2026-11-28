@@ -51,8 +51,6 @@ export function ReviewsPage({ archive }: { archive: NonNullable<ReturnType<typeo
     <header className="reviews-masthead">
       <span className="eyebrow">DECODISTA / Consumer technology</span>
       <h1>Reviews</h1>
-      <p>Independent product reviews, thoughtful comparisons and practical buying advice, with our evidence and limitations made clear.</p>
-      <Link className="read-link" href="/review-methodology">How we evaluate products →</Link>
     </header>
     <div className="reviews-submenu">
       <nav className="reviews-nav" aria-label="Review categories" tabIndex={0}>
