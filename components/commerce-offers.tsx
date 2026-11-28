@@ -9,12 +9,12 @@ type Result = { market: string | null; products: Product[] };
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
 
 export function CommerceOffers({ articleSlug }: { articleSlug: string }) {
-  const [market, setMarket] = useState("");
+  const [market, setMarket] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     const params = new URLSearchParams({ article: articleSlug });
-    if (market) params.set("market", market);
+    if (market !== null) params.set("market", market);
     fetch("/api/commerce?" + params.toString(), { cache: "no-store", signal: controller.signal })
       .then(response => response.ok ? response.json() : null)
       .then(data => { if (!controller.signal.aborted) setResult(data as Result | null); })
@@ -24,7 +24,7 @@ export function CommerceOffers({ articleSlug }: { articleSlug: string }) {
 
   if (!result?.products.length) return null;
   const markets = [...new Set(result.products.flatMap(product => product.markets))].sort();
-  const selected = market || result.market || "";
+  const selected = market ?? result.market ?? "";
   return (
     <aside className="article-callout" aria-label="Where to buy">
       <h2>Where to buy</h2>
