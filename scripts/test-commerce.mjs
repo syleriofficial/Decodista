@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { normalizeMarket, resolveCommerceOffer, validateOffer } from "../lib/commerce.mjs";
+import { normalizeMarket, resolveCommerceOffer, resolveCommerceOffers, validateOffer } from "../lib/commerce.mjs";
 
 // Synthetic fixtures only: no production products or real tracking IDs.
 const offer = (market, host, asin = "B000TEST01") => ({
@@ -72,9 +72,31 @@ test("production catalog has unique IDs and valid approved offers", () => {
     const markets = new Set();
     for (const entry of product.offers) {
       assert.ok(validateOffer(entry));
-      assert.ok(!markets.has(entry.market));
-      markets.add(entry.market);
+      const key = entry.market + ':' + entry.merchant;
+      assert.ok(!markets.has(key));
+      markets.add(key);
       assert.ok(!entry.url.includes("fixture-only"));
+      assert.ok(!entry.url.includes("campid=0000000000"));
     }
   }
+});
+
+const ebay = { merchant: "ebay", market: "US", itemId: "000000000000", matchVerified: true, affiliateApproved: true,
+  url: "https://www.ebay.com/itm/000000000000?mkevt=1&mkcid=1&mkrid=711-53200-19255-0&campid=0000000000&toolid=10001" };
+test("multiple verified merchants for a single product and market", () => {
+  const combined = [{ id: "fixture-product", offers: [ebay, us, gb] }];
+  assert.deepEqual(resolveCommerceOffers(combined, "fixture-product", "US").map(offer => offer.merchant), ["Amazon", "eBay"]);
+  assert.deepEqual(resolveCommerceOffers(combined, "fixture-product", "GB").map(offer => offer.merchant), ["Amazon"]);
+  assert.deepEqual(resolveCommerceOffers([{id: "fixture-product", offers:[us, ebay, ebay]}], "fixture-product", "US").map(offer=>offer.merchant), ["Amazon"]);
+});
+test("eBay strict destination and tracking validation", () => {
+  assert.equal(validateOffer(ebay).merchant, "eBay");
+  for (const changes of [{ affiliateApproved: false }, {matchVerified:false}, {market:"DE"}, {itemId:"123456789012"},
+    {url:ebay.url+"&redirect=https://evil.example"}, {url:ebay.url+"&campid=1234567890"},
+    {url:ebay.url+"&customid=reader-identifier"}, {url:ebay.url.replace("www.ebay.com","www.ebay.com.evil.example")},
+    {url:ebay.url.replace("711-53200-19255-0","707-53477-19255-0")}]) {
+    assert.equal(validateOffer({...ebay,...changes}), null);
+  }
+  const de = {...ebay, market:"DE", url:ebay.url.replace("www.ebay.com","www.ebay.de").replace("711-53200-19255-0","707-53477-19255-0")};
+  assert.equal(validateOffer(de).market,"DE");
 });
