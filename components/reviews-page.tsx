@@ -56,14 +56,21 @@ export function ReviewsPage({ archive }: { archive: NonNullable<ReturnType<typeo
       <p>Independent product reviews, thoughtful comparisons and practical buying advice, with our evidence and limitations made clear.</p>
       <Link className="read-link" href="/review-methodology">How we evaluate products →</Link>
     </header>
-    {all.length > 0 && <nav className="reviews-nav" aria-label="Review categories">
-      <Link href={reviewHref()} aria-current={!category && !format ? "page" : undefined}>All</Link>
-      {available.map(([slug,label]) => <Link key={slug} href={reviewHref(slug)} aria-current={category === slug ? "page" : undefined}>{label}</Link>)}
-    </nav>}
-    {availableFormats.length > 0 && <nav className="reviews-nav reviews-formats" aria-label="Review formats">
-      <Link href={reviewHref(category)} aria-current={!format ? "page" : undefined}>Latest</Link>
-      {availableFormats.map(([slug,label]) => <Link key={slug} href={reviewHref(category,slug)} aria-current={format === slug ? "page" : undefined}>{label}</Link>)}
-    </nav>}
+    <div className="reviews-submenu">
+      <nav className="reviews-nav" aria-label="Review categories" tabIndex={0}>
+        <Link href={reviewHref()} aria-current={!category && !format ? "page" : undefined}>All</Link>
+        {categories.map(([slug,label]) => available.some(([value]) => value === slug)
+          ? <Link key={slug} href={reviewHref(slug)} aria-current={category === slug ? "page" : undefined}>{label}</Link>
+          : <span key={slug} aria-disabled="true" role="link">{label}</span>)}
+      </nav>
+      <nav className="reviews-nav reviews-formats" aria-label="Review formats" tabIndex={0}>
+        <Link href={reviewHref(category)} aria-current={!format ? "page" : undefined}>Latest</Link>
+        {formats.map(([slug,label]) => availableFormats.some(([value]) => value === slug)
+          ? <Link key={slug} href={reviewHref(category,slug)} aria-current={format === slug ? "page" : undefined}>{label}</Link>
+          : <span key={slug} aria-disabled="true" role="link">{label}</span>)}
+      </nav>
+      {(available.length < categories.length || availableFormats.length < formats.length) && <p className="reviews-menu-note">Categories and formats become available as stories are published.</p>}
+    </div>
     {lead && <section className="reviews-feature" aria-labelledby="reviews-lead">
       <Link className="reviews-feature-image" href={"/articles/"+lead.slug} aria-label={"Read "+lead.title}><ResponsiveImage src={lead.featuredImage} alt={lead.featuredImageAlt} fill priority sizes="(max-width: 760px) 100vw, 60vw" /></Link>
       <div className="reviews-feature-copy"><span className="eyebrow">Latest coverage</span><h2 id="reviews-lead"><Link href={"/articles/"+lead.slug}>{lead.title}</Link></h2><p>{lead.standfirst}</p><time dateTime={lead.publishedDate}>{formatDate(lead.publishedDate)}</time></div>
@@ -76,7 +83,6 @@ export function ReviewsPage({ archive }: { archive: NonNullable<ReturnType<typeo
     {all.length === 0 && <section className="reviews-empty" aria-labelledby="reviews-empty-title">
       <span className="eyebrow">Our editorial approach</span><h2 id="reviews-empty-title">Good advice takes good evidence.</h2><p>Our product coverage is in development. We publish only when our reporting is ready, and distinguish firsthand testing from research-based analysis.</p><Link className="read-link" href="/review-methodology">Read our review methodology →</Link>
     </section>}
-    <section className="reviews-scope" aria-labelledby="reviews-scope-title"><span className="eyebrow">Editorial scope</span><h2 id="reviews-scope-title">Technology for everyday life</h2><p>Our planned coverage. Only categories with published stories are linked.</p><div className="reviews-scope-grid">{categories.map(([slug,label]) => <div key={slug}>{available.some(([value]) => value === slug) ? <Link href={reviewHref(slug)}>{label}</Link> : <span>{label}</span>}</div>)}</div></section>
     {all.length === 0 && articles.length > 0 && <section className="reviews-list" aria-labelledby="reviews-elsewhere"><span className="eyebrow">Elsewhere in DECODISTA</span><h2 id="reviews-elsewhere">Latest published across DECODISTA</h2><p className="cross-section-note">These articles are from other published sections, not reviews coverage.</p><div className="reviews-grid">{articles.slice(0,3).map(article => <ArticleCard key={article.slug} article={article} imageSizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" />)}</div><p><Link className="read-link" href="/latest">View all published stories →</Link></p></section>}
   </main>;
 }
