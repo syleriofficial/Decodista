@@ -1,0 +1,78 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { normalizeMarket, resolveCommerceOffer, validateOffer } from "../lib/commerce.mjs";
+
+// Synthetic fixtures only: no production products or real tracking IDs.
+const offer = (market, host, asin = "B000TEST01") => ({
+  merchant: "amazon", market, asin, matchVerified: true, affiliateApproved: true,
+  url: "https://" + host + "/dp/" + asin + "?tag=fixture-only-20"
+});
+const us = offer("US", "www.amazon.com");
+const gb = offer("GB", "www.amazon.co.uk", "B000TEST02");
+const india = offer("IN", "www.amazon.in", "B000TEST03");
+const catalog = [{ id: "fixture-product", offers: [us, gb, india] }];
+
+test("market normalization and explicit country override", () => {
+  assert.equal(normalizeMarket(" gb "), "GB");
+  assert.equal(normalizeMarket("XX"), null);
+  assert.equal(normalizeMarket("__proto__"), null);
+  assert.equal(resolveCommerceOffer(catalog, "fixture-product", "US", "GB").href, gb.url);
+  assert.equal(resolveCommerceOffer(catalog, "fixture-product", "IN").href, india.url);
+  assert.equal(resolveCommerceOffer(catalog, "fixture-product", "US").href, us.url);
+});
+test("unknown and unavailable markets fail closed, no US fallback", () => {
+  for (const country of ["XX", "DE", "", null]) {
+    assert.equal(resolveCommerceOffer(catalog, "fixture-product", country), null);
+  }
+  assert.equal(resolveCommerceOffer(catalog, "fixture-product", "US", "XX"), null);
+  assert.equal(resolveCommerceOffer(catalog, "missing", "US"), null);
+});
+test("requires verified mapping and approved partner account", () => {
+  for (const changes of [{ matchVerified: false }, { affiliateApproved: false }, { asin: "B000WRONG1" }, { market: "GB" }]) {
+    assert.equal(validateOffer({ ...us, ...changes }), null);
+  }
+});
+test("rejects foreign destinations, redirect paths and unsafe URLs", () => {
+  for (const url of [
+    "http://www.amazon.com/dp/B000TEST01?tag=fixture-only-20",
+    "https://www.amazon.com.evil.example/dp/B000TEST01?tag=fixture-only-20",
+    "https://evil.example/dp/B000TEST01?tag=fixture-only-20",
+    "https://www.amazon.com@evil.example/dp/B000TEST01?tag=fixture-only-20",
+    "https://user@www.amazon.com/dp/B000TEST01?tag=fixture-only-20",
+    "https://www.amazon.com:444/dp/B000TEST01?tag=fixture-only-20",
+    "https://www.amazon.com/redirect?tag=fixture-only-20",
+    "https://www.amazon.com/dp/B000TEST01",
+    "https://www.amazon.com/dp/B000TEST01?tag=a&tag=b",
+    "https://www.amazon.com/dp/B000TEST01?tag=a&url=https://evil.example",
+    "javascript:alert(1)"
+  ]) assert.equal(validateOffer({ ...us, url }), null, url);
+});
+test("rejects duplicate products and duplicate market offers", () => {
+  assert.equal(resolveCommerceOffer([...catalog, ...catalog], "fixture-product", "US"), null);
+  assert.equal(resolveCommerceOffer([{id:"fixture-product", offers:[us, us]}], "fixture-product", "US"), null);
+});
+test("returns direct sponsored link and Amazon disclosure", () => {
+  const result = validateOffer(us);
+  assert.equal(result.href, us.url);
+  assert.ok(result.rel.includes("sponsored"));
+  assert.match(result.disclosure, /Amazon Associate/);
+});
+test("production catalog has unique IDs and valid approved offers", () => {
+  const production = JSON.parse(readFileSync(new URL("../lib/commerce-catalog.json", import.meta.url), "utf8"));
+  assert.ok(Array.isArray(production));
+  const ids = new Set();
+  for (const product of production) {
+    assert.match(product.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(!ids.has(product.id));
+    ids.add(product.id);
+    assert.ok(Array.isArray(product.offers));
+    const markets = new Set();
+    for (const entry of product.offers) {
+      assert.ok(validateOffer(entry));
+      assert.ok(!markets.has(entry.market));
+      markets.add(entry.market);
+      assert.ok(!entry.url.includes("fixture-only"));
+    }
+  }
+});
