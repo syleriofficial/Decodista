@@ -179,3 +179,11 @@ for (const [slug, heroImage] of [
 console.log("CMS approved replacements passed without relaxing slug-based naming for new uploads.");
 
 console.log("CMS publishing validation suite passed without creating files or public routes.");
+
+assert.deepEqual(parse({ primaryCategory: "reviews", commerceProductIds: ["test-product"] }).article.commerceProductIds, ["test-product"]);
+assert.equal(parse({ commerceProductIds: [""] }).article.commerceProductIds, undefined);
+expectFailure(() => parse({ commerceProductIds: ["test-product"] }), /only in Reviews/);
+expectFailure(() => parse({ primaryCategory: "reviews", commerceProductIds: ["test-product", "test-product"] }), /unique list/);
+expectFailure(() => parse({ primaryCategory: "reviews", commerceProductIds: ["https://example.com"] }), /lowercase product slugs/);
+assert.equal(fieldMap.get("commerceProductIds")?.required, false);
+console.log("Commerce product IDs: CMS validation and parser passed.");
