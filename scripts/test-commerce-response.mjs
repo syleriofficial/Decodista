@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { commerceResponse } from "../lib/commerce-response.mjs";
+import { commerceResponse, marketResponse } from "../lib/commerce-response.mjs";
 
 const article = { category: "reviews", commerceProductIds: ["test-product"] };
 const catalog = [{ id: "test-product", name: "Test product", offers: [
@@ -33,4 +33,14 @@ test("only article-associated products; no offers or disclosure in empty catalog
   assert.equal((await commerceResponse(req(), catalog, { ...article, category: "security" })).status, 404);
   assert.deepEqual((await commerceResponse(req(), [], article).json()).products, []);
   assert.deepEqual((await commerceResponse(req(), catalog, { ...article, commerceProductIds: ["other"] }).json()).products, []);
+});
+
+test("market endpoint exposes only supported country, never IP or request header", async () => {
+  const request = req("", "GB");
+  request.cf.city = "Test city";
+  const response = marketResponse(request);
+  assert.match(response.headers.get("cache-control"), /private.*no-store/);
+  assert.deepEqual(await response.json(), { market: "GB" });
+  assert.deepEqual(await marketResponse(req()).json(), { market: null });
+  assert.deepEqual(await marketResponse(req("", "XX")).json(), { market: null });
 });
