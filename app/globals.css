@@ -636,7 +636,6 @@ html[data-theme="dark"] .theme-sun { display: block; }
 .reviews-nav a { flex: none; padding: .9rem .1rem; border-bottom: 3px solid transparent; font-size: .86rem; font-weight: 750; }
 .reviews-nav a[aria-current="page"] { color: var(--signal); border-color: var(--signal); }
 .reviews-nav a:hover { color: var(--signal); }
-.reviews-formats a { font-size: .78rem; }
 .reviews-feature { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: clamp(1.5rem,4vw,4rem); align-items: center; padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
 .reviews-feature-image { display: block; position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--surface); }
 .reviews-feature-image img { object-fit: cover; }
