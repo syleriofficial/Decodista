@@ -63,6 +63,8 @@ test("production catalog has unique IDs and valid approved offers", () => {
   assert.ok(Array.isArray(production));
   const ids = new Set();
   for (const product of production) {
+    assert.equal(typeof product.name, "string");
+    assert.ok(product.name.trim());
     assert.match(product.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.ok(!ids.has(product.id));
     ids.add(product.id);
