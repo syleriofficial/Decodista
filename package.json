@@ -41,7 +41,7 @@
     "ai:performance:diagnostics:test": "node --test scripts/test-ai-tools-lighthouse-diagnostics.mjs",
     "ai:chrome-trace:test": "node --test scripts/test-ai-tools-chrome-trace.mjs",
     "ai:performance:repeat": "node scripts/audit-ai-tools-repeated-lighthouse.mjs",
-    "commerce:test": "node --test scripts/test-commerce.mjs"
+    "commerce:test": "node --test scripts/test-commerce.mjs scripts/test-commerce-response.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",
