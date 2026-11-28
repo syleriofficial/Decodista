@@ -1020,10 +1020,17 @@ for (const sample of [
       assert.equal(filters.length, 13, "All nine categories and four formats have navigable URLs");
       for (const href of filters) {
         await page.goto(base + "/reviews", { waitUntil: "domcontentloaded", timeout: 45000 });
-        const link = page.locator('.reviews-submenu a[href="' + href + '"]');
+        const navLabel = new URL(href, base).searchParams.has("category") ? "Review categories" : "Review formats";
+        const nav = page.locator('.reviews-submenu nav[aria-label="' + navLabel + '"]');
+        const link = nav.locator('a[href="' + href + '"]');
         await link.click();
         await page.waitForURL(url => url.pathname + url.search === href, { timeout: 20000 });
-        assert.equal(await page.locator('.reviews-submenu a[href="' + href + '"][aria-current="page"]').count(), 1, "Selected filter must be visibly current: " + href);
+        // Category and format are independent controls. The default Latest/All
+        // link can legitimately share the selected filter's URL in the other row.
+        const active = nav.locator('a[href="' + href + '"][aria-current="page"]');
+        await active.waitFor({ state: "visible", timeout: 20000 });
+        assert.equal(await active.count(), 1, "Selected filter must be current within its own row: " + href);
+        assert.equal(await page.locator(".reviews-submenu a[aria-current=page]").count(), 2, "One current selection per filter row");
         assert((await page.locator('head meta[name="robots"]').getAttribute("content"))?.includes("noindex"), "Filtered archives stay noindex");
         const response = await ctx.request.get(base + href);
         assert.equal(response.status(), 200, "Valid filter must return HTTP 200: " + href);
