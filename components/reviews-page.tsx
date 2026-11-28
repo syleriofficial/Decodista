@@ -56,12 +56,8 @@ export function ReviewsPage({ archive }: { archive: NonNullable<ReturnType<typeo
     </header>
     <div className="reviews-submenu">
       <nav className="reviews-nav" aria-label="Review categories" tabIndex={0}>
-        <Link href={reviewHref(undefined,format)} aria-current={!category ? "page" : undefined}>All</Link>
-        {categories.map(([slug,label]) => <Link key={slug} href={reviewHref(slug,format)} aria-current={category === slug ? "page" : undefined}>{label}</Link>)}
-      </nav>
-      <nav className="reviews-nav reviews-formats" aria-label="Review formats" tabIndex={0}>
-        <Link href={reviewHref(category)} aria-current={!format ? "page" : undefined}>Latest</Link>
-        {formats.map(([slug,label]) => <Link key={slug} href={reviewHref(category,slug)} aria-current={format === slug ? "page" : undefined}>{label}</Link>)}
+        <Link href={reviewHref()} aria-current={!category ? "page" : undefined}>All</Link>
+        {categories.map(([slug,label]) => <Link key={slug} href={reviewHref(slug)} aria-current={category === slug ? "page" : undefined}>{label}</Link>)}
       </nav>
     </div>
     {lead && <section className="reviews-feature" aria-labelledby="reviews-lead">
@@ -75,7 +71,7 @@ export function ReviewsPage({ archive }: { archive: NonNullable<ReturnType<typeo
     </section>}
     {selected.length === 0 && <section className="reviews-empty" aria-labelledby="reviews-empty-title">
       {filterLabel ? <>
-        <span className="eyebrow">{filterLabel}</span><h2 id="reviews-empty-title">No reviews published yet.</h2><p>There are no published stories for this selection. Check all reviews or choose another category or format.</p><Link className="read-link" href="/reviews">Browse all reviews →</Link>
+        <span className="eyebrow">{filterLabel}</span><h2 id="reviews-empty-title">No reviews published yet.</h2><p>There are no published stories for this selection. Check all reviews or choose another category.</p><Link className="read-link" href="/reviews">Browse all reviews →</Link>
       </> : <>
         <span className="eyebrow">Our editorial approach</span><h2 id="reviews-empty-title">Good advice takes good evidence.</h2><p>Our product coverage is in development. We publish only when our reporting is ready, and distinguish firsthand testing from research-based analysis.</p><Link className="read-link" href="/review-methodology">Read our review methodology →</Link>
       </>}
