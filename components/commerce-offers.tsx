@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 type Offer = { merchant: string; market: string; href: string; rel: string; disclosure: string };
-type Product = { id: string; name: string; markets: string[]; offer: Offer | null };
+type Product = { id: string; name: string; markets: string[]; offers: Offer[] };
 type Result = { market: string | null; products: Product[] };
 
 const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
@@ -29,10 +29,10 @@ export function CommerceOffers({ articleSlug }: { articleSlug: string }) {
     <aside className="article-callout" aria-label="Where to buy">
       <h2>Where to buy</h2>
       <p>We may earn a commission from qualifying purchases made through these links.</p>
-      <p>As an Amazon Associate we earn from qualifying purchases.</p>
+      {result.products.some(product => product.offers.some(offer => offer.merchant === "Amazon")) && <p>As an Amazon Associate we earn from qualifying purchases.</p>}
       <label>Shopping country{" "}
         <select value={markets.includes(selected) ? selected : ""} onChange={event => {
-          setResult(previous => previous ? { ...previous, products: previous.products.map(product => ({ ...product, offer: null })) } : null);
+          setResult(previous => previous ? { ...previous, products: previous.products.map(product => ({ ...product, offers: [] })) } : null);
           setMarket(event.target.value);
         }}>
           <option value="">Choose your market</option>
@@ -42,8 +42,9 @@ export function CommerceOffers({ articleSlug }: { articleSlug: string }) {
       <ul>
         {result.products.map(product => <li key={product.id}>
           <strong>{product.name}</strong>{" — "}
-          {product.offer && product.offer.market === selected
-            ? <a href={product.offer.href} rel={product.offer.rel} target="_blank">Check price on Amazon ({regionNames.of(product.offer.market)})</a>
+          {product.offers.some(offer => offer.market === selected)
+            ? product.offers.filter(offer => offer.market === selected).map(offer =>
+              <div key={offer.merchant}><a href={offer.href} rel={offer.rel} target="_blank">Check price on {offer.merchant} ({regionNames.of(offer.market)})</a></div>)
             : "No verified purchase link for this market."}
         </li>)}
       </ul>
