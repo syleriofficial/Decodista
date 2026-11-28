@@ -26,7 +26,7 @@ const OPTIONAL_SCALAR_FIELDS = [
   "informationCheckedAt",
   "sourcesVerification",
 ];
-const STRING_LIST_FIELDS = ["topics", "keyTakeaways", "relatedArticles"];
+const STRING_LIST_FIELDS = ["topics", "keyTakeaways", "relatedArticles", "commerceProductIds"];
 
 export const CANONICAL_TOPIC_LABELS = new Map([
   ["account security", "Account Security"],
@@ -68,7 +68,7 @@ export function normalizeCmsArticleData(input) {
     if (!Array.isArray(data[field])) continue;
     data[field] = data[field].filter((item) => !isBlankCmsValue(item));
     if (field === "topics") data[field] = data[field].map(normalizeTopicLabel);
-    if (field === "relatedArticles" && data[field].length === 0) delete data[field];
+    if (["relatedArticles", "commerceProductIds"].includes(field) && data[field].length === 0) delete data[field];
   }
 
   if (Array.isArray(data.faqs)) {
@@ -145,6 +145,13 @@ export function validateCmsArticleData(input) {
   }
   validateStringList(data, "topics", "Topics", { min: 1, max: 20 }, errors);
 
+  if (data.commerceProductIds !== undefined) {
+    const ids = data.commerceProductIds;
+    if (data.primaryCategory !== "reviews") errors.push("Commerce Product IDs are allowed only in Reviews.");
+    if (!Array.isArray(ids) || ids.length > 10 || ids.some(id => typeof id !== "string" || !SLUG_PATTERN.test(id)) || new Set(ids).size !== ids.length) {
+      errors.push("Commerce Product IDs must be a unique list of up to 10 lowercase product slugs.");
+    }
+  }
   validateRequiredString(data, "heroImage", "Hero Image", errors);
   if (typeof data.heroImage === "string" && data.heroImage.trim() && !IMAGE_PATTERN.test(data.heroImage.trim())) {
     errors.push("Hero Image must be an image stored under /images/.");
