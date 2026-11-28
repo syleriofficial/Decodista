@@ -996,8 +996,8 @@ for (const sample of [
     const reviewsResponse = await page.goto(base + "/reviews", { waitUntil: "domcontentloaded", timeout: 45000 });
     assert.equal(reviewsResponse?.status(), 200, "Reviews archive must load");
     assert.equal(await page.locator(".reviews-editorial h1").innerText(), "Reviews");
-    assert.equal(await page.locator('.reviews-nav[aria-label="Review categories"] > :is(a,span)').count(), 10, "Top category submenu must show All and nine product categories");
-    assert.equal(await page.locator('.reviews-nav[aria-label="Review formats"] > :is(a,span)').count(), 5, "Top format submenu must show Latest and four formats");
+    assert.equal(await page.locator('.reviews-nav[aria-label="Review categories"] > a').count(), 10, "Top category submenu must show All and nine product categories");
+    assert.equal(await page.locator('.reviews-nav[aria-label="Review formats"] > a').count(), 5, "Top format submenu must show Latest and four formats");
     assert.equal(await page.locator(".reviews-masthead + .reviews-submenu").count(), 1, "Submenu must immediately follow the Reviews masthead");
     assert.equal(await page.locator(".reviews-scope-grid").count(), 0, "Do not repeat category navigation below content");
     assert.equal(await page.locator('.reviews-masthead a[href="/review-methodology"]').count(), 1);
@@ -1007,13 +1007,36 @@ for (const sample of [
     if (await page.locator(".reviews-empty").count()) {
       assert.equal(await page.locator(".reviews-feature").count(), 0, "Empty Reviews must not invent a featured review");
       assert.equal(await page.locator(".reviews-nav").count(), 2, "Empty Reviews must keep both submenu rows visible");
-      assert.equal(await page.locator(".reviews-submenu [aria-disabled=true]").count(), 13, "Unpublished categories and formats must remain disabled");
-      assert.equal(await page.locator(".reviews-submenu a").count(), 2, "Only All and Latest are linked before publication");
+      assert.equal(await page.locator(".reviews-submenu [aria-disabled=true]").count(), 0, "All filters must be enabled");
+      assert.equal(await page.locator(".reviews-submenu a").count(), 15, "All filters must be linked before publication");
       assert.equal(await page.locator(".reviews-submenu + .reviews-empty").count(), 1, "Submenu must precede editorial empty state");
       assert((await page.locator('head meta[name="robots"]').getAttribute("content"))?.includes("noindex"));
       assert((await page.locator(".reviews-editorial .cross-section-note").innerText()).includes("not reviews coverage"));
     }
     await page.screenshot({ path: out + "/reviews-" + sample.name + ".png", fullPage: true });
+    // Exercise actual navigation, not merely the presence of anchor tags.
+    if (sample.name === "desktop-light" || sample.name === "mobile-light") {
+      const filters = await page.locator(".reviews-submenu a[href*='?']").evaluateAll(links => links.map(link => link.getAttribute("href")));
+      assert.equal(filters.length, 13, "All nine categories and four formats have navigable URLs");
+      for (const href of filters) {
+        await page.goto(base + "/reviews", { waitUntil: "domcontentloaded", timeout: 45000 });
+        const link = page.locator('.reviews-submenu a[href="' + href + '"]');
+        await link.click();
+        await page.waitForURL(url => url.pathname + url.search === href, { timeout: 20000 });
+        assert.equal(await page.locator('.reviews-submenu a[href="' + href + '"][aria-current="page"]').count(), 1, "Selected filter must be visibly current: " + href);
+        assert((await page.locator('head meta[name="robots"]').getAttribute("content"))?.includes("noindex"), "Filtered archives stay noindex");
+        const response = await ctx.request.get(base + href);
+        assert.equal(response.status(), 200, "Valid filter must return HTTP 200: " + href);
+        if (await page.locator(".reviews-empty").count()) {
+          assert.equal(await page.locator("#reviews-empty-title").innerText(), "No reviews published yet.");
+          assert.equal(await page.locator("#reviews-elsewhere").count(), 0, "Do not display unrelated stories inside filtered empty archives");
+        }
+      }
+      const combined = await page.goto(base + "/reviews?category=phones&format=hands-on", { waitUntil: "domcontentloaded", timeout: 45000 });
+      assert.equal(combined?.status(), 200, "Valid combined filter must work even before publication");
+      assert.equal(await page.locator(".reviews-submenu a[aria-current=page]").count(), 2);
+    }
+
     for (const query of ["?category=invalid", "?format=invalid", "?page=0", "?category=phones&category=audio"]) {
       const invalidReview = await ctx.request.get(base + "/reviews" + query);
       assert.equal(invalidReview.status(), 404, "Malformed Reviews query must return 404: " + query);
