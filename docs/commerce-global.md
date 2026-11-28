@@ -24,3 +24,6 @@ References (checked 2026-11-29):
 
 ## Release gates
 Unit and release checks, reviewed partner accounts, actual market mappings, disclosure and consent review, Cloudflare runtime/cache integration tests, visual and accessibility verification before public activation. No credentials or provider costs required for this foundation.
+
+## Phase 2 candidate
+Reviews may reference approved product IDs in Decap. The article shell stays static; a same-origin, no-store endpoint selects reviewed direct links from Request.cf.country or an explicit reader market selection. No country header fallback, no automatic redirect, no tracking. The catalog remains empty. Runtime propagation of Request.cf through vinext and Cloudflare cache behavior are still unverified; confirm with a controlled staging fixture before enabling production offers. The UI hides itself if no eligible catalog offers exist. Product name and approved direct links are centrally maintained in lib/commerce-catalog.json. No merchant approval or live offer is implied by this implementation.
