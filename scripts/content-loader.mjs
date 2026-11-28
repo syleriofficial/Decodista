@@ -447,6 +447,7 @@ export function parseArticleDocument(raw, filePath, projectRoot) {
       ...(optionalStringList(data.relatedArticles, "relatedArticles", source)?.length
         ? { relatedArticleSlugs: optionalStringList(data.relatedArticles, "relatedArticles", source) }
         : {}),
+      ...(data.commerceProductIds?.length ? { commerceProductIds: data.commerceProductIds } : {}),
       content,
     },
     editorial: {
@@ -471,6 +472,13 @@ export function loadArticles(projectRoot) {
   if (!files.length) fail(ARTICLE_DIRECTORY, "no article files were found");
 
   const parsed = files.map((filePath) => parseArticleDocument(fs.readFileSync(filePath, "utf8"), filePath, projectRoot));
+  const commerceCatalog = JSON.parse(fs.readFileSync(path.join(projectRoot, "lib/commerce-catalog.json"), "utf8"));
+  const commerceIds = new Set(commerceCatalog.map(product => product.id));
+  for (const { article, source } of parsed) {
+    for (const id of article.commerceProductIds ?? []) {
+      if (!commerceIds.has(id)) fail(source, `unknown commerce product ID "${id}"`);
+    }
+  }
   const slugSet = new Set();
   const titleSet = new Set();
   let featuredCount = 0;
