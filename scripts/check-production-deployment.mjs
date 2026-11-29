@@ -53,8 +53,8 @@ try {
 const articlePath = "/articles/gmail-not-receiving-emails-google-storage-full";
 const chromeExperimentPath = "/articles/chrome-enhanced-protection-vs-standard-protection";
 const icloudExperimentPath = "/articles/does-icloud-backup-include-photos";
-const currentSections = ["/ai", "/how-to", "/security", "/digital-life", "/apps-software"];
-const editorialSections = ["/reviews", "/science"];
+const currentSections = ["/ai", "/how-to", "/security", "/digital-life"];
+const editorialSections = ["/reviews", "/science", "/apps-software"];
 const primaryNavigation = ["/ai-tools","/how-to","/reviews","/apps-software","/security","/latest"];
 const aiToolsDiscoveryRoutes = ["/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/alternatives?tool=claude"];
 const removedEditorialRoutes = [
@@ -204,6 +204,17 @@ for (const section of [...editorialSections, "/entertainment"]) {
   check(section + " empty page has noindex",
     /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(head),
     "Empty editorial sections should not be search-indexable");
+}
+
+const softwareHtml = snapshots["/apps-software"]?.body ?? "";
+if (softwareHtml) {
+  const main = softwareHtml.split('<main id="main-content"', 2)[1] ?? "";
+  if (main.includes("Coverage in development")) {
+    check("Apps & Software honest empty archive", !/<a\b[^>]*href="\/articles\//.test(main) && main.includes("apps-software-related"), "Empty software archive must have working related discovery, not placeholder articles");
+    check("Sitemap excludes empty Apps & Software", !(snapshots["/sitemap.xml"]?.body ?? "").includes("<loc>" + base + "/apps-software</loc>"), "Empty software archive must remain out of sitemap");
+  } else {
+    check("Apps & Software populated archive", /<a\b[^>]*href="\/articles\//.test(main), "Populated software archive must contain real articles");
+  }
 }
 
 const icloudExperimentHtml = snapshots[icloudExperimentPath]?.body ?? "";
