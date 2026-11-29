@@ -17,7 +17,7 @@ type PlanFilter = "all" | "named-free";
 // Normalize punctuation and whitespace so product names such as GitHub Copilot
 // and github-copilot behave consistently. No external search or AI request.
 function normalizeSearch(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 const SAVED_STORAGE_KEY = "decodista-ai-tools-saved-v1";
 const SAVED_UPDATED_EVENT = "decodista-ai-tools-saved-updated";
@@ -69,7 +69,7 @@ export function AiToolsExplorer() {
       if (sourceCheckedOnly && !getAiToolEvidence(tool.slug)) return false;
       if (planFilter === "named-free" && !getAiToolPricing(tool.slug)?.planNames.some((name) => /\bfree\b/i.test(name))) return false;
       const searchable = normalizeSearch([tool.name, tool.slug, tool.provider, tool.description, ...tool.useCases, getCategoryLabel(tool.category)].join(" "));
-      return terms.every((term) => searchable.includes(term));
+      return (!search.trim() || terms.length > 0) && terms.every((term) => searchable.includes(term));
     });
     return matching.sort((first, second) => sortOrder === "category"
       ? getCategoryLabel(first.category).localeCompare(getCategoryLabel(second.category), "en")
