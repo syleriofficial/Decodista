@@ -48,6 +48,18 @@ try {
       await hero.getByRole("link", { name: "Search AI tools" }).click();
       assert(await page.locator("#ai-tool-query").isVisible());
       await page.screenshot({ path: outputDir + "/" + view.label + "-discovery.png", fullPage: false });
+      const chatgptCard = page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "ChatGPT", exact: true }) });
+      const midjourneyCard = page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "Midjourney", exact: true }) });
+      assert.equal(await chatgptCard.locator(".ai-tools-card-free").innerText(), "Free plan listed");
+      assert.equal(await midjourneyCard.locator(".ai-tools-card-free").count(), 0, "Never infer a free plan from its absence in the ledger");
+      assert.equal(await chatgptCard.getByRole("link", { name: "Pricing & plans" }).getAttribute("href"), "/ai-tools/pricing#plan-chatgpt");
+      assert.equal(await chatgptCard.getByRole("link", { name: "Details" }).getAttribute("href"), "/ai-tools/chatgpt");
+      assert.equal(await chatgptCard.getByRole("link", { name: /Visit ChatGPT official website/ }).getAttribute("href"), "https://chatgpt.com/");
+      const saveBox = await chatgptCard.getByRole("button", { name: /Save ChatGPT/ }).boundingBox();
+      assert(saveBox && saveBox.width >= 44 && saveBox.height >= 44, "Save action must have a comfortable touch target");
+      await noOverflow(page, "directory card layout", view.width);
+      await chatgptCard.screenshot({ path: outputDir + "/" + view.label + "-tool-card.png" });
+
       assert.equal(await page.locator(".ai-tools-card").count(), 16,
         "Expanded directory should retain sixteen fully sourced product listings");
       assert.equal(await page.locator(".ai-tools-card-plans a").count(), 16,
