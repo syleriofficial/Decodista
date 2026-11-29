@@ -43,7 +43,7 @@ try {
         "Discovery landing page must prioritize real actions over decorative artwork");
       const heroHeight = (await hero.boundingBox())?.height ?? Infinity;
       assert(heroHeight <= (view.width >= 850 ? 300 : 420),
-        "Compact hero should keep search within easy reach: " + heroHeight);
+        "Compact hero should keep search within easy reach at " + view.width + "px: " + heroHeight);
       await noOverflow(page, "discovery landing", view.width);
       await hero.getByRole("link", { name: "Search AI tools" }).click();
       assert(await page.locator("#ai-tool-query").isVisible());
