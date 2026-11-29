@@ -39,17 +39,17 @@ export default function AIToolsPage() {
   return (
     <main id="main-content" className="ai-tools-page ai-tools-discovery-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <section className="ai-tools-hero ai-tools-discovery-hero wrap" aria-labelledby="ai-tools-hero-title">
-        <div className="ai-tools-hero-copy">
-          <span className="ai-tools-kicker">DECODISTA / AI TOOLS</span>
+      <section className="ai-tools-discovery-hero wrap" aria-labelledby="ai-tools-hero-title">
+        <div className="ai-tools-discovery-copy">
+          <span className="ai-tools-discovery-kicker">DECODISTA / AI TOOLS</span>
           <h1 id="ai-tools-hero-title">Find the right <em>AI tool</em> for the job.</h1>
-          <p className="ai-tools-hero-lede">
+          <p className="ai-tools-discovery-lede">
             Discover tools by task, explore documented plans and compare your shortlist.
           </p>
-          <div className="ai-tools-hero-actions">
-            <a href="#ai-tool-query" className="ai-tools-primary-action"><Search size={18} aria-hidden="true" /> Search AI tools</a>
-            <a href="#ai-task-finder" className="ai-tools-secondary-action">Find by task <ArrowRight size={16} aria-hidden="true" /></a>
-            <Link href="/ai-tools/compare" className="ai-tools-secondary-action"><GitCompareArrows size={17} aria-hidden="true" /> Compare tools</Link>
+          <div className="ai-tools-discovery-actions">
+            <a href="#ai-tool-query" className="ai-tools-discovery-primary"><Search size={18} aria-hidden="true" /> Search AI tools</a>
+            <a href="#ai-task-finder" className="ai-tools-discovery-secondary">Find by task <ArrowRight size={16} aria-hidden="true" /></a>
+            <Link href="/ai-tools/compare" className="ai-tools-discovery-secondary"><GitCompareArrows size={17} aria-hidden="true" /> Compare tools</Link>
           </div>
           <p className="ai-tools-discovery-meta">{AI_TOOLS.length} tools across {AI_TOOL_CATEGORIES.length - 1} categories · Official sources · No paid rankings</p>
         </div>
