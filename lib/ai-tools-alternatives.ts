@@ -18,6 +18,9 @@ export const AI_ALTERNATIVE_JOBS = {
   "source-discovery": "Finding source material",
   "uploaded-sources": "Researching supplied documents",
   "source-summaries": "Summarizing source material",
+  "academic-paper-search": "Finding academic papers",
+  "evidence-synthesis": "Synthesizing research evidence",
+  "systematic-review": "Structured systematic reviews",
   "image-generation": "Image generation",
   "creative-image-editing": "Creative image editing",
   "presentation-design": "Presentation design",
@@ -54,6 +57,8 @@ const WORKFLOWS_BY_TOOL = {
   "gamma": ["presentation-design","document-creation","webpage-creation"],
   "lovable": ["app-building","website-building","app-deployment"],
   "replit": ["app-building","website-building","app-deployment"],
+  "elicit": ["academic-paper-search", "evidence-synthesis", "systematic-review"],
+  "consensus": ["academic-paper-search", "evidence-synthesis"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
