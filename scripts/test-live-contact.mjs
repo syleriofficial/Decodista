@@ -8,7 +8,8 @@ const output = "artifacts/live-contact-qa";
 const expectedMenus = [
   ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Science"], // Pre-deployment production
   ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"], // Pre-retirement release
-  ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"], // Evergreen release
+  ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"], // Pre-software release
+  ["AI Tools", "How-To", "Reviews", "Apps & Software", "Security", "Latest"], // Focused release
 ];
 await mkdir(output, { recursive: true });
 

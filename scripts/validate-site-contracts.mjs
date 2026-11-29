@@ -118,10 +118,10 @@ assert(articlePage.includes("const metadataTitle = article.seoTitle ?? article.t
 const navigation = site.match(/export const NAV_ITEMS = \[([\s\S]*?)\] as const;/)?.[1];
 assert(navigation, "Primary navigation definition is missing");
 assert(site.includes('slug: "apps-software"'), "Apps & Software category must be available for editorial preparation");
-assert(!navigation.includes('href: "/apps-software"'), "Do not promote Apps & Software before editorial launch approval");
+assert(navigation.includes('href: "/apps-software"'), "Final navigation preview must include Apps & Software");
 assert.deepEqual(
   [...navigation.matchAll(/label: "([^"]+)"/g)].map((match) => match[1]),
-  ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"],
+  ["AI Tools", "How-To", "Reviews", "Apps & Software", "Security", "Latest"],
   "Primary navigation must follow the selected editorial menu order",
 );
 
@@ -454,8 +454,8 @@ assert(aiToolsTrialAudit.includes("auditTrialPacket(") &&
   "Independent evidence-audit tooling remains private and functional");
 assert(site.includes("export const FOOTER_SECONDARY_ITEMS") && !site.includes('href: "/weekly"'), "No retired archive in footer navigation");
 const footerSecondary = site.match(/export const FOOTER_SECONDARY_ITEMS = \[([\s\S]*?)\] as const;/)?.[1] ?? "";
-assert.deepEqual([...footerSecondary.matchAll(/label: "([^"]+)"/g)].map(match => match[1]), ["Science"], "Science must remain in footer navigation only");
-assert(!navigation.includes('href: "/science"'), "Science must not appear in the primary navigation");
+assert.deepEqual([...footerSecondary.matchAll(/label: "([^"]+)"/g)].map(match => match[1]), ["AI", "Digital Life", "Science"], "Secondary editorial archives must remain in footer navigation");
+for (const href of ["/ai", "/digital-life", "/science"]) assert(!navigation.includes(`href: "${href}"`), `Secondary archive ${href} must not appear in primary navigation`);
 assert(header.includes("NAV_ITEMS.map") && !header.includes("MORE_NAV_ITEMS") && !header.includes("more-menu"),
   "Header must expose only the approved primary nav items, without a More dropdown");
 assert(header.includes('aria-current={pathname === item.href ||') &&
@@ -469,9 +469,9 @@ assert(science.includes("!featured && !isAppsSoftware && articles.length > 0") &
   "Empty categories must clearly label genuine cross-section reading options without miscategorizing content");
 assert(science.includes('const isAppsSoftware = section === "apps-software"') && science.includes("apps-software-scope-grid") && science.includes("apps-software-related"), "Apps & Software must provide an honest scope and related links without unrelated article cards");
 assert(homepage.indexOf('className="section-block latest-home') < homepage.indexOf('className="reader-paths wrap"')
-  && homepage.indexOf('className="reader-paths wrap"') < homepage.indexOf('title="AI" href="/ai"'),
+  && homepage.indexOf('className="reader-paths wrap"') < homepage.indexOf('title="How-To" href="/how-to"'),
   "Homepage should lead with recent stories and guided discovery before category archives");
-assert(homepage.indexOf('const latest = takeDistinct(articles, 3, false)') < homepage.indexOf('const ai = takeDistinct('),
+assert(homepage.indexOf('const latest = takeDistinct(articles, 3, false)') < homepage.indexOf('const howTo = takeDistinct('),
   "Latest Stories should reserve distinct recent articles before category sections");
 assert(homepage.includes('sizes="(max-width: 1180px) 100vw, 38vw"'),
   "Signal Edition feature artwork should not overfetch oversized desktop WebP variants");
@@ -493,7 +493,7 @@ assert(howToPage.includes('import { ResponsiveImage } from "@/components/respons
 assert(howToPage.includes('<ResponsiveImage src={featured.featuredImage}') && howToPage.includes("fill priority sizes="), "How-To Hero must advertise real variants and retain high priority");
 assert(!howToPage.includes('next/image'), "How-To must not revert to redirecting Next.js image URLs");
 assert(articles.some((article) => article.contentType === "how-to"), "Primary How-To archive must have real guides");
-for (const category of ["ai-tools","ai","how-to","reviews","digital-life","security","latest"]) {
+for (const category of ["ai-tools","how-to","reviews","apps-software","security","latest"]) {
   assert(navigation.includes(`href: "/${category}"`), `Editorial primary navigation is missing ${category}`);
 }
 const primaryHrefs = [...navigation.matchAll(/href: "([^"]+)"/g)].map((match) => match[1]);
@@ -568,7 +568,7 @@ for (const retired of ["app/weekly/page.tsx", "app/weekly/[slug]/page.tsx", "lib
 assert(layout.includes('"application/rss+xml": `${SITE_URL}/rss.xml`'), "RSS must be discoverable through document metadata");
 assert(site.includes('href: "/review-methodology", label: "Review Methodology"'), "Review methodology must be discoverable");
 assert(sitemap.includes('"/review-methodology"'), "Review methodology must appear in sitemap");
-assert(!homepage.includes('title="Reviews"'), "Do not promote the empty Reviews pillar in homepage sections");
+assert(homepage.includes('title="Reviews"') && homepage.includes("stories={reviews}"), "Render Reviews only when real stories are present");
 assert(!homepage.includes('Tested and evaluated'), "Homepage must not imply unverified hands-on testing");
 assert(site.includes("Independent technology explainers and step-by-step guides"), "Site description must reflect presently published content rather than empty future categories");
 assert(!header.includes('href="/rss.xml"'), "RSS feed should remain discoverable in footer and metadata, not the main navigation");

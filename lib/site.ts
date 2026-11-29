@@ -211,16 +211,17 @@ export const NAV_TOPIC_HUBS = TOPIC_HUBS.filter(
 // from AI Tools (tool discovery and comparisons). Unpopulated archives remain noindex.
 export const NAV_ITEMS = [
   { href: "/ai-tools", label: "AI Tools" },
-  { href: "/ai", label: "AI" },
   { href: "/how-to", label: "How-To" },
   { href: "/reviews", label: "Reviews" },
-  { href: "/digital-life", label: "Digital Life" },
+  { href: "/apps-software", label: "Apps & Software" },
   { href: "/security", label: "Security" },
   { href: "/latest", label: "Latest" },
 ] as const;
 
-// Science remains accessible in the footer while its editorial coverage grows.
+// Secondary editorial archives remain accessible without crowding the primary menu.
 export const FOOTER_SECONDARY_ITEMS = [
+  { href: "/ai", label: "AI" },
+  { href: "/digital-life", label: "Digital Life" },
   { href: "/science", label: "Science" },
 ] as const;
 
