@@ -463,10 +463,11 @@ assert(header.includes('aria-current={pathname === item.href ||') &&
   header.includes(' ? "page" : undefined}'),
   "Navigation should identify the active editorial category and nested paths accessibly");
 assert(homepage.includes('className="home-intro wrap"'), "Homepage needs a visible editorial introduction");
-assert(science.includes("!featured && articles.length > 0") &&
+assert(science.includes("!featured && !isAppsSoftware && articles.length > 0") &&
   science.includes("Latest published across DECODISTA") &&
   science.includes("These articles are from other published sections"),
   "Empty categories must clearly label genuine cross-section reading options without miscategorizing content");
+assert(science.includes('const isAppsSoftware = section === "apps-software"') && science.includes("apps-software-scope-grid") && science.includes("apps-software-related"), "Apps & Software must provide an honest scope and related links without unrelated article cards");
 assert(homepage.indexOf('className="section-block latest-home') < homepage.indexOf('className="reader-paths wrap"')
   && homepage.indexOf('className="reader-paths wrap"') < homepage.indexOf('title="AI" href="/ai"'),
   "Homepage should lead with recent stories and guided discovery before category archives");
