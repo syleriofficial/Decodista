@@ -552,6 +552,7 @@ for (const sample of [
       assert.equal(await page.locator(".apps-software-page .category-lead, .apps-software-page .article-card").count(), 0, "Do not fabricate software coverage before publication");
       assert((await page.locator('meta[name="robots"]').getAttribute("content"))?.includes("noindex"), "Empty archive must be noindex");
       assert.equal(await page.locator(".apps-software-related a").count(), 4, "Related sections must be real destinations");
+      assert.equal(await page.locator(".apps-software-page .category-count, .apps-software-page .section-explore").count(), 0, "Avoid duplicate empty-state notices and related links");
       assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= sample.width + 1, "Apps & Software preview must not overflow");
       await page.screenshot({ path: out + "/apps-software-" + sample.name + ".png", fullPage: true });
       const scienceMobileResponse = await page.goto(base + "/science", { waitUntil: "domcontentloaded", timeout: 45000 });
@@ -729,6 +730,7 @@ for (const sample of [
       assert.equal(await page.locator(".apps-software-page .category-lead, .apps-software-page .article-card").count(), 0, "Do not fabricate software coverage before publication");
       assert((await page.locator('meta[name="robots"]').getAttribute("content"))?.includes("noindex"), "Empty archive must be noindex");
       assert.equal(await page.locator(".apps-software-related a").count(), 4, "Related sections must be real destinations");
+      assert.equal(await page.locator(".apps-software-page .category-count, .apps-software-page .section-explore").count(), 0, "Avoid duplicate empty-state notices and related links");
       assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= sample.width + 1, "Apps & Software preview must not overflow");
       await page.screenshot({ path: out + "/apps-software-" + sample.name + ".png", fullPage: true });
       const scienceResponse = await page.goto(base + "/science", { waitUntil: "domcontentloaded", timeout: 45000 });

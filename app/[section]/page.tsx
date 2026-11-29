@@ -91,7 +91,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
     <main id="main-content" className={isVerticalCategory ? `category-page ${section}-page editorial-vertical-page` : "category-page"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <header className="category-header wrap">
-        <div><span className="eyebrow">Section / {category.mark}</span><h1>{category.name}</h1><span className="category-count">{all.length > 0 ? `${all.length} published ${all.length === 1 ? "story" : "stories"}` : "Coverage coming when reporting is ready"}</span></div>
+        <div><span className="eyebrow">Section / {category.mark}</span><h1>{category.name}</h1>{(!isAppsSoftware || all.length > 0) && <span className="category-count">{all.length > 0 ? `${all.length} published ${all.length === 1 ? "story" : "stories"}` : "Coverage coming when reporting is ready"}</span>}</div>
         <p>{category.description}</p>
       </header>
       {isAppsSoftware && page === 1 && (
@@ -110,10 +110,10 @@ export default async function CategoryPage({ params, searchParams }: { params: P
         <div><span className="content-type-label">{CONTENT_TYPE_MAP[featured.contentType].name}</span><h2 id="category-lead-title"><Link href={`/articles/${featured.slug}`}>{featured.title}</Link></h2><p>{featured.standfirst}</p><Link className="read-link category-read-link" href={`/articles/${featured.slug}`}>Read the story <ArrowRight aria-hidden="true" /></Link></div>
       </section> : !featured ? (
         <section className={isEditorialEmptyCategory ? `section-principle wrap ${section}-empty-state editorial-empty-state` : "section-principle wrap"} aria-labelledby="section-coverage-title">
-          <span className="eyebrow">Editorial scope</span>
+          {!isAppsSoftware && <span className="eyebrow">Editorial scope</span>}
           <h2 id="section-coverage-title">Coverage in development</h2>
-          <p>Our {category.name.toLowerCase()} section will publish original, verified stories as they are ready. We do not fill sections with placeholder articles.</p>
-          {(!isEditorialEmptyCategory || isAppsSoftware) && (
+          <p>{isAppsSoftware ? "Software guides and comparisons will appear here after editorial review." : `Our ${category.name.toLowerCase()} section will publish original, verified stories as they are ready. We do not fill sections with placeholder articles.`}</p>
+          {!isEditorialEmptyCategory && (
             <>
               <div className="section-explore" aria-label="Explore published DECODISTA sections">
                 <span className="eyebrow">Explore published guides</span>

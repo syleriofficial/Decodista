@@ -28,3 +28,5 @@ Proposed minimum: six substantial verified and owner-approved articles across at
 ## UI foundation
 
 Use the existing editorial typography, shared header/footer, responsive featured story and vertical article list. The initial empty preview presents four descriptive scope areas, an honest coverage status and working related-section links; no fabricated stories, dummy filters, or empty subcategory destinations. Keep the preview noindex and out of the main menu. Editorial drafts remain unpublished; no quota overrides editorial quality. Browser QA captures desktop/mobile screenshots and verifies no horizontal overflow.
+
+Visual review of QA artifacts from run 46284982893: desktop and 320px dark mobile show the expected layout, but repeated coverage notices and related-section links add clutter. Remove the duplicate header notice and empty-state link group for this section only; retain one honest status and one related navigation group. Existing sections remain unchanged.
