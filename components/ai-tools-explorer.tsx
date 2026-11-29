@@ -11,6 +11,14 @@ import { getAiToolPricing } from "@/lib/ai-tools-pricing";
 type CategoryFilter = (typeof AI_TOOL_CATEGORIES)[number]["slug"];
 
 type SortOrder = "name" | "category";
+type PlanFilter = "all" | "named-free";
+
+// Match separate search terms across documented fields, independent of word order.
+// Normalize punctuation and whitespace so product names such as GitHub Copilot
+// and github-copilot behave consistently. No external search or AI request.
+function normalizeSearch(value: string): string {
+  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
 const SAVED_STORAGE_KEY = "decodista-ai-tools-saved-v1";
 const SAVED_UPDATED_EVENT = "decodista-ai-tools-saved-updated";
 const EMPTY_SAVED = "[]";
@@ -48,24 +56,26 @@ export function AiToolsExplorer() {
   const [sourceCheckedOnly, setSourceCheckedOnly] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
   const [sortOrder, setSortOrder] = useState<SortOrder>("name");
+  const [planFilter, setPlanFilter] = useState<PlanFilter>("all");
   const [saveUnavailable, setSaveUnavailable] = useState(false);
   const savedSnapshot = useSyncExternalStore(subscribeSaved, getSavedSnapshot, getServerSavedSnapshot);
   const saved = useMemo(() => parseSaved(savedSnapshot), [savedSnapshot]);
 
   const filtered = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase();
+    const terms = normalizeSearch(search).split(" ").filter(Boolean);
     const matching = AI_TOOLS.filter((tool) => {
       if (savedOnly && !saved.includes(tool.slug)) return false;
       if (category !== "all" && tool.category !== category) return false;
       if (sourceCheckedOnly && !getAiToolEvidence(tool.slug)) return false;
-      return !query || [tool.name, tool.provider, tool.description, ...tool.useCases, getCategoryLabel(tool.category)]
-        .join(" ").toLocaleLowerCase().includes(query);
+      if (planFilter === "named-free" && !getAiToolPricing(tool.slug)?.planNames.some((name) => /\bfree\b/i.test(name))) return false;
+      const searchable = normalizeSearch([tool.name, tool.slug, tool.provider, tool.description, ...tool.useCases, getCategoryLabel(tool.category)].join(" "));
+      return (!search.trim() || terms.length > 0) && terms.every((term) => searchable.includes(term));
     });
     return matching.sort((first, second) => sortOrder === "category"
       ? getCategoryLabel(first.category).localeCompare(getCategoryLabel(second.category), "en")
         || first.name.localeCompare(second.name, "en")
       : first.name.localeCompare(second.name, "en"));
-  }, [category, search, sourceCheckedOnly, savedOnly, saved, sortOrder]);
+  }, [category, search, sourceCheckedOnly, savedOnly, saved, sortOrder, planFilter]);
 
   const recordCompletedSearch = () => {
     // The typed phrase is NEVER sent; this ref only suppresses duplicate blur/Enter events.
@@ -116,7 +126,7 @@ export function AiToolsExplorer() {
         <div>
           <span className="ai-tools-eyebrow">The directory</span>
           <h2 id="ai-tools-directory-heading">Explore by what you want to do</h2>
-          <p>Browse a deliberately small starting collection. New entries will be added only with useful source-backed details.</p>
+          <p>Search by tool name, provider or task. Filter the directory, save a shortlist and compare tools using documented information.</p>
         </div>
         <span className="ai-tools-count-label">{AI_TOOLS.length} tools · {AI_TOOL_CATEGORIES.length - 1} categories</span>
       </div>
@@ -129,7 +139,7 @@ export function AiToolsExplorer() {
             <input
               id="ai-tool-query"
               type="search"
-              placeholder="Try writing, coding, research…"
+              placeholder="Try voice dubbing, web apps, GitHub Copilot…"
               value={search}
               maxLength={120}
               onChange={(event) => {
@@ -177,6 +187,14 @@ export function AiToolsExplorer() {
             </span>
           </label>
           <div className="ai-tools-product-controls">
+            <label className="ai-tools-sort-control" htmlFor="ai-tools-plan-filter">
+              <span>Documented plans</span>
+              <select id="ai-tools-plan-filter" value={planFilter}
+                onChange={(event) => setPlanFilter(event.target.value as PlanFilter)}>
+                <option value="all">All plan records</option>
+                <option value="named-free">Named free plan</option>
+              </select>
+            </label>
             <button type="button" className={savedOnly ? "ai-tools-saved-filter is-selected" : "ai-tools-saved-filter"}
               aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}>
               <Bookmark size={16} aria-hidden="true" /> Saved tools ({saved.length})
@@ -190,12 +208,13 @@ export function AiToolsExplorer() {
               </select>
             </label>
           </div>
+          {planFilter === "named-free" && <p className="ai-tools-saved-note">Matches reviewed plan names containing “Free”. Other tools may also offer free access. Check current limits and regional availability on official sites.</p>}
           <p className="ai-tools-saved-note">Bookmarks stay in this browser only; no account or sync.</p>
           {saveUnavailable && <p className="ai-tools-saved-warning" role="status">Browser storage is unavailable. The tool was not saved.</p>}
           <div className="ai-tools-filter-foot">
             <p aria-live="polite" aria-atomic="true">{filtered.length} {filtered.length === 1 ? "tool" : "tools"} shown</p>
-            {(category !== "all" || search || sourceCheckedOnly || savedOnly || sortOrder !== "name") && (
-              <button type="button" className="ai-tools-reset" onClick={() => { setSearch(""); setCategory("all"); setSourceCheckedOnly(false); setSavedOnly(false); setSortOrder("name"); }}>
+            {(category !== "all" || search || sourceCheckedOnly || savedOnly || sortOrder !== "name" || planFilter !== "all") && (
+              <button type="button" className="ai-tools-reset" onClick={() => { lastRecordedSearchRef.current = ""; setSearch(""); setCategory("all"); setSourceCheckedOnly(false); setSavedOnly(false); setSortOrder("name"); setPlanFilter("all"); }}>
                 Clear filters
               </button>
             )}
@@ -314,8 +333,9 @@ export function AiToolsExplorer() {
         <div className="ai-tools-empty" role="status">
           <Search size={26} aria-hidden="true" />
           <h3>{savedOnly && saved.length === 0 ? "No saved tools yet" : "No matching tools in this starter directory"}</h3>
-          <p>{savedOnly && saved.length === 0 ? "Use the bookmark icon on any tool card to save it in this browser." : "Try a broader search or clear the category. We do not list tools we haven&apos;t described yet."}</p>
-          <button type="button" onClick={() => { setSearch(""); setCategory("all"); setSourceCheckedOnly(false); setSavedOnly(false); setSortOrder("name"); }}>Show all tools</button>
+          <p>{savedOnly && saved.length === 0 ? "Use the bookmark icon on any tool card to save it in this browser." : "Try fewer keywords or clear filters. We do not list tools we haven&apos;t described yet."}</p>
+          <button type="button" onClick={() => { lastRecordedSearchRef.current = ""; setSearch(""); setCategory("all"); setSourceCheckedOnly(false); setSavedOnly(false); setSortOrder("name"); setPlanFilter("all"); }}>Show all tools</button>
+          <p>Not sure which keywords to use? <a href="#ai-task-finder">Find tools by task</a>.</p>
         </div>
       )}
       <p className="ai-tools-disclosure">

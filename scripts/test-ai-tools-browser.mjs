@@ -55,6 +55,29 @@ try {
       assert.equal(await page.locator(".ai-tools-decision-link").count(), 2,
         "Keep only Pricing and Alternatives product navigation cards");
 
+      // Discovery filters: match separate terms, normalize product punctuation,
+      // and use only documented plan names rather than inferred pricing.
+      const directoryQuery = page.locator("#ai-tool-query");
+      for (const query of ["copilot github", "GitHub-Copilot"]) {
+        await directoryQuery.fill(query);
+        assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["GitHub Copilot"]);
+      }
+      await directoryQuery.fill("dubbing voice");
+      assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ElevenLabs"]);
+      await directoryQuery.fill("unlisted-example-12345");
+      assert.equal(await page.locator(".ai-tools-card").count(), 0);
+      assert.equal(await page.locator('.ai-tools-empty a[href="#ai-task-finder"]').count(), 1);
+      await directoryQuery.fill("");
+      await page.locator("#ai-tools-plan-filter").selectOption("named-free");
+      const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
+      assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
+      assert(!freeNames.includes("Midjourney"));
+      assert(freeNames.length < 16);
+      await noOverflow(page, "documented free plan filter", view.width);
+      await page.getByRole("button", { name: "Clear filters" }).click();
+      assert.equal(await page.locator(".ai-tools-card").count(), 16);
+      assert.equal(await page.locator("#ai-tools-plan-filter").inputValue(), "all");
+
       // Finder 2.4 must interpret intent locally without rankings, API calls or raw URL parameters.
       const smartFinder = page.locator(".ai-task-finder");
       const smartInput = smartFinder.locator("#ai-smart-finder-input");
