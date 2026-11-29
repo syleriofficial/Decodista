@@ -35,6 +35,19 @@ try {
     try {
       await navigate(page, "/ai-tools");
       await page.locator("#ai-tool-query").waitFor();
+      const hero = page.locator(".ai-tools-discovery-hero");
+      assert.equal(await hero.getByRole("link", { name: "Search AI tools" }).getAttribute("href"), "#ai-tool-query");
+      assert.equal(await hero.getByRole("link", { name: "Find by task" }).getAttribute("href"), "#ai-task-finder");
+      assert.equal(await hero.getByRole("link", { name: "Compare tools" }).getAttribute("href"), "/ai-tools/compare");
+      assert.equal(await hero.locator(".ai-tools-hero-art").count(), 0,
+        "Discovery landing page must prioritize real actions over decorative artwork");
+      const heroHeight = (await hero.boundingBox())?.height ?? Infinity;
+      assert(heroHeight <= (view.width >= 850 ? 300 : 420),
+        "Compact hero should keep search within easy reach at " + view.width + "px: " + heroHeight);
+      await noOverflow(page, "discovery landing", view.width);
+      await hero.getByRole("link", { name: "Search AI tools" }).click();
+      assert(await page.locator("#ai-tool-query").isVisible());
+      await page.screenshot({ path: outputDir + "/" + view.label + "-discovery.png", fullPage: false });
       assert.equal(await page.locator(".ai-tools-card").count(), 16,
         "Expanded directory should retain sixteen fully sourced product listings");
       assert.equal(await page.locator(".ai-tools-card-plans a").count(), 16,

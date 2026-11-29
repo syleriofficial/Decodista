@@ -3,7 +3,7 @@ import Link from "@/components/app-link";
 import { ArrowRight, ArrowUpRight, BookOpen, GitCompareArrows, Search } from "lucide-react";
 import { AiToolsExplorer } from "@/components/ai-tools-explorer";
 import { AiTaskFinder } from "@/components/ai-task-finder";
-import { AI_TOOLS } from "@/lib/ai-tools";
+import { AI_TOOLS, AI_TOOL_CATEGORIES } from "@/lib/ai-tools";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./ai-tools.css";
 
@@ -37,32 +37,21 @@ export default function AIToolsPage() {
   };
 
   return (
-    <main id="main-content" className="ai-tools-page">
+    <main id="main-content" className="ai-tools-page ai-tools-discovery-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <section className="ai-tools-hero wrap" aria-labelledby="ai-tools-hero-title">
-        <div className="ai-tools-hero-copy">
-          <span className="ai-tools-kicker"><span className="ai-tools-kicker-dot" /> DECODISTA / AI DISCOVERY</span>
+      <section className="ai-tools-discovery-hero wrap" aria-labelledby="ai-tools-hero-title">
+        <div className="ai-tools-discovery-copy">
+          <span className="ai-tools-discovery-kicker">DECODISTA / AI TOOLS</span>
           <h1 id="ai-tools-hero-title">Find the right <em>AI tool</em> for the job.</h1>
-          <p className="ai-tools-hero-lede">
-            Less hype, clearer choices. Browse tools by the work you need to do,
-            then compare their focus and everyday uses side by side.
+          <p className="ai-tools-discovery-lede">
+            Discover tools by task, explore documented plans and compare your shortlist.
           </p>
-          <div className="ai-tools-hero-actions">
-            <a href="#ai-tools-directory" className="ai-tools-primary-action"><Search size={17} aria-hidden="true" /> Browse AI tools <ArrowRight size={17} aria-hidden="true" /></a>
-            <Link href="/ai-tools/compare" className="ai-tools-secondary-action"><GitCompareArrows size={17} aria-hidden="true" /> Compare tools</Link>
+          <div className="ai-tools-discovery-actions">
+            <a href="#ai-tool-query" className="ai-tools-discovery-primary"><Search size={18} aria-hidden="true" /> Search AI tools</a>
+            <a href="#ai-task-finder" className="ai-tools-discovery-secondary">Find by task <ArrowRight size={16} aria-hidden="true" /></a>
+            <Link href="/ai-tools/compare" className="ai-tools-discovery-secondary"><GitCompareArrows size={17} aria-hidden="true" /> Compare tools</Link>
           </div>
-          <a href="#ai-task-finder" className="ai-tools-task-shortcut">Not sure where to start? Find tools by task <ArrowRight size={15} aria-hidden="true" /></a>
-          <div className="ai-tools-hero-stats">
-            <div><strong>{AI_TOOLS.length}</strong><span>starting listings</span></div>
-            <div><strong>6</strong><span>use-case categories</span></div>
-            <div><strong>0</strong><span>invented ratings</span></div>
-          </div>
-        </div>
-        <div className="ai-tools-hero-art" aria-hidden="true">
-          <div className="ai-tools-art-label">DISCOVER / COMPARE</div>
-          <div className="ai-tools-art-card ai-tools-art-card-one"><span className="ai-tools-art-symbol">AI</span><span>Find a starting point</span><span className="ai-tools-art-line" /></div>
-          <div className="ai-tools-art-card ai-tools-art-card-two"><span className="ai-tools-art-symbol">↔</span><span>Compare the essentials</span><span className="ai-tools-art-line" /></div>
-          <div className="ai-tools-art-footer"><span>NO LEADERBOARD</span><span>NO PAY-TO-RANK CLAIMS</span></div>
+          <p className="ai-tools-discovery-meta">{AI_TOOLS.length} tools across {AI_TOOL_CATEGORIES.length - 1} categories · Official sources · No paid rankings</p>
         </div>
       </section>
 
