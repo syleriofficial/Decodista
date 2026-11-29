@@ -1321,51 +1321,61 @@
 /* Discovery landing page: bring real controls forward, not decorative hero art. */
 .ai-tools-discovery-page .ai-tools-discovery-hero {
   display: block;
-  min-height: 0;
+  margin-top: 1rem;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 14px;
-  box-shadow: none;
 }
-.ai-tools-discovery-page .ai-tools-hero-copy {
-  padding: clamp(1.1rem, 2.8vw, 2rem);
+.ai-tools-discovery-copy { padding: clamp(1rem, 2vw, 1.7rem); }
+.ai-tools-discovery-kicker {
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .12em;
 }
-.ai-tools-discovery-page .ai-tools-kicker { color: var(--muted); }
 .ai-tools-discovery-page .ai-tools-discovery-hero h1 {
-  max-width: none;
-  font-size: clamp(1.9rem, 3.6vw, 3.5rem);
-  margin: .55rem 0 .55rem;
+  font-size: clamp(1.8rem, 3.4vw, 3.25rem);
+  margin: .45rem 0;
   line-height: 1.13;
 }
-.ai-tools-discovery-page .ai-tools-discovery-hero h1 em { color: var(--signal); }
-.ai-tools-discovery-page .ai-tools-hero-lede {
+.ai-tools-discovery-hero h1 em { color: var(--signal); font-style: normal; }
+.ai-tools-discovery-lede {
   color: var(--muted);
-  max-width: 760px;
+  font-size: .95rem;
+  line-height: 1.5;
   margin: 0;
 }
-.ai-tools-discovery-page .ai-tools-hero-actions {
-  gap: .55rem;
-  margin: 1rem 0 .8rem;
-}
-.ai-tools-discovery-page .ai-tools-hero-actions a {
-  flex: 0 1 auto;
-  min-height: 44px;
-  padding: .6rem .85rem;
+.ai-tools-discovery-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: .45rem;
-  transform: none;
+  margin: .85rem 0 .65rem;
 }
-.ai-tools-discovery-page .ai-tools-primary-action { background: #2454e8; color: #fff; }
-.ai-tools-discovery-page .ai-tools-primary-action:hover { background: #183fc4; }
-.ai-tools-discovery-page .ai-tools-secondary-action {
-  border-color: var(--line);
+.ai-tools-discovery-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border-radius: 8px;
+  font-size: .82rem;
+  line-height: 1.25;
+  font-weight: 750;
+  text-align: center;
+}
+.ai-tools-discovery-actions .ai-tools-discovery-primary { background: #2454e8; color: #fff; }
+.ai-tools-discovery-actions .ai-tools-discovery-primary:hover { background: #183fc4; }
+.ai-tools-discovery-actions .ai-tools-discovery-secondary {
+  border: 1px solid var(--line);
   color: var(--ink);
   background: var(--paper);
 }
-.ai-tools-discovery-page .ai-tools-secondary-action:hover { background: var(--signal-soft); border-color: var(--signal); }
-.ai-tools-discovery-page .ai-tools-discovery-meta {
+.ai-tools-discovery-actions .ai-tools-discovery-secondary:hover { background: var(--signal-soft); border-color: var(--signal); }
+.ai-tools-discovery-meta {
   color: var(--muted);
-  font-size: .76rem;
+  font-size: .73rem;
   margin: 0;
   line-height: 1.5;
 }
@@ -1380,7 +1390,7 @@
   text-underline-offset: 3px;
 }
 @media (max-width: 600px) {
-  .ai-tools-discovery-page .ai-tools-hero-actions a { flex: 1 1 auto; }
-  .ai-tools-discovery-page .ai-tools-hero-actions .ai-tools-primary-action { flex-basis: 100%; }
-  .ai-tools-discovery-page .ai-tools-discovery-hero h1 { font-size: clamp(1.8rem, 7.5vw, 2.4rem); }
+  .ai-tools-discovery-actions a { flex: 1 1 auto; }
+  .ai-tools-discovery-actions .ai-tools-discovery-primary { flex-basis: 100%; }
+  .ai-tools-discovery-page .ai-tools-discovery-hero h1 { font-size: clamp(1.75rem, 7vw, 2.3rem); }
 }
