@@ -114,7 +114,7 @@ try {
         await menu.click();
         assert(await page.locator("#site-navigation").isVisible(), route.label + " menu must open after tap");
         const links = await page.locator("#site-navigation .nav-scroll > a").allTextContents();
-        assert.deepEqual(links, ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"],
+        assert.deepEqual(links, ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"],
           "Mobile menu must preserve all eight approved destinations");
         await page.keyboard.press("Escape");
         assert(!(await page.locator("#site-navigation").isVisible()), route.label + " Escape should close mobile menu");

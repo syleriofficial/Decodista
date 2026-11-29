@@ -7,7 +7,8 @@ const base = new URL(process.env.DECODISTA_PRODUCTION_URL ?? "https://decodista.
 const output = "artifacts/live-contact-qa";
 const expectedMenus = [
   ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Science"], // Pre-deployment production
-  ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"], // New release
+  ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"], // Pre-retirement release
+  ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"], // Evergreen release
 ];
 await mkdir(output, { recursive: true });
 
@@ -71,6 +72,10 @@ for (const view of [
     // Live checks can run before or after the Weekly Brief footer rollout.
     // Report its visibility without failing a pre-deployment production check.
     report.weeklyBriefFooterVisible = footerHrefs.includes("/weekly");
+    if (liveMenu[0] === "AI Tools") {
+      assert(footerHrefs.includes("/science"), "Science must remain accessible from the footer");
+      assert(!liveMenu.includes("Science") && !footerHrefs.includes("/weekly") && !footerHrefs.includes("/tech-news"), "Evergreen navigation must exclude retired archives and keep Science secondary");
+    }
     assert(!footerHrefs.includes("/entertainment"),
       "Paused Entertainment must stay out of the live footer");
 

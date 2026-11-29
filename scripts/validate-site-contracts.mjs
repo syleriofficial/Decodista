@@ -19,9 +19,6 @@ const rssRoute = read("app/rss.xml/route.ts");
 const rssFormatter = read("lib/rss.ts");
 const followComponent = read("components/follow-decodista.tsx");
 const newsletterProvider = read("lib/newsletter.ts");
-const weeklyArchive = read("app/weekly/page.tsx");
-const weeklyIssue = read("app/weekly/[slug]/page.tsx");
-const weeklyData = read("lib/weekly-briefs.ts");
 const topicPage = read("app/topics/[topic]/page.tsx");
 const articlePage = read("app/articles/[slug]/page.tsx");
 const visualReview = read("docs/EDITORIAL_HERO_VISUAL_REVIEW_2026-11-16.md");
@@ -55,7 +52,7 @@ const nextConfig = read("next.config.ts");
 assert(layout.includes('import "./editorial-redesign.css";'), "All public pages must load the Signal Edition design system");
 assert(redesignedCss.includes(".lead-story") && redesignedCss.includes(".latest-feed") && redesignedCss.includes(".reader-paths") &&
        redesignedCss.includes(".article-reading") && redesignedCss.includes(".category-header") &&
-       redesignedCss.includes(".search-page") && redesignedCss.includes(".weekly-page") &&
+       redesignedCss.includes(".search-page") &&
        redesignedCss.includes(".site-footer"), "Full redesign must cover all public editorial page templates");
 assert(header.includes('className="edition-line wrap"'), "Editorial masthead must include publication identity line");
 assert(footer.includes('className="footer-manifesto wrap"'), "Footer must include editorial colophon");
@@ -122,7 +119,7 @@ const navigation = site.match(/export const NAV_ITEMS = \[([\s\S]*?)\] as const;
 assert(navigation, "Primary navigation definition is missing");
 assert.deepEqual(
   [...navigation.matchAll(/label: "([^"]+)"/g)].map((match) => match[1]),
-  ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"],
+  ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"],
   "Primary navigation must follow the selected editorial menu order",
 );
 
@@ -453,13 +450,10 @@ assert(aiToolsTrialAudit.includes("auditTrialPacket(") &&
   aiToolsProtocol.includes("not an automated vendor benchmark") &&
   gitignore.includes("/local-ai-trials/"),
   "Independent evidence-audit tooling remains private and functional");
-const footerSecondary = site.match(/export const FOOTER_SECONDARY_ITEMS = \[([\s\S]*?)\] as const;/)?.[1];
-assert(footerSecondary, "Footer secondary navigation definition is missing");
-assert.deepEqual(
-  [...footerSecondary.matchAll(/label: "([^"]+)"/g)].map((match) => match[1]),
-  ["Digital Life", "Weekly Brief"],
-  "Footer must retain secondary archives and Weekly Brief without restoring More",
-);
+assert(site.includes("export const FOOTER_SECONDARY_ITEMS") && !site.includes('href: "/weekly"'), "No retired archive in footer navigation");
+const footerSecondary = site.match(/export const FOOTER_SECONDARY_ITEMS = \[([\s\S]*?)\] as const;/)?.[1] ?? "";
+assert.deepEqual([...footerSecondary.matchAll(/label: "([^"]+)"/g)].map(match => match[1]), ["Science"], "Science must remain in footer navigation only");
+assert(!navigation.includes('href: "/science"'), "Science must not appear in the primary navigation");
 assert(header.includes("NAV_ITEMS.map") && !header.includes("MORE_NAV_ITEMS") && !header.includes("more-menu"),
   "Header must expose only the approved primary nav items, without a More dropdown");
 assert(header.includes('aria-current={pathname === item.href ||') &&
@@ -496,11 +490,8 @@ assert(howToPage.includes('import { ResponsiveImage } from "@/components/respons
 assert(howToPage.includes('<ResponsiveImage src={featured.featuredImage}') && howToPage.includes("fill priority sizes="), "How-To Hero must advertise real variants and retain high priority");
 assert(!howToPage.includes('next/image'), "How-To must not revert to redirecting Next.js image URLs");
 assert(articles.some((article) => article.contentType === "how-to"), "Primary How-To archive must have real guides");
-for (const category of ["tech-news","ai","ai-tools","reviews","how-to","security","science","latest"]) {
+for (const category of ["ai-tools","ai","how-to","reviews","digital-life","security","latest"]) {
   assert(navigation.includes(`href: "/${category}"`), `Editorial primary navigation is missing ${category}`);
-}
-for (const destination of ["digital-life", "weekly"]) {
-  assert(footerSecondary.includes(`href: "/${destination}"`), `Footer secondary navigation is missing ${destination}`);
 }
 const primaryHrefs = [...navigation.matchAll(/href: "([^"]+)"/g)].map((match) => match[1]);
 const footerHrefs = [...footerSecondary.matchAll(/href: "([^"]+)"/g)].map((match) => match[1]);
@@ -508,8 +499,8 @@ assert.equal(new Set([...primaryHrefs, ...footerHrefs]).size, primaryHrefs.lengt
   "Primary and footer secondary navigation must not duplicate destinations");
 assert(navigation.includes('href: "/security"') && navigation.includes('href: "/latest"') && !navigation.includes('href: "/entertainment"') && !navigation.includes('href: "/weekly"') && !site.includes("MORE_NAV_ITEMS"),
   "Security and Latest belong in the primary navigation; retired Entertainment and More navigation must not return");
-assert(footerSecondary.includes('href: "/weekly", label: "Weekly Brief"'),
-  "Published Weekly Brief must have a visible footer archive link");
+assert(!navigation.includes('href: "/tech-news"') && !site.includes('slug: "tech-news"'), "Tech News category must be retired");
+assert(!articles.some((article) => article.slug === "apple-removes-talkie-app-store-child-safety"), "Retired article must not be published");
 assert(homepage.includes("if (!stories.length) return null;"), "Homepage must not present empty editorial sections");
 assert(articles.some((article) => article.category === "science" && article.slug === "hera-dimorphos-dart-impact-crater" && article.contentType === "news"), "Science must include the first genuine Hera news report");
 assert(/robots:\s*\{[\s\S]*?index:\s*hasStories/.test(science), "Empty category routes must remain noindex");
@@ -568,19 +559,10 @@ assert(articlePage.indexOf('className="article-discovery"') > articlePage.indexO
 assert(articlePage.includes('className="article-discovery"') && articlePage.includes("topicHubs.slice(0, 2)"),
   "Article readers must find contextual guides and populated topic hubs before finishing the story");
 assert(!/newsletter|subscribe now/i.test(homepage), "Do not advertise an unimplemented subscription feature");
-assert(homepage.includes('className="home-weekly-brief wrap"') && homepage.includes("weeklyBriefs[0]") &&
-  homepage.includes('href="/weekly"') && homepage.includes('href={`/weekly/${currentWeeklyBrief.slug}`}' ),
-  "Homepage must link both the latest real Weekly Brief edition and the complete archive");
-assert(weeklyArchive.includes("weeklyBriefs") && weeklyArchive.includes("Latest edition") && weeklyArchive.includes("latest.items.map") && weeklyArchive.includes("latest.cover"),
-  "Weekly archive must render the actual latest published edition, cover and item headlines");
-assert(weeklyIssue.includes("getWeeklyBrief(slug)") && weeklyIssue.includes("notFound()"), "Weekly issue route must reject unknown slugs");
-assert(weeklyIssue.includes("Primary source:") && weeklyIssue.includes("rel=\"noopener noreferrer\""), "Weekly issue must attribute and safely link to primary sources");
-assert(weeklyIssue.includes("BreadcrumbList") && weeklyIssue.includes("BlogPosting"), "Weekly issues need discoverable structured data");
-assert(sitemap.includes('route: "/weekly"') && sitemap.includes('url: `${SITE_URL}/weekly/${issue.slug}`'), "Weekly archive and issues must appear in the sitemap");
-assert(!/<form|subscribe now|newsletter signup/i.test(weeklyArchive), "Do not publish an unimplemented weekly email signup");
+assert(!homepage.includes("home-weekly-brief") && !homepage.includes("weeklyBriefs"), "Homepage must exclude the retired weekly brief");
+assert(!sitemap.includes("/weekly") && !sitemap.includes("weeklyBriefs"), "Sitemap must exclude retired weekly routes");
+for (const retired of ["app/weekly/page.tsx", "app/weekly/[slug]/page.tsx", "lib/weekly-briefs.ts"]) assert(!fs.existsSync(new URL(`../${retired}`, import.meta.url)), `Retired file remains: ${retired}`);
 assert(layout.includes('"application/rss+xml": `${SITE_URL}/rss.xml`'), "RSS must be discoverable through document metadata");
-assert(!navigation.includes('href: "/weekly"') && footerSecondary.includes('href: "/weekly"'),
-  "Weekly Brief stays out of primary navigation but remains discoverable in the footer");
 assert(site.includes('href: "/review-methodology", label: "Review Methodology"'), "Review methodology must be discoverable");
 assert(sitemap.includes('"/review-methodology"'), "Review methodology must appear in sitemap");
 assert(!homepage.includes('title="Reviews"'), "Do not promote the empty Reviews pillar in homepage sections");
@@ -590,46 +572,13 @@ assert(!header.includes('href="/rss.xml"'), "RSS feed should remain discoverable
 assert(header.includes('event.key === "Escape" && open') && header.includes('setOpen(false)'),
   "Escape must still close the mobile navigation when open");
 assert(footer.includes('href="/rss.xml"'), "RSS must have a permanent footer link");
-assert(weeklyArchive.includes("FollowDecodista"), "Weekly archive must preserve RSS follow options");
-assert(rssRoute.includes("articles.map(") && rssRoute.includes("weeklyBriefs.map("), "RSS must include both approved article and weekly issue records");
+assert(rssRoute.includes("articles.map(") && !rssRoute.includes("weeklyBriefs"), "RSS must contain only current articles");
 assert(rssRoute.includes('"Content-Type": "application/rss+xml; charset=utf-8"'), "RSS must serve an explicit XML MIME type");
 assert(rssFormatter.includes("escapeRssXml") && rssFormatter.includes("toRssPubDate"), "RSS must escape XML and serialize real calendar dates");
 assert(followComponent.includes("subscribeUrl &&") && !/<form\b/i.test(followComponent), "Email follow must be provider-gated, never a fake local signup form");
 assert(newsletterProvider.includes('process.env.NEXT_PUBLIC_NEWSLETTER_SUBSCRIBE_URL'), "Newsletter destination must be opt-in configured");
 assert(newsletterProvider.includes('url.protocol !== "https:"'), "Newsletter destinations must require HTTPS");
 assert(legal.includes("DECODISTA does not operate a newsletter signup"), "Privacy policy must not claim an unconfigured subscription service is active");
-const weeklySources = [...weeklyData.matchAll(/url: "(https:\/\/[^"]+)"/g)].map((match) => match[1]);
-assert(weeklySources.length >= 4, "First weekly edition must cite multiple direct primary sources");
-assert(new Set(weeklySources).size === weeklySources.length, "Weekly issue should not repeat a primary source");
-const verifiedWeeklyHosts = new Set([
-  "support.apple.com", "www.mozilla.org", "blog.google", "openai.com",
-  "www.microsoft.com", "about.fb.com", "chromereleases.googleblog.com",
-  "consumer.ftc.gov", "security.apple.com", "www.cisa.gov",
-  "forums.unrealircd.org", "research.checkpoint.com",
-]);
-assert(weeklySources.every((url) => {
-  try { const parsed = new URL(url); return parsed.protocol === "https:" && verifiedWeeklyHosts.has(parsed.hostname); }
-  catch { return false; }
-}), "Weekly sources must point directly to reviewed primary publishers");
-assert(weeklyData.includes('slug: "2026-11-16"') && weeklyData.includes('issueNumber: 3'), "Weekly issue 03 must be dated and numbered");
-const thirdIssue = weeklyData.split('slug: "2026-11-16"')[1]?.split('slug: "2026-11-11"')[0] ?? "";
-assert(thirdIssue.includes('periodStart: "2026-11-11"') && thirdIssue.includes('periodEnd: "2026-11-15"'), "Issue 03 must report on November 11–15");
-const thirdIssueDates = [...thirdIssue.matchAll(/announcedDate: "(2026-11-\d{2})"/g)].map((match) => match[1]);
-assert.equal(thirdIssueDates.length, 5, "Issue 03 must contain five dated developments");
-assert(thirdIssueDates.every((date) => date >= "2026-11-11" && date <= "2026-11-15"), "Issue 03 updates must fall within the reporting period");
-assert(weeklyData.indexOf('slug: "2026-11-16"') < weeklyData.indexOf('slug: "2026-11-11"'), "Weekly issue 03 must be newest");
-assert(weeklyData.indexOf('slug: "2026-11-11"') !== -1, "Weekly issue 02 must be dated");
-assert(weeklyData.indexOf('slug: "2026-11-11"') < weeklyData.indexOf('slug: "2026-11-01"'), "Newest weekly issue must come first");
-const secondIssue = weeklyData.split('slug: "2026-11-11"')[1]?.split('slug: "2026-11-01"')[0] ?? "";
-assert(/issueNumber: 2/.test(secondIssue), "Issue 02 must have the correct issue number");
-assert(/publishedDate: "2026-11-11"/.test(secondIssue), "Issue 02 must carry its actual publication date");
-assert(/periodStart: "2026-11-02"/.test(secondIssue) && /periodEnd: "2026-11-10"/.test(secondIssue), "Issue 02 must state its reporting window");
-const secondIssueDates = [...secondIssue.matchAll(/announcedDate: "(2026-11-\d{2})"/g)].map((match) => match[1]);
-assert.equal(secondIssueDates.length, 5, "Issue 02 must have exactly five dated developments");
-assert(secondIssueDates.every((date) => date >= "2026-11-02" && date <= "2026-11-10"), "Issue 02 updates must fall within its reporting window");
-assert(/slug: "2026-11-01"/.test(weeklyData), "First weekly issue must have an explicit dated slug");
-assert(/publishedDate: "2026-11-01"/.test(weeklyData), "First weekly issue must have a dated publication field");
-assert(weeklyData.includes("implementation is planned over the coming months"), "Do not describe the proposed AI training signal as already implemented");
 
 for (const header of [
   "Content-Security-Policy",

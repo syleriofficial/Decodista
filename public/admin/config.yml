@@ -84,7 +84,6 @@ collections:
         name: primaryCategory
         widget: select
         options:
-          - { label: Tech News, value: tech-news }
           - { label: Reviews, value: reviews }
           - { label: Science, value: science }
           - { label: Entertainment, value: entertainment }

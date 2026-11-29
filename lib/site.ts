@@ -11,15 +11,6 @@ export const TURNSTILE_SITE_KEY =
 
 export const CATEGORY_DEFINITIONS = [
   {
-    slug: "tech-news",
-    name: "Tech News",
-    navName: "Tech News",
-    shortName: "Tech News",
-    mark: "TECH",
-    description:
-      "Verified developments in consumer technology, devices, platforms and the companies shaping them, with clear context on why they matter.",
-  },
-  {
     slug: "reviews",
     name: "Reviews",
     navName: "Reviews",
@@ -210,21 +201,18 @@ export const NAV_TOPIC_HUBS = TOPIC_HUBS.filter(
 // Shared desktop and mobile navigation. AI (editorial coverage) remains separate
 // from AI Tools (tool discovery and comparisons). Unpopulated archives remain noindex.
 export const NAV_ITEMS = [
-  { href: "/tech-news", label: "Tech News" },
-  { href: "/ai", label: "AI" },
   { href: "/ai-tools", label: "AI Tools" },
-  { href: "/reviews", label: "Reviews" },
+  { href: "/ai", label: "AI" },
   { href: "/how-to", label: "How-To" },
+  { href: "/reviews", label: "Reviews" },
+  { href: "/digital-life", label: "Digital Life" },
   { href: "/security", label: "Security" },
-  { href: "/science", label: "Science" },
   { href: "/latest", label: "Latest" },
 ] as const;
 
-// Digital Life and other secondary destinations stay in the footer; no More menu.
-// Weekly Brief stays discoverable here while Entertainment remains unpromoted.
+// Science remains accessible in the footer while its editorial coverage grows.
 export const FOOTER_SECONDARY_ITEMS = [
-  { href: "/digital-life", label: "Digital Life" },
-  { href: "/weekly", label: "Weekly Brief" },
+  { href: "/science", label: "Science" },
 ] as const;
 
 export const TRUST_LINKS = [

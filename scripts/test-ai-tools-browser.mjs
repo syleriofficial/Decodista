@@ -70,7 +70,7 @@ try {
         "Task Finder should preserve eight curated tasks");
       assert.deepEqual(
         (await page.locator(".primary-nav .nav-scroll > a").allTextContents()).map(x => x.trim()),
-        ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"]);
+        ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"]);
       assert.equal(await page.locator("a[href^='/ai-tools/guides']").count(), 0,
         "No links to removed AI Tools articles from directory");
       assert.equal(await page.locator("a[href^='/ai-tools/workflows']").count(), 0,

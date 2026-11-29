@@ -50,7 +50,7 @@ Decap's harmless blank placeholders are normalized before validation. Entirely b
 
 Supported content includes H2/H3 headings, paragraphs, ordered and unordered lists, GFM tables, images with captions, quotes, code blocks, callouts, links, bold and italic text. The presentation layer continues to consume the typed `Article` interface in `lib/content.ts`.
 
-Primary categories remain Tech News, Reviews, Science, Entertainment, AI, Digital Life and Security in the content model; How-To is a distinct content type rather than a primary category. Review, How-To, News, Explainer and Analysis remain distinct content types. The header has eight editorial destinations in this order: Tech News, AI, AI Tools, Reviews, How-To, Security, Science and Latest. The footer retains Digital Life and Weekly Brief as secondary destinations, without a More dropdown. Entertainment URLs are preserved as a legacy category, not promoted in the header. Empty sections stay noindex and off sitemap until genuine reporting is published. `/latest` remains the chronological archive, and `/topics/...` hubs remain curated to avoid thin tag pages.
+Primary categories are Reviews, Science, Entertainment (legacy), AI, Digital Life and Security. How-To is a content format, not a primary category. The primary navigation uses AI Tools, AI, How-To, Reviews, Digital Life, Security and Latest, in that order. Footer Explore also links to Science, whose existing archive and articles remain available. Tech News and Weekly Brief have been retired. Preserve other existing articles and URLs; new editorial work focuses on useful guides, explainers, reviews and analysis instead of routine news. `/latest` is the chronological archive, and `/topics/...` hubs remain curated.
 
 ## Configuration
 

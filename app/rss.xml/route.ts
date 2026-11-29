@@ -1,7 +1,6 @@
 import { articles } from "@/lib/content";
 import { renderRssFeed, type RssEntry } from "@/lib/rss";
 import { CATEGORY_MAP, SITE_URL } from "@/lib/site";
-import { weeklyBriefs } from "@/lib/weekly-briefs";
 
 /**
  * A public, opt-in-free RSS 2.0 feed sourced from approved production content.
@@ -16,15 +15,8 @@ export function GET() {
     publishedDate: article.publishedDate,
     category: CATEGORY_MAP[article.category].name,
   }));
-  const weeklyEntries: RssEntry[] = weeklyBriefs.map((issue) => ({
-    title: `Weekly Digital Safety Brief #${issue.issueNumber}: ${issue.title}`,
-    description: issue.standfirst,
-    url: `${SITE_URL}/weekly/${issue.slug}`,
-    publishedDate: issue.publishedDate,
-    category: "Weekly Digital Safety Brief",
-  }));
 
-  return new Response(renderRssFeed([...articleEntries, ...weeklyEntries], SITE_URL), {
+  return new Response(renderRssFeed(articleEntries, SITE_URL), {
     status: 200,
     headers: {
       "Content-Type": "application/rss+xml; charset=utf-8",
