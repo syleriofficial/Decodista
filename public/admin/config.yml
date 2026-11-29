@@ -85,6 +85,7 @@ collections:
         widget: select
         options:
           - { label: Reviews, value: reviews }
+          - { label: 'Apps & Software', value: apps-software }
           - { label: Science, value: science }
           - { label: Entertainment, value: entertainment }
           - { label: AI, value: ai }

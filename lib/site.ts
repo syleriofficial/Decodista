@@ -11,6 +11,15 @@ export const TURNSTILE_SITE_KEY =
 
 export const CATEGORY_DEFINITIONS = [
   {
+    slug: "apps-software",
+    name: "Apps & Software",
+    navName: "Apps & Software",
+    shortName: "Apps & Software",
+    mark: "APP",
+    description:
+      "Discover useful software, understand its trade-offs and compare alternatives for everyday work and personal projects.",
+  },
+  {
     slug: "reviews",
     name: "Reviews",
     navName: "Reviews",
