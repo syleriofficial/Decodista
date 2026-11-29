@@ -1,0 +1,26 @@
+# Apps & Software editorial launch
+
+Owner direction: issue #187. This is a foundation, not a public navigation launch.
+
+## Scope
+
+Software discovery, alternatives, task-based recommendations and evidence-led comparisons. How-To owns troubleshooting, Reviews owns individual product evaluations, Security owns protective advice, and AI Tools owns AI-first product discovery. Existing URLs and content remain intact.
+
+## Proposed editorial queue (not commissioned or approved articles)
+
+| Topic | Reader decision | Evidence to verify |
+| --- | --- | --- |
+| Microsoft Office alternatives | Choose a suite for documents and spreadsheets | File compatibility, offline access, OS, license |
+| Free PDF editors | Choose a PDF editor for basic editing | Actual editing limits, privacy, paid features |
+| Note-taking apps | Choose a notes workflow | Export, sync, offline access, price |
+| Photo editing software | Choose an editor for common tasks | Supported formats, layers, license, OS |
+| Backup and sync software | Choose a tool for independent backups | Recovery, versioning, local/cloud distinctions |
+| Video editing software | Choose an editor for a beginner workflow | Watermarks, export limits, OS, licensing |
+| Browser extensions | Select useful extensions safely | Permissions, publisher, maintenance, privacy |
+| Password managers | Compare software with Security coverage | Independent evidence, recovery, export, platform support |
+
+Validate search intent, keyword competition and sources before writing. Do not invent keyword volumes, test results, screenshots or affiliate availability. Clearly distinguish documentation research from hands-on testing.
+
+## Launch gate
+
+Proposed minimum: six substantial verified and owner-approved articles across at least three topic clusters, not filler. Keep the empty archive noindex and off the sitemap; do not add a primary nav link yet. Once ready, update shared header to AI Tools / How-To / Reviews / Apps & Software / Security / Latest, move AI and Digital Life to footer alongside Science, preserve Search, and update all browser/production tests. Keep AI editorial discovery linked from AI Tools. Verify old URLs, search, RSS, sitemap, metadata, mobile 320/390 and desktop. Do not merge final navigation until checks and content approval pass.

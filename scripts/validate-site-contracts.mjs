@@ -117,6 +117,8 @@ assert(articlePage.includes("const metadataTitle = article.seoTitle ?? article.t
 
 const navigation = site.match(/export const NAV_ITEMS = \[([\s\S]*?)\] as const;/)?.[1];
 assert(navigation, "Primary navigation definition is missing");
+assert(site.includes('slug: "apps-software"'), "Apps & Software category must be available for editorial preparation");
+assert(!navigation.includes('href: "/apps-software"'), "Do not promote Apps & Software before editorial launch approval");
 assert.deepEqual(
   [...navigation.matchAll(/label: "([^"]+)"/g)].map((match) => match[1]),
   ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"],
