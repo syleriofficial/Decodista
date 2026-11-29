@@ -257,6 +257,7 @@ export function AiToolsExplorer() {
           {filtered.map((tool) => {
             const evidence = getAiToolEvidence(tool.slug);
             const pricing = getAiToolPricing(tool.slug);
+            const namedFreePlan = pricing?.planNames.find((name) => /\bfree\b/i.test(name));
             const isSelected = selected.includes(tool.slug);
             const isSaved = saved.includes(tool.slug);
             const isDisabled = !isSelected && selected.length >= 2;
@@ -264,7 +265,10 @@ export function AiToolsExplorer() {
               <article className={isSelected ? "ai-tools-card is-selected" : "ai-tools-card"} key={tool.slug}>
                 <div className="ai-tools-card-top">
                   <span className={`ai-tools-monogram ai-tools-monogram--${tool.category}`} aria-hidden="true">{tool.name.slice(0, 2).toUpperCase()}</span>
-                  <span className="ai-tools-card-category">{getCategoryLabel(tool.category as AiToolCategory)}</span>
+                  <div className="ai-tools-card-identity">
+                    <h3><Link href={`/ai-tools/${tool.slug}`}>{tool.name}</Link></h3>
+                    <p className="ai-tools-provider">By {tool.provider}</p>
+                  </div>
                   <button type="button"
                     className={isSaved ? "ai-tools-save-button is-saved" : "ai-tools-save-button"}
                     aria-label={isSaved ? "Remove " + tool.name + " from saved tools" : "Save " + tool.name + " to this browser"}
@@ -275,15 +279,17 @@ export function AiToolsExplorer() {
                   </button>
                 </div>
                 <div className="ai-tools-card-copy">
-                  <h3><Link href={`/ai-tools/${tool.slug}`}>{tool.name}</Link></h3>
-                  <p className="ai-tools-provider">By {tool.provider}</p>
+                  <div className="ai-tools-card-labels">
+                    <span className="ai-tools-card-category">{getCategoryLabel(tool.category as AiToolCategory)}</span>
+                    {namedFreePlan && <span className="ai-tools-card-free" title={`Documented plan: ${namedFreePlan}; check provider for limits and availability.`}>Free plan listed</span>}
+                  </div>
                   <p className="ai-tools-summary">{tool.description}</p>
                 </div>
                 <div className={evidence ? "ai-tools-card-evidence is-reviewed" : "ai-tools-card-evidence is-pending"}>
                   {evidence ? (
                     <>
                       <BookOpen size={15} aria-hidden="true" />
-                      <span>Official source reviewed <time dateTime={evidence.checkedOn}>{evidence.checkedOn}</time>. Not live data.</span>
+                      <span>Source checked <time dateTime={evidence.checkedOn}>{evidence.checkedOn}</time>. Not live data.</span>
                       <a href={evidence.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`Read ${tool.name} documentation source (opens in new tab)`}>
                         Source <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
@@ -297,8 +303,8 @@ export function AiToolsExplorer() {
                 </div>
                 {pricing && (
                   <div className="ai-tools-card-plans">
-                    <span>Documented plans: {pricing.planNames.slice(0, 2).join(" · ")}{pricing.planNames.length > 2 ? " · …" : ""}</span>
-                    <Link href={`/ai-tools/pricing#plan-${tool.slug}`}>Plan sources <ArrowRight size={13} aria-hidden="true" /></Link>
+                    <span>{pricing.planNames.length} documented {pricing.planNames.length === 1 ? "plan" : "plans"}</span>
+                    <Link href={`/ai-tools/pricing#plan-${tool.slug}`}>Pricing &amp; plans <ArrowRight size={13} aria-hidden="true" /></Link>
                   </div>
                 )}
                 <ul className="ai-tools-use-tags" aria-label={`${tool.name} common use cases`}>
@@ -318,10 +324,10 @@ export function AiToolsExplorer() {
                   </button>
                   <div className="ai-tools-card-links">
                     <Link href={`/ai-tools/${tool.slug}`} className="ai-tools-profile-link">
-                      Overview <ArrowRight size={15} aria-hidden="true" />
+                      Details <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                     <a href={tool.officialUrl} target="_blank" rel="noopener noreferrer" className="ai-tools-official" aria-label={`Visit ${tool.name} official website (opens in new tab)`}>
-                      Official <ArrowUpRight size={15} aria-hidden="true" />
+                      Visit site <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
                   </div>
                 </div>
