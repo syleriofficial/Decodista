@@ -1381,6 +1381,6 @@
 }
 @media (max-width: 600px) {
   .ai-tools-discovery-page .ai-tools-hero-actions a { flex: 1 1 auto; }
-  .ai-tools-discovery-page .ai-tools-primary-action { flex-basis: 100%; }
+  .ai-tools-discovery-page .ai-tools-hero-actions .ai-tools-primary-action { flex-basis: 100%; }
   .ai-tools-discovery-page .ai-tools-discovery-hero h1 { font-size: clamp(1.8rem, 7.5vw, 2.4rem); }
 }
