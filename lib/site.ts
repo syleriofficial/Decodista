@@ -207,12 +207,13 @@ export const NAV_ITEMS = [
   { href: "/reviews", label: "Reviews" },
   { href: "/digital-life", label: "Digital Life" },
   { href: "/security", label: "Security" },
-  { href: "/science", label: "Science" },
   { href: "/latest", label: "Latest" },
 ] as const;
 
-// All active editorial sections are in the shared primary navigation.
-export const FOOTER_SECONDARY_ITEMS: readonly { href: string; label: string }[] = [];
+// Science remains accessible in the footer while its editorial coverage grows.
+export const FOOTER_SECONDARY_ITEMS = [
+  { href: "/science", label: "Science" },
+] as const;
 
 export const TRUST_LINKS = [
   { href: "/about", label: "About" },

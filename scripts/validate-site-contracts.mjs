@@ -119,7 +119,7 @@ const navigation = site.match(/export const NAV_ITEMS = \[([\s\S]*?)\] as const;
 assert(navigation, "Primary navigation definition is missing");
 assert.deepEqual(
   [...navigation.matchAll(/label: "([^"]+)"/g)].map((match) => match[1]),
-  ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Science", "Latest"],
+  ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Latest"],
   "Primary navigation must follow the selected editorial menu order",
 );
 
@@ -451,7 +451,9 @@ assert(aiToolsTrialAudit.includes("auditTrialPacket(") &&
   gitignore.includes("/local-ai-trials/"),
   "Independent evidence-audit tooling remains private and functional");
 assert(site.includes("export const FOOTER_SECONDARY_ITEMS") && !site.includes('href: "/weekly"'), "No retired archive in footer navigation");
-const footerSecondary = "";
+const footerSecondary = site.match(/export const FOOTER_SECONDARY_ITEMS = \[([\s\S]*?)\] as const;/)?.[1] ?? "";
+assert.deepEqual([...footerSecondary.matchAll(/label: "([^"]+)"/g)].map(match => match[1]), ["Science"], "Science must remain in footer navigation only");
+assert(!navigation.includes('href: "/science"'), "Science must not appear in the primary navigation");
 assert(header.includes("NAV_ITEMS.map") && !header.includes("MORE_NAV_ITEMS") && !header.includes("more-menu"),
   "Header must expose only the approved primary nav items, without a More dropdown");
 assert(header.includes('aria-current={pathname === item.href ||') &&
@@ -488,7 +490,7 @@ assert(howToPage.includes('import { ResponsiveImage } from "@/components/respons
 assert(howToPage.includes('<ResponsiveImage src={featured.featuredImage}') && howToPage.includes("fill priority sizes="), "How-To Hero must advertise real variants and retain high priority");
 assert(!howToPage.includes('next/image'), "How-To must not revert to redirecting Next.js image URLs");
 assert(articles.some((article) => article.contentType === "how-to"), "Primary How-To archive must have real guides");
-for (const category of ["ai-tools","ai","how-to","reviews","digital-life","security","science","latest"]) {
+for (const category of ["ai-tools","ai","how-to","reviews","digital-life","security","latest"]) {
   assert(navigation.includes(`href: "/${category}"`), `Editorial primary navigation is missing ${category}`);
 }
 const primaryHrefs = [...navigation.matchAll(/href: "([^"]+)"/g)].map((match) => match[1]);
