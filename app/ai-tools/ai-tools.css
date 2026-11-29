@@ -1316,3 +1316,71 @@
   display: block;
   margin-bottom: .15rem;
 }
+
+
+/* Discovery landing page: bring real controls forward, not decorative hero art. */
+.ai-tools-discovery-page .ai-tools-discovery-hero {
+  display: block;
+  min-height: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+}
+.ai-tools-discovery-page .ai-tools-hero-copy {
+  padding: clamp(1.1rem, 2.8vw, 2rem);
+}
+.ai-tools-discovery-page .ai-tools-kicker { color: var(--muted); }
+.ai-tools-discovery-page .ai-tools-discovery-hero h1 {
+  max-width: none;
+  font-size: clamp(1.9rem, 3.6vw, 3.5rem);
+  margin: .55rem 0 .55rem;
+  line-height: 1.13;
+}
+.ai-tools-discovery-page .ai-tools-discovery-hero h1 em { color: var(--signal); }
+.ai-tools-discovery-page .ai-tools-hero-lede {
+  color: var(--muted);
+  max-width: 760px;
+  margin: 0;
+}
+.ai-tools-discovery-page .ai-tools-hero-actions {
+  gap: .55rem;
+  margin: 1rem 0 .8rem;
+}
+.ai-tools-discovery-page .ai-tools-hero-actions a {
+  flex: 0 1 auto;
+  min-height: 44px;
+  padding: .6rem .85rem;
+  gap: .45rem;
+  transform: none;
+}
+.ai-tools-discovery-page .ai-tools-primary-action { background: #2454e8; color: #fff; }
+.ai-tools-discovery-page .ai-tools-primary-action:hover { background: #183fc4; }
+.ai-tools-discovery-page .ai-tools-secondary-action {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--paper);
+}
+.ai-tools-discovery-page .ai-tools-secondary-action:hover { background: var(--signal-soft); border-color: var(--signal); }
+.ai-tools-discovery-page .ai-tools-discovery-meta {
+  color: var(--muted);
+  font-size: .76rem;
+  margin: 0;
+  line-height: 1.5;
+}
+.ai-tools-discovery-page .ai-tools-directory { padding-top: clamp(1.15rem, 2.1vw, 1.8rem); }
+.ai-tools-discovery-page #ai-tool-query,
+.ai-tools-discovery-page #ai-task-finder {
+  scroll-margin-top: calc(var(--sticky-nav-height, 76px) + 1.5rem);
+}
+.ai-tools-discovery-page .ai-tools-empty a {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .ai-tools-discovery-page .ai-tools-hero-actions a { flex: 1 1 auto; }
+  .ai-tools-discovery-page .ai-tools-primary-action { flex-basis: 100%; }
+  .ai-tools-discovery-page .ai-tools-discovery-hero h1 { font-size: clamp(1.8rem, 7.5vw, 2.4rem); }
+}
