@@ -30,7 +30,7 @@ function formatReviewDate(date: string): string {
 }
 
 export default function AiToolsPricingPage() {
-  const latestSourceDate = AI_TOOL_PRICING.reduce((latest, record) => record.checkedOn > latest ? record.checkedOn : latest, PRICING_LAST_EXPANDED_ON);
+  const latestSourceDate = AI_TOOL_PRICING.reduce<string>((latest, record) => record.checkedOn > latest ? record.checkedOn : latest, PRICING_LAST_EXPANDED_ON);
   return (
     <main id="main-content" className="ai-tools-page ai-tools-pricing-page">
       <section className="ai-tools-feature-hero wrap">
