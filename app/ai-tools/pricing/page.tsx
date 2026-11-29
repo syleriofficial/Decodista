@@ -8,7 +8,7 @@ import { AI_TOOL_PRICING, PRICING_LAST_EXPANDED_ON } from "@/lib/ai-tools-pricin
 import { SITE_NAME } from "@/lib/site";
 import "../ai-tools.css";
 
-const description = "Review sourced subscription plans and documented capabilities for all 12 AI tools in the DECODISTA directory. Verify local costs and offers directly with providers.";
+const description = "Review sourced subscription plans and documented capabilities for the AI tools in the DECODISTA directory. Verify local costs and offers directly with providers.";
 
 export const metadata: Metadata = {
   title: "AI Tool Pricing & Plans",
@@ -30,6 +30,7 @@ function formatReviewDate(date: string): string {
 }
 
 export default function AiToolsPricingPage() {
+  const latestSourceDate = AI_TOOL_PRICING.reduce((latest, record) => record.checkedOn > latest ? record.checkedOn : latest, PRICING_LAST_EXPANDED_ON);
   return (
     <main id="main-content" className="ai-tools-page ai-tools-pricing-page">
       <section className="ai-tools-feature-hero wrap">
@@ -37,8 +38,8 @@ export default function AiToolsPricingPage() {
         <span className="ai-tools-eyebrow">Pricing desk / Source-led research</span>
         <h1>Know the plan <em>before you pay.</em></h1>
         <p>All {AI_TOOL_PRICING.length} listed AI tools now have dated official plan sources, with documented capabilities and clear limits. No scraped checkout totals, made-up discounts or universal &ldquo;best value&rdquo; labels.</p>
-        <div className="ai-tools-feature-meta"><CalendarClock size={17} aria-hidden="true" /> New sources added: <time dateTime={PRICING_LAST_EXPANDED_ON}>23 November 2026</time> <span aria-hidden="true">·</span> Review dates shown separately on each provider <span aria-hidden="true">·</span> Not real-time pricing</div>
-        <AiEvidenceStatus checkedOn={PRICING_LAST_EXPANDED_ON} />
+        <div className="ai-tools-feature-meta"><CalendarClock size={17} aria-hidden="true" /> New sources added: <time dateTime={latestSourceDate}>{formatReviewDate(latestSourceDate)}</time> <span aria-hidden="true">·</span> Review dates shown separately on each provider <span aria-hidden="true">·</span> Not real-time pricing</div>
+        <AiEvidenceStatus checkedOn={latestSourceDate} />
       </section>
 
       <section className="ai-tools-price-section wrap" aria-labelledby="ai-tools-pricing-title">
