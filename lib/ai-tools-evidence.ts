@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -210,6 +210,22 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
       "Publishing and deployments are supported within the platform."
     ],
     caveat: "Agent usage, hosting, compute, collaboration and deployment allowances vary by plan and resource use.",
+  },
+  {
+    slug: "elicit",
+    sourceUrl: "https://support.elicit.com/en/articles/14757543-getting-started-with-elicit-which-workflow-should-i-use",
+    sourceLabel: "Elicit Help: choosing a research workflow",
+    checkedOn: "2026-11-29",
+    findings: ["The Research Agent can find studies and work with uploaded materials.","Research Reports produce referenced answers to research questions.","The dedicated Systematic Review workflow supports paper selection, screening and extraction on eligible paid tiers."],
+    caveat: "Plan usage limits apply; check the selected search sources, screening criteria and extracted values against original papers.",
+  },
+  {
+    slug: "consensus",
+    sourceUrl: "https://help.consensus.app/en/articles/9922673-how-consensus-works",
+    sourceLabel: "Consensus Help: how the search engine works",
+    checkedOn: "2026-11-29",
+    findings: ["Search combines semantic and keyword matching for scholarly literature.","AI analysis can compare findings and study characteristics.","Generated syntheses include citations to the underlying studies."],
+    caveat: "Search coverage and full-text access vary. Citations and AI summaries do not replace appraisal of study methods or evidence quality.",
   },
 ];
 
