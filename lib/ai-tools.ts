@@ -187,6 +187,26 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Check production infrastructure spend, secrets, generated code security and agent usage before deployment.",
     officialUrl: "https://replit.com/",
   },
+  {
+    slug: "elicit",
+    name: "Elicit",
+    provider: "Elicit",
+    category: "research",
+    description: "AI research workspace for finding academic papers, synthesizing findings and conducting structured literature reviews.",
+    useCases: ["Academic paper search","Literature reviews","Data extraction"],
+    practicalNote: "Check search coverage, extraction accuracy and the original papers; systematic review access depends on the subscription.",
+    officialUrl: "https://elicit.com/",
+  },
+  {
+    slug: "consensus",
+    name: "Consensus",
+    provider: "Consensus",
+    category: "research",
+    description: "Academic search engine that uses AI to locate scientific studies and synthesize findings with citations.",
+    useCases: ["Academic paper search","Evidence synthesis","Study comparison"],
+    practicalNote: "Inspect the original research, methods and limitations rather than relying on an AI summary or a consensus score.",
+    officialUrl: "https://consensus.app/",
+  },
 ] as const;
 
 export const AI_TOOL_MAP = Object.fromEntries(AI_TOOLS.map((tool) => [tool.slug, tool])) as Record<string, AiTool>;
