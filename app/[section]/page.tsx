@@ -68,7 +68,8 @@ export default async function CategoryPage({ params, searchParams }: { params: P
     if (!archive) notFound();
     return <ReviewsPage archive={archive} />;
   }
-  const isEditorialEmptyCategory = section === "science";
+  const isAppsSoftware = section === "apps-software";
+  const isEditorialEmptyCategory = section === "science" || isAppsSoftware;
   const isVerticalCategory = section === "digital-life" || section === "security" || isEditorialEmptyCategory;
   const all = getArticlesByCategory(section);
   const page = parsePageNumber(pageParam);
@@ -93,6 +94,17 @@ export default async function CategoryPage({ params, searchParams }: { params: P
         <div><span className="eyebrow">Section / {category.mark}</span><h1>{category.name}</h1><span className="category-count">{all.length > 0 ? `${all.length} published ${all.length === 1 ? "story" : "stories"}` : "Coverage coming when reporting is ready"}</span></div>
         <p>{category.description}</p>
       </header>
+      {isAppsSoftware && page === 1 && (
+        <section className="apps-software-scope wrap" aria-labelledby="apps-software-scope-title">
+          <div className="section-heading"><div><span className="eyebrow">Editorial scope</span><h2 id="apps-software-scope-title">Find software that fits your work</h2></div></div>
+          <div className="apps-software-scope-grid">
+            <div><h3>Productivity & office</h3><p>Documents, spreadsheets, notes and everyday work.</p></div>
+            <div><h3>Creative software</h3><p>Photo, video, audio and design workflows.</p></div>
+            <div><h3>Files & utilities</h3><p>PDFs, backup, file management and desktop utilities.</p></div>
+            <div><h3>Apps & alternatives</h3><p>Platform compatibility, free options and software choices.</p></div>
+          </div>
+        </section>
+      )}
       {featured && page === 1 ? <section className="category-lead wrap" aria-labelledby="category-lead-title">
         <Link className="category-lead-image" href={`/articles/${featured.slug}`}><ResponsiveImage src={featured.featuredImage} alt={featured.featuredImageAlt} fill priority sizes="(max-width: 800px) 100vw, 58vw" /></Link>
         <div><span className="content-type-label">{CONTENT_TYPE_MAP[featured.contentType].name}</span><h2 id="category-lead-title"><Link href={`/articles/${featured.slug}`}>{featured.title}</Link></h2><p>{featured.standfirst}</p><Link className="read-link category-read-link" href={`/articles/${featured.slug}`}>Read the story <ArrowRight aria-hidden="true" /></Link></div>
@@ -101,7 +113,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
           <span className="eyebrow">Editorial scope</span>
           <h2 id="section-coverage-title">Coverage in development</h2>
           <p>Our {category.name.toLowerCase()} section will publish original, verified stories as they are ready. We do not fill sections with placeholder articles.</p>
-          {!isEditorialEmptyCategory && (
+          {(!isEditorialEmptyCategory || isAppsSoftware) && (
             <>
               <div className="section-explore" aria-label="Explore published DECODISTA sections">
                 <span className="eyebrow">Explore published guides</span>
@@ -116,7 +128,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
           )}
         </section>
       ) : null}
-      {!featured && articles.length > 0 && (
+      {!featured && !isAppsSoftware && articles.length > 0 && (
         <section className={isEditorialEmptyCategory ? `section-block wrap editorial-vertical-section ${section}-elsewhere editorial-elsewhere` : "section-block wrap"} aria-labelledby="cross-section-title">
           <div className="section-heading">
             <div>
@@ -131,6 +143,15 @@ export default async function CategoryPage({ params, searchParams }: { params: P
           </div>
         </section>
       )}
+      {isAppsSoftware && page === 1 && <section className="apps-software-related wrap" aria-labelledby="apps-software-related-title">
+        <h2 id="apps-software-related-title">Explore related sections</h2>
+        <div className="section-explore-links">
+          <Link href="/ai-tools">AI Tools<ArrowRight aria-hidden="true" /></Link>
+          <Link href="/how-to">How-To<ArrowRight aria-hidden="true" /></Link>
+          <Link href="/reviews">Reviews<ArrowRight aria-hidden="true" /></Link>
+          <Link href="/security">Security<ArrowRight aria-hidden="true" /></Link>
+        </div>
+      </section>}
       {listing.length > 0 && <section className={isVerticalCategory ? "section-block wrap editorial-vertical-section" : "section-block wrap"} aria-labelledby="category-latest-title">
         <div className="section-heading"><div><span className="eyebrow">Page {page} of {pages}</span><h2 id="category-latest-title">More in {category.shortName}</h2></div></div>
         <div className={isVerticalCategory ? "editorial-vertical-list" : "article-grid"}>{visible.map((article) => <ArticleCard key={article.slug} article={article} variant={isVerticalCategory ? "horizontal" : "standard"} imageSizes={isVerticalCategory ? "(max-width: 600px) 38vw, (max-width: 1000px) 32vw, 260px" : undefined} />)}</div>

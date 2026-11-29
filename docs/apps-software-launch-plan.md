@@ -24,3 +24,7 @@ Validate search intent, keyword competition and sources before writing. Do not i
 ## Launch gate
 
 Proposed minimum: six substantial verified and owner-approved articles across at least three topic clusters, not filler. Keep the empty archive noindex and off the sitemap; do not add a primary nav link yet. Once ready, update shared header to AI Tools / How-To / Reviews / Apps & Software / Security / Latest, move AI and Digital Life to footer alongside Science, preserve Search, and update all browser/production tests. Keep AI editorial discovery linked from AI Tools. Verify old URLs, search, RSS, sitemap, metadata, mobile 320/390 and desktop. Do not merge final navigation until checks and content approval pass.
+
+## UI foundation
+
+Use the existing editorial typography, shared header/footer, responsive featured story and vertical article list. The initial empty preview presents four descriptive scope areas, an honest coverage status and working related-section links; no fabricated stories, dummy filters, or empty subcategory destinations. Keep the preview noindex and out of the main menu. Editorial drafts remain unpublished; no quota overrides editorial quality. Browser QA captures desktop/mobile screenshots and verifies no horizontal overflow.

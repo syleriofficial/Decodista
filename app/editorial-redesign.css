@@ -983,3 +983,13 @@ html { scroll-padding-top: calc(var(--sticky-nav-height) + 1rem); }
   .editorial-vertical-page .editorial-empty-state h2 { font-size: 1.55rem; }
   .editorial-vertical-page .editorial-elsewhere { padding-top: 1.4rem; }
 }
+
+/* Apps & Software: editorial scope, not empty category links. */
+.apps-software-scope, .apps-software-related { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.apps-software-scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.apps-software-scope-grid > div { padding: 1.1rem 1.25rem 1.1rem 0; min-width: 0; border-bottom: 1px solid var(--line); }
+.apps-software-scope-grid h3 { margin: 0 0 .4rem; font-size: 1.05rem; line-height: 1.35; }
+.apps-software-scope-grid p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.6; }
+.apps-software-related { border-top: 1px solid var(--line); }
+.apps-software-related h2 { margin: 0 0 .8rem; font-size: 1.35rem; }
+@media (max-width: 600px) { .apps-software-scope-grid { grid-template-columns: minmax(0, 1fr); } }

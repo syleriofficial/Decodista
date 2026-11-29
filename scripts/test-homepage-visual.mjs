@@ -545,6 +545,15 @@ for (const sample of [
         await page.screenshot({ path: out + "/how-to-mobile-first-screen.png" });
         await page.locator(".how-to-guide-list").screenshot({ path: out + "/how-to-mobile-guide-list.png" });
       }
+      const appsResponse = await page.goto(base + "/apps-software", { waitUntil: "domcontentloaded", timeout: 45000 });
+      assert.equal(appsResponse?.status(), 200, "Apps & Software preview should load");
+      assert.equal(await page.locator("main h1").innerText(), "Apps & Software");
+      assert.equal(await page.locator(".apps-software-scope-grid > div").count(), 4, "Show four editorial scope areas");
+      assert.equal(await page.locator(".apps-software-page .category-lead, .apps-software-page .article-card").count(), 0, "Do not fabricate software coverage before publication");
+      assert((await page.locator('meta[name="robots"]').getAttribute("content"))?.includes("noindex"), "Empty archive must be noindex");
+      assert.equal(await page.locator(".apps-software-related a").count(), 4, "Related sections must be real destinations");
+      assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= sample.width + 1, "Apps & Software preview must not overflow");
+      await page.screenshot({ path: out + "/apps-software-" + sample.name + ".png", fullPage: true });
       const scienceMobileResponse = await page.goto(base + "/science", { waitUntil: "domcontentloaded", timeout: 45000 });
       assert.equal(scienceMobileResponse?.status(), 200, "Science should load on mobile");
       const scienceMobileRows = page.locator(".science-page .editorial-vertical-list .article-card--horizontal");
@@ -713,6 +722,15 @@ for (const sample of [
           }
         }
       }
+      const appsResponse = await page.goto(base + "/apps-software", { waitUntil: "domcontentloaded", timeout: 45000 });
+      assert.equal(appsResponse?.status(), 200, "Apps & Software preview should load");
+      assert.equal(await page.locator("main h1").innerText(), "Apps & Software");
+      assert.equal(await page.locator(".apps-software-scope-grid > div").count(), 4, "Show four editorial scope areas");
+      assert.equal(await page.locator(".apps-software-page .category-lead, .apps-software-page .article-card").count(), 0, "Do not fabricate software coverage before publication");
+      assert((await page.locator('meta[name="robots"]').getAttribute("content"))?.includes("noindex"), "Empty archive must be noindex");
+      assert.equal(await page.locator(".apps-software-related a").count(), 4, "Related sections must be real destinations");
+      assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= sample.width + 1, "Apps & Software preview must not overflow");
+      await page.screenshot({ path: out + "/apps-software-" + sample.name + ".png", fullPage: true });
       const scienceResponse = await page.goto(base + "/science", { waitUntil: "domcontentloaded", timeout: 45000 });
       assert.equal(scienceResponse?.status(), 200, "Science category must remain reachable");
       const scienceList = page.locator(".science-page .editorial-vertical-list");
