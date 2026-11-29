@@ -53,9 +53,9 @@ try {
 const articlePath = "/articles/gmail-not-receiving-emails-google-storage-full";
 const chromeExperimentPath = "/articles/chrome-enhanced-protection-vs-standard-protection";
 const icloudExperimentPath = "/articles/does-icloud-backup-include-photos";
-const currentSections = ["/ai", "/how-to", "/security", "/digital-life"];
+const currentSections = ["/ai", "/how-to", "/security", "/digital-life", "/apps-software"];
 const editorialSections = ["/reviews", "/science"];
-const primaryNavigation = ["/ai-tools","/ai","/how-to","/reviews","/digital-life","/security","/latest"];
+const primaryNavigation = ["/ai-tools","/how-to","/reviews","/apps-software","/security","/latest"];
 const aiToolsDiscoveryRoutes = ["/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/alternatives?tool=claude"];
 const removedEditorialRoutes = [
   "/tech-news", "/weekly", "/weekly/2026-11-01", "/weekly/2026-11-11", "/weekly/2026-11-16", "/weekly/2026-11-22", "/articles/apple-removes-talkie-app-store-child-safety",
@@ -84,12 +84,12 @@ for (const path of ["/", "/how-to", "/latest", "/search", "/about", "/review-met
   // Limit the check to the header's nav: the footer may contain repeated links.
   const nav = html.match(/<nav\b[^>]*id="site-navigation"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? "";
   const links = [...nav.matchAll(/<a\b[^>]*href="(\/[^"]+)"/g)].map((match) => match[1]);
-  check(path + " seven-section primary nav order",
+  check(path + " six-section primary nav order",
     JSON.stringify(links) === JSON.stringify(primaryNavigation),
-    "Primary navigation must match all seven approved sections");
+    "Primary navigation must match all six approved sections");
   check(path + " retired sections excluded from primary navigation",
-    !["/tech-news", "/weekly", "/entertainment", "/science"].some((dest) => links.includes(dest)),
-    "Retired archives and secondary Science must not appear in primary navigation");
+    !["/tech-news", "/weekly", "/entertainment", "/science", "/ai", "/digital-life"].some((dest) => links.includes(dest)),
+    "Retired and secondary archives must not appear in primary navigation");
   check(path + " removed More menu stays removed",
     !nav.includes("more-menu") && !nav.includes("more-panel"),
     "The removed More dropdown must not be rendered");
@@ -97,7 +97,7 @@ for (const path of ["/", "/how-to", "/latest", "/search", "/about", "/review-met
     new Set(links).size === links.length,
     "Navigation should not duplicate links");
   const footer = html.match(/<footer\b[^>]*class="site-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? "";
-  check(path + " approved links in footer", primaryNavigation.every((dest) => footer.includes('href="' + dest + '"')) && footer.includes('href="/science"') && !footer.includes('href="/weekly"') && !footer.includes('href="/tech-news"'), "Footer must reflect approved navigation");
+  check(path + " approved links in footer", primaryNavigation.every((dest) => footer.includes('href="' + dest + '"')) && ["/science", "/ai", "/digital-life"].every(dest => footer.includes('href="' + dest + '"')) && !footer.includes('href="/weekly"') && !footer.includes('href="/tech-news"'), "Footer must reflect approved navigation");
   check(path + " paused Entertainment not promoted in footer",
     !footer.includes('href="/entertainment"'),
     "Entertainment retains its archive URL but is not promoted");

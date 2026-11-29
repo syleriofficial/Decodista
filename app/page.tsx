@@ -77,17 +77,19 @@ export default function HomePage() {
   // Give recent reporting its own first-screen priority. Secondary sections
   // only use stories not already featured; avoid repeating the same headlines.
   const latest = takeDistinct(articles, 3, false);
-  const ai = takeDistinct(getArticlesByCategory("ai"), 3, false);
   const howTo = takeDistinct(getArticlesByContentType("how-to"), 3, false);
+  const reviews = takeDistinct(getArticlesByCategory("reviews"), 3, false);
+  const software = takeDistinct(getArticlesByCategory("apps-software"), 3, false);
   const security = takeDistinct(getArticlesByCategory("security"), 3, false);
+  const ai = takeDistinct(getArticlesByCategory("ai"), 3, false);
   const digitalLife = takeDistinct(getArticlesByCategory("digital-life"), 3, false);
   const editorsPicks = takeDistinct(getEditorsPicks(), 3, false);
 
   return (
     <main id="main-content">
       <div className="home-intro wrap">
-        <span className="eyebrow">Independent technology journalism</span>
-        <span className="home-intro-note">Clear reporting. Practical answers. Better decisions.</span>
+        <span className="eyebrow">Independent technology guides and discovery</span>
+        <span className="home-intro-note">Practical answers. Useful tools. Better decisions.</span>
       </div>
       <section className="hero wrap" aria-labelledby="lead-story-title">
         <article className="lead-story">
@@ -195,9 +197,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <EditorialSection eyebrow="Understand AI tools and choices" title="AI" href="/ai" stories={ai} />
       <EditorialSection eyebrow="Solve everyday tech problems" title="How-To" href="/how-to" stories={howTo} />
+      <EditorialSection eyebrow="Make informed choices" title="Reviews" href="/reviews" stories={reviews} />
+      <EditorialSection eyebrow="Find software for your work" title="Apps & Software" href="/apps-software" stories={software} />
       <EditorialSection eyebrow="Protect your accounts" title="Security" href="/security" stories={security} />
+      <EditorialSection eyebrow="Understand AI tools and choices" title="AI" href="/ai" stories={ai} />
       <EditorialSection eyebrow="Manage your digital life" title="Digital Life" href="/digital-life" stories={digitalLife} />
 
       <EditorialSection eyebrow="Selected by DECODISTA" title="Editor’s Picks" href="/latest" stories={editorsPicks} />
