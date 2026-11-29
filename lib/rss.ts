@@ -59,7 +59,7 @@ export function renderRssFeed(entries: readonly RssEntry[], siteUrl: string): st
     "  <channel>",
     "    <title>DECODISTA — Technology, Decoded.</title>",
     `    <link>${escapeRssXml(base)}</link>`,
-    "    <description>Clear explanations, practical tech guides and verified weekly AI, privacy and security briefs.</description>",
+    "    <description>Clear explanations and practical guides for AI, digital life, privacy and security.</description>",
     "    <language>en</language>",
     `    <atom:link href="${escapeRssXml(rssUrl)}" rel="self" type="application/rss+xml"/>`,
     "    <ttl>60</ttl>",

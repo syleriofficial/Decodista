@@ -1,12 +1,9 @@
 import assert from "node:assert/strict";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const base = process.env.HOMEPAGE_PREVIEW_URL ?? "http://localhost:5173";
 const previewOrigin = new URL(base).origin;
-const weeklySource = await readFile("lib/weekly-briefs.ts", "utf8");
-const newestWeeklySlug = weeklySource.match(/["']?slug["']?\s*:\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})"/)?.[1];
-assert(newestWeeklySlug, "Weekly brief source must contain a dated issue");
 const expectedNotFoundPaths = new Set(["/latest?page=1.5", "/security?page=abc"]);
 const out = "artifacts/homepage-qa";
 await mkdir(out, { recursive: true });
@@ -64,8 +61,8 @@ for (const sample of [
     assert.equal(await page.locator('h2#latest-title').innerText(), "Latest Stories", "Latest block name");
     const frontPageSections = await page.locator("main > section").evaluateAll((sections) => sections.map((section) => section.className));
     assert(frontPageSections[0].includes("hero"), "Homepage must lead with the existing editorial hero");
-    assert(frontPageSections[1].includes("latest-home") && frontPageSections[2].includes("home-weekly-brief") && frontPageSections[3].includes("reader-paths"),
-      "Latest stories, the published weekly digest and guided search must precede editorial topic sections");
+    assert(frontPageSections[1].includes("latest-home") && frontPageSections[2].includes("reader-paths"),
+      "Latest stories and guided search must precede editorial topic sections");
     assert.equal(await page.locator("section.editorial-ai-guides--home").count(), 0,
       "Homepage must not promote removed AI Tools editorial articles");
     assert.equal(await page.locator(".home-intro").count(), 1, "Homepage must have one editorial introduction");
@@ -160,11 +157,8 @@ for (const sample of [
     const articleHrefs = await page.locator(".lead-story h1 a, .hero-rail h2 a, .latest-feed .article-card h3 a, .home-topic .article-card h3 a")
       .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
     assert.equal(new Set(articleHrefs).size, articleHrefs.length, "Homepage headline positions must not repeat article destinations");
-    assert.equal(await page.locator("section.home-weekly-brief").count(), 1, "Published Weekly Brief must have one visible homepage feature");
-    assert.equal(await page.locator("#home-weekly-brief-title").innerText(), "Weekly Brief", "Homepage must label the recurring edition");
-    assert.equal(await page.locator('section.home-weekly-brief a[href="/weekly"]').count(), 1, "Weekly homepage feature must link to the archive");
-    assert.equal(await page.locator(`section.home-weekly-brief a[href="/weekly/${newestWeeklySlug}"]`).count(), 1,
-      "Weekly homepage feature must link to the newest published issue");
+    assert.equal(await page.locator("section.home-weekly-brief").count(), 0, "Retired weekly feature must be absent");
+    assert.equal(await page.locator('a[href="/tech-news"], a[href="/weekly"], a[href^="/weekly/"], a[href="/articles/apple-removes-talkie-app-store-child-safety"]').count(), 0, "No retired editorial links on home");
     const leadSrc = await page.locator(".lead-image img").getAttribute("src");
     assert(leadSrc?.startsWith("/images/"), "Homepage hero must fetch the real WebP directly, not redirect through /_next/image");
     const firstFeedSrc = await page.locator(".latest-feed .card-image img").first().getAttribute("src");
@@ -229,7 +223,7 @@ for (const sample of [
       assert.equal(imageResponse.status(), 200, "Chosen mobile WebP must exist");
       assert((imageResponse.headers()["content-type"] ?? "").includes("image/webp"), "Chosen mobile asset must be a WebP");
     }
-    assert.deepEqual(await page.locator(".primary-nav .nav-scroll > a").allTextContents(), ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"], "Primary menu must use all eight approved destinations");
+    assert.deepEqual(await page.locator(".primary-nav .nav-scroll > a").allTextContents(), ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Science", "Latest"], "Primary menu must use all eight approved destinations");
     assert((await page.locator('footer a[href="/review-methodology"]').count()) > 0, "Footer links to Review Methodology");
     assert.equal(await page.locator(".follow-decodista").count(), 0, "Do not promote RSS on homepage");
     assert((await page.locator('footer a[href="/rss.xml"]').count()) > 0, "Footer should retain RSS");
@@ -302,15 +296,11 @@ for (const sample of [
     assert.equal(await page.locator('header .nav-scroll > a[href="/entertainment"]').count(), 0, "Paused Entertainment section must not be in the primary menu");
     assert.equal(await page.locator('header .nav-scroll > a[href="/weekly"]').count(), 0, "Weekly Brief must not be in the primary menu");
     assert.equal(await page.locator('.primary-nav .nav-scroll > a[href="/latest"]').count(), 1, "Latest should be the final primary navigation destination");
-    for (const category of ["tech-news","ai","ai-tools","reviews","how-to","security","science","latest"]) {
+    for (const category of ["ai-tools","ai","how-to","reviews","digital-life","security","science","latest"]) {
       assert.equal(await page.locator(`header .nav-scroll > a[href="/${category}"]`).count(), 1, `Primary navigation must include ${category}`);
       assert.equal(await page.locator(`footer a[href="/${category}"]`).count(), 1, `Footer Explore must include ${category}`);
     }
-    for (const destination of ["digital-life"]) {
-      assert.equal(await page.locator(`footer a[href="/${destination}"]`).count(), 1, `Footer must retain ${destination}`);
-      assert.equal(await page.locator(`header .nav-scroll > a[href="/${destination}"]`).count(), 0, `Secondary destination ${destination} must not be in the header`);
-    }
-    assert.equal(await page.locator('footer a[href="/weekly"]').count(), 1, "Weekly Brief must remain discoverable from the footer");
+    assert.equal(await page.locator('footer a[href="/weekly"], footer a[href="/tech-news"]').count(), 0, "Retired archives must not appear in footer");
     assert((await page.locator('footer a[href="/review-methodology"]').count()) > 0, "Review Methodology remains discoverable from the footer");
 
     if (sample.width <= 1000) {
@@ -553,55 +543,6 @@ for (const sample of [
         await page.screenshot({ path: out + "/how-to-mobile-first-screen.png" });
         await page.locator(".how-to-guide-list").screenshot({ path: out + "/how-to-mobile-guide-list.png" });
       }
-      const mobileTechNews = await page.goto(base + "/tech-news", { waitUntil: "domcontentloaded", timeout: 45000 });
-      assert.equal(mobileTechNews?.status(), 200, "Tech News archive should load on mobile");
-      const mobileTechRows = page.locator(".tech-news-page .editorial-vertical-list .article-card--horizontal");
-      const techMobileRowCount = await mobileTechRows.count();
-      if (techMobileRowCount === 0) {
-        assert.equal(await page.locator(".tech-news-page .category-lead").count(), 1,
-          "A Tech News archive with only one published article should show its real featured story");
-        assert((await page.locator(".tech-news-page .category-count").textContent()).includes("1 published story"),
-          "A Tech News archive with no list must have exactly one published story");
-        const width = await page.evaluate(() => document.documentElement.scrollWidth);
-        assert(width <= sample.width + 1, "Single-story Tech News must not overflow mobile");
-      }
-      if (await page.locator(".tech-news-page .tech-news-empty-state").count()) {
-        assert.equal(await page.locator(".tech-news-page .tech-news-elsewhere").count(), 1,
-          "Empty Tech News must clearly distinguish articles published elsewhere");
-        assert((await page.locator(".tech-news-page .cross-section-note").innerText()).includes("other published sections"),
-          "Do not mislabel cross-section articles as Tech News reporting");
-      }
-      if (techMobileRowCount > 0) {
-        const techMobileLayout = await mobileTechRows.first().evaluate((article) => {
-          const row = article.getBoundingClientRect();
-          const image = article.querySelector(".card-image").getBoundingClientRect();
-          const content = article.querySelector(".card-copy").getBoundingClientRect();
-          return {
-            sideBySide: image.left < content.left && image.right <= content.left,
-            thumbnailFraction: image.width / row.width,
-            pageWidth: document.documentElement.scrollWidth,
-            viewportWidth: window.innerWidth,
-          };
-        });
-        assert(techMobileLayout.sideBySide && techMobileLayout.thumbnailFraction <= .37,
-          "Tech News mobile should show compact left thumbnails and headlines on the right");
-        assert(techMobileLayout.pageWidth <= techMobileLayout.viewportWidth + 1,
-          "Tech News must not introduce horizontal overflow on 390px or 320px phones");
-      }
-      if (await page.locator(".tech-news-page .category-lead-image").count()) {
-        const techFeature = await page.locator(".tech-news-page .category-lead-image").evaluate((element) => ({
-          height: element.getBoundingClientRect().height,
-          viewport: window.innerWidth,
-        }));
-        assert(techFeature.height <= techFeature.viewport * .55,
-          "Published Tech News mobile feature should use a compact image");
-      }
-      if (sample.name === "mobile-light") {
-        await page.screenshot({ path: out + "/tech-news-mobile-first-screen.png" });
-        if (techMobileRowCount > 0) {
-          await page.locator(".tech-news-page .editorial-vertical-list").screenshot({ path: out + "/tech-news-mobile-list.png" });
-        }
-      }
       const scienceMobileResponse = await page.goto(base + "/science", { waitUntil: "domcontentloaded", timeout: 45000 });
       assert.equal(scienceMobileResponse?.status(), 200, "Science should load on mobile");
       const scienceMobileRows = page.locator(".science-page .editorial-vertical-list .article-card--horizontal");
@@ -688,7 +629,7 @@ for (const sample of [
       }
     }
     if (sample.name === "desktop-light") {
-      for (const category of ["ai", "tech-news", "how-to", "security", "digital-life"]) {
+      for (const category of ["ai", "how-to", "security", "digital-life"]) {
         const sectionResponse = await page.goto(base + "/" + category, { waitUntil: "domcontentloaded", timeout: 45000 });
         assert.equal(sectionResponse?.status(), 200, `Primary category ${category} should load`);
         if (category === "how-to") {
@@ -696,7 +637,7 @@ for (const sample of [
             "How-To must appear in the eight-section primary navigation");
         }
         assert((await page.locator('main a[href^="/articles/"]').count()) > 0, `Primary category ${category} should link to published stories`);
-        if (category !== "tech-news") assert.equal(await page.locator("main").getByText("Coverage in development").count(), 0, `Primary category ${category} must not be an empty placeholder`);
+        assert.equal(await page.locator("main").getByText("Coverage in development").count(), 0, `Primary category ${category} must not be an empty placeholder`);
         if (category === "how-to") {
           const image = page.locator(".category-lead-image img").first();
           assert.equal(await image.getAttribute("fetchpriority"), "high", "How-To lead must retain high fetch priority");
@@ -722,56 +663,6 @@ for (const sample of [
             "How-To list images should request thumbnail-sized responsive artwork");
           await page.screenshot({ path: out + "/how-to-desktop-first-screen.png" });
           await list.screenshot({ path: out + "/how-to-desktop-guide-list.png" });
-        }
-        if (category === "tech-news") {
-          const techSingle = (await page.locator(".tech-news-page .editorial-vertical-list").count()) === 0;
-          if (techSingle) {
-            assert.equal(await page.locator(".tech-news-page .category-lead").count(), 1,
-              "Single published Tech News story should have a real featured article without a list");
-            assert((await page.locator(".tech-news-page .category-count").textContent()).includes("1 published story"),
-              "Tech News needs exactly one published story when no archive list is present");
-            await page.screenshot({ path: out + "/tech-news-desktop-first-screen.png" });
-          } else {
-            const list = page.locator(".tech-news-page .editorial-vertical-list");
-            assert.equal(await list.count(), 1, "Tech News should use one vertical archive list");
-            assert.equal(await page.locator(".tech-news-page .article-grid").count(), 0,
-              "Tech News must not retain the two-column card grid");
-            const rows = list.locator(".article-card--horizontal");
-            assert((await rows.count()) > 0, "Tech News must display genuine published rows without fabricating section articles");
-            const noTechNewsYet = (await page.locator(".tech-news-page .tech-news-empty-state").count()) > 0;
-            if (noTechNewsYet) {
-              assert.equal(await page.locator(".tech-news-page .tech-news-elsewhere").count(), 1,
-                "If Tech News has no published stories, only clearly labeled cross-section content can be shown");
-              assert.equal(await page.locator(".tech-news-page .category-lead").count(), 0,
-                "Do not invent a Tech News featured article for an empty category");
-              assert((await page.locator(".tech-news-page .cross-section-note").innerText()).includes("other published sections"),
-                "Empty Tech News must identify the true source sections");
-            } else {
-              assert.equal(await page.locator(".tech-news-page .tech-news-elsewhere").count(), 0,
-                "Once Tech News has published stories, the true category archive should be displayed");
-            }
-            const positions = await list.evaluate((element) => ({
-              columns: getComputedStyle(element).gridTemplateColumns.split(" ").length,
-              tops: Array.from(element.querySelectorAll(":scope > article")).slice(0, 3)
-                .map((article) => article.getBoundingClientRect().top),
-            }));
-            assert.equal(positions.columns, 1, "Tech News desktop articles should be in a single column");
-            assert(positions.tops.every((y, i, all) => i === 0 || y > all[i - 1]),
-              "Tech News rows must be vertically stacked");
-            assert((await rows.locator(".card-image img").first().getAttribute("sizes"))?.includes("260px"),
-              "Tech News images should request thumbnail-sized responsive WebP");
-            await page.screenshot({ path: out + "/tech-news-desktop-first-screen.png" });
-            await list.screenshot({ path: out + "/tech-news-desktop-list.png" });
-            if (await page.locator('.tech-news-page .pagination a[href="/tech-news?page=2"]').count()) {
-              const second = await page.goto(base + "/tech-news?page=2", { waitUntil: "domcontentloaded", timeout: 45000 });
-              assert.equal(second?.status(), 200, "Tech News second page must load if pagination is present");
-              assert.equal(await page.locator(".tech-news-page .category-lead").count(), 0,
-                "Tech News featured story must only appear on page one");
-              assert((await page.locator(".tech-news-page .editorial-vertical-list .article-card--horizontal").count()) > 0,
-                "Tech News later pages should keep the vertical list layout");
-            }
-  
-          }
         }
         if (category === "security") {
           const securityList = page.locator(".security-page .editorial-vertical-list");
@@ -899,7 +790,6 @@ for (const sample of [
       assert((await page.locator(".security-page .editorial-vertical-list .article-card--horizontal").count()) > 0,
         "Security page 2 should list published articles");
       for (const [url, name] of [
-        ["/weekly", "weekly-archive"],
         ["/topics/photos-backup", "topic-hub"],
         ["/contact", "contact"],
         ["/about", "about"],
@@ -909,31 +799,6 @@ for (const sample of [
         assert.equal(await page.locator("main h1").count(), 1, `Redesigned ${name} requires one main headline`);
         const width = await page.evaluate(() => document.documentElement.scrollWidth);
         assert(width <= sample.width + 1, `Redesigned ${name} must not overflow the desktop viewport`);
-        if (name === "weekly-archive") {
-          assert.equal(await page.locator(".weekly-magazine").count(), 1, "Weekly archive must show exactly one latest issue");
-          assert.equal(await page.locator(`.weekly-magazine-feature a[href="/weekly/${newestWeeklySlug}"]`).count(), 2,
-            "Featured Weekly title and reading CTA must both open the current published issue");
-          const cover = page.locator(".weekly-magazine-cover img");
-          assert.equal(await cover.count(), 1, "Weekly archive should display the published edition cover");
-          assert((await cover.getAttribute("src"))?.startsWith("/images/weekly/"),
-            "Weekly archive should use an actual editorial cover image");
-          assert((await cover.getAttribute("alt"))?.length > 20, "Cover image must have meaningful alt text");
-          const coverMetrics = await page.locator(".weekly-magazine-cover").evaluate(el => ({
-            ratio: el.getBoundingClientRect().width / el.getBoundingClientRect().height,
-          }));
-          assert(coverMetrics.ratio > 2 && coverMetrics.ratio < 2.5,
-            "Desktop magazine cover should have a 16:7-style wide format");
-          assert((await page.locator(".weekly-magazine-index li").count()) >= 1,
-            "Latest Weekly contents should be sourced from the published issue");
-          assert((await page.locator(".weekly-magazine-archive li").count()) >= 1,
-            "Previous Weekly editions must remain discoverable");
-          assert.equal(await page.locator('.weekly-archive-page a[href="/rss.xml"]').count(), 1,
-            "Weekly archive should retain its working RSS link");
-          assert.equal(await page.locator(".weekly-archive-page .weekly-magazine-method").count(), 1,
-            "Weekly archive should retain its editorial methodology");
-          await page.screenshot({ path: out + "/weekly-magazine-desktop-first-screen.png" });
-          await page.screenshot({ path: out + "/weekly-magazine-desktop-full.png", fullPage: true });
-        }
         if (name === "contact") {
           // Unlike the server-rendered form, React onChange handlers only
           // exist after client hydration. Test the hydrated UI, not a DOM-only
@@ -961,28 +826,6 @@ for (const sample of [
         // Playwright defaults to hiding the caret for screenshots, which can
         // mutate inline input styles during React hydration in dev previews.
         await page.screenshot({ path: out + "/" + name + "-desktop.png", caret: "initial" });
-      }
-    }
-    if (sample.name === "mobile-light" || sample.name === "small-mobile-dark") {
-      const weeklyResponse = await page.goto(base + "/weekly", { waitUntil: "domcontentloaded", timeout: 45000 });
-      assert.equal(weeklyResponse?.status(), 200, "Weekly magazine should load on mobile");
-      assert.equal(await page.locator(".weekly-magazine").count(), 1, "Weekly mobile needs a featured issue");
-      assert((await page.locator(".weekly-magazine-index li").count()) >= 1, "Weekly mobile should keep the issue topics");
-      assert((await page.locator(".weekly-magazine-archive li").count()) >= 1, "Earlier Weekly editions must be visible on mobile");
-      const weeklyMobile = await page.locator(".weekly-magazine-cover").evaluate((element) => {
-        const bounds = element.getBoundingClientRect();
-        return {
-          ratio: bounds.width / bounds.height,
-          scrollWidth: document.documentElement.scrollWidth,
-          viewport: window.innerWidth,
-        };
-      });
-      assert(weeklyMobile.ratio > 1.7 && weeklyMobile.ratio < 1.9,
-        "Weekly mobile cover should retain a compact 16:9 ratio");
-      assert(weeklyMobile.scrollWidth <= weeklyMobile.viewport + 1, "Weekly mobile must not overflow horizontally");
-      if (sample.name === "mobile-light") {
-        await page.screenshot({ path: out + "/weekly-magazine-mobile-first-screen.png" });
-        await page.screenshot({ path: out + "/weekly-magazine-mobile-full.png", fullPage: true });
       }
     }
     if (sample.name === "small-mobile-dark") {

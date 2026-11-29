@@ -7,7 +7,8 @@ const base = new URL(process.env.DECODISTA_PRODUCTION_URL ?? "https://decodista.
 const output = "artifacts/live-contact-qa";
 const expectedMenus = [
   ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Science"], // Pre-deployment production
-  ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"], // New release
+  ["Tech News", "AI", "AI Tools", "Reviews", "How-To", "Security", "Science", "Latest"], // Pre-retirement release
+  ["AI Tools", "AI", "How-To", "Reviews", "Digital Life", "Security", "Science", "Latest"], // Evergreen release
 ];
 await mkdir(output, { recursive: true });
 

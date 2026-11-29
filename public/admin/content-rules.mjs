@@ -1,4 +1,4 @@
-export const ALLOWED_CATEGORIES = new Set(["tech-news", "reviews", "science", "entertainment", "ai", "digital-life", "security"]);
+export const ALLOWED_CATEGORIES = new Set(["reviews", "science", "entertainment", "ai", "digital-life", "security"]);
 export const ALLOWED_CONTENT_TYPES = new Set(["review", "how-to", "explainer", "news", "analysis"]);
 export const ALLOWED_AUTHORS = new Set(["DECODISTA Editorial"]);
 
@@ -138,7 +138,7 @@ export function validateCmsArticleData(input) {
   validateRequiredString(data, "deck", "Deck", errors);
 
   if (!ALLOWED_CATEGORIES.has(data.primaryCategory)) {
-    errors.push("Primary Category must be Tech News, Reviews, Science, Entertainment, AI, Digital Life or Security.");
+    errors.push("Primary Category must be Reviews, Science, Entertainment, AI, Digital Life or Security.");
   }
   if (!ALLOWED_CONTENT_TYPES.has(data.contentType)) {
     errors.push("Content Type must be Review, How-To, Explainer, News or Analysis.");

@@ -68,7 +68,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
     if (!archive) notFound();
     return <ReviewsPage archive={archive} />;
   }
-  const isEditorialEmptyCategory = section === "tech-news" || section === "science";
+  const isEditorialEmptyCategory = section === "science";
   const isVerticalCategory = section === "digital-life" || section === "security" || isEditorialEmptyCategory;
   const all = getArticlesByCategory(section);
   const page = parsePageNumber(pageParam);

@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { articles, getArticlesByCategory, getArticlesByContentType, getArticlesByTopic } from "@/lib/content";
 import { CATEGORY_DEFINITIONS, SITE_URL, TOPIC_HUBS } from "@/lib/site";
-import { weeklyBriefs } from "@/lib/weekly-briefs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const latestArticleDate = (items: typeof articles) => items.reduce(
@@ -12,11 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "2026-09-01",
   );
   const latest = latestArticleDate(articles);
-  const newestBriefDate = weeklyBriefs[0].publishedDate;
-  const homepageLatest = latest > newestBriefDate ? latest : newestBriefDate;
   const discoveryRoutes = [
-    { route: "", lastModified: homepageLatest },
-    { route: "/weekly", lastModified: newestBriefDate },
+    { route: "", lastModified: latest },
     { route: "/latest", lastModified: latest },
     { route: "/how-to", lastModified: latestArticleDate(getArticlesByContentType("how-to")) },
   ];
@@ -64,12 +60,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: .7,
     })),
     // AI Tools is a product directory; no editorial guides or workflows enter the sitemap.
-    ...weeklyBriefs.map((issue) => ({
-      url: `${SITE_URL}/weekly/${issue.slug}`,
-      lastModified: issue.publishedDate,
-      changeFrequency: "monthly" as const,
-      priority: .8,
-    })),
     ...articles.map((article) => ({
       url: `${SITE_URL}/articles/${article.slug}`,
       lastModified: article.updatedDate ?? article.publishedDate,

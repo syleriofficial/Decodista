@@ -54,10 +54,11 @@ const articlePath = "/articles/gmail-not-receiving-emails-google-storage-full";
 const chromeExperimentPath = "/articles/chrome-enhanced-protection-vs-standard-protection";
 const icloudExperimentPath = "/articles/does-icloud-backup-include-photos";
 const currentSections = ["/ai", "/how-to", "/security", "/digital-life"];
-const editorialSections = ["/tech-news", "/reviews", "/science"];
-const primaryNavigation = ["/tech-news", "/ai", "/ai-tools", "/reviews", "/how-to", "/security", "/science", "/latest"];
+const editorialSections = ["/reviews", "/science"];
+const primaryNavigation = ["/ai-tools","/ai","/how-to","/reviews","/digital-life","/security","/science","/latest"];
 const aiToolsDiscoveryRoutes = ["/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/alternatives?tool=claude"];
 const removedEditorialRoutes = [
+  "/tech-news", "/weekly", "/weekly/2026-11-01", "/weekly/2026-11-11", "/weekly/2026-11-16", "/weekly/2026-11-22", "/articles/apple-removes-talkie-app-store-child-safety",
   "/ai-tools/guides", "/ai-tools/guides/chatgpt-vs-claude",
   "/ai-tools/guides/cursor-vs-github-copilot",
   "/ai-tools/guides/perplexity-vs-gemini-notebook",
@@ -66,8 +67,7 @@ const removedEditorialRoutes = [
   "/ai-tools/samples/library-hours-notice-v1.txt",
   "/ai-tools/samples/library-hours-notice-v2.txt",
 ];
-const weeklyIssuePath = "/weekly/2026-11-16";
-const requiredPaths = ["/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/weekly", weeklyIssuePath, "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml"];
+const requiredPaths = ["/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml", "/rss.xml"];
 for (const path of requiredPaths) {
   try {
     const result = await inspect(path);
@@ -87,9 +87,9 @@ for (const path of ["/", "/how-to", "/latest", "/search", "/about", "/review-met
   check(path + " eight-section primary nav order",
     JSON.stringify(links) === JSON.stringify(primaryNavigation),
     "Primary navigation must match all eight approved sections");
-  check(path + " secondary sections excluded from primary navigation",
-    !["/digital-life", "/weekly", "/entertainment"].some((dest) => links.includes(dest)),
-    "Digital Life, Latest and Weekly Brief are secondary; Entertainment is not promoted");
+  check(path + " retired sections excluded from primary navigation",
+    !["/tech-news", "/weekly", "/entertainment"].some((dest) => links.includes(dest)),
+    "Retired archives must not appear in navigation");
   check(path + " removed More menu stays removed",
     !nav.includes("more-menu") && !nav.includes("more-panel"),
     "The removed More dropdown must not be rendered");
@@ -97,9 +97,7 @@ for (const path of ["/", "/how-to", "/latest", "/search", "/about", "/review-met
     new Set(links).size === links.length,
     "Navigation should not duplicate links");
   const footer = html.match(/<footer\b[^>]*class="site-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? "";
-  check(path + " secondary archive links in footer",
-    ["/ai", "/how-to", "/security", "/digital-life", "/latest", "/weekly"].every((dest) => footer.includes('href="' + dest + '"')),
-    "Security and all other published secondary sections must remain discoverable from the footer");
+  check(path + " approved links in footer", primaryNavigation.every((dest) => footer.includes('href="' + dest + '"')) && !footer.includes('href="/weekly"') && !footer.includes('href="/tech-news"'), "Footer must reflect approved navigation");
   check(path + " paused Entertainment not promoted in footer",
     !footer.includes('href="/entertainment"'),
     "Entertainment retains its archive URL but is not promoted");
@@ -119,10 +117,10 @@ for (const path of ["/", "/how-to", "/latest", "/search", "/about", "/review-met
 for (const route of removedEditorialRoutes) {
   try {
     const result = await inspect(route);
-    check("Removed AI Tools editorial route " + route, result.status === 404 || result.status === 410,
+    check("Removed editorial route " + route, result.status === 404 || result.status === 410,
       "Expected 404 or 410 after deliberate removal; HTTP " + result.status);
   } catch (error) {
-    check("Removed AI Tools editorial route " + route, false, String(error));
+    check("Removed editorial route " + route, false, String(error));
   }
 }
 for (const route of ["/", "/ai", "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt"]) {
@@ -301,35 +299,6 @@ if (latestHtml) {
 }
 const reviewHtml = snapshots["/review-methodology"]?.body ?? "";
 if (reviewHtml) check("Review Methodology content", reviewHtml.includes("Research versus hands-on testing"), "Policy page should be rendered");
-const weeklyArchiveHtml = snapshots["/weekly"]?.body ?? "";
-if (weeklyArchiveHtml) {
-  const magazine = weeklyArchiveHtml.split('class="weekly-magazine"', 2)[1] ?? "";
-  check("Weekly archive features current Issue 4",
-    magazine.includes("Chrome") && magazine.includes("204 Fixes"),
-    "Weekly archive should feature the latest published issue");
-  check("Weekly archive links current Issue 4",
-    magazine.includes('href="/weekly/2026-11-22"'),
-    "Latest weekly issue must link to its real published URL");
-  check("Weekly archive keeps previous Issue 3",
-    weeklyArchiveHtml.includes('href="/weekly/2026-11-16"'),
-    "Published previous editions must remain discoverable");
-}
-const weeklyIssueHtml = snapshots[weeklyIssuePath]?.body ?? "";
-if (weeklyIssueHtml) {
-  const issueHead = weeklyIssueHtml.split("</head>", 1)[0];
-  check("Weekly Issue 3 headline and coverage",
-    weeklyIssueHtml.includes("Chrome") && weeklyIssueHtml.includes("Fake FTC") && weeklyIssueHtml.includes("Wallet"),
-    "Expected published issue content must be present");
-  check("Weekly Issue 3 canonical",
-    issueHead.includes('rel="canonical"') && issueHead.includes("/weekly/2026-11-16"),
-    "The new issue requires a canonical in <head>");
-  check("Weekly Issue 3 structured data",
-    weeklyIssueHtml.includes("BlogPosting") && weeklyIssueHtml.includes("BreadcrumbList"),
-    "BlogPosting and BreadcrumbList schema are required");
-  check("Weekly Issue 3 cover and social metadata",
-    weeklyIssueHtml.includes("/images/weekly/2026-11-16-cover.webp") && issueHead.includes("2026-11-16-og.webp"),
-    "The cover and social preview must use the approved WebP");
-}
 const robots = snapshots["/robots.txt"]?.body ?? "";
 if (robots) {
   check("Robots contains sitemap", robots.includes("/sitemap.xml"), "Sitemap discovery");
@@ -339,7 +308,7 @@ const sitemap = snapshots["/sitemap.xml"]?.body ?? "";
 if (sitemap) {
   check("Sitemap contains Latest", sitemap.includes("https://decodista.com/latest"), "Latest archive must be discoverable");
   check("Sitemap contains review methodology", sitemap.includes("https://decodista.com/review-methodology"), "Trust page discoverability");
-  check("Sitemap contains Weekly Issue 3", sitemap.includes("https://decodista.com/weekly/2026-11-16"), "New weekly issue discoverability");
+  for (const route of ["/tech-news","/weekly","/weekly/2026-11-01","/weekly/2026-11-11","/weekly/2026-11-16","/weekly/2026-11-22","/articles/apple-removes-talkie-app-store-child-safety"]) check("Sitemap excludes " + route, !sitemap.includes(base + route), "Retired route must not be indexed");
   for (const path of ["/ai-tools", "/ai-tools/compare", "/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/chatgpt"]) {
     check("Sitemap excludes noindex path " + path,
       !sitemap.includes("<loc>" + base + path + "</loc>"),
