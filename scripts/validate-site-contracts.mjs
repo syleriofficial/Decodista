@@ -341,7 +341,7 @@ assert(aiToolsPricingData.includes('PRICING_CHECKED_ON = "2026-11-21"') &&
   aiToolsPricingData.includes('US$200/year'),
   "Dated pricing claims must point to official provider sources with billing context");
 assert(
-  ["bolt", "gamma", "lovable", "replit", "elicit", "consensus"].every((slug) =>
+  ["bolt", "gamma", "lovable", "replit", "elicit", "consensus", "pika", "descript"].every((slug) =>
     aiToolsData.includes('slug: "' + slug + '"') &&
     aiToolsEvidence.includes('slug: "' + slug + '"') &&
     aiToolsPricingData.includes('slug: "' + slug + '"') &&
@@ -360,14 +360,14 @@ assert(
 
 assert(aiToolsPricingData.includes('PRICING_LAST_EXPANDED_ON = "2026-11-23"') &&
   aiToolsPricingData.includes("checkedOn: PRICING_CHECKED_ON") &&
-  (aiToolsPricingData.match(/    slug: "/g) || []).length === 18 &&
+  (aiToolsPricingData.match(/    slug: "/g) || []).length === 20 &&
   (aiToolsPricingData.match(/checkedOn: PRICING_LAST_EXPANDED_ON/g) || []).length === 12 &&
   aiToolsPricingData.includes('https://cursor.com/pricing') &&
   aiToolsPricingData.includes('https://docs.github.com/en/copilot/get-started/plans') &&
   aiToolsPricingData.includes('https://elevenlabs.io/pricing') &&
   aiToolsPricingData.includes('https://support.google.com/gemininotebook/answer/16213268') &&
   aiToolsPricingData.includes('https://www.canva.com/pricing/'),
-  "All 18 AI tools need dated official plan records, with separate dates for earlier reviews");
+  "All 20 AI tools need dated official plan records, with separate dates for earlier reviews");
 assert(aiToolsExplorer.includes('href={`/ai-tools/pricing#plan-${tool.slug}`}') &&
   aiToolsProfile.includes('href={`/ai-tools/pricing#plan-${tool.slug}`}') &&
   aiToolsCompare.includes('firstPlans.planNames.join(" · ")') &&
