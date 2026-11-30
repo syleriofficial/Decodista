@@ -14,7 +14,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -173,6 +173,24 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Review Replit credits, deployment resources and usage-based charges on its official plans page.",
     evidence: "Replit lists a Starter entry tier and Core/Pro paid plans, with enterprise terms for larger organizations.",
     caution: "Agent credits, database/hosting consumption and extra usage can be billed separately from the base subscription.",
+  },
+  {
+    slug: "elicit",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://elicit.com/pricing",
+    planNames: ["Basic (free)","Plus","Pro","Scale","Enterprise"],
+    priceSummary: "Check the provider's industry-specific plans and usage allowances.",
+    evidence: "Basic has no subscription fee; paid tiers expand usage and eligible review workflows. Industry-specific offerings may differ.",
+    caution: "Annual displayed rates require annual billing; workflow usage, academic eligibility and seats affect the actual cost.",
+  },
+  {
+    slug: "consensus",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://help.consensus.app/en/articles/10087865-subscription-plans",
+    planNames: ["Free","Pro","Deep","Teams","Enterprise"],
+    priceSummary: "Compare research-message and Deep review allowances before subscribing.",
+    evidence: "Free access includes limited advanced research use, while Pro and Deep increase allowances. Organization plans have separate terms.",
+    caution: "Confirm current quotas, discounts and local checkout costs; monthly and annual prices are not interchangeable.",
   },
 ];
 

@@ -60,9 +60,9 @@ try {
       await noOverflow(page, "directory card layout", view.width);
       await chatgptCard.screenshot({ path: outputDir + "/" + view.label + "-tool-card.png" });
 
-      assert.equal(await page.locator(".ai-tools-card").count(), 16,
-        "Expanded directory should retain sixteen fully sourced product listings");
-      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 16,
+      assert.equal(await page.locator(".ai-tools-card").count(), 18,
+        "Expanded directory should retain eighteen fully sourced product listings");
+      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 18,
         "Every directory listing must link to its official-source plan record");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
@@ -97,10 +97,10 @@ try {
       const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert(freeNames.length < 16);
+      assert(freeNames.length < 18);
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 16);
+      assert.equal(await page.locator(".ai-tools-card").count(), 18);
       assert.equal(await page.locator("#ai-tools-plan-filter").inputValue(), "all");
 
       // Finder 2.4 must interpret intent locally without rankings, API calls or raw URL parameters.
@@ -134,7 +134,7 @@ try {
       await smartInput.press("Enter");
       assert((await smartFinder.locator(".ai-task-smart-result").innerText()).includes("Possible task: Research a topic"));
       assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()).sort(),
-        ["Gemini Notebook", "Perplexity"], "Document research must remain a disclosed research shortlist");
+        ["Consensus", "Elicit", "Gemini Notebook", "Perplexity"], "Document research must remain a disclosed research shortlist");
 
       await smartFinder.getByRole("button", { name: "Make presentation slides" }).click();
       assert((await smartFinder.locator(".ai-task-smart-result").innerText()).includes("Possible task: Make presentations"));
@@ -339,11 +339,11 @@ try {
       assert((await page.locator(".ai-tools-empty h3").innerText()).includes("No saved tools yet"),
         "Empty saved state explains bookmarks");
       await page.getByRole("button", { name: "Show all tools" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 16);
+      assert.equal(await page.locator(".ai-tools-card").count(), 18);
       assert.equal(await page.getByRole("button", { name: "Saved tools (0)" }).count(), 1);
 
       await page.locator("#ai-tools-sort").selectOption("category");
-      assert.equal(await page.locator(".ai-tools-card").count(), 16);
+      assert.equal(await page.locator(".ai-tools-card").count(), 18);
       assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "ChatGPT",
         "Category sorting groups assistants before other categories");
       await noOverflow(page, "sorted directory", view.width);
@@ -360,7 +360,7 @@ try {
       assert.equal(await page.locator(".ai-tools-card").count(), 5,
         "Coding category includes both editing assistants and three app builders");
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 16);
+      assert.equal(await page.locator(".ai-tools-card").count(), 18);
 
       await page.locator(".ai-tools-card").filter({ has: page.locator("h3", { hasText: "ChatGPT" }) })
         .getByRole("button", { name: "Compare" }).click();
@@ -397,6 +397,18 @@ try {
       assert.equal(await noShared.locator(".ai-tools-workflow-listed").count(), 4,
         "Each curated task is listed for one research tool, without false cross-tool matching");
       await noOverflow(page, "zero-overlap workflow", view.width);
+      await navigate(page, "/ai-tools/compare?first=elicit&second=consensus");
+      const academic = page.locator(".ai-tools-workflow-comparison");
+      assert.deepEqual(await academic.locator('[data-workflow="academic-paper-search"] td').allInnerTexts(), ["Listed use", "Listed use"]);
+      assert.deepEqual(await academic.locator('[data-workflow="systematic-review"] td').allInnerTexts(), ["Listed use", "Not listed here"]);
+      await noOverflow(page, "academic comparison", view.width);
+      await navigate(page, "/ai-tools/alternatives?tool=elicit");
+      assert.deepEqual(await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts(), ["Consensus"]);
+      for (const slug of ["elicit", "consensus"]) {
+        await navigate(page, "/ai-tools/" + slug);
+        assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
+        assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
+      }
       await navigate(page, "/ai-tools/compare?first=adobe-firefly&second=midjourney");
       const imageRows = page.locator(".ai-tools-workflow-comparison");
       assert.equal(await imageRows.locator(".ai-tools-workflow-table tbody tr").count(), 3);
@@ -446,16 +458,21 @@ try {
       await page.screenshot({ path: outputDir + "/" + view.label + "-profile.png", fullPage: true });
 
       await navigate(page, "/ai-tools/pricing");
-      assert.equal(await page.locator(".ai-tools-price-card").count(), 16,
-        "Show all sixteen official-source pricing snapshots");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 16,
+      assert.equal(await page.locator(".ai-tools-price-card").count(), 18,
+        "Show all eighteen official-source pricing snapshots");
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 18,
         "Each plan source must show its own last-reviewed date");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 16,
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 18,
         "Every plan card must show official-document product details");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 16,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 18,
         "Each provider should link to its own official pricing or plan source");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 16,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 18,
         "Each provider needs a separate source for documented capabilities");
+      for (const slug of ["elicit", "consensus"]) {
+        const card = page.locator("#plan-" + slug);
+        assert((await card.innerText()).includes("30 November 2026"));
+        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+      }
       const cursorCard = page.locator("#plan-cursor");
       assert((await cursorCard.innerText()).includes("Premium"),
         "New Cursor X Subscription tiers must not reuse legacy Pro-only data");
@@ -506,8 +523,8 @@ try {
       await navigate(page, "/ai-tools/alternatives?tool=perplexity");
       assert.equal(await page.locator(".ai-tools-alternative-match-card").count(), 0,
         "Web research and document-based research are different jobs");
-      assert.equal(await page.locator(".ai-tools-alternative-secondary-card").count(), 1,
-        "Gemini Notebook may appear as related research, not an interchangeable match");
+      assert.equal(await page.locator(".ai-tools-alternative-secondary-card").count(), 3,
+        "Other research tools may appear as related research, not interchangeable matches");
       assert((await page.locator(".ai-tools-alternatives-empty").innerText()).includes("No documented task overlap"));
 
       await navigate(page, "/ai-tools/alternatives?tool=adobe-firefly");
