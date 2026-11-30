@@ -60,9 +60,9 @@ try {
       await noOverflow(page, "directory card layout", view.width);
       await chatgptCard.screenshot({ path: outputDir + "/" + view.label + "-tool-card.png" });
 
-      assert.equal(await page.locator(".ai-tools-card").count(), 22,
-        "Expanded directory should retain twenty-two fully sourced product listings");
-      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 22,
+      assert.equal(await page.locator(".ai-tools-card").count(), 26,
+        "Expanded directory should retain twenty-six fully sourced product listings");
+      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 26,
         "Every directory listing must link to its official-source plan record");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
@@ -88,7 +88,7 @@ try {
         assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["GitHub Copilot"]);
       }
       await directoryQuery.fill("dubbing voice");
-      assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ElevenLabs"]);
+      assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ElevenLabs", "Speechify Studio"]);
       await directoryQuery.fill("unlisted-example-12345");
       assert.equal(await page.locator(".ai-tools-card").count(), 0);
       assert.equal(await page.locator('.ai-tools-empty a[href="#ai-task-finder"]').count(), 1);
@@ -97,10 +97,10 @@ try {
       const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert(freeNames.length < 22);
+      assert(freeNames.length < 26);
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 22);
+      assert.equal(await page.locator(".ai-tools-card").count(), 26);
       assert.equal(await page.locator("#ai-tools-plan-filter").inputValue(), "all");
 
       // Finder 2.4 must interpret intent locally without rankings, API calls or raw URL parameters.
@@ -141,7 +141,7 @@ try {
       assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()).sort(), ["Canva", "Gamma"]);
 
       await smartFinder.getByRole("button", { name: "Generate a voiceover" }).click();
-      assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()), ["ElevenLabs"]);
+      assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()), ["ElevenLabs", "Murf AI", "Speechify Studio"]);
 
       await smartInput.fill("Make a video with a voiceover");
       await smartFinder.getByRole("button", { name: "Find tools" }).click();
@@ -339,11 +339,11 @@ try {
       assert((await page.locator(".ai-tools-empty h3").innerText()).includes("No saved tools yet"),
         "Empty saved state explains bookmarks");
       await page.getByRole("button", { name: "Show all tools" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 22);
+      assert.equal(await page.locator(".ai-tools-card").count(), 26);
       assert.equal(await page.getByRole("button", { name: "Saved tools (0)" }).count(), 1);
 
       await page.locator("#ai-tools-sort").selectOption("category");
-      assert.equal(await page.locator(".ai-tools-card").count(), 22);
+      assert.equal(await page.locator(".ai-tools-card").count(), 26);
       assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "ChatGPT",
         "Category sorting groups assistants before other categories");
       await noOverflow(page, "sorted directory", view.width);
@@ -352,15 +352,14 @@ try {
         "Reset restores alphabetical name sorting");
 
       await page.locator("#ai-tool-query").fill("voiceovers");
-      assert.equal(await page.locator(".ai-tools-card").count(), 1,
-        "Search should find ElevenLabs for voiceovers");
-      assert((await page.locator(".ai-tools-card h3").first().innerText()).includes("ElevenLabs"));
+      assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ElevenLabs", "Murf AI", "Speechify Studio"],
+        "Voiceover search should surface the three documented speech tools");
       await page.getByRole("button", { name: "Clear tool search" }).click();
       await page.getByRole("button", { name: "Coding", exact: true }).click();
       assert.equal(await page.locator(".ai-tools-card").count(), 5,
         "Coding category includes both editing assistants and three app builders");
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 22);
+      assert.equal(await page.locator(".ai-tools-card").count(), 26);
 
       await page.locator(".ai-tools-card").filter({ has: page.locator("h3", { hasText: "ChatGPT" }) })
         .getByRole("button", { name: "Compare" }).click();
@@ -429,6 +428,19 @@ try {
         assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
         assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
       }
+      await navigate(page, "/ai-tools/compare?first=suno&second=udio");
+      const musicPair = page.locator(".ai-tools-workflow-comparison");
+      assert.deepEqual(await musicPair.locator('[data-workflow="music-generation"] td').allInnerTexts(), ["Listed use", "Listed use"]);
+      assert.deepEqual(await musicPair.locator('[data-workflow="music-editing"] td').allInnerTexts(), ["Listed use", "Not listed here"]);
+      await noOverflow(page, "music generation comparison", view.width);
+      await navigate(page, "/ai-tools/alternatives?tool=suno");
+      assert.deepEqual(await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts(), ["Udio"]);
+      for (const slug of ["murf-ai", "speechify-studio", "suno", "udio"]) {
+        await navigate(page, "/ai-tools/" + slug);
+        assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
+        assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
+        await noOverflow(page, "audio profile " + slug, view.width);
+      }
       await navigate(page, "/ai-tools/compare?first=adobe-firefly&second=midjourney");
       const imageRows = page.locator(".ai-tools-workflow-comparison");
       assert.equal(await imageRows.locator(".ai-tools-workflow-table tbody tr").count(), 3);
@@ -478,15 +490,15 @@ try {
       await page.screenshot({ path: outputDir + "/" + view.label + "-profile.png", fullPage: true });
 
       await navigate(page, "/ai-tools/pricing");
-      assert.equal(await page.locator(".ai-tools-price-card").count(), 22,
-        "Show all twenty-two official-source pricing snapshots");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 22,
+      assert.equal(await page.locator(".ai-tools-price-card").count(), 26,
+        "Show all twenty-six official-source pricing snapshots");
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 26,
         "Each plan source must show its own last-reviewed date");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 22,
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 26,
         "Every plan card must show official-document product details");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 22,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 26,
         "Each provider should link to its own official pricing or plan source");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 22,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 26,
         "Each provider needs a separate source for documented capabilities");
       for (const slug of ["elicit", "consensus"]) {
         const card = page.locator("#plan-" + slug);
@@ -503,6 +515,14 @@ try {
         assert((await card.innerText()).includes("30 November 2026"));
         assert.equal(await card.locator("a[target='_blank']").count(), 2);
       }
+      for (const slug of ["murf-ai", "speechify-studio", "suno", "udio"]) {
+        const card = page.locator("#plan-" + slug);
+        assert((await card.innerText()).includes("30 November 2026"));
+        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+      }
+      assert((await page.locator("#plan-suno").innerText()).includes("Platinum"));
+      assert((await page.locator("#plan-udio").innerText()).includes("disabled downloads"));
+      assert((await page.locator("#plan-murf-ai").innerText()).includes("cannot be downloaded"));
       const cursorCard = page.locator("#plan-cursor");
       assert((await cursorCard.innerText()).includes("Premium"),
         "New Cursor X Subscription tiers must not reuse legacy Pro-only data");
@@ -629,7 +649,7 @@ try {
           await telemetryPage.getByRole("button", { name: "Build an app" }).click();
           await telemetryPage.locator("#ai-tool-query").fill("private-phrase-do-not-send");
           await telemetryPage.locator("#ai-tool-query").press("Enter");
-          await telemetryPage.locator("#ai-tool-query").fill("voiceovers");
+          await telemetryPage.locator("#ai-tool-query").fill("ElevenLabs");
           await telemetryPage.locator("#ai-tool-query").press("Enter");
           await telemetryPage.locator("#ai-tool-query").fill("");
           await telemetryPage.getByRole("button", { name: "Remove ChatGPT from saved tools" }).click();
