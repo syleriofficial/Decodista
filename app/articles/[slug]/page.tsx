@@ -68,7 +68,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // a screenshot of the product. Incident illustrations need extra precision.
   const artworkDisclosure = article.slug === "openai-agent-leak-53-chatgpt-user-images"
     ? "This is fictional artwork, not a photograph or depiction of actual OpenAI facilities or systems."
-    : "Conceptual editorial illustration, not an official product screenshot.";
+    : article.slug === "best-pdf-editors-without-subscription"
+      ? "AI-generated editorial illustration: Decodista / OpenAI image generation. Not an authentic software screenshot or evidence of product testing."
+      : "Conceptual editorial illustration, not an official product screenshot.";
   const hasMeaningfulUpdate = article.updatedDate && article.updatedDate !== article.publishedDate;
   const related = getRelatedArticles(article);
   const topicHubs = getArticleTopicHubs(article);
