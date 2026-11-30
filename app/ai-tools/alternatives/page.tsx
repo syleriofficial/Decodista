@@ -144,7 +144,7 @@ export default async function AlternativesPage({ searchParams }: { searchParams:
 
       <section className="ai-tools-alternatives-note wrap">
         <strong>How alternatives are classified</strong>
-        <p>DECODISTA manually assigns a small set of stated workflow labels based on the descriptions and dated official-source checks in its 12-tool directory. Matching labels show a shared type of work, not identical features, independently tested results, interchangeable plans or product rankings. Recheck official documents before switching.</p>
+        <p>DECODISTA manually assigns a small set of stated workflow labels based on the descriptions and dated official-source checks in its {AI_TOOLS.length}-tool directory. Matching labels show a shared type of work, not identical features, independently tested results, interchangeable plans or product rankings. Recheck official documents before switching.</p>
         <Link href="/ai-tools/pricing">View source-linked pricing research <ArrowRight size={16} aria-hidden="true" /></Link>
       </section>
     </main>
