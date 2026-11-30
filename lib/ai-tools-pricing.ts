@@ -14,7 +14,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -191,6 +191,24 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare research-message and Deep review allowances before subscribing.",
     evidence: "Free access includes limited advanced research use, while Pro and Deep increase allowances. Organization plans have separate terms.",
     caution: "Confirm current quotas, discounts and local checkout costs; monthly and annual prices are not interchangeable.",
+  },
+  {
+    slug: "pika",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://pika.art/pricing",
+    planNames: ["Free","Starter","Creator","Fancy"],
+    priceSummary: "Check credit allowances, top-up prices and commercial licensing on the current plan page.",
+    evidence: "The current plan table and FAQ describe Free, Starter, Creator and Fancy tiers, with differences in credit allowances and concurrent generation.",
+    caution: "Older pages or existing accounts may use Basic, Standard or Pro names. Check current account terms, billing period and commercial rights.",
+  },
+  {
+    slug: "descript",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://www.descript.com/pricing",
+    planNames: ["Free","Hobbyist","Creator","Business"],
+    priceSummary: "Check media processing limits, AI usage and export allowances for the selected subscription.",
+    evidence: "Descript advertises a Free plan and paid Hobbyist, Creator and Business plans, with differing allowances and features.",
+    caution: "Check actual regional checkout, billing cycle and any additional usage costs. Free access does not imply unrestricted exports or AI usage.",
   },
 ];
 
