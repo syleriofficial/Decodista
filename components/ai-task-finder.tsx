@@ -83,6 +83,7 @@ const TASKS: readonly Task[] = [
     intro: "Explore tools for creating moving-image assets.",
     options: [
       { slug: "runway", purpose: "Try text- or image-led generative video workflows." },
+      { slug: "pika", purpose: "Generate short video clips from text or images and explore creative effects." },
       { slug: "adobe-firefly", purpose: "Explore video generation inside Adobe's creative ecosystem." },
     ],
     caution: "Video credits, supported models and output rights depend on the selected plan.",
