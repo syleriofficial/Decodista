@@ -341,7 +341,7 @@ assert(aiToolsPricingData.includes('PRICING_CHECKED_ON = "2026-11-21"') &&
   aiToolsPricingData.includes('US$200/year'),
   "Dated pricing claims must point to official provider sources with billing context");
 assert(
-  ["bolt", "gamma", "lovable", "replit"].every((slug) =>
+  ["bolt", "gamma", "lovable", "replit", "elicit", "consensus"].every((slug) =>
     aiToolsData.includes('slug: "' + slug + '"') &&
     aiToolsEvidence.includes('slug: "' + slug + '"') &&
     aiToolsPricingData.includes('slug: "' + slug + '"') &&
@@ -360,14 +360,14 @@ assert(
 
 assert(aiToolsPricingData.includes('PRICING_LAST_EXPANDED_ON = "2026-11-23"') &&
   aiToolsPricingData.includes("checkedOn: PRICING_CHECKED_ON") &&
-  (aiToolsPricingData.match(/    slug: "/g) || []).length === 16 &&
+  (aiToolsPricingData.match(/    slug: "/g) || []).length === 18 &&
   (aiToolsPricingData.match(/checkedOn: PRICING_LAST_EXPANDED_ON/g) || []).length === 12 &&
   aiToolsPricingData.includes('https://cursor.com/pricing') &&
   aiToolsPricingData.includes('https://docs.github.com/en/copilot/get-started/plans') &&
   aiToolsPricingData.includes('https://elevenlabs.io/pricing') &&
   aiToolsPricingData.includes('https://support.google.com/gemininotebook/answer/16213268') &&
   aiToolsPricingData.includes('https://www.canva.com/pricing/'),
-  "All 16 AI tools need dated official plan records, with separate dates for earlier reviews");
+  "All 18 AI tools need dated official plan records, with separate dates for earlier reviews");
 assert(aiToolsExplorer.includes('href={`/ai-tools/pricing#plan-${tool.slug}`}') &&
   aiToolsProfile.includes('href={`/ai-tools/pricing#plan-${tool.slug}`}') &&
   aiToolsCompare.includes('firstPlans.planNames.join(" · ")') &&
@@ -409,7 +409,7 @@ assert(aiToolsProfile.includes('getAiToolEvidence(tool.slug)') &&
   aiToolsCompare.includes('getAiToolEvidence(tool.slug)') &&
   aiToolsCompare.includes('ai-tools-compare-evidence'),
   "Profiles and comparisons must surface source trail where available");
-assert(aiToolsPricing.includes('<AiEvidenceStatus checkedOn={PRICING_LAST_EXPANDED_ON} />') &&
+assert(aiToolsPricing.includes('<AiEvidenceStatus checkedOn={latestSourceDate} />') &&
   aiToolsPricing.includes('<AiEvidenceStatus checkedOn={record.checkedOn} />') &&
   aiToolsEvidenceClient.includes('is-stale') &&
   aiToolsEvidenceClient.includes('daysSinceEvidenceCheck'),
