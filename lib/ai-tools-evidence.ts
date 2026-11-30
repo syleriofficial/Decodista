@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -242,6 +242,22 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-11-30",
     findings: ["Uploaded recordings can be transcribed into editable text.","Editing words in the transcript changes the corresponding media.","The editor describes audio cleanup and filler-word removal tools."],
     caveat: "Transcription and automated edits require human review; export allowances, AI credits and privacy settings vary.",
+  },
+  {
+    slug: "leonardo-ai",
+    sourceUrl: "https://intercom.help/leonardo-ai/en/articles/11483692-using-omni-models-and-the-inline-editor",
+    sourceLabel: "Leonardo.Ai Help: image models and inline editing",
+    checkedOn: "2026-11-30",
+    findings: ["Supported image models can generate new images and refine existing ones.","Instruction-based editing supports visual changes and text adjustments.","Reference images can guide composition, subject or style, with model-specific limits."],
+    caveat: "Not all models support the same reference controls or relaxed generation. Verify image visibility and provider terms before uploading sensitive or licensed material.",
+  },
+  {
+    slug: "ideogram",
+    sourceUrl: "https://docs.ideogram.ai/create/create",
+    sourceLabel: "Ideogram Docs: create images",
+    checkedOn: "2026-11-30",
+    findings: ["The Image app generates pictures from written prompts.","Compatible models accept image references for editing and composition.","The documented workflows include posters, targeted inpainting and editable text layers in Studio."],
+    caveat: "Text rendering is not guaranteed accurate. Model compatibility, credit consumption, privacy and editing availability vary.",
   },
 ];
 
