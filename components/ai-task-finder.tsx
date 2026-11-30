@@ -93,9 +93,11 @@ const TASKS: readonly Task[] = [
   {
     id: "voice",
     label: "Narration and dubbing",
-    intro: "Start with a platform built around synthetic speech and dubbing.",
+    intro: "Explore speech generation and dubbing platforms with different usage and export allowances.",
     options: [
       { slug: "elevenlabs", purpose: "Explore text-to-speech, voiceover and dubbing workflows." },
+      { slug: "murf-ai", purpose: "Generate narration from scripts with voice and pacing controls." },
+      { slug: "speechify-studio", purpose: "Create voiceovers and explore dubbing in the separate Studio product." },
     ],
     caution: "Use voices only with the necessary consent and commercial permissions.",
   },
