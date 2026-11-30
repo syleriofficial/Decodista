@@ -14,7 +14,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -227,6 +227,42 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Review the eligible free allowance, purchased credits and subscription credit allocation.",
     evidence: "The pricing page describes usage-based credits alongside Plus, Pro and Team subscriptions and custom enterprise terms. Eligible sign-ins receive limited free credits.",
     caution: "Free generations may be public; paid access and privacy terms differ. Confirm eligibility, billing cycle and model-specific credit costs before purchasing.",
+  },
+  {
+    slug: "murf-ai",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://help.murf.ai/what-is-a-workspace",
+    planNames: ["Free Workspace","Creator","Growth","Business","Enterprise"],
+    priceSummary: "Confirm Studio workspace allowances and subscription totals at checkout.",
+    evidence: "The provider documents a limited free workspace and three paid self-serve workspace tiers plus Enterprise. Free workspace projects cannot be downloaded.",
+    caution: "Monthly and annual generation allowances differ. Studio and API billing are separate; verify plan rights and checkout.",
+  },
+  {
+    slug: "speechify-studio",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://speechify.com/pricing-studio/",
+    planNames: ["Free","Studio Starter","Studio Creator"],
+    priceSummary: "Compare the Studio credit allocation and annual subscription total.",
+    evidence: "The Studio page lists free access and two paid individual tiers. Free excludes commercial usage; paid plans have larger credit allocations.",
+    caution: "Voiceover and dubbing consume credits at different rates. Free MP3 export is restricted; reader and API subscriptions are separate.",
+  },
+  {
+    slug: "suno",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://suno.com/pricing",
+    planNames: ["Free","Pro","Premier","Platinum"],
+    priceSummary: "Check song generation credits, separate download quotas and rights on the current plan page.",
+    evidence: "The current plan table lists four tiers with distinct generation and download allowances. Commercial use is a paid-plan benefit subject to terms.",
+    caution: "Free does not include recurring downloads or commercial rights; limited trial downloads may be available. Check current terms, older song eligibility and promotions.",
+  },
+  {
+    slug: "udio",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership",
+    planNames: ["Free tier","Standard","Pro"],
+    priceSummary: "Verify current subscription charges and credit limits at the provider's checkout.",
+    evidence: "Official help documents Standard and Pro subscription tiers and reports disabled downloads. Separate credit documentation describes limited free-tier access.",
+    caution: "Provider credit articles disagree on numerical quotas, so no exact quota is asserted. Verify current terms and export restrictions before paying.",
   },
 ];
 
