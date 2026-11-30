@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -290,6 +290,46 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-11-30",
     findings: ["The creation workflow begins with a music prompt.","Creation controls allow variations and adjustments.","The platform supports listening to, organizing and sharing tracks."],
     caveat: "Udio's February 2026 partnership notice says audio, video and stem downloads are disabled; verify current export and licensing terms.",
+  },
+  {
+    slug: "microsoft-copilot",
+    sourceUrl: "https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365",
+    sourceLabel: "Microsoft Support: free Copilot and Microsoft 365 differences",
+    checkedOn: "2026-11-30",
+    findings: ["Free Copilot supports chat, writing and web-grounded answers.","Eligible Microsoft 365 subscriptions add integrations in desktop productivity apps.","Access and AI allowances differ for subscription owners and shared users."],
+    caveat: "Availability varies by region. Consumer training settings are documented at https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls; business data protection terms are separate.",
+  },
+  {
+    slug: "grok",
+    sourceUrl: "https://x.ai/news/x-subscription",
+    sourceLabel: "SpaceXSI: X Subscription announcement",
+    checkedOn: "2026-11-30",
+    findings: ["Grok is available via its own apps and within X.","The new bundle pools eligible Grok usage across apps and Cursor.","The plan comparison describes chat, media and coding features with different allowances."],
+    caveat: "Legacy subscriptions can continue. Consumer privacy controls differ between Grok and X; see https://x.ai/legal/faq. Verify outputs independently.",
+  },
+  {
+    slug: "deepseek",
+    sourceUrl: "https://www.deepseek.com/en/download/",
+    sourceLabel: "DeepSeek: official assistant download",
+    checkedOn: "2026-11-30",
+    findings: ["The official consumer assistant is advertised as free.","The provider offers iOS and Android versions for chat and creative tasks.","The separate Harness desktop product is not the consumer chat app described here."],
+    caveat: "The consumer privacy policy at https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html describes collection, processing and storage in China; check privacy and local organizational rules.",
+  },
+  {
+    slug: "mistral-vibe",
+    sourceUrl: "https://mistral.ai/products/vibe/",
+    sourceLabel: "Mistral: Vibe product and Le Chat transition",
+    checkedOn: "2026-11-30",
+    findings: ["Le Chat has been renamed Vibe, retaining existing accounts and plans.","The product includes web search and a chat assistant for work.","Vibe for code supports coding through terminal and supported development environments."],
+    caveat: "Review https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training for training controls; connectors and code execution require careful permission review.",
+  },
+  {
+    slug: "meta-ai",
+    sourceUrl: "https://ai.meta.com/meta-ai/assistant/",
+    sourceLabel: "Meta: AI assistant overview",
+    checkedOn: "2026-11-30",
+    findings: ["Meta AI is available through its website, app and supported Meta services.","The assistant supports questions, image generation and multimodal interactions.","Some compute-intensive features have usage limits."],
+    caveat: "Features differ by account and region. Meta's help at https://www.meta.com/help/artificial-intelligence/943942350800511/ describes use of AI interactions to improve AI; check app-specific privacy controls.",
   },
 ];
 
