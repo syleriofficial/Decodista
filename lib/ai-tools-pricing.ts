@@ -14,7 +14,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -263,6 +263,51 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Verify current subscription charges and credit limits at the provider's checkout.",
     evidence: "Official help documents Standard and Pro subscription tiers and reports disabled downloads. Separate credit documentation describes limited free-tier access.",
     caution: "Provider credit articles disagree on numerical quotas, so no exact quota is asserted. Verify current terms and export restrictions before paying.",
+  },
+  {
+    slug: "microsoft-copilot",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://www.microsoft.com/en-in/copilot/pricing/individuals",
+    planNames: ["Copilot Free","Microsoft 365 Personal","Microsoft 365 Family","Microsoft 365 Premium"],
+    priceSummary: "Check local Microsoft 365 subscription prices and Copilot feature allowances.",
+    evidence: "Free Copilot offers limited consumer access; eligible Microsoft 365 plans provide additional AI features and app integrations.",
+    caution: "These are Microsoft 365 bundles, not equivalent standalone Copilot subscriptions. Shared plan members may have different AI entitlements; regional prices vary.",
+  },
+  {
+    slug: "grok",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://x.ai/pricing",
+    planNames: ["Free","Plus","Premium","Super","Ultra"],
+    priceSummary: "Check the X Subscription bundle, usage pool and actual checkout.",
+    evidence: "Current individual X Subscription tiers combine Grok, Cursor and X with progressively larger usage allowances.",
+    caution: "Existing SuperGrok and X Premium subscribers can retain legacy plans. Third-party Cursor models can incur separate charges; API billing is distinct.",
+  },
+  {
+    slug: "deepseek",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://www.deepseek.com/en/download/",
+    planNames: ["Free consumer assistant"],
+    priceSummary: "The official consumer assistant is advertised as free; verify current access.",
+    evidence: "DeepSeek advertises free consumer chat through its official app. This entry does not describe the separate metered developer API or Harness.",
+    caution: "Free access is not a guarantee of unlimited capacity or availability. Check current regional access and privacy terms.",
+  },
+  {
+    slug: "mistral-vibe",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://mistral.ai/pricing/",
+    planNames: ["Free","Pro","Team","Enterprise"],
+    priceSummary: "Check Vibe subscription allowances, student eligibility and usage charges.",
+    evidence: "Mistral lists limited Free access, paid Pro, Team and enterprise arrangements for Vibe.",
+    caution: "Student discounts require eligibility; API usage and enterprise arrangements are separate. Verify taxes, limits and training settings.",
+  },
+  {
+    slug: "meta-ai",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://www.meta.com/meta-one-plans/",
+    planNames: ["Free","Meta One Core","Meta One Premium"],
+    priceSummary: "Check local Meta One bundle prices and available AI features.",
+    evidence: "Everyday Meta AI remains free. Core and Premium bundles expand selected media generation and other Meta app benefits.",
+    caution: "Meta One includes more than AI. Rollout, features, eligibility and charges vary by account, app and region; business plans are separate.",
   },
 ];
 
