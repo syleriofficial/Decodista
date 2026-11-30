@@ -73,6 +73,8 @@ const TASKS: readonly Task[] = [
     options: [
       { slug: "adobe-firefly", purpose: "Create and edit visuals with Adobe's generative tools." },
       { slug: "midjourney", purpose: "Explore visual concepts and generated artwork." },
+      { slug: "leonardo-ai", purpose: "Generate images using prompts and references, then refine them with instructions." },
+      { slug: "ideogram", purpose: "Explore poster layouts and generated images with text." },
       { slug: "canva", purpose: "Combine design templates and AI-assisted creative tools." },
     ],
     caution: "Check each provider's licensing, plan access and image-use permissions.",

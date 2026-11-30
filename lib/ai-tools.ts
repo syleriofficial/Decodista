@@ -227,6 +227,26 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Review transcript accuracy, export limits and AI usage allowances; obtain permission before uploading recordings.",
     officialUrl: "https://www.descript.com/",
   },
+  {
+    slug: "leonardo-ai",
+    name: "Leonardo.Ai",
+    provider: "Leonardo.Ai",
+    category: "design",
+    description: "AI creative workspace for generating images from prompts and reference images, then refining them through instruction-based editing.",
+    useCases: ["Image generation","Reference-guided creation","Creative image editing"],
+    practicalNote: "Check visibility before uploading confidential assets. Model access, token use and rights depend on the subscription.",
+    officialUrl: "https://leonardo.ai/",
+  },
+  {
+    slug: "ideogram",
+    name: "Ideogram",
+    provider: "Ideogram",
+    category: "design",
+    description: "AI image creation and editing workspace for illustrations, posters and designs containing text.",
+    useCases: ["Image generation","Poster design","Creative image editing"],
+    practicalNote: "Proofread generated lettering and check image visibility, licensing and credit costs before publishing.",
+    officialUrl: "https://ideogram.ai/",
+  },
 ] as const;
 
 export const AI_TOOL_MAP = Object.fromEntries(AI_TOOLS.map((tool) => [tool.slug, tool])) as Record<string, AiTool>;

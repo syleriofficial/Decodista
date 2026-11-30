@@ -14,7 +14,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -209,6 +209,24 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Check media processing limits, AI usage and export allowances for the selected subscription.",
     evidence: "Descript advertises a Free plan and paid Hobbyist, Creator and Business plans, with differing allowances and features.",
     caution: "Check actual regional checkout, billing cycle and any additional usage costs. Free access does not imply unrestricted exports or AI usage.",
+  },
+  {
+    slug: "leonardo-ai",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://leonardo.ai/pricing",
+    planNames: ["Free","Essential","Premium","Ultimate"],
+    priceSummary: "Check individual subscription tokens, model eligibility and image visibility on the provider page.",
+    evidence: "The individual tiers have different token allocations and features. Free tokens renew daily; eligible paid plans offer monthly allocations. Private generation is a paid feature.",
+    caution: "Relaxed unlimited generation applies only to selected models, not every third-party model. Ownership and licensing terms differ by subscription; confirm current checkout and terms.",
+  },
+  {
+    slug: "ideogram",
+    checkedOn: "2026-11-30",
+    pricingUrl: "https://ideogram.ai/pricing/",
+    planNames: ["Free","Pay as you go","Plus","Pro","Team","Enterprise"],
+    priceSummary: "Review the eligible free allowance, purchased credits and subscription credit allocation.",
+    evidence: "The pricing page describes usage-based credits alongside Plus, Pro and Team subscriptions and custom enterprise terms. Eligible sign-ins receive limited free credits.",
+    caution: "Free generations may be public; paid access and privacy terms differ. Confirm eligibility, billing cycle and model-specific credit costs before purchasing.",
   },
 ];
 

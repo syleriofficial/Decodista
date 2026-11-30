@@ -60,9 +60,9 @@ try {
       await noOverflow(page, "directory card layout", view.width);
       await chatgptCard.screenshot({ path: outputDir + "/" + view.label + "-tool-card.png" });
 
-      assert.equal(await page.locator(".ai-tools-card").count(), 20,
-        "Expanded directory should retain twenty fully sourced product listings");
-      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 20,
+      assert.equal(await page.locator(".ai-tools-card").count(), 22,
+        "Expanded directory should retain twenty-two fully sourced product listings");
+      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 22,
         "Every directory listing must link to its official-source plan record");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
@@ -97,10 +97,10 @@ try {
       const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert(freeNames.length < 20);
+      assert(freeNames.length < 22);
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 20);
+      assert.equal(await page.locator(".ai-tools-card").count(), 22);
       assert.equal(await page.locator("#ai-tools-plan-filter").inputValue(), "all");
 
       // Finder 2.4 must interpret intent locally without rankings, API calls or raw URL parameters.
@@ -118,9 +118,9 @@ try {
       await noOverflow(page, "smart website intent", view.width);
 
       for (const [request, expectedTask, expectedNames] of [
-        ["Create an app logo", "Create visuals", ["Adobe Firefly", "Canva", "Midjourney"]],
-        ["Generate an app icon", "Create visuals", ["Adobe Firefly", "Canva", "Midjourney"]],
-        ["Make a photo without coding", "Create visuals", ["Adobe Firefly", "Canva", "Midjourney"]],
+        ["Create an app logo", "Create visuals", ["Adobe Firefly", "Canva", "Ideogram", "Leonardo.Ai", "Midjourney"]],
+        ["Generate an app icon", "Create visuals", ["Adobe Firefly", "Canva", "Ideogram", "Leonardo.Ai", "Midjourney"]],
+        ["Make a photo without coding", "Create visuals", ["Adobe Firefly", "Canva", "Ideogram", "Leonardo.Ai", "Midjourney"]],
         ["Create a website without coding", "Build an app", ["Bolt", "Lovable", "Replit"]],
       ]) {
         await smartInput.fill(request);
@@ -339,11 +339,11 @@ try {
       assert((await page.locator(".ai-tools-empty h3").innerText()).includes("No saved tools yet"),
         "Empty saved state explains bookmarks");
       await page.getByRole("button", { name: "Show all tools" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 20);
+      assert.equal(await page.locator(".ai-tools-card").count(), 22);
       assert.equal(await page.getByRole("button", { name: "Saved tools (0)" }).count(), 1);
 
       await page.locator("#ai-tools-sort").selectOption("category");
-      assert.equal(await page.locator(".ai-tools-card").count(), 20);
+      assert.equal(await page.locator(".ai-tools-card").count(), 22);
       assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "ChatGPT",
         "Category sorting groups assistants before other categories");
       await noOverflow(page, "sorted directory", view.width);
@@ -360,7 +360,7 @@ try {
       assert.equal(await page.locator(".ai-tools-card").count(), 5,
         "Coding category includes both editing assistants and three app builders");
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 20);
+      assert.equal(await page.locator(".ai-tools-card").count(), 22);
 
       await page.locator(".ai-tools-card").filter({ has: page.locator("h3", { hasText: "ChatGPT" }) })
         .getByRole("button", { name: "Compare" }).click();
@@ -419,6 +419,16 @@ try {
         assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
         assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
       }
+      await navigate(page, "/ai-tools/compare?first=leonardo-ai&second=ideogram");
+      const imagePair = page.locator(".ai-tools-workflow-comparison");
+      assert.deepEqual(await imagePair.locator('[data-workflow="reference-guided-image"] td').allInnerTexts(), ["Listed use", "Listed use"]);
+      assert.deepEqual(await imagePair.locator('[data-workflow="poster-design"] td').allInnerTexts(), ["Not listed here", "Listed use"]);
+      await noOverflow(page, "image generation comparison", view.width);
+      for (const slug of ["leonardo-ai", "ideogram"]) {
+        await navigate(page, "/ai-tools/" + slug);
+        assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
+        assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
+      }
       await navigate(page, "/ai-tools/compare?first=adobe-firefly&second=midjourney");
       const imageRows = page.locator(".ai-tools-workflow-comparison");
       assert.equal(await imageRows.locator(".ai-tools-workflow-table tbody tr").count(), 3);
@@ -468,15 +478,15 @@ try {
       await page.screenshot({ path: outputDir + "/" + view.label + "-profile.png", fullPage: true });
 
       await navigate(page, "/ai-tools/pricing");
-      assert.equal(await page.locator(".ai-tools-price-card").count(), 20,
-        "Show all twenty official-source pricing snapshots");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 20,
+      assert.equal(await page.locator(".ai-tools-price-card").count(), 22,
+        "Show all twenty-two official-source pricing snapshots");
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 22,
         "Each plan source must show its own last-reviewed date");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 20,
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 22,
         "Every plan card must show official-document product details");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 20,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 22,
         "Each provider should link to its own official pricing or plan source");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 20,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 22,
         "Each provider needs a separate source for documented capabilities");
       for (const slug of ["elicit", "consensus"]) {
         const card = page.locator("#plan-" + slug);
@@ -484,6 +494,11 @@ try {
         assert.equal(await card.locator("a[target='_blank']").count(), 2);
       }
       for (const slug of ["pika", "descript"]) {
+        const card = page.locator("#plan-" + slug);
+        assert((await card.innerText()).includes("30 November 2026"));
+        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+      }
+      for (const slug of ["leonardo-ai", "ideogram"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("30 November 2026"));
         assert.equal(await card.locator("a[target='_blank']").count(), 2);
@@ -543,7 +558,7 @@ try {
       assert((await page.locator(".ai-tools-alternatives-empty").innerText()).includes("No documented task overlap"));
 
       await navigate(page, "/ai-tools/alternatives?tool=adobe-firefly");
-      assert.equal((await page.locator(".ai-tools-alternative-match-card h3").innerText()).trim(), "Midjourney",
+      assert.deepEqual((await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts()).sort(), ["Ideogram", "Leonardo.Ai", "Midjourney"],
         "Image generation is a genuine listed common use");
       assert.deepEqual(
         (await page.locator(".ai-tools-alternative-secondary-card h3").allInnerTexts()).map(x => x.trim()),
