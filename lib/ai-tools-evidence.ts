@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -258,6 +258,38 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-11-30",
     findings: ["The Image app generates pictures from written prompts.","Compatible models accept image references for editing and composition.","The documented workflows include posters, targeted inpainting and editable text layers in Studio."],
     caveat: "Text rendering is not guaranteed accurate. Model compatibility, credit consumption, privacy and editing availability vary.",
+  },
+  {
+    slug: "murf-ai",
+    sourceUrl: "https://murf.ai/text-to-speech",
+    sourceLabel: "Murf: text-to-speech product overview",
+    checkedOn: "2026-11-30",
+    findings: ["The Studio workflow accepts scripts or pasted text for speech generation.","Users can choose voices and adjust speaking speed and tone.","The provider describes narration for creator, education and business workflows."],
+    caveat: "Voice and language availability vary; confirm usage rights and obtain consent for any voice imitation.",
+  },
+  {
+    slug: "speechify-studio",
+    sourceUrl: "https://speechify.com/ai-voice-generator/",
+    sourceLabel: "Speechify: AI voice generator",
+    checkedOn: "2026-11-30",
+    findings: ["The creator product offers synthetic speech for voiceovers.","Studio supports adjustments to generated speech.","The provider also describes dubbing as a Studio workflow."],
+    caveat: "Studio differs from the read-aloud app. Verify current voice permissions, credit costs and export rights.",
+  },
+  {
+    slug: "suno",
+    sourceUrl: "https://suno.com/",
+    sourceLabel: "Suno: music creation product overview",
+    checkedOn: "2026-11-30",
+    findings: ["Songs can be generated from a prompt or lyrics.","The provider describes remix and stem separation workflows.","Suno Studio offers browser-based arrangement and editing on eligible subscriptions."],
+    caveat: "Downloads, model availability and usage rights depend on plan and terms. Avoid using protected material without permission.",
+  },
+  {
+    slug: "udio",
+    sourceUrl: "https://help.udio.com/en/articles/10716509-explore-the-udio-interface",
+    sourceLabel: "Udio Help: interface and song creation",
+    checkedOn: "2026-11-30",
+    findings: ["The creation workflow begins with a music prompt.","Creation controls allow variations and adjustments.","The platform supports listening to, organizing and sharing tracks."],
+    caveat: "Udio's February 2026 partnership notice says audio, video and stem downloads are disabled; verify current export and licensing terms.",
   },
 ];
 

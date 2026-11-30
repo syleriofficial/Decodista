@@ -10,7 +10,7 @@ export const AI_TOOL_CATEGORIES = [
   { slug: "coding", label: "Coding", description: "Build and maintain software" },
   { slug: "design", label: "Image & design", description: "Create and edit visual work" },
   { slug: "video", label: "Video", description: "Generate and edit moving images" },
-  { slug: "audio", label: "Audio", description: "Speech, narration and dubbing" },
+  { slug: "audio", label: "Audio", description: "Speech, narration, dubbing and music" },
 ] as const;
 
 export type AiToolCategory = Exclude<(typeof AI_TOOL_CATEGORIES)[number]["slug"], "all">;
@@ -246,6 +246,46 @@ export const AI_TOOLS: readonly AiTool[] = [
     useCases: ["Image generation","Poster design","Creative image editing"],
     practicalNote: "Proofread generated lettering and check image visibility, licensing and credit costs before publishing.",
     officialUrl: "https://ideogram.ai/",
+  },
+  {
+    slug: "murf-ai",
+    name: "Murf AI",
+    provider: "Murf",
+    category: "audio",
+    description: "Speech generation workspace for turning scripts into narration with adjustable voices, speed and tone.",
+    useCases: ["Voiceovers","Text to speech","Training narration"],
+    practicalNote: "The free Studio workspace does not support downloads. Check generation time, rights and consent before publishing.",
+    officialUrl: "https://murf.ai/text-to-speech",
+  },
+  {
+    slug: "speechify-studio",
+    name: "Speechify Studio",
+    provider: "Speechify",
+    category: "audio",
+    description: "Creator-focused speech workspace for producing voiceovers, dubbing and adjusting synthetic narration.",
+    useCases: ["Voiceovers","Text to speech","Dubbing"],
+    practicalNote: "Studio and the reading app are separate subscriptions. Free Studio access does not include commercial rights; check export eligibility.",
+    officialUrl: "https://speechify.com/ai-voice-generator/",
+  },
+  {
+    slug: "suno",
+    name: "Suno",
+    provider: "Suno",
+    category: "audio",
+    description: "AI music creation platform for generating songs from prompts or supplied lyrics, with editing and arrangement tools on eligible plans.",
+    useCases: ["Music generation","Song creation","Music editing"],
+    practicalNote: "Song downloads have plan-specific limits. Check permissions for supplied material and commercial use; provider permission does not guarantee copyright protection.",
+    officialUrl: "https://suno.com/",
+  },
+  {
+    slug: "udio",
+    name: "Udio",
+    provider: "Udio",
+    category: "audio",
+    description: "AI music creation service for generating and refining songs from prompts, with in-platform listening and sharing.",
+    useCases: ["Music generation","Song creation","Music variations"],
+    practicalNote: "Official help states audio, video and stem downloads are disabled. Check current export availability and rights before subscribing.",
+    officialUrl: "https://www.udio.com/",
   },
 ] as const;
 
