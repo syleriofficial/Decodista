@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -226,6 +226,22 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-11-30",
     findings: ["Search combines semantic and keyword matching for scholarly literature.","AI analysis can compare findings and study characteristics.","Generated syntheses include citations to the underlying studies."],
     caveat: "Search coverage and full-text access vary. Citations and AI summaries do not replace appraisal of study methods or evidence quality.",
+  },
+  {
+    slug: "pika",
+    sourceUrl: "https://pika.art/video-studio",
+    sourceLabel: "Pika: Video Studio",
+    checkedOn: "2026-11-30",
+    findings: ["The workspace describes generating video from text or images.","It includes AI-assisted editing tools for existing video.","The provider offers different model options for video creation."],
+    caveat: "Model access, generation duration, credits and commercial-use rights vary by plan and workflow; check current terms.",
+  },
+  {
+    slug: "descript",
+    sourceUrl: "https://www.descript.com/video-editing",
+    sourceLabel: "Descript: AI video editing",
+    checkedOn: "2026-11-30",
+    findings: ["Uploaded recordings can be transcribed into editable text.","Editing words in the transcript changes the corresponding media.","The editor describes audio cleanup and filler-word removal tools."],
+    caveat: "Transcription and automated edits require human review; export allowances, AI credits and privacy settings vary.",
   },
 ];
 
