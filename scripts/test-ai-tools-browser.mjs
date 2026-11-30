@@ -574,10 +574,9 @@ try {
       await noOverflow(page, "new tool profile", view.width);
 
       await navigate(page, "/ai-tools/alternatives?tool=runway");
-      assert.equal(await page.locator(".ai-tools-alternative-card").count(), 0,
-        "The single video listing must not invent an alternative");
-      assert.equal(await page.locator(".ai-tools-alternatives-empty").count(), 1);
-      await noOverflow(page, "zero-match alternatives", view.width);
+      assert.deepEqual((await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts()).sort(), ["Descript", "Pika"],
+        "New video tools must appear only for their documented shared workflows");
+      await noOverflow(page, "video alternatives", view.width);
 
       await navigate(page, "/ai-tools/alternatives?tool=claude&job=not-a-real-job");
       assert.equal(await page.locator("#ai-alternative-job").inputValue(), "",
