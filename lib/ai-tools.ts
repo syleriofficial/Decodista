@@ -207,6 +207,26 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Inspect the original research, methods and limitations rather than relying on an AI summary or a consensus score.",
     officialUrl: "https://consensus.app/",
   },
+  {
+    slug: "pika",
+    name: "Pika",
+    provider: "Pika",
+    category: "video",
+    description: "Creative AI video platform for generating short clips from text or images and applying visual effects.",
+    useCases: ["Text-to-video","Image-to-video","Creative effects"],
+    practicalNote: "Check model-specific credit costs, clip limits and commercial-use permissions before publishing.",
+    officialUrl: "https://pika.art/",
+  },
+  {
+    slug: "descript",
+    name: "Descript",
+    provider: "Descript",
+    category: "video",
+    description: "Audio and video editing workspace that transcribes recordings and lets creators edit media through the transcript.",
+    useCases: ["Transcript-based editing","Podcast editing","Video transcription"],
+    practicalNote: "Review transcript accuracy, export limits and AI usage allowances; obtain permission before uploading recordings.",
+    officialUrl: "https://www.descript.com/",
+  },
 ] as const;
 
 export const AI_TOOL_MAP = Object.fromEntries(AI_TOOLS.map((tool) => [tool.slug, tool])) as Record<string, AiTool>;

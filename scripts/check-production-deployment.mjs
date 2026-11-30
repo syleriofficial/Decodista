@@ -67,7 +67,7 @@ const removedEditorialRoutes = [
   "/ai-tools/samples/library-hours-notice-v1.txt",
   "/ai-tools/samples/library-hours-notice-v2.txt",
 ];
-const requiredPaths = ["/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", "/ai-tools/elicit", "/ai-tools/consensus", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml", "/rss.xml"];
+const requiredPaths = ["/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", "/ai-tools/elicit", "/ai-tools/consensus", "/ai-tools/pika", "/ai-tools/descript", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml", "/rss.xml"];
 for (const path of requiredPaths) {
   try {
     const result = await inspect(path);
@@ -168,7 +168,7 @@ check("AI Tools app builder comparison shows source-led cost drivers",
   "Pair-specific cost comparison must be present and must not claim a winner");
 const pricingHtml = snapshots["/ai-tools/pricing"]?.body ?? "";
 const alternativesHtml = snapshots["/ai-tools/alternatives?tool=claude"]?.body ?? "";
-check("AI Tools pricing includes eighteen dated provider sources",
+check("AI Tools pricing includes twenty dated provider sources",
   pricingHtml.includes("US$20") &&
   pricingHtml.includes("https://claude.com/pricing") &&
   pricingHtml.includes("21 November 2026") &&
@@ -177,9 +177,9 @@ check("AI Tools pricing includes eighteen dated provider sources",
   pricingHtml.includes("id=\"plan-elevenlabs\"") &&
   pricingHtml.includes("id=\"plan-notebooklm\"") &&
   pricingHtml.includes("id=\"plan-runway\"") &&
-  (pricingHtml.match(/class="ai-tools-price-card"/g) || []).length === 18 &&
-  ["bolt","gamma","lovable","replit","elicit","consensus"].every((slug) => pricingHtml.includes('id="plan-' + slug + '"')),
-  "All eighteen sourced records must render without falsely resetting historical review dates");
+  (pricingHtml.match(/class="ai-tools-price-card"/g) || []).length === 20 &&
+  ["bolt","gamma","lovable","replit","elicit","consensus","pika","descript"].every((slug) => pricingHtml.includes('id="plan-' + slug + '"')),
+  "All twenty sourced records must render without falsely resetting historical review dates");
 check("AI Tools alternatives explains task overlap with dated evidence",
   alternativesHtml.includes("Options with shared stated uses") &&
   alternativesHtml.includes("ChatGPT") &&

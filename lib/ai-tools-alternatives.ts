@@ -33,6 +33,9 @@ export const AI_ALTERNATIVE_JOBS = {
   "concept-art": "Concept art",
   "video-generation": "Video generation",
   "video-editing": "Video editing",
+  "transcript-editing": "Transcript-based editing",
+  "transcription": "Transcribing recordings",
+  "podcast-editing": "Podcast editing",
   "voiceovers": "Voiceovers",
   "text-to-speech": "Text to speech",
   "dubbing": "Dubbing",
@@ -59,6 +62,8 @@ const WORKFLOWS_BY_TOOL = {
   "replit": ["app-building","website-building","app-deployment"],
   "elicit": ["academic-paper-search", "evidence-synthesis", "systematic-review"],
   "consensus": ["academic-paper-search", "evidence-synthesis"],
+  "pika": ["video-generation", "video-editing"],
+  "descript": ["video-editing", "transcript-editing", "transcription", "podcast-editing"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {

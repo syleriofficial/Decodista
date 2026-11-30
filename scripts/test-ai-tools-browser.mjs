@@ -60,9 +60,9 @@ try {
       await noOverflow(page, "directory card layout", view.width);
       await chatgptCard.screenshot({ path: outputDir + "/" + view.label + "-tool-card.png" });
 
-      assert.equal(await page.locator(".ai-tools-card").count(), 18,
-        "Expanded directory should retain eighteen fully sourced product listings");
-      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 18,
+      assert.equal(await page.locator(".ai-tools-card").count(), 20,
+        "Expanded directory should retain twenty fully sourced product listings");
+      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 20,
         "Every directory listing must link to its official-source plan record");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
@@ -97,10 +97,10 @@ try {
       const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert(freeNames.length < 18);
+      assert(freeNames.length < 20);
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 18);
+      assert.equal(await page.locator(".ai-tools-card").count(), 20);
       assert.equal(await page.locator("#ai-tools-plan-filter").inputValue(), "all");
 
       // Finder 2.4 must interpret intent locally without rankings, API calls or raw URL parameters.
@@ -153,7 +153,7 @@ try {
       assert.equal(await smartFinder.locator(".ai-task-option[aria-pressed=true]").count(), 0,
         "No unrelated task should look selected while intent is ambiguous");
       await smartFinder.locator(".ai-task-smart-choices").getByRole("button", { name: "Generate video" }).click();
-      assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()).sort(), ["Adobe Firefly", "Runway"]);
+      assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()).sort(), ["Adobe Firefly", "Pika", "Runway"]);
 
       // 2.3: multi-output intent must request a choice; focused utility must not drift.
       for (const [query, first, second] of [
@@ -339,11 +339,11 @@ try {
       assert((await page.locator(".ai-tools-empty h3").innerText()).includes("No saved tools yet"),
         "Empty saved state explains bookmarks");
       await page.getByRole("button", { name: "Show all tools" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 18);
+      assert.equal(await page.locator(".ai-tools-card").count(), 20);
       assert.equal(await page.getByRole("button", { name: "Saved tools (0)" }).count(), 1);
 
       await page.locator("#ai-tools-sort").selectOption("category");
-      assert.equal(await page.locator(".ai-tools-card").count(), 18);
+      assert.equal(await page.locator(".ai-tools-card").count(), 20);
       assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "ChatGPT",
         "Category sorting groups assistants before other categories");
       await noOverflow(page, "sorted directory", view.width);
@@ -360,7 +360,7 @@ try {
       assert.equal(await page.locator(".ai-tools-card").count(), 5,
         "Coding category includes both editing assistants and three app builders");
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 18);
+      assert.equal(await page.locator(".ai-tools-card").count(), 20);
 
       await page.locator(".ai-tools-card").filter({ has: page.locator("h3", { hasText: "ChatGPT" }) })
         .getByRole("button", { name: "Compare" }).click();
@@ -405,6 +405,16 @@ try {
       await navigate(page, "/ai-tools/alternatives?tool=elicit");
       assert.deepEqual(await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts(), ["Consensus"]);
       for (const slug of ["elicit", "consensus"]) {
+        await navigate(page, "/ai-tools/" + slug);
+        assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
+        assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
+      }
+      await navigate(page, "/ai-tools/compare?first=pika&second=descript");
+      const media = page.locator(".ai-tools-workflow-comparison");
+      assert.deepEqual(await media.locator('[data-workflow="video-editing"] td').allInnerTexts(), ["Listed use", "Listed use"]);
+      assert.deepEqual(await media.locator('[data-workflow="video-generation"] td').allInnerTexts(), ["Listed use", "Not listed here"]);
+      await noOverflow(page, "media comparison", view.width);
+      for (const slug of ["pika", "descript"]) {
         await navigate(page, "/ai-tools/" + slug);
         assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
         assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
@@ -458,17 +468,22 @@ try {
       await page.screenshot({ path: outputDir + "/" + view.label + "-profile.png", fullPage: true });
 
       await navigate(page, "/ai-tools/pricing");
-      assert.equal(await page.locator(".ai-tools-price-card").count(), 18,
-        "Show all eighteen official-source pricing snapshots");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 18,
+      assert.equal(await page.locator(".ai-tools-price-card").count(), 20,
+        "Show all twenty official-source pricing snapshots");
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 20,
         "Each plan source must show its own last-reviewed date");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 18,
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 20,
         "Every plan card must show official-document product details");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 18,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 20,
         "Each provider should link to its own official pricing or plan source");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 18,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 20,
         "Each provider needs a separate source for documented capabilities");
       for (const slug of ["elicit", "consensus"]) {
+        const card = page.locator("#plan-" + slug);
+        assert((await card.innerText()).includes("30 November 2026"));
+        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+      }
+      for (const slug of ["pika", "descript"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("30 November 2026"));
         assert.equal(await card.locator("a[target='_blank']").count(), 2);
@@ -559,10 +574,9 @@ try {
       await noOverflow(page, "new tool profile", view.width);
 
       await navigate(page, "/ai-tools/alternatives?tool=runway");
-      assert.equal(await page.locator(".ai-tools-alternative-card").count(), 0,
-        "The single video listing must not invent an alternative");
-      assert.equal(await page.locator(".ai-tools-alternatives-empty").count(), 1);
-      await noOverflow(page, "zero-match alternatives", view.width);
+      assert.deepEqual((await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts()).sort(), ["Descript", "Pika"],
+        "New video tools must appear only for their documented shared workflows");
+      await noOverflow(page, "video alternatives", view.width);
 
       await navigate(page, "/ai-tools/alternatives?tool=claude&job=not-a-real-job");
       assert.equal(await page.locator("#ai-alternative-job").inputValue(), "",
