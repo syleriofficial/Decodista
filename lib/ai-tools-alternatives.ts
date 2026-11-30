@@ -41,6 +41,9 @@ export const AI_ALTERNATIVE_JOBS = {
   "voiceovers": "Voiceovers",
   "text-to-speech": "Text to speech",
   "dubbing": "Dubbing",
+  "music-generation": "Music generation",
+  "song-creation": "Song creation",
+  "music-editing": "Music editing",
 } as const;
 
 export type AiAlternativeJob = keyof typeof AI_ALTERNATIVE_JOBS;
@@ -68,6 +71,10 @@ const WORKFLOWS_BY_TOOL = {
   "descript": ["video-editing", "transcript-editing", "transcription", "podcast-editing"],
   "leonardo-ai": ["image-generation", "creative-image-editing", "reference-guided-image"],
   "ideogram": ["image-generation", "creative-image-editing", "reference-guided-image", "poster-design"],
+  "murf-ai": ["voiceovers", "text-to-speech"],
+  "speechify-studio": ["voiceovers", "text-to-speech", "dubbing"],
+  "suno": ["music-generation", "song-creation", "music-editing"],
+  "udio": ["music-generation", "song-creation"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
