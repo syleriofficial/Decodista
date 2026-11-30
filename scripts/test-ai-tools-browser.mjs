@@ -60,9 +60,9 @@ try {
       await noOverflow(page, "directory card layout", view.width);
       await chatgptCard.screenshot({ path: outputDir + "/" + view.label + "-tool-card.png" });
 
-      assert.equal(await page.locator(".ai-tools-card").count(), 26,
-        "Expanded directory should retain twenty-six fully sourced product listings");
-      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 26,
+      assert.equal(await page.locator(".ai-tools-card").count(), 31,
+        "Expanded directory should retain thirty-one fully sourced product listings");
+      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 31,
         "Every directory listing must link to its official-source plan record");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
@@ -97,10 +97,10 @@ try {
       const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert(freeNames.length < 26);
+      assert(freeNames.length < 31);
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 26);
+      assert.equal(await page.locator(".ai-tools-card").count(), 31);
       assert.equal(await page.locator("#ai-tools-plan-filter").inputValue(), "all");
 
       // Finder 2.4 must interpret intent locally without rankings, API calls or raw URL parameters.
@@ -266,7 +266,7 @@ try {
       assert((await smartFinder.locator(".ai-task-smart-result").innerText()).includes("Possible task: Write and edit"),
         "Social writing requests must match the documented writing shortlist");
       assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()).sort(),
-        ["ChatGPT", "Claude", "Gemini"]);
+        ["ChatGPT", "Claude", "Gemini", "Microsoft Copilot", "Mistral Vibe (formerly Le Chat)"]);
 
       await smartInput.fill("Generate social media captions");
       await smartFinder.getByRole("button", { name: "Find tools" }).click();
@@ -339,11 +339,11 @@ try {
       assert((await page.locator(".ai-tools-empty h3").innerText()).includes("No saved tools yet"),
         "Empty saved state explains bookmarks");
       await page.getByRole("button", { name: "Show all tools" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 26);
+      assert.equal(await page.locator(".ai-tools-card").count(), 31);
       assert.equal(await page.getByRole("button", { name: "Saved tools (0)" }).count(), 1);
 
       await page.locator("#ai-tools-sort").selectOption("category");
-      assert.equal(await page.locator(".ai-tools-card").count(), 26);
+      assert.equal(await page.locator(".ai-tools-card").count(), 31);
       assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "ChatGPT",
         "Category sorting groups assistants before other categories");
       await noOverflow(page, "sorted directory", view.width);
@@ -359,7 +359,7 @@ try {
       assert.equal(await page.locator(".ai-tools-card").count(), 5,
         "Coding category includes both editing assistants and three app builders");
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 26);
+      assert.equal(await page.locator(".ai-tools-card").count(), 31);
 
       await page.locator(".ai-tools-card").filter({ has: page.locator("h3", { hasText: "ChatGPT" }) })
         .getByRole("button", { name: "Compare" }).click();
@@ -441,6 +441,19 @@ try {
         assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
         await noOverflow(page, "audio profile " + slug, view.width);
       }
+      await navigate(page, "/ai-tools/compare?first=microsoft-copilot&second=mistral-vibe");
+      const assistants = page.locator(".ai-tools-workflow-comparison");
+      assert.deepEqual(await assistants.locator('[data-workflow="writing"] td').allInnerTexts(), ["Listed use", "Listed use"]);
+      assert.deepEqual(await assistants.locator('[data-workflow="coding-assistance"] td').allInnerTexts(), ["Not listed here", "Listed use"]);
+      await noOverflow(page, "assistant comparison", view.width);
+      for (const slug of ["microsoft-copilot", "grok", "deepseek", "mistral-vibe", "meta-ai"]) {
+        await navigate(page, "/ai-tools/" + slug);
+        assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
+        assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
+        await noOverflow(page, "assistant profile " + slug, view.width);
+      }
+      await navigate(page, "/ai-tools/deepseek");
+      assert((await page.locator("main").innerText()).includes("China"));
       await navigate(page, "/ai-tools/compare?first=adobe-firefly&second=midjourney");
       const imageRows = page.locator(".ai-tools-workflow-comparison");
       assert.equal(await imageRows.locator(".ai-tools-workflow-table tbody tr").count(), 3);
@@ -485,20 +498,20 @@ try {
         "Individual tool profile must link to its own dated plan record");
       assert.equal(await page.locator(".ai-tools-profile-guide-links").count(), 0,
         "Product profiles must not link to editorial comparison guides");
-      assert.equal(await page.locator(".ai-tools-profile-related-card li").count(), 2);
+      assert.equal(await page.locator(".ai-tools-profile-related-card li").count(), 7);
       await noOverflow(page, "profile", view.width);
       await page.screenshot({ path: outputDir + "/" + view.label + "-profile.png", fullPage: true });
 
       await navigate(page, "/ai-tools/pricing");
-      assert.equal(await page.locator(".ai-tools-price-card").count(), 26,
-        "Show all twenty-six official-source pricing snapshots");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 26,
+      assert.equal(await page.locator(".ai-tools-price-card").count(), 31,
+        "Show all thirty-one official-source pricing snapshots");
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 31,
         "Each plan source must show its own last-reviewed date");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 26,
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 31,
         "Every plan card must show official-document product details");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 26,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 31,
         "Each provider should link to its own official pricing or plan source");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 26,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 31,
         "Each provider needs a separate source for documented capabilities");
       for (const slug of ["elicit", "consensus"]) {
         const card = page.locator("#plan-" + slug);
@@ -523,6 +536,14 @@ try {
       assert((await page.locator("#plan-suno").innerText()).includes("Platinum"));
       assert((await page.locator("#plan-udio").innerText()).includes("disabled downloads"));
       assert((await page.locator("#plan-murf-ai").innerText()).includes("cannot be downloaded"));
+      for (const slug of ["microsoft-copilot", "grok", "deepseek", "mistral-vibe", "meta-ai"]) {
+        const card = page.locator("#plan-" + slug);
+        assert((await card.innerText()).includes("30 November 2026"));
+        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+      }
+      assert((await page.locator("#plan-grok").innerText()).includes("legacy plans"));
+      assert((await page.locator("#plan-deepseek").innerText()).includes("developer API"));
+      assert((await page.locator("#plan-meta-ai").innerText()).includes("Meta One Core"));
       const cursorCard = page.locator("#plan-cursor");
       assert((await cursorCard.innerText()).includes("Premium"),
         "New Cursor X Subscription tiers must not reuse legacy Pro-only data");
@@ -548,11 +569,11 @@ try {
 
       await navigate(page, "/ai-tools/alternatives?tool=claude");
       assert.equal((await page.locator(".ai-tools-alternatives-context h2").innerText()).trim(), "Claude");
-      assert.equal(await page.locator(".ai-tools-alternative-match-card").count(), 2,
-        "ChatGPT and Gemini share stated assistant use cases with Claude");
+      assert.equal(await page.locator(".ai-tools-alternative-match-card").count(), 7,
+        "All seven other assistants share documented writing use with Claude");
       assert.equal(await page.locator(".ai-tools-alternative-secondary-card").count(), 0,
         "No fabricated separate category for Claude's valid shared-use matches");
-      assert.equal(await page.locator(".ai-tools-alternative-evidence a").count(), 2,
+      assert.equal(await page.locator(".ai-tools-alternative-evidence a").count(), 7,
         "Every matched alternative must link its own official evidence");
       await noOverflow(page, "alternatives", view.width);
       await page.screenshot({ path: outputDir + "/" + view.label + "-alternatives.png", fullPage: true });
@@ -560,12 +581,11 @@ try {
       await navigate(page, "/ai-tools/alternatives?tool=claude&job=coding-assistance");
       assert.equal(await page.locator("#ai-alternative-job").inputValue(), "coding-assistance",
         "Task selection must remain shareable in the address bar");
-      assert.equal(await page.locator(".ai-tools-alternative-match-card").count(), 1);
-      assert.equal((await page.locator(".ai-tools-alternative-match-card h3").innerText()).trim(), "ChatGPT",
-        "Only a matching coding assistant should appear as a stated-use overlap");
-      assert.equal((await page.locator(".ai-tools-alternative-secondary-card h3").innerText()).trim(), "Gemini",
+      assert.deepEqual((await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts()).sort(), ["ChatGPT", "Mistral Vibe (formerly Le Chat)"],
+        "Only documented coding assistants match this workflow");
+      assert.deepEqual((await page.locator(".ai-tools-alternative-secondary-card h3").allInnerTexts()).sort(), ["DeepSeek", "Gemini", "Grok", "Meta AI", "Microsoft Copilot"],
         "Writing overlap must not be mislabeled as a coding-assistance match");
-      const taskCopy = await page.locator(".ai-tools-alternative-match-card").innerText();
+      const taskCopy = (await page.locator(".ai-tools-alternative-match-card").allInnerTexts()).join(" ");
       assert(taskCopy.includes("Coding assistance") && !taskCopy.includes("universal winner"),
         "Displayed match should explain the shared job, not infer a winner");
       await noOverflow(page, "task-specific alternatives", view.width);
@@ -616,7 +636,7 @@ try {
       await navigate(page, "/ai-tools/alternatives?tool=claude&job=not-a-real-job");
       assert.equal(await page.locator("#ai-alternative-job").inputValue(), "",
         "Unknown job query parameters must safely revert to all stated workflows");
-      assert.equal(await page.locator(".ai-tools-alternative-match-card").count(), 2);
+      assert.equal(await page.locator(".ai-tools-alternative-match-card").count(), 7);
 
       if (view.label === "desktop") {
         // Exercise consent-gated custom events locally; intercept gtag before
