@@ -37,13 +37,16 @@ const TASKS: readonly Task[] = [
   {
     id: "writing",
     label: "Write and edit",
-    intro: "Explore general-purpose assistants for drafting and improving text.",
+    intro: "Explore general-purpose assistants and specialized writing tools for drafting and improving text.",
     options: [
       { slug: "chatgpt", purpose: "Draft, revise and discuss written work." },
       { slug: "claude", purpose: "Work on drafts and document-heavy writing tasks." },
       { slug: "gemini", purpose: "Explore writing and planning in Google's assistant." },
       { slug: "microsoft-copilot", purpose: "Draft text and explore web-grounded answers in personal Copilot." },
       { slug: "mistral-vibe", purpose: "Draft and revise text in Mistral Vibe, formerly Le Chat." },
+      { slug: "grammarly", purpose: "Review grammar, clarity and tone in supported writing apps." },
+      { slug: "quillbot", purpose: "Revise wording and paraphrase text while reviewing its meaning." },
+      { slug: "jasper", purpose: "Draft marketing content with brand-specific context." },
     ],
     caution: "These are documented product roles, not measured writing-quality scores.",
   },
@@ -107,6 +110,36 @@ const TASKS: readonly Task[] = [
       { slug: "speechify-studio", purpose: "Create voiceovers and explore dubbing in the separate Studio product." },
     ],
     caution: "Use voices only with the necessary consent and commercial permissions.",
+  },
+  {
+    id: "translation",
+    label: "Translate text",
+    intro: "Explore text translation and check language and document support.",
+    options: [
+      { slug: "deepl", purpose: "Translate text and supported files with plan-specific glossary and document allowances." },
+      { slug: "quillbot", purpose: "Translate text using the language tools in its writing suite." },
+    ],
+    caution: "Review translations for meaning. Do not upload confidential or personal data to DeepL Free.",
+  },
+  {
+    id: "meetings",
+    label: "Capture meeting notes",
+    intro: "Explore meeting transcription, summaries and searchable recordings.",
+    options: [
+      { slug: "otter-ai", purpose: "Capture meeting transcripts and review AI meeting summaries." },
+      { slug: "fireflies-ai", purpose: "Transcribe calls and explore summaries and action items." },
+      { slug: "notion-ai", purpose: "Explore AI Meeting Notes within an eligible Notion workspace." },
+    ],
+    caution: "Obtain participant consent, check recording rules and verify decisions against the original conversation.",
+  },
+  {
+    id: "productivity",
+    label: "Organize workspace",
+    intro: "Explore AI-assisted document organization and workspace automation.",
+    options: [
+      { slug: "notion-ai", purpose: "Search workspace knowledge, draft documents and explore agent workflows." },
+    ],
+    caution: "Review data access, AI credits and agent permissions before connecting workplace sources.",
   },
   {
     id: "presentations",
@@ -199,7 +232,7 @@ export function AiTaskFinder() {
           {finderResult.matchedTasks.length === 0 ? (
             <>
               <strong>No confident task match yet.</strong>
-              <p>Try describing the output you need (app, slides, image, research, code, video, voice or writing), or choose a task below. No tools are suggested for this request.</p>
+              <p>Try describing the output you need (app, slides, image, research, code, video, voice, writing, translation, meetings or workspace tasks), or choose a task below. No tools are suggested for this request.</p>
             </>
           ) : finderResult.ambiguous ? (
             <>
