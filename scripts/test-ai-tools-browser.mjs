@@ -50,7 +50,7 @@ try {
       await page.screenshot({ path: outputDir + "/" + view.label + "-discovery.png", fullPage: false });
       const chatgptCard = page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "ChatGPT", exact: true }) });
       const midjourneyCard = page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "Midjourney", exact: true }) });
-      assert.equal(await chatgptCard.locator(".ai-tools-card-free").innerText(), "Free plan listed");
+      assert.equal(await chatgptCard.locator(".ai-tools-card-free").innerText(), "Free access documented");
       assert.equal(await midjourneyCard.locator(".ai-tools-card-free").count(), 0, "Never infer a free plan from its absence in the ledger");
       assert.equal(await chatgptCard.getByRole("link", { name: "Pricing & plans" }).getAttribute("href"), "/ai-tools/pricing#plan-chatgpt");
       assert.equal(await chatgptCard.getByRole("link", { name: "Details" }).getAttribute("href"), "/ai-tools/chatgpt");
@@ -97,7 +97,16 @@ try {
       const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert(freeNames.length < 50);
+      assert.equal(freeNames.length, 42);
+      for (const name of ["Gemini", "Perplexity", "Photoroom"]) assert(freeNames.includes(name));
+      for (const name of ["Notion AI", "ClickUp Brain²", "Jasper", "Zapier"]) assert(!freeNames.includes(name));
+      await page.locator("#ai-tools-plan-filter").selectOption("trial");
+      assert.deepEqual((await page.locator(".ai-tools-card h3").allInnerTexts()).sort(), ["ClickUp Brain²", "Jasper", "Notion AI"]);
+      await page.locator("#ai-tools-plan-filter").selectOption("platform-restricted");
+      assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["Zapier"]);
+      await page.locator("#ai-tools-plan-filter").selectOption("restrictions");
+      assert.equal(await page.locator(".ai-tools-card h3").count(), 6);
+      await page.locator("#ai-tools-plan-filter").selectOption("named-free");
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
       assert.equal(await page.locator(".ai-tools-card").count(), 50);
@@ -586,22 +595,22 @@ try {
       for (const slug of ["elicit", "consensus"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("30 November 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       for (const slug of ["pika", "descript"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("30 November 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       for (const slug of ["leonardo-ai", "ideogram"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("30 November 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       for (const slug of ["murf-ai", "speechify-studio", "suno", "udio"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("30 November 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       assert((await page.locator("#plan-suno").innerText()).includes("Platinum"));
       assert((await page.locator("#plan-udio").innerText()).includes("disabled downloads"));
@@ -609,7 +618,7 @@ try {
       for (const slug of ["microsoft-copilot", "grok", "deepseek", "mistral-vibe", "meta-ai"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("30 November 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       assert((await page.locator("#plan-grok").innerText()).includes("legacy plans"));
       assert((await page.locator("#plan-deepseek").innerText()).includes("developer API"));
@@ -617,7 +626,7 @@ try {
       for (const slug of ["openai-codex", "claude-code", "devin-desktop", "v0", "kiro"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("5 December 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       assert((await page.locator("#plan-openai-codex").innerText()).includes("shared ChatGPT subscriptions"));
       assert((await page.locator("#plan-claude-code").innerText()).includes("API charges"));
@@ -626,15 +635,20 @@ try {
       for (const slug of ["grammarly", "deepl", "quillbot", "jasper", "notion-ai", "otter-ai", "fireflies-ai"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("5 December 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       assert((await page.locator("#plan-notion-ai").innerText()).includes("limited AI trials"));
       assert((await page.locator("#plan-jasper").innerText()).includes("No permanent free plan"));
       for (const slug of ["heygen", "synthesia", "luma-ai", "photoroom", "clickup-brain", "zapier", "make-ai-agents"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("5 December 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
+      assert.equal(await page.locator(".ai-tools-pricing-intelligence").count(), 50);
+      assert.equal(await page.locator(".ai-tools-access-evidence a").count(), 9);
+      assert((await page.locator("#plan-notion-ai .ai-tools-pricing-intelligence").innerText()).includes("AI trial documented"));
+      assert((await page.locator("#plan-zapier .ai-tools-pricing-intelligence").innerText()).includes("AI publishing restricted"));
+      assert((await page.locator("#plan-photoroom .ai-tools-pricing-intelligence").innerText()).includes("non-commercial"));
       assert((await page.locator("#plan-heygen").innerText()).includes("Legacy unlimited plans"));
       assert((await page.locator("#plan-luma-ai").innerText()).includes("Ultra"));
       assert((await page.locator("#plan-photoroom").innerText()).includes("non-commercial"));
@@ -653,7 +667,7 @@ try {
         const card = page.locator("#plan-" + slug);
         assert.equal(await card.count(), 1, "Plan card missing: " + slug);
         assert((await card.innerText()).includes("23 November 2026"));
-        assert.equal(await card.locator("a[target='_blank']").count(), 2,
+        assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2,
           "New plan cards must link both pricing and product documentation");
       }
       assert.equal(

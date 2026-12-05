@@ -4,7 +4,7 @@ import { AiEvidenceStatus } from "@/components/ai-tools-evidence-status";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarClock, CircleAlert, ShieldCheck } from "lucide-react";
 import { AI_TOOLS } from "@/lib/ai-tools";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
-import { AI_TOOL_PRICING, PRICING_LAST_EXPANDED_ON } from "@/lib/ai-tools-pricing";
+import { AI_TOOL_PRICING, PRICING_LAST_EXPANDED_ON, AI_PRICING_ACCESS_LABELS, describeAiPricingAccess, describeAiPricingBilling, type AiPricingAccess } from "@/lib/ai-tools-pricing";
 import { SITE_NAME } from "@/lib/site";
 import "../ai-tools.css";
 
@@ -47,6 +47,12 @@ export default function AiToolsPricingPage() {
           <div><span className="ai-tools-eyebrow">Official sources</span><h2 id="ai-tools-pricing-title">Plans at a glance</h2><p>Providers can change subscription terms without notice. Open the source for the total in your region.</p></div>
           <span className="ai-tools-count-label">{AI_TOOL_PRICING.length} official plan sources</span>
         </div>
+        <div className="ai-tools-pricing-access-summary" aria-label="Access classifications">
+          {(Object.keys(AI_PRICING_ACCESS_LABELS) as AiPricingAccess[]).map((access) => (
+            <div key={access}><strong>{AI_TOOL_PRICING.filter((record) => record.access === access).length}</strong><span>{AI_PRICING_ACCESS_LABELS[access]}</span></div>
+          ))}
+        </div>
+        <p className="ai-tools-price-evidence">Access categories describe dated evidence, not current entitlements. Trials are separate from ongoing free access. Credits may be included in a plan without extra charges. Commercial rights and export terms require separate confirmation; no restriction listed here is not permission.</p>
         <div className="ai-tools-price-grid">
           {AI_TOOL_PRICING.map((record) => {
             const tool = AI_TOOLS.find((item) => item.slug === record.slug)!;
@@ -65,6 +71,12 @@ export default function AiToolsPricingPage() {
                 <div className="ai-tools-price-body">
                   <span className="ai-tools-price-label">Identified plans</span>
                   <ul className="ai-tools-plan-pills">{record.planNames.map((plan) => <li key={plan}>{plan}</li>)}</ul>
+                  <dl className="ai-tools-pricing-intelligence">
+                    <div><dt>Access</dt><dd>{describeAiPricingAccess(record)}</dd></div>
+                    <div><dt>Billing</dt><dd>{describeAiPricingBilling(record)}</dd></div>
+                    <div><dt>Output restrictions</dt><dd>{record.restriction ?? "Not assessed; check provider terms."}</dd></div>
+                  </dl>
+                  {record.accessSource && <p className="ai-tools-access-evidence">{record.accessSource.note} <a href={record.accessSource.url} target="_blank" rel="noopener noreferrer">Access documentation ({formatReviewDate(record.accessSource.checkedOn)}) <ArrowUpRight size={13} aria-hidden="true" /></a></p>}
                   <p className="ai-tools-price-summary">{record.priceSummary}</p>
                   {record.verifiedAmount && (
                     <div className="ai-tools-verified-amount">

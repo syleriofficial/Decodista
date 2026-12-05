@@ -6,12 +6,12 @@ import { ArrowRight, ArrowUpRight, BookOpen, Bookmark, BookmarkCheck, Check, Git
 import { AI_TOOL_CATEGORIES, AI_TOOLS, getCategoryLabel, type AiToolCategory } from "@/lib/ai-tools";
 import { getAiToolsResultBucket, trackAiToolsInteraction } from "@/lib/ai-tools-interactions";
 import { AI_TOOL_EVIDENCE, getAiToolEvidence } from "@/lib/ai-tools-evidence";
-import { getAiToolPricing } from "@/lib/ai-tools-pricing";
+import { getAiToolPricing, matchesAiPricingFilter, describeAiPricingAccess, type AiPricingFilter } from "@/lib/ai-tools-pricing";
 
 type CategoryFilter = (typeof AI_TOOL_CATEGORIES)[number]["slug"];
 
 type SortOrder = "name" | "category";
-type PlanFilter = "all" | "named-free";
+type PlanFilter = AiPricingFilter;
 
 // Match separate search terms across documented fields, independent of word order.
 // Normalize punctuation and whitespace so product names such as GitHub Copilot
@@ -67,7 +67,7 @@ export function AiToolsExplorer() {
       if (savedOnly && !saved.includes(tool.slug)) return false;
       if (category !== "all" && tool.category !== category) return false;
       if (sourceCheckedOnly && !getAiToolEvidence(tool.slug)) return false;
-      if (planFilter === "named-free" && !getAiToolPricing(tool.slug)?.planNames.some((name) => /\bfree\b/i.test(name))) return false;
+      if (!matchesAiPricingFilter(getAiToolPricing(tool.slug), planFilter)) return false;
       const searchable = normalizeSearch([tool.name, tool.slug, tool.provider, tool.description, ...tool.useCases, getCategoryLabel(tool.category)].join(" "));
       return (!search.trim() || terms.length > 0) && terms.every((term) => searchable.includes(term));
     });
@@ -192,7 +192,20 @@ export function AiToolsExplorer() {
               <select id="ai-tools-plan-filter" value={planFilter}
                 onChange={(event) => setPlanFilter(event.target.value as PlanFilter)}>
                 <option value="all">All plan records</option>
-                <option value="named-free">Named free plan</option>
+                <optgroup label="Access">
+                  <option value="named-free">Documented free access</option>
+                  <option value="trial">AI trial</option>
+                  <option value="platform-restricted">Free platform, AI restricted</option>
+                  <option value="paid-listed">Paid access listed</option>
+                  <option value="unknown">Free access not confirmed</option>
+                </optgroup>
+                <optgroup label="Billing and limitations">
+                  <option value="subscription">Subscription</option>
+                  <option value="bundle">Bundled access</option>
+                  <option value="allowance">Credits or task allowances</option>
+                  <option value="usage">Possible extra usage charges</option>
+                  <option value="restrictions">Documented output restrictions</option>
+                </optgroup>
               </select>
             </label>
             <button type="button" className={savedOnly ? "ai-tools-saved-filter is-selected" : "ai-tools-saved-filter"}
@@ -208,7 +221,7 @@ export function AiToolsExplorer() {
               </select>
             </label>
           </div>
-          {planFilter === "named-free" && <p className="ai-tools-saved-note">Matches reviewed plan names containing “Free”. Other tools may also offer free access. Check current limits and regional availability on official sites.</p>}
+          {planFilter !== "all" && <p className="ai-tools-saved-note">Based on dated plan records, not live entitlements. Free access can have quotas and output restrictions; trials and restricted platform plans are separate. Verify current terms with providers.</p>}
           <p className="ai-tools-saved-note">Bookmarks stay in this browser only; no account or sync.</p>
           {saveUnavailable && <p className="ai-tools-saved-warning" role="status">Browser storage is unavailable. The tool was not saved.</p>}
           <div className="ai-tools-filter-foot">
@@ -257,7 +270,7 @@ export function AiToolsExplorer() {
           {filtered.map((tool) => {
             const evidence = getAiToolEvidence(tool.slug);
             const pricing = getAiToolPricing(tool.slug);
-            const namedFreePlan = pricing?.planNames.find((name) => /\bfree\b/i.test(name));
+            const accessLabel = describeAiPricingAccess(pricing);
             const isSelected = selected.includes(tool.slug);
             const isSaved = saved.includes(tool.slug);
             const isDisabled = !isSelected && selected.length >= 2;
@@ -281,7 +294,8 @@ export function AiToolsExplorer() {
                 <div className="ai-tools-card-copy">
                   <div className="ai-tools-card-labels">
                     <span className="ai-tools-card-category">{getCategoryLabel(tool.category as AiToolCategory)}</span>
-                    {namedFreePlan && <span className="ai-tools-card-free" title={`Documented plan: ${namedFreePlan}; check provider for limits and availability.`}>Free plan listed</span>}
+                    {pricing?.access === "free" && <span className="ai-tools-card-free" title={accessLabel}>Free access documented</span>}
+                    {pricing && pricing.access !== "free" && <span className="ai-tools-card-access">{accessLabel}</span>}
                   </div>
                   <p className="ai-tools-summary">{tool.description}</p>
                 </div>

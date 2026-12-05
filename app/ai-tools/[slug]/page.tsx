@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { AiEvidenceStatus } from "@/components/ai-tools-evidence-status";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
-import { getAiToolPricing } from "@/lib/ai-tools-pricing";
+import { getAiToolPricing, describeAiPricingAccess, describeAiPricingBilling } from "@/lib/ai-tools-pricing";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitCompareArrows, Info, ShieldCheck } from "lucide-react";
 import { AI_TOOLS, findAiTool, getCategoryLabel } from "@/lib/ai-tools";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -95,6 +95,8 @@ export default async function AiToolProfilePage({ params }: PageProps) {
               <div><dt>Provider</dt><dd>{tool.provider}</dd></div>
               <div><dt>Category</dt><dd>{category}</dd></div>
               <div><dt>Directory status</dt><dd>Introductory listing</dd></div>
+              <div><dt>Documented access</dt><dd>{describeAiPricingAccess(pricing)}</dd></div>
+              <div><dt>Billing model</dt><dd>{describeAiPricingBilling(pricing)}</dd></div>
               <div><dt>Plans & pricing</dt><dd>
                 {pricing ? (
                   <>
