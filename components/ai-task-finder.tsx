@@ -54,6 +54,10 @@ const TASKS: readonly Task[] = [
     options: [
       { slug: "cursor", purpose: "Explore code and edit files in an AI-focused editor." },
       { slug: "github-copilot", purpose: "Get coding support in supported developer environments." },
+      { slug: "openai-codex", purpose: "Delegate repository changes and review generated code and tests." },
+      { slug: "claude-code", purpose: "Work on code changes and tests through terminal or supported IDE clients." },
+      { slug: "devin-desktop", purpose: "Use the Windsurf-based IDE and manage delegated coding work." },
+      { slug: "kiro", purpose: "Plan and implement software using specification-driven workflows." },
     ],
     caution: "Generated code requires testing, review and security checks before release.",
   },
@@ -65,6 +69,7 @@ const TASKS: readonly Task[] = [
       { slug: "lovable", purpose: "Build web apps from prompts, with databases and hosted app features." },
       { slug: "bolt", purpose: "Create websites and web apps and iterate on generated projects." },
       { slug: "replit", purpose: "Use an AI Agent inside an integrated development and deployment workspace." },
+      { slug: "v0", purpose: "Build web interfaces and applications with Vercel deployment integration." },
     ],
     caution: "Check generated code, deployment configuration and recurring infrastructure costs before launch.",
   },
