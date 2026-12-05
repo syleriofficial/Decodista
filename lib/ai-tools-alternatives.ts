@@ -13,6 +13,8 @@ export const AI_ALTERNATIVE_JOBS = {
   "multimodal": "Multimodal questions",
   "developer-workflows": "Developer workflows",
   "code-changes": "Code changes",
+  "software-testing": "Software testing",
+  "spec-driven-development": "Spec-driven development",
   "code-suggestions": "Code suggestions",
   "web-research": "Web research",
   "source-discovery": "Finding source material",
@@ -80,6 +82,11 @@ const WORKFLOWS_BY_TOOL = {
   "deepseek": ["everyday-questions", "writing"],
   "mistral-vibe": ["writing", "coding-assistance", "web-research"],
   "meta-ai": ["everyday-questions", "writing", "multimodal"],
+  "openai-codex": ["developer-workflows", "code-changes", "software-testing"],
+  "claude-code": ["developer-workflows", "code-changes", "software-testing"],
+  "devin-desktop": ["developer-workflows", "code-changes"],
+  "v0": ["app-building", "website-building", "app-deployment"],
+  "kiro": ["developer-workflows", "code-changes", "spec-driven-development"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
