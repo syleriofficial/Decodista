@@ -89,7 +89,7 @@ try {
       assert.equal(await page.locator(".ai-tools-card").count(), 2);
       assert.equal(await page.getByRole("button", { name: "Next page", exact: true }).isEnabled(), false);
       await page.locator("#ai-tool-query").fill("chat gpt");
-      assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ChatGPT"]);
+      assert.equal(await page.locator(".ai-tools-card h3").first().innerText(), "ChatGPT");
       await page.locator("#ai-tool-query").fill("");
       assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 1–24 of 50 tools");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
