@@ -27,15 +27,15 @@ test("Name variants and lexical relevance work without a network request", () =>
 });
 test("Access, billing and categories intersect before pagination", () => {
   const eligible = tool => matchesAiPricingFilter(getAiToolPricing(tool.slug), "named-free") && matchesAiPricingFilter(getAiToolPricing(tool.slug), "restrictions");
-  assert.equal(slugs("", "name", eligible).length, 6);
+  assert.equal(slugs("", "name", eligible).length, 7);
   assert.deepEqual(slugs("", "name", tool => eligible(tool) && tool.category === "audio"), ["elevenlabs", "murf-ai", "speechify-studio", "suno", "udio"]);
 });
-test("50 current records paginate without duplication or loss", () => {
+test("53 current records paginate without duplication or loss", () => {
   const items = searchDirectory(index, "", "relevance");
   assert.equal(DIRECTORY_PAGE_SIZE, 24);
   assert.equal(paginateDirectory(items, 1).items.length, 24);
   assert.equal(paginateDirectory(items, 2).items.length, 24);
-  assert.equal(paginateDirectory(items, 3).items.length, 2);
+  assert.equal(paginateDirectory(items, 3).items.length, 5);
   assert.deepEqual([1,2,3].flatMap(page => paginateDirectory(items, page).items), items);
   assert.equal(paginateDirectory(items, 999).page, 3);
   assert.equal(paginateDirectory(items.slice(0, 1), 999).page, 1);
