@@ -9,7 +9,7 @@ import type { AiToolPricingRecord } from "@/lib/ai-tools-pricing";
 import { AiAppBuilderCostComparison } from "@/components/ai-app-builder-cost-comparison";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitCompareArrows } from "lucide-react";
 import { AI_TOOLS, findAiTool, getCategoryLabel } from "@/lib/ai-tools";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../ai-tools.css";
 
 const description =
@@ -101,6 +101,15 @@ export default async function CompareAiToolsPage({ searchParams }: { searchParam
 
   return (
     <main id="main-content" className="ai-tools-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "AI Tools", item: `${SITE_URL}/ai-tools` },
+          { "@type": "ListItem", position: 3, name: "Compare AI Tools", item: `${SITE_URL}/ai-tools/compare` },
+        ],
+      }) }} />
       <section className="ai-tools-compare-hero wrap">
         <Link href="/ai-tools" className="ai-tools-back"><ArrowLeft size={16} aria-hidden="true" /> Back to AI Tools</Link>
         <span className="ai-tools-eyebrow">A side-by-side starting point</span>
