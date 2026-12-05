@@ -193,10 +193,10 @@ const SIGNALS: readonly TaskSignals[] = [
   {
     id: "music",
     strong: [
-      /\b(?:generate|create|make|compose|produce) (?:\w+ ){0,5}(?:songs?|music|instrumentals?|soundtracks?|jingles?|beats)\b/,
-      /\b(?:music generation|song creation|ai music|ai songs?|instrumental music)\b/,
+      /\b(?:generate|create|make|compose|produce) (?:\w+ ){0,5}(?:songs?|music|instrumentals?|soundtracks?|jingles?|beats)\b(?! videos?\b)/,
+      /\b(?:music generation|song creation|ai music|ai songs?|instrumental music)\b(?! videos?\b)/,
     ],
-    medium: [/\b(?:music generation|song creation|ai music|ai songs?|instrumental music|compose music|generate music)\b/],
+    medium: [/\b(?:music generation|song creation|ai music|ai songs?|instrumental music|compose music|generate music)\b(?! videos?\b)/],
   },
   {
     id: "podcast-editing",
@@ -209,8 +209,8 @@ const SIGNALS: readonly TaskSignals[] = [
   {
     id: "video-editing",
     strong: [
-      /\b(?:edit|trim|cut|recut|clean up) (?:\w+ ){0,7}(?:videos?|video clips?|social clips?|promo clips?|footage|recordings?|video teasers?|reels?)\b/,
-      /\b(?:add|generate|create) (?:\w+ ){0,4}(?:subtitles?|closed captions?) (?:\w+ ){0,5}(?:videos?|footage|clips?|recordings?)\b/,
+      /\b(?:edit|trim|cut|recut|clean up) (?:\w+ ){0,7}(?:videos?|video clips?|social clips?|promo clips?|footage|video recordings?|video teasers?|reels?)\b/,
+      /\b(?:add|generate|create) (?:\w+ ){0,4}(?:subtitles?|closed captions?) (?:\w+ ){0,5}(?:videos?|footage|clips?|video recordings?)\b/,
       /\b(?:video editing|transcript based video editing|edit existing footage)\b/,
     ],
     medium: [/\b(?:video editing|edit|trim|cut|subtitles?|closed captions?|raw footage)\b/],
