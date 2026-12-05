@@ -160,7 +160,8 @@ assert(aiToolsInteractions.includes('CONSENT_STORAGE_KEY = "decodista-analytics-
   !aiToolsInteractions.includes('email:'),
   "AI Tools telemetry needs consent, strict path matching, static event taxonomy and no duplicate pageview / private content");
 assert(
-  aiToolsInteractions.includes('"app-building"') &&
+  aiToolsInteractions.includes('new Set<string>(SMART_FINDER_TASK_IDS)') &&
+  aiToolsSmartFinder.includes('"app-building"') &&
   aiToolsInteractions.includes('name: "ai_tools_compare_open"') &&
   aiToolsInteractions.includes('name: "ai_tools_search_complete"') &&
   aiToolsInteractions.includes('name: "ai_tools_save_toggle"') &&
@@ -199,6 +200,8 @@ assert(
   packageScripts["release:check"].includes("npm run ai:finder:challenge") &&
   packageScripts["ai:finder:test"] === "node --test scripts/test-ai-tools-finder-precision.mjs" &&
   packageScripts["release:check"].includes("npm run ai:finder:test") &&
+  packageScripts["ai:finder:v3"] === "node --test scripts/test-ai-tools-finder-v3.mjs" &&
+  packageScripts["release:check"].includes("npm run ai:finder:v3") &&
   aiToolsTaskFinder.includes("canShowTaskPanel") &&
   aiToolsSmartFinder.includes("matchedTasks: []") &&
   !aiToolsSmartFinder.includes("fetch(") &&
@@ -207,7 +210,7 @@ assert(
   !aiToolsTaskFinder.includes("window.gtag") &&
   aiToolsCss.includes(".ai-task-smart-input-row") &&
   aiToolsPage.includes('href="#ai-task-finder"'),
-  "Smart Finder 2.6 must improve English task paraphrases and reject unsupported document operations while remaining browser-local");
+  "Smart Finder 3.0 must support specialized English workflows and reject unsupported document operations while remaining browser-local");
 
 assert(aiToolsTaskFinder.includes('trackAiToolsInteraction({ name: "ai_tools_task_select"') &&
   aiToolsExplorer.includes('name: "ai_tools_category_select"') &&

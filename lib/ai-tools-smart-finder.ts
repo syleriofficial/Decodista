@@ -1,11 +1,11 @@
 /**
- * Smart Finder 2.6: transparent, on-device task-intent matching.
+ * Smart Finder 3.0: transparent, on-device task-intent matching.
  * This only classifies tasks, NEVER ranks the underlying AI products.
  * Input is not transmitted, stored, logged or included in a URL.
  */
 export const SMART_FINDER_TASK_IDS = [
   "research", "writing", "coding", "app-building",
-  "visuals", "video", "voice", "presentations", "translation", "meetings", "productivity", "avatar-video", "automation", "product-photos",
+  "visuals", "video", "voice", "presentations", "translation", "meetings", "productivity", "avatar-video", "automation", "product-photos", "music", "podcast-editing", "video-editing", "everyday-questions",
 ] as const;
 
 export type SmartFinderTaskId = (typeof SMART_FINDER_TASK_IDS)[number];
@@ -178,6 +178,7 @@ const SIGNALS: readonly TaskSignals[] = [
     strong: [
       /\b(?:automate|connect|integrate) (?:\w+ ){0,5}(?:workflows?|apps?|app integrations?|business processes?|repetitive tasks?)\b/,
       /\b(?:workflow automation|cross app automation|ai automation|connect apps)\b/,
+      /\b(?:connect|integrate|sync) (?:my |our )?(?:gmail|slack|notion|google sheets|google calendar|outlook|teams|trello|salesforce|hubspot) (?:to|with|and) (?:my |our )?(?:gmail|slack|notion|google sheets|google calendar|outlook|teams|trello|salesforce|hubspot)\b/,
     ],
     medium: [/\b(?:workflow automation|automate workflows?|connect apps|app integrations?|cross app automation|ai automation)\b/],
   },
@@ -188,6 +189,38 @@ const SIGNALS: readonly TaskSignals[] = [
       /\b(?:product photography|product photo editing|edit product photos?|product image backgrounds?)\b/,
     ],
     medium: [/\b(?:product photography|product photo editing|edit product photos?|product image backgrounds?)\b/],
+  },
+  {
+    id: "music",
+    strong: [
+      /\b(?:generate|create|make|compose|produce) (?:\w+ ){0,5}(?:songs?|music|instrumentals?|soundtracks?|jingles?|beats)\b(?! videos?\b)/,
+      /\b(?:music generation|song creation|ai music|ai songs?|instrumental music)\b(?! videos?\b)/,
+    ],
+    medium: [/\b(?:music generation|song creation|ai music|ai songs?|instrumental music|compose music|generate music)\b(?! videos?\b)/],
+  },
+  {
+    id: "podcast-editing",
+    strong: [
+      /\b(?:edit|cut|trim|clean up|transcribe|polish) (?:\w+ ){0,6}(?:podcasts?|podcast episodes?|podcast transcripts?|podcast recordings?)\b/,
+      /\b(?:podcast editing|podcast transcription|transcript based podcast editing|remove filler words from (?:\w+ ){0,4}podcasts?)\b/,
+    ],
+    medium: [/\b(?:podcast editing|podcast transcription|podcast transcripts?|podcast recordings?)\b/],
+  },
+  {
+    id: "video-editing",
+    strong: [
+      /\b(?:edit|trim|cut|recut|clean up) (?:\w+ ){0,7}(?:videos?|video clips?|social clips?|promo clips?|footage|video recordings?|video teasers?|reels?)\b/,
+      /\b(?:add|generate|create) (?:\w+ ){0,4}(?:subtitles?|closed captions?) (?:\w+ ){0,5}(?:videos?|footage|clips?|video recordings?)\b/,
+      /\b(?:video editing|transcript based video editing|edit existing footage)\b/,
+    ],
+    medium: [/\b(?:video editing|edit|trim|cut|subtitles?|closed captions?|raw footage)\b/],
+  },
+  {
+    id: "everyday-questions",
+    strong: [
+      /\b(?:everyday questions|general purpose ai assistant|general ai assistant|answer general questions|chat with an ai assistant)\b/,
+    ],
+    medium: [/\b(?:everyday questions|general questions|general purpose ai assistant)\b/],
   },
   {
     id: "presentations",
@@ -236,10 +269,29 @@ export function matchSmartFinderTask(input: string): SmartFinderResult {
     .replace(/\b(?:make|create|design|generate|draw|edit|produce) (?:\w+ ){0,5}(?:logos?|banners?|icons?|thumbnails?|splash screens?) (?:for|of) (?:\w+ ){0,4}(?:apps?|websites?)\b/g, " ");
   // Converting an existing photo into a clip asks for video, not image generation.
   const visualText = text.replace(/\b(?:turn|convert|transform|animate) (?:\w+ ){0,7}(?:photos?|images?|illustrations?|drawings?|storyboards?) (?:\w+ ){0,7}(?:clips?|videos?|reels?|footage|moving scenes?)\b/g, " ");
+  // Prefer a documented specialized workflow over the same broad intent.
+  // Keep both when distinct coordinated clauses ask for different outputs.
+  const clauses = text.split(/\b(?:and|then|also)\b/).filter(Boolean);
+  const specializes = (specific: SmartFinderTaskId, broad: SmartFinderTaskId, broadContent: string) => {
+    const specificSignals = SIGNALS.find((task) => task.id === specific)!;
+    const broadSignals = SIGNALS.find((task) => task.id === broad)!;
+    const isSpecific = specificSignals.strong.some((signal) => signal.test(text));
+    if (!isSpecific) return false;
+    const independentBroad = clauses.length > 1 && broadContent.split(/\b(?:and|then|also)\b/).some((clause) =>
+      broadSignals.strong.some((signal) => signal.test(clause)) &&
+      !specificSignals.strong.some((signal) => signal.test(clause)));
+    return !independentBroad;
+  };
+  const suppressVisuals = specializes("product-photos", "visuals", visualText);
+  const suppressVideo = specializes("video-editing", "video", text) || specializes("avatar-video", "video", text);
   const matches = SIGNALS.map((task) => {
     const content = task.id === "coding" ? codingText : task.id === "app-building" ? appBuildingText : task.id === "research" ? researchText : task.id === "visuals" ? visualText : text;
+    if ((task.id === "visuals" && suppressVisuals) || (task.id === "video" && suppressVideo)) {
+      return { id: task.id, score: 0 };
+    }
     const strong = task.strong.some((signal) => signal.test(content)) ? 4 : 0;
-    const medium = task.medium.some((signal) => signal.test(content)) ? 2 : 0;
+    // Editing words alone (e.g. "edit my story") are not a video-editing intent.
+    const medium = (task.id !== "video-editing" || strong > 0) && task.medium.some((signal) => signal.test(content)) ? 2 : 0;
     const weak = task.weak?.some((signal) => signal.test(content)) ? 1 : 0;
     return { id: task.id, score: strong + medium + weak };
   }).filter((item) => item.score >= 2).sort((a, b) => b.score - a.score);

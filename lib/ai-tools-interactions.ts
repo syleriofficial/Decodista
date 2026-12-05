@@ -8,9 +8,10 @@
  * input, prompt, document, URL parameters, personal data or user identifiers.
  */
 import { AI_TOOL_CATEGORIES, AI_TOOLS } from "@/lib/ai-tools";
+import { SMART_FINDER_TASK_IDS } from "@/lib/ai-tools-smart-finder";
 
 const CONSENT_STORAGE_KEY = "decodista-analytics-consent";
-const taskIds = new Set(["research", "writing", "coding", "app-building", "visuals", "video", "voice", "presentations", "translation", "meetings", "productivity", "avatar-video", "automation", "product-photos"]);
+const taskIds = new Set<string>(SMART_FINDER_TASK_IDS);
 const categoryIds = new Set<string>(AI_TOOL_CATEGORIES.map((category) => category.slug));
 const toolIds = new Set(AI_TOOLS.map((tool) => tool.slug));
 
