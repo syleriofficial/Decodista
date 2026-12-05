@@ -96,6 +96,7 @@ const TASKS: readonly Task[] = [
     options: [
       { slug: "runway", purpose: "Try text- or image-led generative video workflows." },
       { slug: "pika", purpose: "Generate short video clips from text or images and explore creative effects." },
+      { slug: "luma-ai", purpose: "Generate and refine moving-image assets using supported video models." },
       { slug: "adobe-firefly", purpose: "Explore video generation inside Adobe's creative ecosystem." },
     ],
     caution: "Video credits, supported models and output rights depend on the selected plan.",
@@ -138,8 +139,39 @@ const TASKS: readonly Task[] = [
     intro: "Explore AI-assisted document organization and workspace automation.",
     options: [
       { slug: "notion-ai", purpose: "Search workspace knowledge, draft documents and explore agent workflows." },
+      { slug: "clickup-brain", purpose: "Explore AI-assisted task management and workspace automation in ClickUp." },
     ],
     caution: "Review data access, AI credits and agent permissions before connecting workplace sources.",
+  },
+  {
+    id: "avatar-video",
+    label: "Create avatar videos",
+    intro: "Explore presenter-led videos made from scripts and synthetic avatars.",
+    options: [
+      { slug: "heygen", purpose: "Create presenter-led videos and explore video translation workflows." },
+      { slug: "synthesia", purpose: "Produce avatar-led training and communication videos." },
+    ],
+    caution: "Obtain permission for voices and likenesses, verify scripts and check export terms.",
+  },
+  {
+    id: "automation",
+    label: "Automate workflows",
+    intro: "Connect apps and configure AI-assisted workflows that can run on triggers or schedules.",
+    options: [
+      { slug: "zapier", purpose: "Connect apps and configure event-triggered workflows with optional AI steps." },
+      { slug: "make-ai-agents", purpose: "Combine visual scenarios, app integrations and AI agent steps." },
+    ],
+    caution: "Test with sample data, limit permissions and check task or credit costs before enabling actions.",
+  },
+  {
+    id: "product-photos",
+    label: "Edit product photos",
+    intro: "Explore background removal, product scenes and creative image editing.",
+    options: [
+      { slug: "photoroom", purpose: "Remove backgrounds and edit product photographs or generate product scenes." },
+      { slug: "adobe-firefly", purpose: "Explore generative image editing for creative assets." },
+    ],
+    caution: "Verify product accuracy and commercial permissions; Photoroom Free is non-commercial.",
   },
   {
     id: "presentations",
@@ -232,7 +264,7 @@ export function AiTaskFinder() {
           {finderResult.matchedTasks.length === 0 ? (
             <>
               <strong>No confident task match yet.</strong>
-              <p>Try describing the output you need (app, slides, image, research, code, video, voice, writing, translation, meetings or workspace tasks), or choose a task below. No tools are suggested for this request.</p>
+              <p>Try describing the output you need (app, slides, image, research, code, video, voice, writing, translation, meetings, workspace tasks, avatar videos, automation or product photography), or choose a task below. No tools are suggested for this request.</p>
             </>
           ) : finderResult.ambiguous ? (
             <>

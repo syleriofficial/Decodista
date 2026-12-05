@@ -14,7 +14,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -416,6 +416,69 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Check the official plan page for current local prices, limits and billing terms.",
     evidence: "Free has limited summaries and storage; paid tiers expand features and storage with separate AI-credit allowances.",
     caution: "Check rate limits, credit costs and seat billing. Obtain participant consent and verify summaries.",
+  },
+  {
+    slug: "heygen",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://help.heygen.com/en/articles/15125761-heygen-credit-based-pricing-plans-subscriptions-explained",
+    planNames: ["Free","Creator","Pro","Business","Enterprise"],
+    priceSummary: "Check official plan allowances, current checkout and applicable usage charges.",
+    evidence: "Current paid plans use credits for video generation and other supported features. Free has a separate video quota.",
+    caution: "Legacy unlimited plans can remain active; new credit-based subscriptions differ. Free quotas and custom avatar slots vary by region.",
+  },
+  {
+    slug: "synthesia",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://help.synthesia.io/en/articles/15972650-what-are-synthesia-s-pricing-plans",
+    planNames: ["Basic (Free)","Starter","Pro","Team","Enterprise"],
+    priceSummary: "Check official plan allowances, current checkout and applicable usage charges.",
+    evidence: "Current help lists Basic, Starter, Pro, Team and Enterprise with different creation and collaboration allowances.",
+    caution: "Older Personal plans are in maintenance mode; do not assume legacy plan allowances or unlimited access to every AI feature.",
+  },
+  {
+    slug: "luma-ai",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://lumalabs.ai/pricing",
+    planNames: ["Plus","Pro","Ultra","Team","Enterprise"],
+    priceSummary: "Check official plan allowances, current checkout and applicable usage charges.",
+    evidence: "Current public paid tiers are Plus, Pro and Ultra, with Team and Enterprise quoted separately.",
+    caution: "Older Dream Machine documentation lists different tiers; confirm account-specific availability and licensing. API billing is separate.",
+  },
+  {
+    slug: "photoroom",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://www.photoroom.com/pricing",
+    planNames: ["Free","Pro","Max","Ultra","Enterprise"],
+    priceSummary: "Check official plan allowances, current checkout and applicable usage charges.",
+    evidence: "Free has limited editing and export access; Pro, Max and Ultra increase allowances, with Enterprise usage-based terms.",
+    caution: "The Free plan is non-commercial; each Space has its own plan. API terms and charges are separate.",
+  },
+  {
+    slug: "clickup-brain",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://clickup.com/pricing",
+    planNames: ["Core (AI trial)","Business","Enterprise","MAX"],
+    priceSummary: "Check official plan allowances, current checkout and applicable usage charges.",
+    evidence: "Current workspace plans offer a Core trial and include Brain at Business, Enterprise and MAX levels.",
+    caution: "Free Forever does not include Brain on the current plan table. Legacy plans may have separate Brain AI or Everything AI add-ons; verify seat and credit terms.",
+  },
+  {
+    slug: "zapier",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://zapier.com/pricing",
+    planNames: ["Free","Professional","Team","Enterprise"],
+    priceSummary: "Check official plan allowances, current checkout and applicable usage charges.",
+    evidence: "Core automation plans meter usage by tasks, with different workflow and team capabilities.",
+    caution: "Dedicated Agents and other products may have separate plans. Model usage, premium integrations and overages may affect costs.",
+  },
+  {
+    slug: "make-ai-agents",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://www.make.com/pricing",
+    planNames: ["Free","Core","Pro","Teams","Enterprise"],
+    priceSummary: "Check official plan allowances, current checkout and applicable usage charges.",
+    evidence: "Make's platform uses credits for workflow actions; AI features may consume more than one credit.",
+    caution: "External model providers can incur separate charges. Verify plan-specific provider connections, extra credits and auto-purchase settings.",
   },
 ];
 

@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -426,6 +426,62 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-05",
     findings: ["Transcribes supported online meetings and uploaded recordings.","Offers meeting search and AI summaries.","Paid access includes additional action-item, export and integration features."],
     caveat: "Get recording consent and review access controls, retention and sharing settings before enabling automatic attendance.",
+  },
+  {
+    slug: "heygen",
+    sourceUrl: "https://help.heygen.com/en/articles/15125761-heygen-credit-based-pricing-plans-subscriptions-explained",
+    sourceLabel: "HeyGen official product and plan documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Supports stock and custom avatars and script-led video creation.","Offers video translation and voice cloning with plan-dependent access.","Business adds shared workspace features and a common credit pool."],
+    caveat: "Use only voices and likenesses you have permission to reproduce; check language support, export limits and credit charges.",
+  },
+  {
+    slug: "synthesia",
+    sourceUrl: "https://help.synthesia.io/en/articles/15972650-what-are-synthesia-s-pricing-plans",
+    sourceLabel: "Synthesia official product and plan documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Basic provides access to explore avatars and voices.","Self-serve plans expand video production allowances.","Team includes a shared credit pool and multilingual player; enterprise features depend on contract."],
+    caveat: "Check consent for custom avatars, language accuracy and content usage permissions before distributing videos.",
+  },
+  {
+    slug: "luma-ai",
+    sourceUrl: "https://lumalabs.ai/pricing",
+    sourceLabel: "Luma AI official product and plan documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Current pricing documents text-to-video, image-to-video and video-to-video workflows.","The creative workspace supports multiple image and video models.","Individual tiers differ in credit allocations and agent usage."],
+    caveat: "Review model-specific usage, resolution and commercial rights. Video-to-video processing may cost more than short draft generation.",
+  },
+  {
+    slug: "photoroom",
+    sourceUrl: "https://help.photoroom.com/en/articles/6976012-what-are-photoroom-s-plans",
+    sourceLabel: "Photoroom official product and plan documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Provides background removal and AI-generated product scenes.","Offers object removal and other image editing workflows.","Plans differ in credits, exports and batch capabilities."],
+    caveat: "Free is for personal, non-commercial use only. Review generated product images for accuracy and confirm rights before using in listings.",
+  },
+  {
+    slug: "clickup-brain",
+    sourceUrl: "https://clickup.com/brain",
+    sourceLabel: "ClickUp Brain² official product and plan documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Brain is integrated into the ClickUp workspace.","Eligible plans offer AI model access and pooled credits.","Higher tiers add expanded agent, governance and connected search capabilities."],
+    caveat: "Review which workspace data and connected apps the AI can access. Confirm premium model allowances and agent permissions.",
+  },
+  {
+    slug: "zapier",
+    sourceUrl: "https://zapier.com/pricing",
+    sourceLabel: "Zapier official product and plan documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Zaps can run automatically on app events or schedules.","The platform offers AI steps and tools for building from an AI assistant.","MCP access and workflow governance features are documented in plan comparisons."],
+    caveat: "Review app permissions, approval requirements and task consumption; test workflows on safe sample data before enabling actions.",
+  },
+  {
+    slug: "make-ai-agents",
+    sourceUrl: "https://www.make.com/ai-agents",
+    sourceLabel: "Make AI Agents official product and plan documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Agents can operate within visual scenarios alongside automation modules.","Make documents AI Agents access across its plans.","Workflow actions and AI features consume credits according to the selected module and provider."],
+    caveat: "Limit agent permissions, test action paths and set spending controls; review external model billing when using your own provider connection.",
   },
 ];
 
