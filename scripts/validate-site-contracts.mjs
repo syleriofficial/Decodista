@@ -160,7 +160,8 @@ assert(aiToolsInteractions.includes('CONSENT_STORAGE_KEY = "decodista-analytics-
   !aiToolsInteractions.includes('email:'),
   "AI Tools telemetry needs consent, strict path matching, static event taxonomy and no duplicate pageview / private content");
 assert(
-  aiToolsInteractions.includes('"app-building"') &&
+  aiToolsInteractions.includes('new Set<string>(SMART_FINDER_TASK_IDS)') &&
+  aiToolsSmartFinder.includes('"app-building"') &&
   aiToolsInteractions.includes('name: "ai_tools_compare_open"') &&
   aiToolsInteractions.includes('name: "ai_tools_search_complete"') &&
   aiToolsInteractions.includes('name: "ai_tools_save_toggle"') &&
