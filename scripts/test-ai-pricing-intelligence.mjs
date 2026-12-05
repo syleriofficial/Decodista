@@ -37,7 +37,7 @@ test("Metered allowances, billing and restrictions are independent dimensions", 
   assert(list("bundle").includes("openai-codex"));
   assert(list("bundle").includes("notion-ai"));
   assert(!list("subscription").includes("deepseek"));
-  assert.deepEqual(list("restrictions"), ["murf-ai", "photoroom", "speechify-studio", "suno", "udio"]);
+  assert.deepEqual(list("restrictions"), ["elevenlabs", "murf-ai", "photoroom", "speechify-studio", "suno", "udio"]);
   assert.equal(getAiToolPricing("chatgpt").restriction, undefined);
   assert.equal(describeAiPricingBilling(getAiToolPricing("deepseek")), "No paid billing model listed for this product");
   assert.equal(matchesAiPricingFilter(undefined, "named-free"), false);
