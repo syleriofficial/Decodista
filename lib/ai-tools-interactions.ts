@@ -10,7 +10,7 @@
 import { AI_TOOL_CATEGORIES, AI_TOOLS } from "@/lib/ai-tools";
 
 const CONSENT_STORAGE_KEY = "decodista-analytics-consent";
-const taskIds = new Set(["research", "writing", "coding", "app-building", "visuals", "video", "voice", "presentations"]);
+const taskIds = new Set(["research", "writing", "coding", "app-building", "visuals", "video", "voice", "presentations", "translation", "meetings", "productivity"]);
 const categoryIds = new Set<string>(AI_TOOL_CATEGORIES.map((category) => category.slug));
 const toolIds = new Set(AI_TOOLS.map((tool) => tool.slug));
 
