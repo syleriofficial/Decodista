@@ -465,6 +465,14 @@ try {
         assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
       }
       await navigate(page, "/ai-tools/compare?first=suno&second=udio");
+      const decisionPair = page.locator(".ai-tools-decision-table");
+      assert.equal(await decisionPair.locator("tbody tr").count(), 4);
+      assert.match(await decisionPair.locator('[data-decision="rights"] td').nth(0).innerText(), /non-commercial/);
+      assert.match(await decisionPair.locator('[data-decision="rights"] td').nth(1).innerText(), /Not assessed/);
+      assert.match(await decisionPair.locator('[data-decision="export"] td').nth(1).innerText(), /disabled/);
+      assert.equal(await decisionPair.locator('[data-decision="export"] a[target="_blank"]').count(), 2);
+      assert.equal(await decisionPair.locator('[data-decision="privacy"] .ai-tools-decision-unknown').count(), 2);
+      assert.equal(await page.getByRole("link", { name: "Swap tools" }).getAttribute("href"), "/ai-tools/compare?first=udio&second=suno");
       const musicPair = page.locator(".ai-tools-workflow-comparison");
       assert.deepEqual(await musicPair.locator('[data-workflow="music-generation"] td').allInnerTexts(), ["Listed use", "Listed use"]);
       assert.deepEqual(await musicPair.locator('[data-workflow="music-editing"] td').allInnerTexts(), ["Listed use", "Not listed here"]);
@@ -565,6 +573,9 @@ try {
       await navigate(page, "/ai-tools/compare?first=chatgpt&second=claude");
       assert.equal(await page.locator(".ai-tools-app-cost").count(), 0,
         "App builder billing comparisons must not appear on unrelated tools");
+      assert.equal(await page.locator('.ai-tools-decision-table [data-decision="privacy"] a[target="_blank"]').count(), 2);
+      assert.equal(await page.locator('.ai-tools-decision-table [data-decision="export"] time[dateTime="2026-12-05"]').count(), 2);
+      assert.equal(await page.locator('.ai-tools-decision-table [data-decision="rights"] .ai-tools-decision-unknown').count(), 2);
       assert.equal(await page.locator(".ai-guide-context-banner").count(), 0,
         "Comparison must focus on structured product data, not removed guides");
       await noOverflow(page, "comparison", view.width);

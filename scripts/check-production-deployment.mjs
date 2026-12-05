@@ -149,6 +149,12 @@ check("Smart Finder 3.0 source-linked, private task input is deployed",
   smartFinderHtml.includes("No sign-up, paid placement") === false,
   "Smart Finder must render the local-only input and honest disclosure without publishing articles");
 const comparisonHtml = snapshots["/ai-tools/compare"]?.body ?? "";
+check("AI Tools comparison renders dated decision evidence and explicit unknowns",
+  comparisonHtml.includes("Compare usage, rights, exports and privacy") &&
+  comparisonHtml.includes("Not assessed for this dimension") &&
+  comparisonHtml.includes("Missing evidence is not a negative finding") &&
+  comparisonHtml.includes("Swap tools"),
+  "Decision comparison must disclose source scope and unknowns without ranking providers");
 check("AI Tools comparison renders conservative task overlap",
   comparisonHtml.includes("Where the listed workflows overlap") &&
   comparisonHtml.includes("Shared listed tasks") &&

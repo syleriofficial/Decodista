@@ -4,6 +4,8 @@ import { AiEvidenceStatus } from "@/components/ai-tools-evidence-status";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
 import { getAiToolPricing, describeAiPricingAccess, describeAiPricingBilling } from "@/lib/ai-tools-pricing";
 import { compareListedAiWorkflows } from "@/lib/ai-tools-compare-workflows";
+import { AI_DECISION_EVIDENCE, compareAiDecisionEvidence, type AiDecisionEvidence, type AiDecisionDimension } from "@/lib/ai-tools-decision-evidence";
+import type { AiToolPricingRecord } from "@/lib/ai-tools-pricing";
 import { AiAppBuilderCostComparison } from "@/components/ai-app-builder-cost-comparison";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitCompareArrows } from "lucide-react";
 import { AI_TOOLS, findAiTool, getCategoryLabel } from "@/lib/ai-tools";
@@ -32,6 +34,40 @@ function single(value: string | string[] | undefined) {
   return typeof value === "string" ? value : Array.isArray(value) ? value[0] : undefined;
 }
 
+const decisionQuestions: Record<AiDecisionDimension, string> = {
+  limits: "Confirm plan-specific allowances and what happens after the limit.",
+  rights: "Check commercial permissions, ownership, third-party rights and applicable plan terms.",
+  export: "Check supported file formats, downloads, watermarks, permissions and export allowances.",
+  privacy: "Check data retention, training controls, sharing visibility and workspace policies.",
+};
+
+function DecisionCell({ evidence, dimension, pricing }: { evidence?: AiDecisionEvidence; dimension: AiDecisionDimension; pricing?: AiToolPricingRecord }) {
+  if (evidence) return (
+    <>
+      <span className="ai-tools-decision-status">Targeted source note</span>
+      <p>{evidence.summary}</p>
+      <a href={evidence.sourceUrl} target="_blank" rel="noopener noreferrer">Official source <ArrowUpRight size={14} aria-hidden="true" /></a>
+      <small>Checked <time dateTime={evidence.checkedOn}>{evidence.checkedOn}</time></small>
+    </>
+  );
+  if (dimension === "limits" && pricing) return (
+    <>
+      <span className="ai-tools-decision-status">Plan snapshot; exact limits not independently checked</span>
+      <p>{pricing.evidence}</p>
+      <p>{pricing.caution}</p>
+      <a href={pricing.pricingUrl} target="_blank" rel="noopener noreferrer">Official plan source <ArrowUpRight size={14} aria-hidden="true" /></a>
+      <small>Checked <time dateTime={pricing.checkedOn}>{pricing.checkedOn}</time></small>
+    </>
+  );
+  return (
+    <>
+      <span className="ai-tools-decision-unknown">Not assessed for this dimension</span>
+      <p>{decisionQuestions[dimension]}</p>
+      <p className="ai-tools-decision-note">No conclusion about availability or permission.</p>
+    </>
+  );
+}
+
 export default async function CompareAiToolsPage({ searchParams }: { searchParams: CompareSearchParams }) {
   const params = await searchParams;
   const first = findAiTool(single(params.first) ?? "") ?? findAiTool("chatgpt");
@@ -45,6 +81,8 @@ export default async function CompareAiToolsPage({ searchParams }: { searchParam
   const workflowComparison = compareListedAiWorkflows(first.slug, second.slug);
   const firstPlans = getAiToolPricing(first.slug);
   const secondPlans = getAiToolPricing(second.slug);
+  const decisionRows = compareAiDecisionEvidence(first.slug, second.slug);
+  const decisionCoverage = new Set(AI_DECISION_EVIDENCE.map((item) => item.slug)).size;
   const rows = [
     { title: "Made by", a: first.provider, b: second.provider },
     { title: "Primary category", a: getCategoryLabel(first.category), b: getCategoryLabel(second.category) },
@@ -91,7 +129,10 @@ export default async function CompareAiToolsPage({ searchParams }: { searchParam
           </label>
           <button type="submit">Compare <ArrowRight size={16} aria-hidden="true" /></button>
         </form>
-        <p className="ai-tools-form-hint">Selecting the same tool twice will use a different second tool. This is a descriptive overview, not an evaluation of model quality.</p>
+        <div className="ai-tools-compare-actions">
+          <p className="ai-tools-form-hint">Selecting the same tool twice will use a different second tool. This is a descriptive overview, not an evaluation of model quality.</p>
+          <Link className="ai-tools-swap-link" href={`/ai-tools/compare?first=${second.slug}&second=${first.slug}`}>Swap tools <GitCompareArrows size={16} aria-hidden="true" /></Link>
+        </div>
 
         <section className="ai-tools-quick-compare" aria-labelledby="ai-tools-quick-heading">
           <div className="ai-tools-quick-heading">
@@ -136,6 +177,29 @@ export default async function CompareAiToolsPage({ searchParams }: { searchParam
         </div>
         </section>
 
+
+        <section className="ai-tools-decision-comparison" aria-labelledby="ai-tools-decision-heading">
+          <span className="ai-tools-eyebrow">Before you commit</span>
+          <h2 id="ai-tools-decision-heading">Compare usage, rights, exports and privacy</h2>
+          <p>Start with dated plan evidence for every listed tool. Targeted decision notes currently cover {decisionCoverage} of {AI_TOOLS.length} tools, with separate sources and dates. The notes are selective, not a complete legal or privacy review.</p>
+          <p className="ai-tools-swipe-hint">Scroll sideways to compare both tools.</p>
+          <div className="ai-tools-table-scroll" role="region" aria-label={`${first.name} and ${second.name} decision evidence table`} tabIndex={0}>
+            <table className="ai-tools-decision-table">
+              <caption className="sr-only">Documented decision considerations for {first.name} and {second.name}</caption>
+              <thead><tr><th scope="col">Decision factor</th><th scope="col">{first.name}</th><th scope="col">{second.name}</th></tr></thead>
+              <tbody>
+                {decisionRows.map((row) => (
+                  <tr key={row.id} data-decision={row.id}>
+                    <th scope="row">{row.label}</th>
+                    <td><DecisionCell evidence={row.first} dimension={row.id} pricing={firstPlans} /></td>
+                    <td><DecisionCell evidence={row.second} dimension={row.id} pricing={secondPlans} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="ai-tools-decision-disclaimer">Missing evidence is not a negative finding. Commercial permission does not guarantee copyright protection; privacy controls do not guarantee confidentiality. Account type, jurisdiction and plan terms can change. Verify the relevant provider documentation before paying or uploading sensitive material.</p>
+        </section>
 
         <AiAppBuilderCostComparison firstSlug={first.slug} secondSlug={second.slug} />
 
