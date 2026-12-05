@@ -132,6 +132,9 @@ const TASKS: readonly Task[] = [
     options: [
       { slug: "otter-ai", purpose: "Capture meeting transcripts and review AI meeting summaries." },
       { slug: "fireflies-ai", purpose: "Transcribe calls and explore summaries and action items." },
+      { slug: "fathom", purpose: "Record conversations and review transcripts and AI meeting summaries." },
+      { slug: "krisp", purpose: "Reduce call noise and capture transcripts and meeting notes." },
+      { slug: "tldv", purpose: "Review meeting transcripts and explore AI notes and multi-meeting reports." },
       { slug: "notion-ai", purpose: "Explore AI Meeting Notes within an eligible Notion workspace." },
     ],
     caution: "Obtain participant consent, check recording rules and verify decisions against the original conversation.",
