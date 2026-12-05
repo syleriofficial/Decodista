@@ -12,7 +12,7 @@ All three approved WebPs were decoded and SHA-256 checked from actual local file
 
 | Expected path under public/images/uploads/ | Dimensions | Bytes | SHA-256 |
 |---|---|---:|---|
-| decodista-whatsapp-storage-featured.webp | 1600 × 900 | 104594 | 2f04878024e8265c340d55cb95c84eb4ea3af61d20a72c086362d34570b6c3ee |
+| whatsapp-storage-full.webp | 1600 × 900 | 104594 | 2f04878024e8265c340d55cb95c84eb4ea3af61d20a72c086362d34570b6c3ee |
 | decodista-whatsapp-phone-vs-backup.webp | 786 × 941 | 121774 | 51b2738662606e4805bb98785bcd424318f7eac3661698478a65ff6d34ab7c72 |
 | decodista-whatsapp-safe-cleanup.webp | 886 × 941 | 123990 | 79b0420615005366affb8d74d2203346f42fd3931e4861826fdef265afbc659d |
 
