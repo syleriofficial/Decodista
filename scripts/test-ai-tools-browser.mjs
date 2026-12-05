@@ -107,7 +107,8 @@ try {
       const smartFinder = page.locator(".ai-task-finder");
       const smartInput = smartFinder.locator("#ai-smart-finder-input");
       assert.equal(await smartInput.getAttribute("maxLength"), "220");
-      assert.equal(await smartFinder.locator(".ai-task-smart-examples button").count(), 4);
+      assert.equal(await smartFinder.locator(".ai-task-smart-examples button").count(), 6);
+      assert.deepEqual(await smartFinder.locator(".ai-task-smart-examples button").allInnerTexts(), ["Build a website without coding", "Summarize research PDFs", "Make presentation slides", "Generate a voiceover", "Create an original song", "Edit a podcast transcript"]);
       await smartInput.fill("Build a website without coding");
       await smartFinder.getByRole("button", { name: "Find tools" }).click();
       assert((await smartFinder.locator(".ai-task-smart-result").innerText()).includes("Possible task: Build an app"));
