@@ -139,10 +139,12 @@ for (const path of ["/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-
 }
 
 const smartFinderHtml = snapshots["/ai-tools"]?.body ?? "";
-check("Smart Finder 2.6 source-linked, private task input is deployed",
-  smartFinderHtml.includes("Smart Finder 2.6") &&
+check("Smart Finder 3.0 source-linked, private task input is deployed",
+  smartFinderHtml.includes("Smart Finder 3.0") &&
   smartFinderHtml.includes('id="ai-smart-finder-input"') &&
   smartFinderHtml.includes("Build a website without coding") &&
+  smartFinderHtml.includes("Create an original song") &&
+  smartFinderHtml.includes("Edit a podcast transcript") &&
   smartFinderHtml.includes("no API call") &&
   smartFinderHtml.includes("No sign-up, paid placement") === false,
   "Smart Finder must render the local-only input and honest disclosure without publishing articles");
