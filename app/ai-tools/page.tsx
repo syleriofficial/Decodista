@@ -8,7 +8,7 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./ai-tools.css";
 
 const description =
-  "Explore a curated starter directory of AI assistants, research, coding, design, video and voice tools. Search by use case and compare two tools side by side.";
+  "Explore a curated starter directory of AI assistants, research, coding, design, video, audio, writing, productivity and meeting tools. Search by use case and compare two tools side by side.";
 
 export const metadata: Metadata = {
   title: "AI Tools Directory & Comparison",
