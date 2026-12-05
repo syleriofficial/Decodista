@@ -536,7 +536,7 @@ export const AI_TOOLS: readonly AiTool[] = [
 export const AI_TOOL_MAP = Object.fromEntries(AI_TOOLS.map((tool) => [tool.slug, tool])) as Record<string, AiTool>;
 
 export function findAiTool(slug: string) {
-  return AI_TOOL_MAP[slug];
+  return Object.hasOwn(AI_TOOL_MAP, slug) ? AI_TOOL_MAP[slug] : (undefined as unknown as AiTool);
 }
 
 export function getCategoryLabel(slug: AiToolCategory) {
