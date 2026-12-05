@@ -361,6 +361,13 @@ assert(
   aiToolsEvidence.includes("https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma"),
   "Every new catalog entry requires evidence, official pricing, task taxonomy and discoverability");
 
+assert(aiToolsPricingData.includes("matchesAiPricingFilter") &&
+  aiToolsExplorer.includes("matchesAiPricingFilter(getAiToolPricing(tool.slug), planFilter)") &&
+  aiToolsPricing.includes("describeAiPricingAccess(record)") &&
+  aiToolsCompare.includes("describeAiPricingAccess(firstPlans)") &&
+  packageScripts["release:check"].includes("npm run ai:pricing:test"),
+  "Pricing classifications must drive discovery, pricing and comparisons");
+
 assert(aiToolsPricingData.includes('PRICING_LAST_EXPANDED_ON = "2026-11-23"') &&
   aiToolsPricingData.includes("checkedOn: PRICING_CHECKED_ON") &&
   (aiToolsPricingData.match(/    slug: "/g) || []).length === 50 &&
