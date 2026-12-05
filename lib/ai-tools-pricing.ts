@@ -10,6 +10,23 @@
 export const PRICING_CHECKED_ON = "2026-11-21";
 export const PRICING_LAST_EXPANDED_ON = "2026-11-23";
 
+export const AI_PRICING_ACCESS_LABELS = {
+  free: "Free access documented",
+  trial: "AI trial documented",
+  "platform-restricted": "Free platform; AI publishing restricted",
+  "paid-listed": "Paid access listed",
+  unknown: "Free access not confirmed",
+} as const;
+export type AiPricingAccess = keyof typeof AI_PRICING_ACCESS_LABELS;
+export const AI_PRICING_BILLING_LABELS = {
+  subscription: "Subscription",
+  bundle: "Bundled access",
+  allowance: "Credits or task allowances",
+  usage: "Possible additional usage charges",
+} as const;
+export type AiPricingBilling = keyof typeof AI_PRICING_BILLING_LABELS;
+export type AiPricingFilter = "all" | "named-free" | "trial" | "platform-restricted" | "paid-listed" | "unknown" | "subscription" | "bundle" | "allowance" | "usage" | "restrictions";
+
 export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
@@ -18,6 +35,10 @@ export type AiToolPricingRecord = {
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
+  access: AiPricingAccess;
+  billingModels: readonly AiPricingBilling[];
+  restriction?: string;
+  accessSource?: { url: string; checkedOn: string; note: string };
   priceSummary: string;
   evidence: string;
   caution: string;
@@ -31,6 +52,8 @@ export type AiToolPricingRecord = {
 export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   {
     slug: "chatgpt",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: PRICING_CHECKED_ON,
     pricingUrl: "https://chatgpt.com/pricing/",
     planNames: ["Free", "Go", "Plus", "Pro"],
@@ -40,6 +63,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "claude",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: PRICING_CHECKED_ON,
     pricingUrl: "https://claude.com/pricing",
     planNames: ["Free", "Pro", "Max", "Ultra"],
@@ -50,6 +75,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "gemini",
+    access: "free",
+    billingModels: ["bundle"],
+    accessSource: {"url":"https://support.google.com/gemini/answer/16275805","checkedOn":"2026-12-05","note":"Gemini documents standard access without a Google AI subscription."},
     checkedOn: PRICING_CHECKED_ON,
     pricingUrl: "https://one.google.com/intl/en_in/about/google-ai-plans/",
     planNames: ["Google AI Plus", "Google AI Pro", "Google AI Ultra"],
@@ -59,6 +87,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "perplexity",
+    access: "free",
+    billingModels: ["subscription"],
+    accessSource: {"url":"https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you","checkedOn":"2026-12-05","note":"Free Standard access is documented separately from the paid plan page."},
     checkedOn: PRICING_CHECKED_ON,
     pricingUrl: "https://www.perplexity.ai/pro",
     planNames: ["Pro", "Max"],
@@ -68,6 +99,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "adobe-firefly",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://www.adobe.com/products/firefly/plans.html",
     planNames: ["Firefly Free","Firefly Standard","Firefly Pro"],
@@ -77,6 +110,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "canva",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://www.canva.com/pricing/",
     planNames: ["Free","Pro","Business","Enterprise"],
@@ -86,6 +121,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "cursor",
+    access: "free",
+    billingModels: ["bundle","allowance","usage"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://cursor.com/pricing",
     planNames: ["Free","Plus","Premium","Super","Ultra"],
@@ -95,6 +132,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "elevenlabs",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://elevenlabs.io/pricing",
     planNames: ["Free","Starter","Creator","Pro","Scale","Business"],
@@ -104,6 +143,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "github-copilot",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://docs.github.com/en/copilot/get-started/plans",
     planNames: ["Copilot Free","Copilot Pro","Copilot Pro+","Copilot Max"],
@@ -113,6 +154,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "midjourney",
+    access: "paid-listed",
+    billingModels: ["subscription"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
     planNames: ["Basic","Standard","Pro","Mega"],
@@ -122,6 +165,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "notebooklm",
+    access: "free",
+    billingModels: ["bundle"],
+    accessSource: {"url":"https://support.google.com/gemininotebook/answer/16213268","checkedOn":"2026-12-05","note":"Standard access is available without a paid subscription."},
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://support.google.com/gemininotebook/answer/16213268",
     planNames: ["Standard access","With Google AI Plus","With Google AI Pro","With Google AI Ultra"],
@@ -131,6 +177,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "runway",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://help.runwayml.com/hc/en-us/articles/21664961171475-Which-plan-is-right-for-me",
     planNames: ["Free","Standard","Pro","Max","Team"],
@@ -140,6 +188,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "bolt",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://bolt.new/pricing",
     planNames: ["Free","Pro","Teams","Enterprise"],
@@ -149,6 +199,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "gamma",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://gamma.app/en/pricing",
     planNames: ["Free","Plus","Pro","Ultra","Business"],
@@ -158,6 +210,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "lovable",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://lovable.dev/pricing",
     planNames: ["Free","Pro","Business","Enterprise"],
@@ -167,6 +221,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "replit",
+    access: "unknown",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://replit.com/pricing",
     planNames: ["Starter","Core","Pro","Enterprise"],
@@ -176,6 +232,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "elicit",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://elicit.com/pricing",
     planNames: ["Basic (free)","Plus","Pro","Scale","Enterprise"],
@@ -185,6 +243,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "consensus",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://help.consensus.app/en/articles/10087865-subscription-plans",
     planNames: ["Free","Pro","Deep","Teams","Enterprise"],
@@ -194,6 +254,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "pika",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://pika.art/pricing",
     planNames: ["Free","Starter","Creator","Fancy"],
@@ -203,6 +265,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "descript",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://www.descript.com/pricing",
     planNames: ["Free","Hobbyist","Creator","Business"],
@@ -212,6 +276,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "leonardo-ai",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://leonardo.ai/pricing",
     planNames: ["Free","Essential","Premium","Ultimate"],
@@ -221,6 +287,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "ideogram",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://ideogram.ai/pricing/",
     planNames: ["Free","Pay as you go","Plus","Pro","Team","Enterprise"],
@@ -230,6 +298,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "murf-ai",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Free workspace projects cannot be downloaded.",
     checkedOn: "2026-11-30",
     pricingUrl: "https://help.murf.ai/what-is-a-workspace",
     planNames: ["Free Workspace","Creator","Growth","Business","Enterprise"],
@@ -239,6 +310,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "speechify-studio",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Free excludes commercial usage.",
     checkedOn: "2026-11-30",
     pricingUrl: "https://speechify.com/pricing-studio/",
     planNames: ["Free","Studio Starter","Studio Creator"],
@@ -248,6 +322,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "suno",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Commercial usage is a paid-plan benefit subject to terms; Free does not include it.",
     checkedOn: "2026-11-30",
     pricingUrl: "https://suno.com/pricing",
     planNames: ["Free","Pro","Premier","Platinum"],
@@ -257,6 +334,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "udio",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Downloads are reported disabled; verify export and license terms.",
     checkedOn: "2026-11-30",
     pricingUrl: "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership",
     planNames: ["Free tier","Standard","Pro"],
@@ -266,6 +346,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "microsoft-copilot",
+    access: "free",
+    billingModels: ["bundle"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://www.microsoft.com/en-in/copilot/pricing/individuals",
     planNames: ["Copilot Free","Microsoft 365 Personal","Microsoft 365 Family","Microsoft 365 Premium"],
@@ -275,6 +357,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "grok",
+    access: "free",
+    billingModels: ["bundle","allowance","usage"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://x.ai/pricing",
     planNames: ["Free","Plus","Premium","Super","Ultra"],
@@ -284,6 +368,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "deepseek",
+    access: "free",
+    billingModels: [],
     checkedOn: "2026-11-30",
     pricingUrl: "https://www.deepseek.com/en/download/",
     planNames: ["Free consumer assistant"],
@@ -293,6 +379,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "mistral-vibe",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://mistral.ai/pricing/",
     planNames: ["Free","Pro","Team","Enterprise"],
@@ -302,6 +390,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "meta-ai",
+    access: "free",
+    billingModels: ["bundle"],
     checkedOn: "2026-11-30",
     pricingUrl: "https://www.meta.com/meta-one-plans/",
     planNames: ["Free","Meta One Core","Meta One Premium"],
@@ -311,6 +401,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "openai-codex",
+    access: "free",
+    billingModels: ["bundle","allowance","usage"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://chatgpt.com/pricing/",
     planNames: ["ChatGPT Free","ChatGPT Go","ChatGPT Plus","ChatGPT Pro","ChatGPT Business","ChatGPT Enterprise","ChatGPT Edu"],
@@ -320,6 +412,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "claude-code",
+    access: "paid-listed",
+    billingModels: ["bundle","allowance","usage"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan",
     planNames: ["Claude Pro","Claude Max","Claude Ultra","Team","Enterprise","Console API usage"],
@@ -329,6 +423,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "devin-desktop",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://devin.ai/desktop",
     planNames: ["Free","Pro","Max","Teams","Enterprise"],
@@ -338,6 +434,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "v0",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://v0.app/pricing",
     planNames: ["Free","Plus","Business","Enterprise"],
@@ -347,6 +445,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "kiro",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://kiro.dev/pricing/",
     planNames: ["Free","Pro","Pro+","Pro Max","Power","Team credit pooling"],
@@ -356,6 +456,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "grammarly",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://www.grammarly.com/plans",
     planNames: ["Free","Pro","Enterprise"],
@@ -365,6 +467,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "deepl",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://www.deepl.com/en/pro",
     planNames: ["Free","Individual","Team","Business","Enterprise"],
@@ -374,6 +478,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "quillbot",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://quillbot.com/premium",
     planNames: ["Free","Premium"],
@@ -383,6 +489,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "jasper",
+    access: "trial",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://www.jasper.ai/pricing",
     planNames: ["Pro","Business"],
@@ -392,6 +500,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "notion-ai",
+    access: "trial",
+    billingModels: ["bundle","allowance","usage"],
+    accessSource: {"url":"https://www.notion.com/help/complimentary-ai-responses","checkedOn":"2026-12-05","note":"Free and Plus offer limited trial AI responses; further access requires eligible paid plans."},
     checkedOn: "2026-12-05",
     pricingUrl: "https://www.notion.com/pricing",
     planNames: ["Free (AI trial)","Plus (AI trial)","Business","Enterprise"],
@@ -401,6 +512,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "otter-ai",
+    access: "free",
+    billingModels: ["subscription"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://otter.ai/pricing",
     planNames: ["Basic (Free)","Pro","Business","Enterprise"],
@@ -410,6 +523,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "fireflies-ai",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://fireflies.ai/pricing",
     planNames: ["Free","Pro","Business","Enterprise"],
@@ -419,6 +534,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "heygen",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://help.heygen.com/en/articles/15125761-heygen-credit-based-pricing-plans-subscriptions-explained",
     planNames: ["Free","Creator","Pro","Business","Enterprise"],
@@ -428,6 +545,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "synthesia",
+    access: "free",
+    billingModels: ["subscription","allowance"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://help.synthesia.io/en/articles/15972650-what-are-synthesia-s-pricing-plans",
     planNames: ["Basic (Free)","Starter","Pro","Team","Enterprise"],
@@ -437,6 +556,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "luma-ai",
+    access: "paid-listed",
+    billingModels: ["subscription","allowance"],
     checkedOn: "2026-12-05",
     pricingUrl: "https://lumalabs.ai/pricing",
     planNames: ["Plus","Pro","Ultra","Team","Enterprise"],
@@ -446,6 +567,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "photoroom",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Free is for non-commercial use.",
     checkedOn: "2026-12-05",
     pricingUrl: "https://www.photoroom.com/pricing",
     planNames: ["Free","Pro","Max","Ultra","Enterprise"],
@@ -455,6 +579,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "clickup-brain",
+    access: "trial",
+    billingModels: ["bundle","allowance"],
+    accessSource: {"url":"https://clickup.com/brain","checkedOn":"2026-12-05","note":"Core includes a Brain trial; Free Forever does not include Brain. Core itself is a paid workspace tier."},
     checkedOn: "2026-12-05",
     pricingUrl: "https://clickup.com/pricing",
     planNames: ["Core (AI trial)","Business","Enterprise","MAX"],
@@ -464,6 +591,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "zapier",
+    access: "platform-restricted",
+    billingModels: ["subscription","allowance","usage"],
+    accessSource: {"url":"https://help.zapier.com/hc/en-us/articles/46425475442829-AI-by-Zapier-model-tier-pricing","checkedOn":"2026-12-05","note":"The Free platform plan cannot publish a Zap with an AI by Zapier step. Other AI features may have different terms."},
     checkedOn: "2026-12-05",
     pricingUrl: "https://zapier.com/pricing",
     planNames: ["Free","Professional","Team","Enterprise"],
@@ -473,6 +603,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   },
   {
     slug: "make-ai-agents",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    accessSource: {"url":"https://help.make.com/create-your-first-ai-agent","checkedOn":"2026-12-05","note":"The Free plan can connect an agent to Make's AI provider; credit limits and provider charges still apply."},
     checkedOn: "2026-12-05",
     pricingUrl: "https://www.make.com/pricing",
     planNames: ["Free","Core","Pro","Teams","Enterprise"],
@@ -488,4 +621,23 @@ export const AI_TOOL_PRICING_MAP = Object.fromEntries(
 
 export function getAiToolPricing(slug: string) {
   return AI_TOOL_PRICING_MAP[slug];
+}
+
+/** Classifications are derived from the dated plan ledger, not live checkout or a guarantee of entitlements.
+ * A credit allowance does not necessarily imply an extra charge; only documented possible extra charges use "usage".
+ */
+export function matchesAiPricingFilter(record: AiToolPricingRecord | undefined, filter: AiPricingFilter): boolean {
+  if (filter === "all") return true;
+  if (!record) return false;
+  if (filter === "named-free") return record.access === "free";
+  if (filter === "restrictions") return Boolean(record.restriction);
+  if (filter === "subscription" || filter === "bundle" || filter === "allowance" || filter === "usage") return record.billingModels.includes(filter);
+  return record.access === filter;
+}
+
+export function describeAiPricingAccess(record: AiToolPricingRecord | undefined): string {
+  return record ? AI_PRICING_ACCESS_LABELS[record.access] : "Not reviewed";
+}
+export function describeAiPricingBilling(record: AiToolPricingRecord | undefined): string {
+  return record?.billingModels.length ? record.billingModels.map((model) => AI_PRICING_BILLING_LABELS[model]).join(" · ") : "No paid billing model listed for this product";
 }
