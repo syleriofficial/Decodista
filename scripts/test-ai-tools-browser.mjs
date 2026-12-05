@@ -25,6 +25,19 @@ async function noOverflow(page, label, width) {
     label + " must not overflow at " + width + "px: " + JSON.stringify(dimensions));
 }
 
+async function collectDirectoryPages(page, selector) {
+  const items = [];
+  const next = page.getByRole("button", { name: "Next page", exact: true });
+  const previous = page.getByRole("button", { name: "Previous page", exact: true });
+  for (;;) {
+    items.push(...await page.locator(selector).allInnerTexts());
+    if (!(await next.count()) || !(await next.isEnabled())) break;
+    await next.click();
+  }
+  while ((await previous.count()) && await previous.isEnabled()) await previous.click();
+  return items;
+}
+
 try {
   for (const view of [
     { label: "desktop", width: 1440, height: 900 },
@@ -51,7 +64,10 @@ try {
       const chatgptCard = page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "ChatGPT", exact: true }) });
       const midjourneyCard = page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "Midjourney", exact: true }) });
       assert.equal(await chatgptCard.locator(".ai-tools-card-free").innerText(), "Free access documented");
+      await page.locator("#ai-tool-query").fill("Midjourney");
+      assert.equal(await midjourneyCard.count(), 1);
       assert.equal(await midjourneyCard.locator(".ai-tools-card-free").count(), 0, "Never infer a free plan from its absence in the ledger");
+      await page.locator("#ai-tool-query").fill("");
       assert.equal(await chatgptCard.getByRole("link", { name: "Pricing & plans" }).getAttribute("href"), "/ai-tools/pricing#plan-chatgpt");
       assert.equal(await chatgptCard.getByRole("link", { name: "Details" }).getAttribute("href"), "/ai-tools/chatgpt");
       assert.equal(await chatgptCard.getByRole("link", { name: /Visit ChatGPT official website/ }).getAttribute("href"), "https://chatgpt.com/");
@@ -60,10 +76,22 @@ try {
       await noOverflow(page, "directory card layout", view.width);
       await chatgptCard.screenshot({ path: outputDir + "/" + view.label + "-tool-card.png" });
 
-      assert.equal(await page.locator(".ai-tools-card").count(), 50,
-        "Expanded directory should retain fifty fully sourced product listings");
-      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 50,
-        "Every directory listing must link to its official-source plan record");
+      assert.equal(await page.locator(".ai-tools-card").count(), 24,
+        "Initial rendering is bounded to 24 cards");
+      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 1–24 of 50 tools");
+      const allNames = await collectDirectoryPages(page, ".ai-tools-card h3");
+      assert.equal(allNames.length, 50);
+      assert.equal(new Set(allNames).size, 50);
+      assert.equal((await collectDirectoryPages(page, ".ai-tools-card-plans a")).length, 50);
+      await page.getByRole("button", { name: "Next page", exact: true }).click();
+      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 25–48 of 50 tools");
+      await page.getByRole("button", { name: "Next page", exact: true }).click();
+      assert.equal(await page.locator(".ai-tools-card").count(), 2);
+      assert.equal(await page.getByRole("button", { name: "Next page", exact: true }).isEnabled(), false);
+      await page.locator("#ai-tool-query").fill("chat gpt");
+      assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ChatGPT"]);
+      await page.locator("#ai-tool-query").fill("");
+      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 1–24 of 50 tools");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
       assert.equal(await page.locator(".ai-task-option").count(), 18,
@@ -94,7 +122,7 @@ try {
       assert.equal(await page.locator('.ai-tools-empty a[href="#ai-task-finder"]').count(), 1);
       await directoryQuery.fill("");
       await page.locator("#ai-tools-plan-filter").selectOption("named-free");
-      const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
+      const freeNames = await collectDirectoryPages(page, ".ai-tools-card h3");
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
       assert.equal(freeNames.length, 42);
@@ -104,13 +132,15 @@ try {
       assert.deepEqual((await page.locator(".ai-tools-card h3").allInnerTexts()).sort(), ["ClickUp Brain²", "Jasper", "Notion AI"]);
       await page.locator("#ai-tools-plan-filter").selectOption("platform-restricted");
       assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["Zapier"]);
-      await page.locator("#ai-tools-plan-filter").selectOption("restrictions");
-      assert.equal(await page.locator(".ai-tools-card h3").count(), 6);
       await page.locator("#ai-tools-plan-filter").selectOption("named-free");
+      await page.locator("#ai-tools-billing-filter").selectOption("restrictions");
+      assert.equal(await page.locator(".ai-tools-card h3").count(), 6);
+      await page.locator("#ai-tools-billing-filter").selectOption("all");
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 50);
+      assert.equal(await page.locator(".ai-tools-card").count(), 24);
       assert.equal(await page.locator("#ai-tools-plan-filter").inputValue(), "all");
+      assert.equal(await page.locator("#ai-tools-billing-filter").inputValue(), "all");
 
       // Finder 2.4 must interpret intent locally without rankings, API calls or raw URL parameters.
       const smartFinder = page.locator(".ai-task-finder");
@@ -371,11 +401,13 @@ try {
       assert((await page.locator(".ai-tools-empty h3").innerText()).includes("No saved tools yet"),
         "Empty saved state explains bookmarks");
       await page.getByRole("button", { name: "Show all tools" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 50);
+      assert.equal(await page.locator(".ai-tools-card").count(), 24);
       assert.equal(await page.getByRole("button", { name: "Saved tools (0)" }).count(), 1);
 
+      await page.locator("#ai-tools-sort").selectOption("name-desc");
+      assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "Zapier");
       await page.locator("#ai-tools-sort").selectOption("category");
-      assert.equal(await page.locator(".ai-tools-card").count(), 50);
+      assert.equal(await page.locator(".ai-tools-card").count(), 24);
       assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "ChatGPT",
         "Category sorting groups assistants before other categories");
       await noOverflow(page, "sorted directory", view.width);
@@ -395,7 +427,7 @@ try {
       assert.equal(await page.locator(".ai-tools-card").count(), 10,
         "Coding category includes six coding workspaces and four app builders");
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 50);
+      assert.equal(await page.locator(".ai-tools-card").count(), 24);
 
       await page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "ChatGPT", exact: true }) })
         .getByRole("button", { name: "Compare" }).click();
