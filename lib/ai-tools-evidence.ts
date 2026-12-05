@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -330,6 +330,46 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-11-30",
     findings: ["Meta AI is available through its website, app and supported Meta services.","The assistant supports questions, image generation and multimodal interactions.","Some compute-intensive features have usage limits."],
     caveat: "Features differ by account and region. Meta's help at https://www.meta.com/help/artificial-intelligence/943942350800511/ describes use of AI interactions to improve AI; check app-specific privacy controls.",
+  },
+  {
+    slug: "openai-codex",
+    sourceUrl: "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+    sourceLabel: "OpenAI Help: Codex clients and account access",
+    checkedOn: "2026-12-05",
+    findings: ["Codex offers desktop, command-line, editor and web access.","Local workflows operate on a selected project.","Managed accounts can configure local and cloud access separately."],
+    caveat: "Personal data controls and business policies differ. Review repository permissions and validate all generated changes.",
+  },
+  {
+    slug: "claude-code",
+    sourceUrl: "https://claude.com/product/claude-code",
+    sourceLabel: "Anthropic: Claude Code product",
+    checkedOn: "2026-12-05",
+    findings: ["Claude Code can work on bugs, tests and software migrations.","Supported clients include terminal, IDE and web.","Users configure permissions and review the agent's work."],
+    caveat: "Check command permissions and test outputs. Authentication method determines whether subscription usage or API billing applies.",
+  },
+  {
+    slug: "devin-desktop",
+    sourceUrl: "https://windsurf.com/editor",
+    sourceLabel: "Cognition: Devin Desktop (Windsurf transition)",
+    checkedOn: "2026-12-05",
+    findings: ["Devin Desktop is the renamed Windsurf editor.","The product combines the IDE with a multi-agent management workspace.","Existing settings, extensions and work migrate during the update."],
+    caveat: "Existing subscription terms can differ from new plans. Review agent access, code and deployment actions.",
+  },
+  {
+    slug: "v0",
+    sourceUrl: "https://v0.app/docs",
+    sourceLabel: "Vercel: v0 documentation",
+    checkedOn: "2026-12-05",
+    findings: ["v0 accepts natural-language instructions for web interfaces.","It can connect backend services and work from design references.","Projects can be deployed on Vercel or submitted for review."],
+    caveat: "Generated applications still need security review, testing and infrastructure budgeting.",
+  },
+  {
+    slug: "kiro",
+    sourceUrl: "https://kiro.dev/ide/",
+    sourceLabel: "AWS: Kiro IDE",
+    checkedOn: "2026-12-05",
+    findings: ["Kiro supports spec-led development workflows.","The IDE is compatible with VS Code extensions and settings.","The product offers agentic coding with model selection."],
+    caveat: "AWS recommends Kiro for new users migrating from Q Developer IDE plugins. Existing Q IDE support ends April 30, 2027; AWS Console Q features are unaffected.",
   },
 ];
 
