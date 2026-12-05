@@ -11,7 +11,7 @@ topics:
   - "Storage"
   - "Cloud Backup"
   - "Data Protection"
-heroImage: "/images/uploads/decodista-whatsapp-storage-featured.webp"
+heroImage: "/images/uploads/whatsapp-storage-full.webp"
 heroImageAlt: "Editorial illustration of a phone with the WhatsApp logo beside photo, video and document tiles moving toward a trash icon."
 heroImageWidth: 1600
 heroImageHeight: 900
