@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -370,6 +370,62 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-05",
     findings: ["Kiro supports spec-led development workflows.","The IDE is compatible with VS Code extensions and settings.","The product offers agentic coding with model selection."],
     caveat: "AWS recommends Kiro for new users migrating from Q Developer IDE plugins. Existing Q IDE support ends April 30, 2027; AWS Console Q features are unaffected.",
+  },
+  {
+    slug: "grammarly",
+    sourceUrl: "https://www.grammarly.com/plans",
+    sourceLabel: "Grammarly official product and feature documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Checks basic writing issues.","Offers sentence rewrites and tone suggestions on eligible plans.","Supports generative writing assistance."],
+    caveat: "Review suggestions for meaning and accuracy; check organizational rules before sending sensitive drafts.",
+  },
+  {
+    slug: "deepl",
+    sourceUrl: "https://www.deepl.com/en/pro",
+    sourceLabel: "DeepL official product and feature documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Translator supports text and file translation.","Paid tiers have different character and document allowances.","Glossaries and team administration vary by plan."],
+    caveat: "Free-service terms prohibit submitting confidential or personal data. Review translations of important documents with a qualified human.",
+  },
+  {
+    slug: "quillbot",
+    sourceUrl: "https://quillbot.com/premium",
+    sourceLabel: "QuillBot official product and feature documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Paraphraser offers different rewriting modes.","Grammar checking and summarization are included in the tool suite.","Translation is available as a separate tool within the suite."],
+    caveat: "Verify meaning and citations. AI detection is not proof of authorship; follow academic and workplace rules.",
+  },
+  {
+    slug: "jasper",
+    sourceUrl: "https://www.jasper.ai/pricing",
+    sourceLabel: "Jasper official product and feature documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Canvas supports marketing content creation.","Brand Voice and knowledge assets guide outputs.","Business includes additional marketing agents and administration."],
+    caveat: "Review marketing claims and brand assets before publishing. Do not treat generated copy as independently verified.",
+  },
+  {
+    slug: "notion-ai",
+    sourceUrl: "https://www.notion.com/product/ai",
+    sourceLabel: "Notion AI official product and feature documentation",
+    checkedOn: "2026-12-05",
+    findings: ["The workspace offers document generation and database autofill.","Notion AI includes workspace agents and search.","Meeting notes and administration are available with eligible access."],
+    caveat: "Check permissions for connected sources and agent actions. AI credits and data retention depend on workspace plan.",
+  },
+  {
+    slug: "otter-ai",
+    sourceUrl: "https://otter.ai/pricing",
+    sourceLabel: "Otter.ai official product and feature documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Supports live transcription and speaker identification.","Supports major online meeting services.","AI meeting chat and workflows depend on access."],
+    caveat: "Notify participants and obtain necessary consent before recording. Verify speaker names and decisions.",
+  },
+  {
+    slug: "fireflies-ai",
+    sourceUrl: "https://fireflies.ai/pricing",
+    sourceLabel: "Fireflies.ai official product and feature documentation",
+    checkedOn: "2026-12-05",
+    findings: ["Transcribes supported online meetings and uploaded recordings.","Offers meeting search and AI summaries.","Paid access includes additional action-item, export and integration features."],
+    caveat: "Get recording consent and review access controls, retention and sharing settings before enabling automatic attendance.",
   },
 ];
 
