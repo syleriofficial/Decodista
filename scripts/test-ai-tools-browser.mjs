@@ -105,7 +105,7 @@ try {
       await page.locator("#ai-tools-plan-filter").selectOption("platform-restricted");
       assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["Zapier"]);
       await page.locator("#ai-tools-plan-filter").selectOption("restrictions");
-      assert.equal(await page.locator(".ai-tools-card h3").count(), 5);
+      assert.equal(await page.locator(".ai-tools-card h3").count(), 6);
       await page.locator("#ai-tools-plan-filter").selectOption("named-free");
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
@@ -645,7 +645,7 @@ try {
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       assert.equal(await page.locator(".ai-tools-pricing-intelligence").count(), 50);
-      assert.equal(await page.locator(".ai-tools-access-evidence a").count(), 7);
+      assert.equal(await page.locator(".ai-tools-access-evidence a").count(), 9);
       assert((await page.locator("#plan-notion-ai .ai-tools-pricing-intelligence").innerText()).includes("AI trial documented"));
       assert((await page.locator("#plan-zapier .ai-tools-pricing-intelligence").innerText()).includes("AI publishing restricted"));
       assert((await page.locator("#plan-photoroom .ai-tools-pricing-intelligence").innerText()).includes("non-commercial"));
