@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
+import { readAiToolsSeoInventory, inspectAiToolsSeo } from "./ai-tools-seo-audit.mjs";
 
 // Network-only checks against the PUBLIC production deployment.
 // No Cloudflare credentials; no changes to the live site.
@@ -56,6 +57,7 @@ const icloudExperimentPath = "/articles/does-icloud-backup-include-photos";
 const currentSections = ["/ai", "/how-to", "/security", "/digital-life"];
 const editorialSections = ["/reviews", "/science", "/apps-software"];
 const primaryNavigation = ["/ai-tools","/how-to","/reviews","/apps-software","/security","/latest"];
+const seoInventory = await readAiToolsSeoInventory();
 const aiToolsDiscoveryRoutes = ["/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/alternatives?tool=claude"];
 const removedEditorialRoutes = [
   "/tech-news", "/weekly", "/weekly/2026-11-01", "/weekly/2026-11-11", "/weekly/2026-11-16", "/weekly/2026-11-22", "/articles/apple-removes-talkie-app-store-child-safety",
@@ -68,7 +70,7 @@ const removedEditorialRoutes = [
   "/ai-tools/samples/library-hours-notice-v2.txt",
 ];
 const requiredPaths = ["/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", "/ai-tools/elicit", "/ai-tools/consensus", "/ai-tools/pika", "/ai-tools/descript", "/ai-tools/leonardo-ai", "/ai-tools/ideogram", "/ai-tools/murf-ai", "/ai-tools/speechify-studio", "/ai-tools/suno", "/ai-tools/udio", "/ai-tools/microsoft-copilot", "/ai-tools/grok", "/ai-tools/deepseek", "/ai-tools/mistral-vibe", "/ai-tools/meta-ai", "/ai-tools/openai-codex", "/ai-tools/claude-code", "/ai-tools/devin-desktop", "/ai-tools/v0", "/ai-tools/kiro", "/ai-tools/grammarly", "/ai-tools/deepl", "/ai-tools/quillbot", "/ai-tools/jasper", "/ai-tools/notion-ai", "/ai-tools/otter-ai", "/ai-tools/fireflies-ai", "/ai-tools/heygen", "/ai-tools/synthesia", "/ai-tools/luma-ai", "/ai-tools/photoroom", "/ai-tools/clickup-brain", "/ai-tools/zapier", "/ai-tools/make-ai-agents", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml", "/rss.xml"];
-for (const path of requiredPaths) {
+for (const path of new Set([...requiredPaths, ...seoInventory])) {
   try {
     const result = await inspect(path);
     snapshots[path] = result;
@@ -129,13 +131,17 @@ for (const route of ["/", "/ai", "/ai-tools", "/ai-tools/compare", "/ai-tools/ch
     !html.includes('href="/ai-tools/guides') && !html.includes('href="/ai-tools/workflows'),
     "Navigation must point to interactive product features, not removed articles");
 }
-for (const path of ["/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/pricing", "/ai-tools/alternatives"]) {
+const seoTitles = new Set();
+for (const path of seoInventory) {
   const html = snapshots[path]?.body ?? "";
-  if (!html) continue;
-  const head = html.split("</head>", 1)[0];
-  check(path + " introductory page remains noindex",
-    /<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(head),
-    "Unreviewed or introductory AI Tools pages must remain noindex");
+  const seo = inspectAiToolsSeo(html, new URL(path, base).toString());
+  check(path + " rendered SEO contract", seo.canonical && seo.noindex && seo.title && seo.description && seo.breadcrumb && !seoTitles.has(seo.titleText),
+    JSON.stringify(seo));
+  seoTitles.add(seo.titleText);
+}
+for (const path of ["/ai-tools/compare?first=lovable&second=bolt", "/ai-tools/alternatives?tool=claude"]) {
+  const seo = inspectAiToolsSeo(snapshots[path]?.body ?? "", new URL(path.split("?")[0], base).toString());
+  check(path + " parameterized SEO contract", seo.canonical && seo.noindex, JSON.stringify(seo));
 }
 
 const smartFinderHtml = snapshots["/ai-tools"]?.body ?? "";
@@ -328,7 +334,8 @@ if (sitemap) {
   check("Sitemap contains Latest", sitemap.includes("https://decodista.com/latest"), "Latest archive must be discoverable");
   check("Sitemap contains review methodology", sitemap.includes("https://decodista.com/review-methodology"), "Trust page discoverability");
   for (const route of ["/tech-news","/weekly","/weekly/2026-11-01","/weekly/2026-11-11","/weekly/2026-11-16","/weekly/2026-11-22","/articles/apple-removes-talkie-app-store-child-safety"]) check("Sitemap excludes " + route, !sitemap.includes(base + route), "Retired route must not be indexed");
-  for (const path of ["/ai-tools", "/ai-tools/compare", "/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/chatgpt"]) {
+  check("Sitemap excludes every unapproved AI Tools URL", !/<loc>[^<]*\/ai-tools(?:[/?<]|$)/.test(sitemap), "No AI Tools route may enter sitemap before editorial approval");
+  for (const path of seoInventory) {
     check("Sitemap excludes noindex path " + path,
       !sitemap.includes("<loc>" + base + path + "</loc>"),
       "Thin or unreviewed directory pages must not appear in XML sitemap");
