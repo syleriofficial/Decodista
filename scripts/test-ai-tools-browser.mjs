@@ -186,13 +186,13 @@ try {
         ["Transcribe my Zoom call", "Capture meeting notes", ["Fireflies.ai", "Notion AI", "Otter.ai"]],
         ["Organize workspace", "Organize workspace", ["ClickUp Brain²", "Notion AI"]],
         ["AI avatar videos", "Create avatar videos", ["HeyGen", "Synthesia"]],
-        ["Automate workflows", "Automate workflows", ["Dify", "Make AI Agents", "n8n", "Zapier"]],
+        ["Automate workflows", "Automate workflows", ["Dify", "Make AI Agents", "Zapier", "n8n"]],
         ["Product photography", "Edit product photos", ["Adobe Firefly", "Photoroom"]],
         ["Remove the background from a product photo", "Edit product photos", ["Adobe Firefly", "Photoroom"]],
         ["Create an original song", "Generate music", ["Suno", "Udio"]],
         ["Edit a podcast transcript", "Edit podcasts", ["Descript"]],
         ["Add subtitles to a video", "Edit videos", ["Descript", "Luma AI", "Pika", "Runway"]],
-        ["Connect Gmail to Slack", "Automate workflows", ["Dify", "Make AI Agents", "n8n", "Zapier"]],
+        ["Connect Gmail to Slack", "Automate workflows", ["Dify", "Make AI Agents", "Zapier", "n8n"]],
         ["Ask everyday questions", "Ask everyday questions", ["ChatGPT", "DeepSeek", "Gemini", "Grok", "Meta AI", "Microsoft Copilot"]],
       ]) {
         await smartInput.fill(query);
@@ -687,6 +687,11 @@ try {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("5 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
+      }
+      for (const slug of ["n8n", "dify", "napkin-ai"]) {
+        const card = page.locator("#plan-" + slug);
+        assert((await card.innerText()).includes("6 December 2026"));
+        assert.equal(await card.locator(".ai-tools-price-capabilities a[target='_blank']").count(), 1);
       }
       assert.equal(await page.locator(".ai-tools-pricing-intelligence").count(), 53);
       assert.equal(await page.locator(".ai-tools-access-evidence a").count(), 11);
