@@ -60,13 +60,13 @@ try {
       await noOverflow(page, "directory card layout", view.width);
       await chatgptCard.screenshot({ path: outputDir + "/" + view.label + "-tool-card.png" });
 
-      assert.equal(await page.locator(".ai-tools-card").count(), 36,
-        "Expanded directory should retain thirty-six fully sourced product listings");
-      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 36,
+      assert.equal(await page.locator(".ai-tools-card").count(), 43,
+        "Expanded directory should retain forty-three fully sourced product listings");
+      assert.equal(await page.locator(".ai-tools-card-plans a").count(), 43,
         "Every directory listing must link to its official-source plan record");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
-      assert.equal(await page.locator(".ai-task-option").count(), 8,
+      assert.equal(await page.locator(".ai-task-option").count(), 11,
         "Task Finder should preserve eight curated tasks");
       assert.deepEqual(
         (await page.locator(".primary-nav .nav-scroll > a").allTextContents()).map(x => x.trim()),
@@ -97,10 +97,10 @@ try {
       const freeNames = await page.locator(".ai-tools-card h3").allInnerTexts();
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert(freeNames.length < 36);
+      assert(freeNames.length < 43);
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 36);
+      assert.equal(await page.locator(".ai-tools-card").count(), 43);
       assert.equal(await page.locator("#ai-tools-plan-filter").inputValue(), "all");
 
       // Finder 2.4 must interpret intent locally without rankings, API calls or raw URL parameters.
@@ -140,6 +140,17 @@ try {
       assert((await smartFinder.locator(".ai-task-smart-result").innerText()).includes("Possible task: Make presentations"));
       assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()).sort(), ["Canva", "Gamma"]);
 
+      for (const [query, label, expected] of [
+        ["Translate text into Spanish", "Translate text", ["DeepL", "QuillBot"]],
+        ["Transcribe my Zoom call", "Capture meeting notes", ["Fireflies.ai", "Notion AI", "Otter.ai"]],
+        ["Organize workspace", "Organize workspace", ["Notion AI"]],
+      ]) {
+        await smartInput.fill(query);
+        await smartFinder.getByRole("button", { name: "Find tools" }).click();
+        assert((await smartFinder.locator(".ai-task-smart-result").innerText()).includes("Possible task: " + label));
+        assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()).sort(), expected);
+        await noOverflow(page, "new task " + label, view.width);
+      }
       await smartFinder.getByRole("button", { name: "Generate a voiceover" }).click();
       assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()), ["ElevenLabs", "Murf AI", "Speechify Studio"]);
 
@@ -266,7 +277,7 @@ try {
       assert((await smartFinder.locator(".ai-task-smart-result").innerText()).includes("Possible task: Write and edit"),
         "Social writing requests must match the documented writing shortlist");
       assert.deepEqual((await smartFinder.locator(".ai-task-match h4").allInnerTexts()).sort(),
-        ["ChatGPT", "Claude", "Gemini", "Microsoft Copilot", "Mistral Vibe (formerly Le Chat)"]);
+        ["ChatGPT", "Claude", "Gemini", "Grammarly", "Jasper", "Microsoft Copilot", "Mistral Vibe (formerly Le Chat)", "QuillBot"]);
 
       await smartInput.fill("Generate social media captions");
       await smartFinder.getByRole("button", { name: "Find tools" }).click();
@@ -339,11 +350,11 @@ try {
       assert((await page.locator(".ai-tools-empty h3").innerText()).includes("No saved tools yet"),
         "Empty saved state explains bookmarks");
       await page.getByRole("button", { name: "Show all tools" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 36);
+      assert.equal(await page.locator(".ai-tools-card").count(), 43);
       assert.equal(await page.getByRole("button", { name: "Saved tools (0)" }).count(), 1);
 
       await page.locator("#ai-tools-sort").selectOption("category");
-      assert.equal(await page.locator(".ai-tools-card").count(), 36);
+      assert.equal(await page.locator(".ai-tools-card").count(), 43);
       assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "ChatGPT",
         "Category sorting groups assistants before other categories");
       await noOverflow(page, "sorted directory", view.width);
@@ -355,11 +366,15 @@ try {
       assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ElevenLabs", "Murf AI", "Speechify Studio"],
         "Voiceover search should surface the three documented speech tools");
       await page.getByRole("button", { name: "Clear tool search" }).click();
+      for (const [category, count] of [["Writing & language", 4], ["Productivity", 1], ["Meetings", 2]]) {
+        await page.getByRole("button", { name: category, exact: true }).click();
+        assert.equal(await page.locator(".ai-tools-card").count(), count);
+      }
       await page.getByRole("button", { name: "Coding", exact: true }).click();
       assert.equal(await page.locator(".ai-tools-card").count(), 10,
         "Coding category includes six coding workspaces and four app builders");
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 36);
+      assert.equal(await page.locator(".ai-tools-card").count(), 43);
 
       await page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "ChatGPT", exact: true }) })
         .getByRole("button", { name: "Compare" }).click();
@@ -468,6 +483,18 @@ try {
       }
       await navigate(page, "/ai-tools/kiro");
       assert((await page.locator("main").innerText()).includes("April 30, 2027"));
+      await navigate(page, "/ai-tools/compare?first=otter-ai&second=fireflies-ai");
+      assert.deepEqual(await page.locator('[data-workflow="meeting-transcription"] td').allInnerTexts(), ["Listed use", "Listed use"]);
+      assert.deepEqual(await page.locator('[data-workflow="action-items"] td').allInnerTexts(), ["Not listed here", "Listed use"]);
+      await noOverflow(page, "meeting tools comparison", view.width);
+      await navigate(page, "/ai-tools/alternatives?tool=deepl&job=translation");
+      assert.deepEqual(await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts(), ["QuillBot"]);
+      for (const slug of ["grammarly", "deepl", "quillbot", "jasper", "notion-ai", "otter-ai", "fireflies-ai"]) {
+        await navigate(page, "/ai-tools/" + slug);
+        assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
+        assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
+        await noOverflow(page, "productivity profile " + slug, view.width);
+      }
       await navigate(page, "/ai-tools/compare?first=adobe-firefly&second=midjourney");
       const imageRows = page.locator(".ai-tools-workflow-comparison");
       assert.equal(await imageRows.locator(".ai-tools-workflow-table tbody tr").count(), 3);
@@ -517,15 +544,15 @@ try {
       await page.screenshot({ path: outputDir + "/" + view.label + "-profile.png", fullPage: true });
 
       await navigate(page, "/ai-tools/pricing");
-      assert.equal(await page.locator(".ai-tools-price-card").count(), 36,
-        "Show all thirty-six official-source pricing snapshots");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 36,
+      assert.equal(await page.locator(".ai-tools-price-card").count(), 43,
+        "Show all forty-three official-source pricing snapshots");
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 43,
         "Each plan source must show its own last-reviewed date");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 36,
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 43,
         "Every plan card must show official-document product details");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 36,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 43,
         "Each provider should link to its own official pricing or plan source");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 36,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 43,
         "Each provider needs a separate source for documented capabilities");
       for (const slug of ["elicit", "consensus"]) {
         const card = page.locator("#plan-" + slug);
@@ -567,6 +594,13 @@ try {
       assert((await page.locator("#plan-claude-code").innerText()).includes("API charges"));
       assert((await page.locator("#plan-devin-desktop").innerText()).includes("Windsurf"));
       assert((await page.locator("#plan-kiro").innerText()).includes("Power"));
+      for (const slug of ["grammarly", "deepl", "quillbot", "jasper", "notion-ai", "otter-ai", "fireflies-ai"]) {
+        const card = page.locator("#plan-" + slug);
+        assert((await card.innerText()).includes("5 December 2026"));
+        assert.equal(await card.locator("a[target='_blank']").count(), 2);
+      }
+      assert((await page.locator("#plan-notion-ai").innerText()).includes("limited AI trials"));
+      assert((await page.locator("#plan-jasper").innerText()).includes("No permanent free plan"));
       const cursorCard = page.locator("#plan-cursor");
       assert((await cursorCard.innerText()).includes("Premium"),
         "New Cursor X Subscription tiers must not reuse legacy Pro-only data");
