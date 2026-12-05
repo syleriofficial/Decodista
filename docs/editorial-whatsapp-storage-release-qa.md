@@ -6,9 +6,9 @@ Article: `content/articles/whatsapp-storage-full.md`. Category digital-life; con
 
 Approved V3 body mapped to existing front matter, FAQ and source section; adds approved image locations, captions and alt text. Removed the specific More > Clear chat navigation in favor of selective media deletion, following the safety review. No authentic app screenshots or physical device tests claimed. Keyword volume unverified.
 
-## Original assets (not yet committed)
+## Original assets (committed)
 
-All three approved WebPs were decoded and SHA-256 checked from actual local files. The connection has not yet transferred the binary files to GitHub. Do not substitute placeholder art or remove the image requirements to bypass the gate.
+All three approved WebPs were decoded and SHA-256 checked from actual local files. The exact binary files were committed in 294e2327cb0fe580611360bcd3d3b5150e3a3753 using GitHub blob creation. Git blob IDs computed from the original local bytes matched all three returned blob IDs.
 
 | Expected path under public/images/uploads/ | Dimensions | Bytes | SHA-256 |
 |---|---|---:|---|
@@ -20,7 +20,7 @@ Provenance: original AI-generated editorial graphics created for DECODISTA in Ch
 
 ## Required remaining checks
 
-- Transfer exact binary assets and verify committed hashes.
+- Exact binary assets transferred; original SHA-256 and Git blob IDs verified. Final-head release checks still required.
 - Verify official source links and version-dependent instructions; confirm provenance/rights review and mobile infographic readability.
 - Confirm metadata, canonical, internal links, source section, keyboard accessibility, desktop/mobile preview and images.
 - Run npm run release:check on final head; inspect all required statuses, including relevant browser checks.
