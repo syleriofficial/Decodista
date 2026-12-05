@@ -1454,3 +1454,18 @@
 @media (prefers-reduced-motion: reduce) {
   .ai-tools-discovery-page .ai-tools-card { transition: none; }
 }
+
+/* Dated pricing classifications; no claim of live pricing or universal entitlement. */
+.ai-tools-card-access { font-size:.7rem; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
+.ai-tools-pricing-access-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); gap:.65rem; margin:1rem 0; }
+.ai-tools-pricing-access-summary > div { display:grid; gap:.25rem; min-width:0; padding:.8rem; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+.ai-tools-pricing-access-summary strong { color:var(--ink); font-size:1.4rem; }
+.ai-tools-pricing-access-summary span { color:var(--muted); font-size:.78rem; overflow-wrap:anywhere; }
+.ai-tools-pricing-intelligence { display:grid; gap:.55rem; margin:.9rem 0; padding:.8rem; border:1px solid var(--line); border-radius:6px; }
+.ai-tools-pricing-intelligence div { display:grid; gap:.2rem; min-width:0; }
+.ai-tools-pricing-intelligence dt { color:var(--muted); font-size:.7rem; font-weight:750; }
+.ai-tools-pricing-intelligence dd { margin:0; color:var(--ink); font-size:.83rem; line-height:1.5; overflow-wrap:anywhere; }
+.ai-tools-access-evidence { font-size:.77rem; line-height:1.6; color:var(--muted); overflow-wrap:anywhere; }
+.ai-tools-access-evidence a { color:var(--signal); font-weight:750; }
+.ai-tools-sort-control { min-width:0; }
+.ai-tools-sort-control select { min-width:0; max-width:min(100%, 250px); }
