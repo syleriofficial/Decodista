@@ -5,7 +5,7 @@
  */
 export const SMART_FINDER_TASK_IDS = [
   "research", "writing", "coding", "app-building",
-  "visuals", "video", "voice", "presentations", "translation", "meetings", "productivity",
+  "visuals", "video", "voice", "presentations", "translation", "meetings", "productivity", "avatar-video", "automation", "product-photos",
 ] as const;
 
 export type SmartFinderTaskId = (typeof SMART_FINDER_TASK_IDS)[number];
@@ -164,6 +164,30 @@ const SIGNALS: readonly TaskSignals[] = [
       /\b(?:workspace automation|workspace knowledge search)\b/,
     ],
     medium: [/\b(?:workspace automation|workspace knowledge|team knowledge base)\b/],
+  },
+  {
+    id: "avatar-video",
+    strong: [
+      /\b(?:avatar (?:videos?|presenters?)|talking avatar|synthetic presenter|presenter led videos?|ai video avatars?)\b/,
+      /\b(?:create|generate|make|produce) (?:\w+ ){0,5}(?:training videos? with avatars?|videos? with (?:an? )?avatar)\b/,
+    ],
+    medium: [/\b(?:avatar videos?|talking avatar|synthetic presenter|presenter led videos?|ai video avatars?)\b/],
+  },
+  {
+    id: "automation",
+    strong: [
+      /\b(?:automate|connect|integrate) (?:\w+ ){0,5}(?:workflows?|apps?|app integrations?|business processes?|repetitive tasks?)\b/,
+      /\b(?:workflow automation|cross app automation|ai automation|connect apps)\b/,
+    ],
+    medium: [/\b(?:workflow automation|automate workflows?|connect apps|app integrations?|cross app automation|ai automation)\b/],
+  },
+  {
+    id: "product-photos",
+    strong: [
+      /\b(?:remove|replace|change) (?:\w+ ){0,5}backgrounds? (?:\w+ ){0,6}(?:product|products|listing|listings)\b/,
+      /\b(?:product photography|product photo editing|edit product photos?|product image backgrounds?)\b/,
+    ],
+    medium: [/\b(?:product photography|product photo editing|edit product photos?|product image backgrounds?)\b/],
   },
   {
     id: "presentations",
