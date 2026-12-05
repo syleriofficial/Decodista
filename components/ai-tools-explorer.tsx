@@ -8,17 +8,15 @@ import { getAiToolsResultBucket, trackAiToolsInteraction } from "@/lib/ai-tools-
 import { AI_TOOL_EVIDENCE, getAiToolEvidence } from "@/lib/ai-tools-evidence";
 import { getAiToolPricing, matchesAiPricingFilter, describeAiPricingAccess, type AiPricingFilter } from "@/lib/ai-tools-pricing";
 
+import { createDirectoryIndex, searchDirectory, paginateDirectory, type DirectorySort } from "@/lib/ai-tools-directory-search";
+
 type CategoryFilter = (typeof AI_TOOL_CATEGORIES)[number]["slug"];
 
-type SortOrder = "name" | "category";
+type SortOrder = DirectorySort;
 type PlanFilter = AiPricingFilter;
+const DIRECTORY_INDEX = createDirectoryIndex(AI_TOOLS, getCategoryLabel);
+const CATEGORY_COUNTS = Object.fromEntries(AI_TOOL_CATEGORIES.map(({slug}) => [slug, slug === "all" ? AI_TOOLS.length : AI_TOOLS.filter((tool) => tool.category === slug).length]));
 
-// Match separate search terms across documented fields, independent of word order.
-// Normalize punctuation and whitespace so product names such as GitHub Copilot
-// and github-copilot behave consistently. No external search or AI request.
-function normalizeSearch(value: string): string {
-  return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-}
 const SAVED_STORAGE_KEY = "decodista-ai-tools-saved-v1";
 const SAVED_UPDATED_EVENT = "decodista-ai-tools-saved-updated";
 const EMPTY_SAVED = "[]";
@@ -55,27 +53,33 @@ export function AiToolsExplorer() {
   const [selected, setSelected] = useState<string[]>([]);
   const [sourceCheckedOnly, setSourceCheckedOnly] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
-  const [sortOrder, setSortOrder] = useState<SortOrder>("name");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("relevance");
   const [planFilter, setPlanFilter] = useState<PlanFilter>("all");
+  const [billingFilter, setBillingFilter] = useState<PlanFilter>("all");
+  const [requestedPage, setRequestedPage] = useState(1);
+  const resultsRef = useRef<HTMLHeadingElement>(null);
   const [saveUnavailable, setSaveUnavailable] = useState(false);
   const savedSnapshot = useSyncExternalStore(subscribeSaved, getSavedSnapshot, getServerSavedSnapshot);
   const saved = useMemo(() => parseSaved(savedSnapshot), [savedSnapshot]);
 
-  const filtered = useMemo(() => {
-    const terms = normalizeSearch(search).split(" ").filter(Boolean);
-    const matching = AI_TOOLS.filter((tool) => {
-      if (savedOnly && !saved.includes(tool.slug)) return false;
-      if (category !== "all" && tool.category !== category) return false;
-      if (sourceCheckedOnly && !getAiToolEvidence(tool.slug)) return false;
-      if (!matchesAiPricingFilter(getAiToolPricing(tool.slug), planFilter)) return false;
-      const searchable = normalizeSearch([tool.name, tool.slug, tool.provider, tool.description, ...tool.useCases, getCategoryLabel(tool.category)].join(" "));
-      return (!search.trim() || terms.length > 0) && terms.every((term) => searchable.includes(term));
-    });
-    return matching.sort((first, second) => sortOrder === "category"
-      ? getCategoryLabel(first.category).localeCompare(getCategoryLabel(second.category), "en")
-        || first.name.localeCompare(second.name, "en")
-      : first.name.localeCompare(second.name, "en"));
-  }, [category, search, sourceCheckedOnly, savedOnly, saved, sortOrder, planFilter]);
+  const filtered = useMemo(() => searchDirectory(DIRECTORY_INDEX, search, sortOrder, (tool) => {
+    if (savedOnly && !saved.includes(tool.slug)) return false;
+    if (category !== "all" && tool.category !== category) return false;
+    if (sourceCheckedOnly && !getAiToolEvidence(tool.slug)) return false;
+    if (!matchesAiPricingFilter(getAiToolPricing(tool.slug), planFilter)) return false;
+    return matchesAiPricingFilter(getAiToolPricing(tool.slug), billingFilter);
+  }), [category, search, sourceCheckedOnly, savedOnly, saved, sortOrder, planFilter, billingFilter]);
+  const pagination = paginateDirectory(filtered, requestedPage);
+  function changePage(page: number) {
+    setRequestedPage(page);
+    resultsRef.current?.focus();
+    resultsRef.current?.scrollIntoView({ block: "start" });
+  }
+  function resetFilters() {
+    lastRecordedSearchRef.current = "";
+    setSearch(""); setCategory("all"); setSourceCheckedOnly(false); setSavedOnly(false);
+    setSortOrder("relevance"); setPlanFilter("all"); setBillingFilter("all"); setRequestedPage(1);
+  }
 
   const recordCompletedSearch = () => {
     // The typed phrase is NEVER sent; this ref only suppresses duplicate blur/Enter events.
@@ -144,7 +148,7 @@ export function AiToolsExplorer() {
               maxLength={120}
               onChange={(event) => {
                 if (!event.target.value.trim()) lastRecordedSearchRef.current = "";
-                setSearch(event.target.value);
+                setSearch(event.target.value); setRequestedPage(1);
               }}
               onBlur={recordCompletedSearch}
               onKeyDown={(event) => {
@@ -155,7 +159,7 @@ export function AiToolsExplorer() {
               }}
               autoComplete="off"
             />
-            {search && <button className="ai-tools-clear" type="button" aria-label="Clear tool search" onClick={() => { lastRecordedSearchRef.current = ""; setSearch(""); }}><X size={17} aria-hidden="true" /></button>}
+            {search && <button className="ai-tools-clear" type="button" aria-label="Clear tool search" onClick={() => { lastRecordedSearchRef.current = ""; setSearch(""); setRequestedPage(1); }}><X size={17} aria-hidden="true" /></button>}
           </div>
           <div className="ai-tools-filter-row" role="group" aria-label="Filter by category">
             {AI_TOOL_CATEGORIES.map((item) => (
@@ -164,13 +168,14 @@ export function AiToolsExplorer() {
                 type="button"
                 className={category === item.slug ? "ai-tools-chip is-selected" : "ai-tools-chip"}
                 aria-pressed={category === item.slug}
+                aria-label={item.label}
                 onClick={() => {
                   if (category === item.slug) return;
-                  setCategory(item.slug);
+                  setCategory(item.slug); setRequestedPage(1);
                   trackAiToolsInteraction({ name: "ai_tools_category_select", category_id: item.slug });
                 }}
               >
-                {item.label}
+                {item.label} <span aria-hidden="true" className="ai-tools-chip-count">{CATEGORY_COUNTS[item.slug]}</span>
               </button>
             ))}
           </div>
@@ -179,7 +184,7 @@ export function AiToolsExplorer() {
               id="ai-tools-source-only"
               type="checkbox"
               checked={sourceCheckedOnly}
-              onChange={(event) => setSourceCheckedOnly(event.target.checked)}
+              onChange={(event) => { setSourceCheckedOnly(event.target.checked); setRequestedPage(1); }}
             />
             <span>
               <strong>Show source-checked listings only</strong>
@@ -190,7 +195,7 @@ export function AiToolsExplorer() {
             <label className="ai-tools-sort-control" htmlFor="ai-tools-plan-filter">
               <span>Documented plans</span>
               <select id="ai-tools-plan-filter" value={planFilter}
-                onChange={(event) => setPlanFilter(event.target.value as PlanFilter)}>
+                onChange={(event) => { setPlanFilter(event.target.value as PlanFilter); setRequestedPage(1); }}>
                 <option value="all">All plan records</option>
                 <optgroup label="Access">
                   <option value="named-free">Documented free access</option>
@@ -199,6 +204,12 @@ export function AiToolsExplorer() {
                   <option value="paid-listed">Paid access listed</option>
                   <option value="unknown">Free access not confirmed</option>
                 </optgroup>
+              </select>
+            </label>
+            <label className="ai-tools-sort-control" htmlFor="ai-tools-billing-filter">
+              <span>Billing &amp; restrictions</span>
+              <select id="ai-tools-billing-filter" value={billingFilter} onChange={(event) => { setBillingFilter(event.target.value as PlanFilter); setRequestedPage(1); }}>
+                <option value="all">All billing models</option>
                 <optgroup label="Billing and limitations">
                   <option value="subscription">Subscription</option>
                   <option value="bundle">Bundled access</option>
@@ -209,25 +220,27 @@ export function AiToolsExplorer() {
               </select>
             </label>
             <button type="button" className={savedOnly ? "ai-tools-saved-filter is-selected" : "ai-tools-saved-filter"}
-              aria-pressed={savedOnly} onClick={() => setSavedOnly(!savedOnly)}>
+              aria-pressed={savedOnly} onClick={() => { setSavedOnly(!savedOnly); setRequestedPage(1); }}>
               <Bookmark size={16} aria-hidden="true" /> Saved tools ({saved.length})
             </button>
             <label className="ai-tools-sort-control" htmlFor="ai-tools-sort">
               <span>Sort by</span>
               <select id="ai-tools-sort" value={sortOrder}
-                onChange={(event) => setSortOrder(event.target.value as SortOrder)}>
+                onChange={(event) => { setSortOrder(event.target.value as SortOrder); setRequestedPage(1); }}>
+                <option value="relevance">Search relevance</option>
                 <option value="name">Name A–Z</option>
                 <option value="category">Category</option>
+                <option value="name-desc">Name Z–A</option>
               </select>
             </label>
           </div>
-          {planFilter !== "all" && <p className="ai-tools-saved-note">Based on dated plan records, not live entitlements. Free access can have quotas and output restrictions; trials and restricted platform plans are separate. Verify current terms with providers.</p>}
+          {(planFilter !== "all" || billingFilter !== "all") && <p className="ai-tools-saved-note">Based on dated plan records, not live entitlements. Free access can have quotas and output restrictions; trials and restricted platform plans are separate. Verify current terms with providers.</p>}
           <p className="ai-tools-saved-note">Bookmarks stay in this browser only; no account or sync.</p>
           {saveUnavailable && <p className="ai-tools-saved-warning" role="status">Browser storage is unavailable. The tool was not saved.</p>}
           <div className="ai-tools-filter-foot">
-            <p aria-live="polite" aria-atomic="true">{filtered.length} {filtered.length === 1 ? "tool" : "tools"} shown</p>
-            {(category !== "all" || search || sourceCheckedOnly || savedOnly || sortOrder !== "name" || planFilter !== "all") && (
-              <button type="button" className="ai-tools-reset" onClick={() => { lastRecordedSearchRef.current = ""; setSearch(""); setCategory("all"); setSourceCheckedOnly(false); setSavedOnly(false); setSortOrder("name"); setPlanFilter("all"); }}>
+            <p aria-live="polite" aria-atomic="true">{filtered.length} {filtered.length === 1 ? "tool" : "tools"} found</p>
+            {(category !== "all" || search || sourceCheckedOnly || savedOnly || sortOrder !== "relevance" || planFilter !== "all" || billingFilter !== "all") && (
+              <button type="button" className="ai-tools-reset" onClick={resetFilters}>
                 Clear filters
               </button>
             )}
@@ -265,9 +278,11 @@ export function AiToolsExplorer() {
         </aside>
       </div>
 
+      <h3 className="ai-tools-results-heading" tabIndex={-1} ref={resultsRef} id="ai-tools-results" aria-live="polite">{filtered.length ? `Showing ${pagination.start}–${pagination.end} of ${filtered.length} tools` : "No matching tools"}</h3>
       {filtered.length > 0 ? (
+        <>
         <div className="ai-tools-grid">
-          {filtered.map((tool) => {
+          {pagination.items.map((tool) => {
             const evidence = getAiToolEvidence(tool.slug);
             const pricing = getAiToolPricing(tool.slug);
             const accessLabel = describeAiPricingAccess(pricing);
@@ -349,12 +364,18 @@ export function AiToolsExplorer() {
             );
           })}
         </div>
+        {pagination.totalPages > 1 && <nav className="ai-tools-pagination" aria-label="Directory pages">
+          <button type="button" disabled={pagination.page === 1} onClick={() => changePage(pagination.page - 1)}>Previous page</button>
+          <span aria-live="polite">Page {pagination.page} of {pagination.totalPages}</span>
+          <button type="button" disabled={pagination.page === pagination.totalPages} onClick={() => changePage(pagination.page + 1)}>Next page</button>
+        </nav>}
+        </>
       ) : (
         <div className="ai-tools-empty" role="status">
           <Search size={26} aria-hidden="true" />
           <h3>{savedOnly && saved.length === 0 ? "No saved tools yet" : "No matching tools in this starter directory"}</h3>
           <p>{savedOnly && saved.length === 0 ? "Use the bookmark icon on any tool card to save it in this browser." : "Try fewer keywords or clear filters. We do not list tools we haven&apos;t described yet."}</p>
-          <button type="button" onClick={() => { lastRecordedSearchRef.current = ""; setSearch(""); setCategory("all"); setSourceCheckedOnly(false); setSavedOnly(false); setSortOrder("name"); setPlanFilter("all"); }}>Show all tools</button>
+          <button type="button" onClick={resetFilters}>Show all tools</button>
           <p>Not sure which keywords to use? <a href="#ai-task-finder">Find tools by task</a>.</p>
         </div>
       )}

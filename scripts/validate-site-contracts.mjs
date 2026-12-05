@@ -313,6 +313,12 @@ assert(aiToolsExplorer.includes("useSyncExternalStore(") &&
   aiToolsCss.includes(".ai-tools-sort-control"),
   "AI Tools bookmarks and sorting must be private, accessible and entirely local");
 
+assert(aiToolsExplorer.includes("searchDirectory(DIRECTORY_INDEX") &&
+  aiToolsExplorer.includes("paginateDirectory(filtered, requestedPage)") &&
+  aiToolsExplorer.includes("pagination.items.map") &&
+  aiToolsExplorer.includes("ai-tools-billing-filter") &&
+  packageScripts["release:check"].includes("npm run ai:directory:test"),
+  "Directory must use bounded pagination and independent access/billing filters");
 assert(aiToolsExplorer.includes('aria-pressed={isSelected}') && aiToolsExplorer.includes('filtered.length') &&
   aiToolsExplorer.includes('getCategoryLabel') && aiToolsExplorer.includes('Compare selected tools'),
   "Directory needs accessible search, filters and two-tool selection");
