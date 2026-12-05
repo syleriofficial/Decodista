@@ -69,6 +69,8 @@ export const AI_ALTERNATIVE_JOBS = {
   "knowledge-retrieval": "Knowledge retrieval",
   "ai-application-building": "Building AI applications",
   "explanatory-diagrams": "Explanatory diagrams",
+  "citation-context": "Citation context",
+  "citation-mapping": "Citation mapping",
 } as const;
 
 export type AiAlternativeJob = keyof typeof AI_ALTERNATIVE_JOBS;
@@ -127,6 +129,9 @@ const WORKFLOWS_BY_TOOL = {
   "n8n": ["workflow-automation","app-integrations","ai-workflow-steps"],
   "dify": ["ai-workflow-steps","knowledge-retrieval","ai-application-building"],
   "napkin-ai": ["presentation-design","explanatory-diagrams"],
+  "scite": ["academic-paper-search","evidence-synthesis","citation-context"],
+  "researchrabbit": ["academic-paper-search","citation-mapping"],
+  "scispace": ["academic-paper-search","uploaded-sources","evidence-synthesis"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {

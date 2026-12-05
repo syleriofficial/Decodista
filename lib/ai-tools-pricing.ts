@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -651,6 +651,39 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Check plan credits, export limits and optional top-ups.",
     evidence: "Free, Plus and Pro include AI visual creation with different allowances; free credits renew weekly and subscription credits monthly.",
     caution: "Verify current export limits and branding before distributing work; review any top-up purchases separately.",
+  },
+  {
+    slug: "scite",
+    access: "trial",
+    billingModels: ["subscription","allowance","usage"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://scite.ai/pricing",
+    planNames: ["Basic","Pro","Enterprise"],
+    priceSummary: "Review the seven-day trial and current subscription and metered integration charges.",
+    evidence: "Basic and Pro offer full Assistant and Search access with differing integration credit allowances; Pro lists pay-as-you-go MCP and API usage beyond credits.",
+    caution: "A free account may offer limited collection features, not necessarily full Assistant access. Confirm trial terms, coverage and integration costs.",
+  },
+  {
+    slug: "researchrabbit",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.researchrabbit.ai/pricing",
+    planNames: ["Free Forever","RR+"],
+    priceSummary: "Review regional RR+ subscription pricing and free search limits.",
+    evidence: "Free includes unlimited searches and collections with up to 50 seed papers per search. RR+ adds advanced research features.",
+    caution: "Pricing varies by country; citation maps are discovery aids, not exhaustive systematic-review results.",
+  },
+  {
+    slug: "scispace",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://scispace.com/pricing",
+    planNames: ["Free","Premium","Advanced","Max"],
+    priceSummary: "Review Agent credit allocations, add-on credits and current checkout.",
+    evidence: "Official credit guidance lists Free, Premium, Advanced and Max with different monthly Agent allowances.",
+    caution: "Agent credits depend on the work performed and can run out; plan limits and prices may change. The separate editor product has different plans.",
   },
 ];
 
