@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -530,6 +530,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Supports literature search and review workflows.","Offers tools for asking questions about PDF papers.","Agent tasks use plan-dependent credits, distinct from other research tools."],
     caveat: "Check source passages, references and extracted data before relying on AI explanations. Review document privacy and Agent credit consumption.",
+  },
+  {
+    slug: "fathom",
+    sourceUrl: "https://help.fathom.video/en/articles/5290881",
+    sourceLabel: "Fathom official individual plan feature guide",
+    checkedOn: "2026-12-06",
+    findings: ["Free includes recordings and transcripts.","Advanced summary templates have limited free access.","Paid plans include more advanced AI features and collaboration options."],
+    caveat: "Get participant consent and review sharing defaults, retention and integration permissions before recording confidential meetings.",
+  },
+  {
+    slug: "krisp",
+    sourceUrl: "https://help.krisp.ai/hc/en-us/articles/8214720684956-AI-Meeting-Assistant-overview",
+    sourceLabel: "Krisp official meeting assistant overview",
+    checkedOn: "2026-12-06",
+    findings: ["Captures and transcribes meetings.","Creates notes and action items from conversations.","Supports real-time noise cancellation on supported devices."],
+    caveat: "Check device compatibility, recording consent and data policies. Noise reduction availability varies by device and product.",
+  },
+  {
+    slug: "tldv",
+    sourceUrl: "https://support.tldv.io/en/articles/8919450-what-are-the-limits-of-the-free-plan",
+    sourceLabel: "tl;dv official free plan limitations",
+    checkedOn: "2026-12-06",
+    findings: ["Free provides recording and transcription workflows.","Full-meeting AI notes have a limited free allowance.","Paid plans expand AI features and integration capabilities."],
+    caveat: "Obtain consent before recording. Review account-level AI allowances, export access, recording retention and sharing settings.",
   },
 ];
 
