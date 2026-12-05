@@ -1469,3 +1469,30 @@
 .ai-tools-access-evidence a { color:var(--signal); font-weight:750; }
 .ai-tools-sort-control { min-width:0; }
 .ai-tools-sort-control select { min-width:0; max-width:min(100%, 250px); }
+
+/* Targeted decision evidence: neutral labels, readable source trails and bounded mobile tables. */
+.ai-tools-compare-actions { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:.6rem 1rem; }
+.ai-tools-compare-actions .ai-tools-form-hint { flex:1 1 260px; }
+.ai-tools-swap-link { display:inline-flex; align-items:center; gap:.4rem; padding:.65rem 0; color:var(--signal); font-size:.82rem; font-weight:800; }
+.ai-tools-swap-link:hover { text-decoration:underline; text-underline-offset:3px; }
+.ai-tools-decision-comparison { margin:2.5rem 0; min-width:0; }
+.ai-tools-decision-comparison h2 { margin:.5rem 0; }
+.ai-tools-decision-comparison > p { color:var(--muted); font-size:.88rem; line-height:1.65; }
+.ai-tools-decision-table { width:100%; min-width:680px; table-layout:fixed; border-collapse:collapse; background:var(--surface); }
+.ai-tools-decision-table th,.ai-tools-decision-table td { padding:1rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; overflow-wrap:anywhere; line-height:1.55; font-size:.83rem; }
+.ai-tools-decision-table th:first-child { width:25%; }
+.ai-tools-decision-table thead th { background:var(--edition-panel); font-weight:800; }
+.ai-tools-decision-table tbody th { font-weight:800; }
+.ai-tools-decision-table tbody tr:last-child > * { border-bottom:0; }
+.ai-tools-decision-table p { margin:.5rem 0; }
+.ai-tools-decision-table a { display:inline-flex; align-items:center; flex-wrap:wrap; gap:.25rem; color:var(--signal); font-size:.76rem; font-weight:800; }
+.ai-tools-decision-table a:hover { text-decoration:underline; }
+.ai-tools-decision-table small { display:block; color:var(--muted); margin:.25rem 0; font-size:.72rem; }
+.ai-tools-decision-status,.ai-tools-decision-unknown { display:block; color:var(--muted); font-size:.73rem; font-weight:800; }
+.ai-tools-decision-table .ai-tools-decision-note { color:var(--muted); font-size:.76rem; }
+.ai-tools-decision-disclaimer { border-left:2px solid var(--line); padding-left:.85rem; margin-top:1rem; }
+@media(max-width:700px) {
+  .ai-tools-decision-table th,.ai-tools-decision-table td { padding:.85rem; }
+  .ai-tools-decision-table th:first-child { position:sticky; left:0; background:var(--surface); z-index:1; width:23%; box-shadow:1px 0 0 var(--line); }
+  .ai-tools-decision-table thead th:first-child { background:var(--edition-panel); }
+}
