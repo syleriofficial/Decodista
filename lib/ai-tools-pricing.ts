@@ -133,7 +133,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
   {
     slug: "elevenlabs",
     access: "free",
-    billingModels: ["subscription","allowance"],
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Free output is non-commercial and requires attribution; paid output rights are subject to terms.",
+    accessSource: {"url":"https://elevenlabs.io/docs/overview/administration/billing","checkedOn":"2026-12-05","note":"The billing documentation describes a free tier, subscriptions and prepaid usage, and separates free and paid output licensing."},
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://elevenlabs.io/pricing",
     planNames: ["Free","Starter","Creator","Pro","Scale","Business"],
@@ -223,6 +225,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     slug: "replit",
     access: "unknown",
     billingModels: ["subscription","allowance","usage"],
+    accessSource: {"url":"https://replit.com/blog/replit-introduces-free-mode","checkedOn":"2026-12-05","note":"Free Mode is documented for Core and Pro subscribers. The current Starter AI entitlement was not confirmed in this review; do not infer a free plan from the mode name."},
     checkedOn: PRICING_LAST_EXPANDED_ON,
     pricingUrl: "https://replit.com/pricing",
     planNames: ["Starter","Core","Pro","Enterprise"],
