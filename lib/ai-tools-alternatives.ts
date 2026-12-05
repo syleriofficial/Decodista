@@ -7,6 +7,17 @@ import { AI_TOOLS, type AiTool } from "@/lib/ai-tools";
  */
 export const AI_ALTERNATIVE_JOBS = {
   "writing": "Writing and editing",
+  "grammar-checking": "Grammar checking",
+  "paraphrasing": "Paraphrasing",
+  "translation": "Text translation",
+  "document-translation": "Document translation",
+  "marketing-copy": "Marketing copy",
+  "brand-voice": "Brand voice",
+  "workspace-search": "Workspace knowledge search",
+  "workspace-automation": "Workspace automation",
+  "meeting-transcription": "Meeting transcription",
+  "meeting-summaries": "Meeting summaries",
+  "action-items": "Meeting action items",
   "coding-assistance": "Coding assistance",
   "everyday-questions": "Everyday questions",
   "document-analysis": "Working with documents",
@@ -87,6 +98,13 @@ const WORKFLOWS_BY_TOOL = {
   "devin-desktop": ["developer-workflows", "code-changes"],
   "v0": ["app-building", "website-building", "app-deployment"],
   "kiro": ["developer-workflows", "code-changes", "spec-driven-development"],
+  "grammarly": ["writing", "grammar-checking"],
+  "deepl": ["translation", "document-translation"],
+  "quillbot": ["writing", "grammar-checking", "paraphrasing", "translation"],
+  "jasper": ["writing", "marketing-copy", "brand-voice"],
+  "notion-ai": ["workspace-search", "workspace-automation", "document-creation"],
+  "otter-ai": ["meeting-transcription", "meeting-summaries"],
+  "fireflies-ai": ["meeting-transcription", "meeting-summaries", "action-items"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
