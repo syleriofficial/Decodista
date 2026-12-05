@@ -361,9 +361,9 @@ try {
       await page.getByRole("button", { name: "Clear filters" }).click();
       assert.equal(await page.locator(".ai-tools-card").count(), 36);
 
-      await page.locator(".ai-tools-card").filter({ has: page.locator("h3", { hasText: "ChatGPT" }) })
+      await page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "ChatGPT", exact: true }) })
         .getByRole("button", { name: "Compare" }).click();
-      await page.locator(".ai-tools-card").filter({ has: page.locator("h3", { hasText: "Claude" }) })
+      await page.locator(".ai-tools-card").filter({ has: page.getByRole("heading", { name: "Claude", exact: true }) })
         .getByRole("button", { name: "Compare" }).click();
       const compareLink = page.getByRole("link", { name: "Compare selected tools" });
       assert((await compareLink.getAttribute("href"))?.includes("first=chatgpt&second=claude"));
@@ -698,10 +698,10 @@ try {
           await telemetryPage.getByRole("button", { name: "Remove ChatGPT from saved tools" }).click();
           await telemetryPage.getByRole("button", { name: "Save ChatGPT to this browser" }).click();
           await telemetryPage.locator(".ai-tools-card").filter({
-            has: telemetryPage.locator("h3", { hasText: "ChatGPT" }),
+            has: telemetryPage.getByRole("heading", { name: "ChatGPT", exact: true }),
           }).getByRole("button", { name: "Compare" }).click();
           await telemetryPage.locator(".ai-tools-card").filter({
-            has: telemetryPage.locator("h3", { hasText: "Claude" }),
+            has: telemetryPage.getByRole("heading", { name: "Claude", exact: true }),
           }).getByRole("button", { name: "Compare" }).click();
           await telemetryPage.getByRole("link", { name: "Compare selected tools" }).click();
           const recorded = await telemetryPage.evaluate(
