@@ -75,6 +75,11 @@ const WORKFLOWS_BY_TOOL = {
   "speechify-studio": ["voiceovers", "text-to-speech", "dubbing"],
   "suno": ["music-generation", "song-creation", "music-editing"],
   "udio": ["music-generation", "song-creation"],
+  "microsoft-copilot": ["everyday-questions", "writing", "web-research"],
+  "grok": ["everyday-questions", "writing", "image-generation"],
+  "deepseek": ["everyday-questions", "writing"],
+  "mistral-vibe": ["writing", "coding-assistance", "web-research"],
+  "meta-ai": ["everyday-questions", "writing", "multimodal"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {

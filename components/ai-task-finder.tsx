@@ -42,6 +42,8 @@ const TASKS: readonly Task[] = [
       { slug: "chatgpt", purpose: "Draft, revise and discuss written work." },
       { slug: "claude", purpose: "Work on drafts and document-heavy writing tasks." },
       { slug: "gemini", purpose: "Explore writing and planning in Google's assistant." },
+      { slug: "microsoft-copilot", purpose: "Draft text and explore web-grounded answers in personal Copilot." },
+      { slug: "mistral-vibe", purpose: "Draft and revise text in Mistral Vibe, formerly Le Chat." },
     ],
     caution: "These are documented product roles, not measured writing-quality scores.",
   },
