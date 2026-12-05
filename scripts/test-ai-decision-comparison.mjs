@@ -38,7 +38,7 @@ test("Known restrictions stay separate from unknown permissions and privacy", ()
   assert.equal(getAiDecisionEvidence("unlisted-tool", "rights"), undefined);
 });
 
-test("All 1,378 distinct pairs preserve four dimensions, exact sources and swap symmetry", () => {
+test("All 1,540 distinct pairs preserve four dimensions, exact sources and swap symmetry", () => {
   let pairs = 0;
   for (let i = 0; i < AI_TOOLS.length; i++) {
     for (let j = i + 1; j < AI_TOOLS.length; j++) {
@@ -55,5 +55,5 @@ test("All 1,378 distinct pairs preserve four dimensions, exact sources and swap 
       pairs++;
     }
   }
-  assert.equal(pairs, 1378);
+  assert.equal(pairs, 1540);
 });
