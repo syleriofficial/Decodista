@@ -14,7 +14,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -308,6 +308,51 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Check local Meta One bundle prices and available AI features.",
     evidence: "Everyday Meta AI remains free. Core and Premium bundles expand selected media generation and other Meta app benefits.",
     caution: "Meta One includes more than AI. Rollout, features, eligibility and charges vary by account, app and region; business plans are separate.",
+  },
+  {
+    slug: "openai-codex",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://chatgpt.com/pricing/",
+    planNames: ["ChatGPT Free","ChatGPT Go","ChatGPT Plus","ChatGPT Pro","ChatGPT Business","ChatGPT Enterprise","ChatGPT Edu"],
+    priceSummary: "Check included Codex usage in the ChatGPT subscription and any additional credits.",
+    evidence: "Codex is included across ChatGPT plans, including Free and Go, with varying usage limits.",
+    caution: "These are shared ChatGPT subscriptions, not separate Codex subscriptions. Eligible features may share allowances and extra credits; API billing is distinct.",
+  },
+  {
+    slug: "claude-code",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan",
+    planNames: ["Claude Pro","Claude Max","Claude Ultra","Team","Enterprise","Console API usage"],
+    priceSummary: "Compare included subscription usage and optional separately metered API access.",
+    evidence: "Individual Pro, Max and Ultra subscribers can use Claude Code with their existing subscription. Team and Enterprise access have separate terms.",
+    caution: "Claude and Claude Code share usage limits. An API key may override subscription authentication and incur API charges.",
+  },
+  {
+    slug: "devin-desktop",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://devin.ai/desktop",
+    planNames: ["Free","Pro","Max","Teams","Enterprise"],
+    priceSummary: "Review Desktop-specific plan limits and current checkout.",
+    evidence: "The Desktop page lists Free, Pro, Max, Teams and Enterprise. Existing Windsurf plans and prices carry over.",
+    caution: "Legacy agreements and agent usage can differ from the current desktop offers; do not confuse Devin cloud pricing with Desktop plans.",
+  },
+  {
+    slug: "v0",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://v0.app/pricing",
+    planNames: ["Free","Plus","Business","Enterprise"],
+    priceSummary: "Check message limits, model credit rates, additional credits and hosting costs.",
+    evidence: "The current pricing page lists a limited Free plan, paid Plus and Business seats, and custom Enterprise terms.",
+    caution: "Promotional subscription prices can change. Model usage and Vercel infrastructure costs are not interchangeable; verify taxes and checkout.",
+  },
+  {
+    slug: "kiro",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://kiro.dev/pricing/",
+    planNames: ["Free","Pro","Pro+","Pro Max","Power","Team credit pooling"],
+    priceSummary: "Compare included credits and optional additional credit charges.",
+    evidence: "Kiro offers a limited Free tier and four individual paid tiers; teams can use a pooled credit arrangement.",
+    caution: "Credits consumed per prompt vary with complexity and model. Included credits expire according to plan; GovCloud and taxes can change prices.",
   },
 ];
 
