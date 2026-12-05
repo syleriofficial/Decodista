@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
+import { readAiToolsSeoInventory, inspectAiToolsSeo } from "./ai-tools-seo-audit.mjs";
 
 // Product-only browser audit against local preview. No production writes.
 const base = (process.env.HOMEPAGE_PREVIEW_URL ?? "http://localhost:5173").replace(/\/$/, "");
@@ -873,11 +874,31 @@ try {
           assert([404, 410].includes(response.status()),
             "Removed editorial page or sample should be gone: " + old + " HTTP " + response.status());
         }
-        const unknown = await page.request.get(base + "/ai-tools/not-a-real-tool");
-        assert.equal(unknown.status(), 404, "Unknown product must 404");
+        const seoInventory = await readAiToolsSeoInventory();
+        const canonicalOrigin = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://decodista.com").replace(/\/$/, "");
+        const seoTitles = new Set();
+        for (const route of seoInventory) {
+          const response = await page.request.get(base + route);
+          assert.equal(response.status(), 200, route);
+          const seo = inspectAiToolsSeo(await response.text(), canonicalOrigin + route);
+          for (const key of ["canonical", "noindex", "title", "description", "breadcrumb"]) assert(seo[key], route + " SEO " + key);
+          assert(!seoTitles.has(seo.titleText), route + " must have a unique title");
+          seoTitles.add(seo.titleText);
+        }
+        for (const route of ["/ai-tools/compare?first=suno&second=udio", "/ai-tools/alternatives?tool=claude"]) {
+          const response = await page.request.get(base + route);
+          assert.equal(response.status(), 200, route);
+          const seo = inspectAiToolsSeo(await response.text(), canonicalOrigin + route.split("?")[0]);
+          assert(seo.canonical && seo.noindex, route + " must use the base canonical and noindex");
+        }
+        for (const slug of ["not-a-real-tool", "constructor", "__proto__", "toString"]) {
+          const unknown = await page.request.get(base + "/ai-tools/" + slug);
+          assert.equal(unknown.status(), 404, "Unknown product must 404: " + slug);
+        }
         const sitemap = await page.request.get(base + "/sitemap.xml");
         assert.equal(sitemap.status(), 200);
         const xml = await sitemap.text();
+        assert(!/<loc>[^<]*\/ai-tools(?:[/?<]|$)/.test(xml), "No unapproved AI Tools URLs in sitemap");
         assert(!xml.includes("/ai-tools/guides/") && !xml.includes("/ai-tools/workflows/"),
           "Sitemap must not advertise deleted editorial URLs");
         for (const route of ["/", "/ai"]) {
