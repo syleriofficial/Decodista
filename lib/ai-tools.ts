@@ -561,6 +561,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Check generated labels and relationships for accuracy. Free exports carry branding and some formats have export limits.",
     officialUrl: "https://www.napkin.ai/",
   },
+  {
+    slug: "scite",
+    name: "Scite",
+    provider: "Scite (Research Solutions)",
+    category: "research",
+    description: "Scholarly research assistant and citation search platform for exploring papers and the context in which research is cited.",
+    useCases: ["Academic paper search","Citation context","Research evidence synthesis"],
+    practicalNote: "Inspect the original citation passage and study design. Supporting or contrasting citations are not independent proof of a claim; full-text access may vary.",
+    officialUrl: "https://scite.ai/",
+  },
+  {
+    slug: "researchrabbit",
+    name: "ResearchRabbit",
+    provider: "ResearchRabbit",
+    category: "research",
+    description: "AI-assisted literature discovery platform for exploring related papers, citation networks and organized research collections.",
+    useCases: ["Academic paper search","Citation mapping","Research collections"],
+    practicalNote: "Use multiple seed papers and independent database searches to reduce discovery bias. Citation connections do not establish study quality.",
+    officialUrl: "https://www.researchrabbit.ai/",
+  },
+  {
+    slug: "scispace",
+    name: "SciSpace",
+    provider: "PubGenius",
+    category: "research",
+    description: "AI research workspace for literature searches, questions about PDF papers and multi-step research tasks.",
+    useCases: ["Academic paper search","PDF research","Research evidence synthesis"],
+    practicalNote: "Check source passages, references and extracted data before relying on AI explanations. Review document privacy and Agent credit consumption.",
+    officialUrl: "https://scispace.com/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
