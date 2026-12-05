@@ -1,0 +1,32 @@
+import { readFile } from "node:fs/promises";
+
+// Derive the crawl inventory from the actual catalog rather than a hand-maintained shortlist.
+// The unit test verifies this extractor against the evaluated TypeScript catalog.
+export async function readAiToolsSeoInventory() {
+  const source = await readFile(new URL("../lib/ai-tools.ts", import.meta.url), "utf8");
+  const slugs = [...source.matchAll(/^    slug: "([a-z0-9-]+)",$/gm)].map(match => match[1]);
+  if (!slugs.length || new Set(slugs).size !== slugs.length) throw new Error("Invalid AI Tools SEO inventory");
+  return ["/ai-tools", "/ai-tools/compare", "/ai-tools/pricing", "/ai-tools/alternatives", ...slugs.map(slug => "/ai-tools/" + slug)];
+}
+
+function attribute(tag, name) {
+  return tag.match(new RegExp("\\b" + name + "=[\\\"']([^\\\"']*)[\\\"']", "i"))?.[1];
+}
+
+export function inspectAiToolsSeo(html, expectedCanonical) {
+  const head = html.split(/<\/head>/i, 1)[0];
+  const links = head.match(/<link\b[^>]*>/gi) ?? [];
+  const metas = head.match(/<meta\b[^>]*>/gi) ?? [];
+  const canonicals = links.filter(tag => attribute(tag, "rel") === "canonical").map(tag => attribute(tag, "href"));
+  const robots = metas.filter(tag => attribute(tag, "name") === "robots").map(tag => attribute(tag, "content") ?? "");
+  const descriptions = metas.filter(tag => attribute(tag, "name") === "description").map(tag => attribute(tag, "content") ?? "");
+  const titles = [...head.matchAll(/<title>([\s\S]*?)<\/title>/gi)].map(match => match[1].trim());
+  return {
+    canonical: canonicals.length === 1 && canonicals[0] === expectedCanonical,
+    noindex: robots.some(value => /\bnoindex\b/i.test(value)),
+    description: descriptions.length === 1 && descriptions[0].trim().length > 0,
+    title: titles.length === 1 && titles[0].length > 0,
+    titleText: titles[0] ?? "",
+    breadcrumb: /"@type"\s*:\s*"BreadcrumbList"/.test(html),
+  };
+}
