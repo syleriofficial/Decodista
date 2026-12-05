@@ -66,8 +66,8 @@ try {
         "Every directory listing must link to its official-source plan record");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
-      assert.equal(await page.locator(".ai-task-option").count(), 14,
-        "Task Finder should expose fourteen curated tasks");
+      assert.equal(await page.locator(".ai-task-option").count(), 18,
+        "Task Finder should expose eighteen curated tasks");
       assert.deepEqual(
         (await page.locator(".primary-nav .nav-scroll > a").allTextContents()).map(x => x.trim()),
         ["AI Tools", "How-To", "Reviews", "Apps & Software", "Security", "Latest"]);
@@ -147,6 +147,12 @@ try {
         ["AI avatar videos", "Create avatar videos", ["HeyGen", "Synthesia"]],
         ["Automate workflows", "Automate workflows", ["Make AI Agents", "Zapier"]],
         ["Product photography", "Edit product photos", ["Adobe Firefly", "Photoroom"]],
+        ["Remove the background from a product photo", "Edit product photos", ["Adobe Firefly", "Photoroom"]],
+        ["Create an original song", "Generate music", ["Suno", "Udio"]],
+        ["Edit a podcast transcript", "Edit podcasts", ["Descript"]],
+        ["Add subtitles to a video", "Edit videos", ["Descript", "Luma AI", "Pika", "Runway"]],
+        ["Connect Gmail to Slack", "Automate workflows", ["Make AI Agents", "Zapier"]],
+        ["Ask everyday questions", "Ask everyday questions", ["ChatGPT", "DeepSeek", "Gemini", "Grok", "Meta AI", "Microsoft Copilot"]],
       ]) {
         await smartInput.fill(query);
         await smartFinder.getByRole("button", { name: "Find tools" }).click();
@@ -173,6 +179,8 @@ try {
       for (const [query, first, second] of [
         ["Research and write a report", "Research a topic", "Write and edit"],
         ["Generate images and videos", "Create visuals", "Generate video"],
+        ["Generate music and design a logo", "Generate music", "Create visuals"],
+        ["Generate a video and edit a video clip", "Generate video", "Edit videos"],
         ["Create a website logo and a website", "Create visuals", "Build an app"],
         ["Build an app and write code", "Build an app", "Build software"],
       ]) {
@@ -225,7 +233,7 @@ try {
         ["Write descriptions for my online shop", "Write and edit"],
         ["Help diagnose an HTTP 500 in my Node server", "Build software"],
         ["Design an infographic for a lesson", "Create visuals"],
-        ["Edit a 30-second social clip", "Generate video"],
+        ["Edit a 30-second social clip", "Edit videos"],
       ]) {
         await smartInput.fill(query);
         await smartFinder.getByRole("button", { name: "Find tools" }).click();
@@ -263,7 +271,7 @@ try {
         assert.equal(await smartFinder.locator(".ai-task-panel").count(), 1);
       }
       for (const [query, labels] of [
-        ["Generate a podcast intro voice and cut together a video teaser", ["Narration and dubbing", "Generate video"]],
+        ["Generate a podcast intro voice and cut together a video teaser", ["Narration and dubbing", "Edit videos"]],
         ["Debug my web app code and write release notes", ["Build software", "Write and edit"]],
         ["Summarize a medical PDF and narrate the summary", ["Research a topic", "Narration and dubbing"]],
       ]) {
