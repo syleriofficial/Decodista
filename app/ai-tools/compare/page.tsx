@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { AiEvidenceStatus } from "@/components/ai-tools-evidence-status";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
-import { getAiToolPricing } from "@/lib/ai-tools-pricing";
+import { getAiToolPricing, describeAiPricingAccess, describeAiPricingBilling } from "@/lib/ai-tools-pricing";
 import { compareListedAiWorkflows } from "@/lib/ai-tools-compare-workflows";
 import { AiAppBuilderCostComparison } from "@/components/ai-app-builder-cost-comparison";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitCompareArrows } from "lucide-react";
@@ -51,6 +51,9 @@ export default async function CompareAiToolsPage({ searchParams }: { searchParam
     { title: "Overview", a: first.description, b: second.description },
     { title: "Common use cases", a: first.useCases.join(" · "), b: second.useCases.join(" · ") },
     { title: "Practical consideration", a: first.practicalNote, b: second.practicalNote },
+    { title: "Documented access", a: describeAiPricingAccess(firstPlans), b: describeAiPricingAccess(secondPlans) },
+    { title: "Billing model", a: describeAiPricingBilling(firstPlans), b: describeAiPricingBilling(secondPlans) },
+    { title: "Output restrictions", a: firstPlans?.restriction ?? "Not assessed; check provider terms.", b: secondPlans?.restriction ?? "Not assessed; check provider terms." },
     {
       title: "Plan names in dated provider sources",
       a: firstPlans ? firstPlans.planNames.join(" · ") : "Confirm on provider website",
@@ -114,6 +117,10 @@ export default async function CompareAiToolsPage({ searchParams }: { searchParam
                   <td>{row.b}</td>
                 </tr>
               ))}
+              <tr>
+                <th scope="row">Access evidence and limits</th>
+                {[firstPlans, secondPlans].map((record, index) => <td key={index}>{record?.accessSource ? <>{record.accessSource.note} <a href={record.accessSource.url} target="_blank" rel="noopener noreferrer">Access source ({record.accessSource.checkedOn}) <ArrowUpRight size={15} aria-hidden="true" /></a></> : "See dated plan documentation; verify current limits."}</td>)}
+              </tr>
               <tr>
                 <th scope="row">Official plan source</th>
                 <td>{firstPlans ? <a href={firstPlans.pricingUrl} target="_blank" rel="noopener noreferrer">Plans checked {firstPlans.checkedOn} <ArrowUpRight size={15} aria-hidden="true" /></a> : "Not reviewed"}</td>
