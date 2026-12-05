@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -506,6 +506,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Creates visual representations from selected text.","Allows visual styles to be adjusted before exporting.","Documents image, vector, PDF and presentation export options."],
     caveat: "Check generated labels and relationships for accuracy. Free exports carry branding and some formats have export limits.",
+  },
+  {
+    slug: "scite",
+    sourceUrl: "https://scite.ai/features",
+    sourceLabel: "Scite official features",
+    checkedOn: "2026-12-06",
+    findings: ["Assistant answers draw on scholarly sources.","Search includes citation statements from articles.","Smart Citation reports provide citation context and classifications."],
+    caveat: "Inspect the original citation passage and study design. Supporting or contrasting citations are not independent proof of a claim; full-text access may vary.",
+  },
+  {
+    slug: "researchrabbit",
+    sourceUrl: "https://learn.researchrabbit.ai/en/articles/12454456-what-is-researchrabbit-and-how-does-it-use-the-citation-network",
+    sourceLabel: "ResearchRabbit official citation network guide",
+    checkedOn: "2026-12-06",
+    findings: ["Discovers related research using citation networks.","Supports visual exploration and research collections.","Free and premium tiers support literature discovery with differing workflow features."],
+    caveat: "Use multiple seed papers and independent database searches to reduce discovery bias. Citation connections do not establish study quality.",
+  },
+  {
+    slug: "scispace",
+    sourceUrl: "https://scispace.com/literature-review",
+    sourceLabel: "SciSpace official literature review tool",
+    checkedOn: "2026-12-06",
+    findings: ["Supports literature search and review workflows.","Offers tools for asking questions about PDF papers.","Agent tasks use plan-dependent credits, distinct from other research tools."],
+    caveat: "Check source passages, references and extracted data before relying on AI explanations. Review document privacy and Agent credit consumption.",
   },
 ];
 
