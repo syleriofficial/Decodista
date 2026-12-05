@@ -5,7 +5,7 @@
  */
 export const SMART_FINDER_TASK_IDS = [
   "research", "writing", "coding", "app-building",
-  "visuals", "video", "voice", "presentations",
+  "visuals", "video", "voice", "presentations", "translation", "meetings", "productivity",
 ] as const;
 
 export type SmartFinderTaskId = (typeof SMART_FINDER_TASK_IDS)[number];
@@ -140,6 +140,30 @@ const SIGNALS: readonly TaskSignals[] = [
     ],
     medium: [/\b(?:voice|speech|spoken audio|dubbing|dub|dubbed|narrate|narrated|narration|audio narration)\b/],
     weak: [/\b(?:audio voices?)\b/],
+  },
+  {
+    id: "translation",
+    strong: [
+      /\b(?:translate|translat(?:ion|ing)) (?:\w+ ){0,6}(?:text|documents?|files?|emails?|paragraphs?|messages?|articles?|into|from|to)\b/,
+      /\b(?:text translation|document translation|language translation)\b/,
+    ],
+    medium: [/\b(?:translate|translation|translating)\b/],
+  },
+  {
+    id: "meetings",
+    strong: [
+      /\b(?:transcribe|record|summari[sz]e|capture) (?:\w+ ){0,5}(?:meetings?|meeting notes|meeting recordings?|zoom calls?|teams calls?|google meet calls?)\b/,
+      /\b(?:meeting transcription|meeting summaries|meeting notetaker|meeting action items|ai meeting notes)\b/,
+    ],
+    medium: [/\b(?:transcribe meetings?|meeting transcription|meeting summaries|meeting notetaker|meeting action items|ai meeting notes)\b/],
+  },
+  {
+    id: "productivity",
+    strong: [
+      /\b(?:organi[sz]e|search|automate|manage) (?:\w+ ){0,4}(?:workspaces?|workspace tasks|workspace knowledge|team knowledge base)\b/,
+      /\b(?:workspace automation|workspace knowledge search)\b/,
+    ],
+    medium: [/\b(?:workspace automation|workspace knowledge|team knowledge base)\b/],
   },
   {
     id: "presentations",
