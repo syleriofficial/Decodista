@@ -328,6 +328,9 @@ assert(aiToolsData.includes('officialUrl:') && aiToolsData.includes('practicalNo
 assert(aiToolsCss.includes('@media (max-width: 600px)') &&
   aiToolsCss.includes('.ai-tools-compare-table') && aiToolsCss.includes('.ai-tools-grid'),
   "AI Tools needs responsive directory and comparison styles");
+assert(packageScripts["release:check"].includes("npm run ai:seo:test") &&
+  [aiToolsPage, aiToolsCompare, aiToolsProfile, aiToolsPricing, aiToolsAlternatives].every(page => page.includes("BreadcrumbList") && page.includes("index: false")),
+  "All AI Tools route types must retain breadcrumbs and noindex until editorial approval");
 assert(aiToolsProfile.includes("generateStaticParams()") &&
   aiToolsProfile.includes("notFound()") && aiToolsProfile.includes("index: false"),
   "Individual tool profile pages must exist, return real 404s and remain noindex pending original editorial research");

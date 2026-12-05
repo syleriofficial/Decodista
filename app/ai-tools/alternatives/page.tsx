@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, GitCompareArrows } from "lucide-re
 import { AI_TOOLS, findAiTool, getCategoryLabel, type AiTool } from "@/lib/ai-tools";
 import { AI_ALTERNATIVE_JOBS, getAlternativeGroups, type AiAlternativeMatch } from "@/lib/ai-tools-alternatives";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../ai-tools.css";
 
 const description = "Explore tool alternatives by stated use cases, not just categories. See where documented workflows overlap and where tools serve different jobs.";
@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     description,
     url: "/ai-tools/alternatives",
   },
+  twitter: { card: "summary", title: `AI Tool Alternatives | ${SITE_NAME}`, description },
 };
 
 type SearchParams = Promise<{ tool?: string | string[]; job?: string | string[] }>;
@@ -75,6 +76,15 @@ export default async function AlternativesPage({ searchParams }: { searchParams:
 
   return (
     <main id="main-content" className="ai-tools-page ai-tools-alternatives-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "AI Tools", item: `${SITE_URL}/ai-tools` },
+          { "@type": "ListItem", position: 3, name: "AI Tool Alternatives", item: `${SITE_URL}/ai-tools/alternatives` },
+        ],
+      }) }} />
       <section className="ai-tools-feature-hero wrap">
         <Link className="ai-tools-back" href="/ai-tools"><ArrowLeft size={17} aria-hidden="true" /> Back to AI Tools</Link>
         <span className="ai-tools-eyebrow">Explore a common job first</span>

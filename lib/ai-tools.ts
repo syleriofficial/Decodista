@@ -533,7 +533,8 @@ export const AI_TOOLS: readonly AiTool[] = [
   },
 ] as const;
 
-export const AI_TOOL_MAP = Object.fromEntries(AI_TOOLS.map((tool) => [tool.slug, tool])) as Record<string, AiTool>;
+// A null-prototype lookup prevents inherited property names from resolving as tools.
+export const AI_TOOL_MAP: Record<string, AiTool> = Object.assign(Object.create(null), Object.fromEntries(AI_TOOLS.map((tool) => [tool.slug, tool])));
 
 export function findAiTool(slug: string) {
   return AI_TOOL_MAP[slug];

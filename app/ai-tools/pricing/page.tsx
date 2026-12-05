@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarClock, CircleAlert, Shield
 import { AI_TOOLS } from "@/lib/ai-tools";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
 import { AI_TOOL_PRICING, PRICING_LAST_EXPANDED_ON, AI_PRICING_ACCESS_LABELS, describeAiPricingAccess, describeAiPricingBilling, type AiPricingAccess } from "@/lib/ai-tools-pricing";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../ai-tools.css";
 
 const description = "Review sourced subscription plans and documented capabilities for the AI tools in the DECODISTA directory. Verify local costs and offers directly with providers.";
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     description,
     url: "/ai-tools/pricing",
   },
+  twitter: { card: "summary", title: `Pricing & Plans | ${SITE_NAME}`, description },
 };
 
 function formatReviewDate(date: string): string {
@@ -33,6 +34,15 @@ export default function AiToolsPricingPage() {
   const latestSourceDate = AI_TOOL_PRICING.reduce<string>((latest, record) => record.checkedOn > latest ? record.checkedOn : latest, PRICING_LAST_EXPANDED_ON);
   return (
     <main id="main-content" className="ai-tools-page ai-tools-pricing-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "AI Tools", item: `${SITE_URL}/ai-tools` },
+          { "@type": "ListItem", position: 3, name: "Pricing & Plans", item: `${SITE_URL}/ai-tools/pricing` },
+        ],
+      }) }} />
       <section className="ai-tools-feature-hero wrap">
         <Link className="ai-tools-back" href="/ai-tools"><ArrowLeft size={17} aria-hidden="true" /> Back to AI Tools</Link>
         <span className="ai-tools-eyebrow">Pricing desk / Source-led research</span>

@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readFile } from "node:fs/promises";
+import ts from "typescript";
+import { readAiToolsSeoInventory, inspectAiToolsSeo } from "./ai-tools-seo-audit.mjs";
+async function loadTs(path) {
+  const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
+  const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+  return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+}
+const { AI_TOOLS, findAiTool } = await loadTs("lib/ai-tools.ts");
+const { AI_TOOL_EVIDENCE } = await loadTs("lib/ai-tools-evidence.ts");
+const { AI_TOOL_PRICING } = await loadTs("lib/ai-tools-pricing.ts");
+test("SEO inventory covers every catalog record and four product routes", async () => {
+  const inventory = await readAiToolsSeoInventory();
+  assert.deepEqual(inventory.slice(4), AI_TOOLS.map(tool => "/ai-tools/" + tool.slug));
+  assert.equal(new Set(inventory).size, AI_TOOLS.length + 4);
+  assert.equal(inventory.length, 54);
+  assert.equal(new Set(AI_TOOLS.map(tool => tool.name.toLowerCase())).size, AI_TOOLS.length);
+  for (const slug of ["constructor", "__proto__", "toString", "not-a-real-tool"]) assert.equal(findAiTool(slug), undefined);
+  for (const ledger of [AI_TOOL_EVIDENCE, AI_TOOL_PRICING]) {
+    assert.equal(new Set(ledger.map(record => record.slug)).size, AI_TOOLS.length);
+    assert.equal(ledger.length, AI_TOOLS.length);
+    assert.deepEqual(ledger.map(record => record.slug).sort(), AI_TOOLS.map(tool => tool.slug).sort());
+  }
+});
+test("Rendered SEO audit detects absent and duplicate canonical tags", () => {
+  const url = "https://decodista.com/ai-tools";
+  const head = '<title>AI Tools</title><meta content="Description" name="description"><meta content="noindex, follow" name="robots"><link href="' + url + '" rel="canonical">';
+  const tail = '</head><script type="application/ld+json">{"@type":"BreadcrumbList"}</script>';
+  assert.deepEqual(inspectAiToolsSeo(head + tail, url), { canonical: true, noindex: true, description: true, title: true, titleText: "AI Tools", breadcrumb: true });
+  assert.equal(inspectAiToolsSeo(head + '<link rel="canonical" href="' + url + '">' + tail, url).canonical, false);
+  assert.equal(inspectAiToolsSeo(head + tail, url + "/wrong").canonical, false);
+  assert.equal(inspectAiToolsSeo(head.replace("noindex", "index") + tail, url).noindex, false);
+  assert.equal(inspectAiToolsSeo(head + '</head>', url).breadcrumb, false);
+});
