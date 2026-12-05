@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -615,6 +615,42 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Check official plan allowances, current checkout and applicable usage charges.",
     evidence: "Make's platform uses credits for workflow actions; AI features may consume more than one credit.",
     caution: "External model providers can incur separate charges. Verify plan-specific provider connections, extra credits and auto-purchase settings.",
+  },
+  {
+    slug: "n8n",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    accessSource: {"url":"https://support.n8n.io/article/can-i-use-your-license-for-my-use-case","checkedOn":"2026-12-06","note":"The self-hosted Community Edition is free under the Sustainable Use License; check permitted uses and separate infrastructure or model expenses."},
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://n8n.io/pricing/",
+    planNames: ["Community Edition (self-hosted)","Starter","Pro","Business","Enterprise"],
+    priceSummary: "Compare cloud execution allowances and self-hosted infrastructure expenses.",
+    evidence: "Community Edition is available for self-hosting; cloud trial and subscription terms are separate. Paid plans meter workflow executions.",
+    caution: "External services and models may incur separate charges. Review license scope and hosting costs; free self-hosting is not free managed cloud.",
+  },
+  {
+    slug: "dify",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://dify.ai/pricing/dify-cloud",
+    planNames: ["Sandbox (Free)","Professional","Team"],
+    priceSummary: "Review workspace subscription fees and model-provider usage costs separately.",
+    evidence: "Cloud Sandbox is free with limited resources; Professional and Team expand workspace allowances. Self-hosted Community Edition has separate deployment requirements.",
+    caution: "Confirm current quotas, model-provider API billing and data policies before production use.",
+  },
+  {
+    slug: "napkin-ai",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Free visual exports retain Napkin branding; PPT and SVG exports have plan-dependent limits.",
+    accessSource: {"url":"https://help.napkin.ai/en/articles/15955724-credits-plans","checkedOn":"2026-12-06","note":"Free includes recurring credits and PDF/PNG exports. PPT/SVG exports are limited; paid tiers expand export access."},
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.napkin.ai/pricing/",
+    planNames: ["Free","Plus","Pro"],
+    priceSummary: "Check plan credits, export limits and optional top-ups.",
+    evidence: "Free, Plus and Pro include AI visual creation with different allowances; free credits renew weekly and subscription credits monthly.",
+    caution: "Verify current export limits and branding before distributing work; review any top-up purchases separately.",
   },
 ];
 

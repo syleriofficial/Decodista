@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -482,6 +482,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-05",
     findings: ["Agents can operate within visual scenarios alongside automation modules.","Make documents AI Agents access across its plans.","Workflow actions and AI features consume credits according to the selected module and provider."],
     caveat: "Limit agent permissions, test action paths and set spending controls; review external model billing when using your own provider connection.",
+  },
+  {
+    slug: "n8n",
+    sourceUrl: "https://docs.n8n.io/",
+    sourceLabel: "n8n official documentation",
+    checkedOn: "2026-12-06",
+    findings: ["Connects applications through configurable workflows.","Supports AI functionality alongside workflow nodes.","Offers cloud and self-hosted deployment options."],
+    caveat: "Self-hosting requires infrastructure and maintenance. Review the Sustainable Use License and external model costs before commercial deployment.",
+  },
+  {
+    slug: "dify",
+    sourceUrl: "https://dify.ai/dify-cloud",
+    sourceLabel: "Dify Cloud official product overview",
+    checkedOn: "2026-12-06",
+    findings: ["Provides an environment for building AI applications and workflows.","Supports knowledge retrieval and model integrations.","Offers managed workspaces with monitoring and team controls."],
+    caveat: "Review model API expenses, knowledge-base limits, permissions and deployment responsibilities before using private documents or production workloads.",
+  },
+  {
+    slug: "napkin-ai",
+    sourceUrl: "https://help.napkin.ai/en/articles/15923738-getting-started-with-napkin-ai",
+    sourceLabel: "Napkin AI official getting-started documentation",
+    checkedOn: "2026-12-06",
+    findings: ["Creates visual representations from selected text.","Allows visual styles to be adjusted before exporting.","Documents image, vector, PDF and presentation export options."],
+    caveat: "Check generated labels and relationships for accuracy. Free exports carry branding and some formats have export limits.",
   },
 ];
 

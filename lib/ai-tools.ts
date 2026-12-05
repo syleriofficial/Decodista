@@ -531,6 +531,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Limit agent permissions, test action paths and set spending controls; review external model billing when using your own provider connection.",
     officialUrl: "https://www.make.com/ai-agents",
   },
+  {
+    slug: "n8n",
+    name: "n8n",
+    provider: "n8n",
+    category: "automation",
+    description: "Visual workflow automation platform combining application integrations, data transformation and AI agent steps, with cloud and self-hosted deployment options.",
+    useCases: ["Workflow automation","App integrations","AI workflow steps"],
+    practicalNote: "Self-hosting requires infrastructure and maintenance. Review the Sustainable Use License and external model costs before commercial deployment.",
+    officialUrl: "https://n8n.io/",
+  },
+  {
+    slug: "dify",
+    name: "Dify",
+    provider: "LangGenius",
+    category: "automation",
+    description: "AI application development platform for configuring chatflows, agents, model integrations and knowledge retrieval pipelines.",
+    useCases: ["AI workflow steps","Knowledge retrieval","AI application building"],
+    practicalNote: "Review model API expenses, knowledge-base limits, permissions and deployment responsibilities before using private documents or production workloads.",
+    officialUrl: "https://dify.ai/",
+  },
+  {
+    slug: "napkin-ai",
+    name: "Napkin AI",
+    provider: "Napkin AI",
+    category: "design",
+    description: "Visual communication workspace for turning written ideas into diagrams and other explanatory graphics, with presentation and export workflows.",
+    useCases: ["Text-to-visuals","Explanatory diagrams","Presentations"],
+    practicalNote: "Check generated labels and relationships for accuracy. Free exports carry branding and some formats have export limits.",
+    officialUrl: "https://www.napkin.ai/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.

@@ -160,6 +160,8 @@ const TASKS: readonly Task[] = [
     options: [
       { slug: "zapier", purpose: "Connect apps and configure event-triggered workflows with optional AI steps." },
       { slug: "make-ai-agents", purpose: "Combine visual scenarios, app integrations and AI agent steps." },
+      { slug: "n8n", purpose: "Connect apps and AI nodes in cloud or self-hosted workflows." },
+      { slug: "dify", purpose: "Build AI application workflows with model connections and knowledge retrieval." },
     ],
     caution: "Test with sample data, limit permissions and check task or credit costs before enabling actions.",
   },
@@ -225,6 +227,7 @@ const TASKS: readonly Task[] = [
     options: [
       { slug: "canva", purpose: "Design presentation slides with templates and AI assistance." },
       { slug: "gamma", purpose: "Generate presentations and make AI-assisted slide edits." },
+      { slug: "napkin-ai", purpose: "Turn written ideas into explanatory visuals and presentations." },
     ],
     caution: "Feature access and template/export rights can vary between plans.",
   },

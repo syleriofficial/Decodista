@@ -66,6 +66,9 @@ export const AI_ALTERNATIVE_JOBS = {
   "music-generation": "Music generation",
   "song-creation": "Song creation",
   "music-editing": "Music editing",
+  "knowledge-retrieval": "Knowledge retrieval",
+  "ai-application-building": "Building AI applications",
+  "explanatory-diagrams": "Explanatory diagrams",
 } as const;
 
 export type AiAlternativeJob = keyof typeof AI_ALTERNATIVE_JOBS;
@@ -121,6 +124,9 @@ const WORKFLOWS_BY_TOOL = {
   "clickup-brain": ["workspace-search", "workspace-automation"],
   "zapier": ["workflow-automation", "app-integrations", "ai-workflow-steps"],
   "make-ai-agents": ["workflow-automation", "app-integrations", "ai-workflow-steps"],
+  "n8n": ["workflow-automation","app-integrations","ai-workflow-steps"],
+  "dify": ["ai-workflow-steps","knowledge-retrieval","ai-application-building"],
+  "napkin-ai": ["presentation-design","explanatory-diagrams"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
