@@ -67,7 +67,7 @@ const removedEditorialRoutes = [
   "/ai-tools/samples/library-hours-notice-v1.txt",
   "/ai-tools/samples/library-hours-notice-v2.txt",
 ];
-const requiredPaths = ["/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", "/ai-tools/elicit", "/ai-tools/consensus", "/ai-tools/pika", "/ai-tools/descript", "/ai-tools/leonardo-ai", "/ai-tools/ideogram", "/ai-tools/murf-ai", "/ai-tools/speechify-studio", "/ai-tools/suno", "/ai-tools/udio", "/ai-tools/microsoft-copilot", "/ai-tools/grok", "/ai-tools/deepseek", "/ai-tools/mistral-vibe", "/ai-tools/meta-ai", "/ai-tools/openai-codex", "/ai-tools/claude-code", "/ai-tools/devin-desktop", "/ai-tools/v0", "/ai-tools/kiro", "/ai-tools/grammarly", "/ai-tools/deepl", "/ai-tools/quillbot", "/ai-tools/jasper", "/ai-tools/notion-ai", "/ai-tools/otter-ai", "/ai-tools/fireflies-ai", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml", "/rss.xml"];
+const requiredPaths = ["/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", "/ai-tools/elicit", "/ai-tools/consensus", "/ai-tools/pika", "/ai-tools/descript", "/ai-tools/leonardo-ai", "/ai-tools/ideogram", "/ai-tools/murf-ai", "/ai-tools/speechify-studio", "/ai-tools/suno", "/ai-tools/udio", "/ai-tools/microsoft-copilot", "/ai-tools/grok", "/ai-tools/deepseek", "/ai-tools/mistral-vibe", "/ai-tools/meta-ai", "/ai-tools/openai-codex", "/ai-tools/claude-code", "/ai-tools/devin-desktop", "/ai-tools/v0", "/ai-tools/kiro", "/ai-tools/grammarly", "/ai-tools/deepl", "/ai-tools/quillbot", "/ai-tools/jasper", "/ai-tools/notion-ai", "/ai-tools/otter-ai", "/ai-tools/fireflies-ai", "/ai-tools/heygen", "/ai-tools/synthesia", "/ai-tools/luma-ai", "/ai-tools/photoroom", "/ai-tools/clickup-brain", "/ai-tools/zapier", "/ai-tools/make-ai-agents", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml", "/rss.xml"];
 for (const path of requiredPaths) {
   try {
     const result = await inspect(path);
@@ -168,7 +168,7 @@ check("AI Tools app builder comparison shows source-led cost drivers",
   "Pair-specific cost comparison must be present and must not claim a winner");
 const pricingHtml = snapshots["/ai-tools/pricing"]?.body ?? "";
 const alternativesHtml = snapshots["/ai-tools/alternatives?tool=claude"]?.body ?? "";
-check("AI Tools pricing includes forty-three dated provider sources",
+check("AI Tools pricing includes fifty dated provider sources",
   pricingHtml.includes("US$20") &&
   pricingHtml.includes("https://claude.com/pricing") &&
   pricingHtml.includes("21 November 2026") &&
@@ -177,9 +177,9 @@ check("AI Tools pricing includes forty-three dated provider sources",
   pricingHtml.includes("id=\"plan-elevenlabs\"") &&
   pricingHtml.includes("id=\"plan-notebooklm\"") &&
   pricingHtml.includes("id=\"plan-runway\"") &&
-  (pricingHtml.match(/class="ai-tools-price-card"/g) || []).length === 43 &&
-  ["bolt","gamma","lovable","replit","elicit","consensus","pika","descript","leonardo-ai","ideogram","murf-ai","speechify-studio","suno","udio","microsoft-copilot","grok","deepseek","mistral-vibe","meta-ai","openai-codex","claude-code","devin-desktop","v0","kiro","grammarly","deepl","quillbot","jasper","notion-ai","otter-ai","fireflies-ai"].every((slug) => pricingHtml.includes('id="plan-' + slug + '"')),
-  "All forty-three sourced records must render without falsely resetting historical review dates");
+  (pricingHtml.match(/class="ai-tools-price-card"/g) || []).length === 50 &&
+  ["bolt","gamma","lovable","replit","elicit","consensus","pika","descript","leonardo-ai","ideogram","murf-ai","speechify-studio","suno","udio","microsoft-copilot","grok","deepseek","mistral-vibe","meta-ai","openai-codex","claude-code","devin-desktop","v0","kiro","grammarly","deepl","quillbot","jasper","notion-ai","otter-ai","fireflies-ai","heygen","synthesia","luma-ai","photoroom","clickup-brain","zapier","make-ai-agents"].every((slug) => pricingHtml.includes('id="plan-' + slug + '"')),
+  "All fifty sourced records must render without falsely resetting historical review dates");
 check("AI Tools alternatives explains task overlap with dated evidence",
   alternativesHtml.includes("Options with shared stated uses") &&
   alternativesHtml.includes("ChatGPT") &&
