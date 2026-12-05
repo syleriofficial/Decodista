@@ -174,6 +174,51 @@ const TASKS: readonly Task[] = [
     caution: "Verify product accuracy and commercial permissions; Photoroom Free is non-commercial.",
   },
   {
+    id: "music",
+    label: "Generate music",
+    intro: "Explore prompt-led original song and music creation.",
+    options: [
+      { slug: "suno", purpose: "Generate songs from prompts or lyrics and explore eligible editing workflows." },
+      { slug: "udio", purpose: "Explore prompt-based song creation and variations; check current download restrictions." },
+    ],
+    caution: "Check licensing, download availability and permissions for musical material before publishing.",
+  },
+  {
+    id: "podcast-editing",
+    label: "Edit podcasts",
+    intro: "Explore editing recorded podcast audio through an editable transcript.",
+    options: [
+      { slug: "descript", purpose: "Edit podcast recordings through transcripts and explore audio cleanup." },
+    ],
+    caution: "Review transcription accuracy, editing decisions, export limits and consent for recorded voices.",
+  },
+  {
+    id: "video-editing",
+    label: "Edit videos",
+    intro: "Explore transcript-based editing and AI-assisted changes to existing video assets.",
+    options: [
+      { slug: "descript", purpose: "Edit recorded media through transcripts and explore audio cleanup." },
+      { slug: "runway", purpose: "Explore AI-assisted creative video editing workflows." },
+      { slug: "pika", purpose: "Explore AI editing tools for existing video." },
+      { slug: "luma-ai", purpose: "Explore video-to-video creative transformations." },
+    ],
+    caution: "Subtitle tools, timeline controls, editing capabilities and export options differ. Verify the exact operation and required plan.",
+  },
+  {
+    id: "everyday-questions",
+    label: "Ask everyday questions",
+    intro: "Explore general-purpose AI assistants for questions, explanations and everyday help.",
+    options: [
+      { slug: "chatgpt", purpose: "Explore everyday questions and general assistant workflows." },
+      { slug: "gemini", purpose: "Ask questions in Google's general-purpose AI assistant." },
+      { slug: "microsoft-copilot", purpose: "Explore personal Copilot for everyday questions." },
+      { slug: "grok", purpose: "Explore general chat through Grok's supported apps." },
+      { slug: "deepseek", purpose: "Explore general consumer chat and creative tasks." },
+      { slug: "meta-ai", purpose: "Ask questions in the Meta AI assistant on supported services." },
+    ],
+    caution: "Verify important answers against reliable sources and check privacy controls before sharing information.",
+  },
+  {
     id: "presentations",
     label: "Make presentations",
     intro: "Explore slide and design workflows without claiming a cross-product winner.",
@@ -190,6 +235,8 @@ const SMART_FINDER_EXAMPLES = [
   "Summarize research PDFs",
   "Make presentation slides",
   "Generate a voiceover",
+  "Create an original song",
+  "Edit a podcast transcript",
 ] as const;
 
 export function AiTaskFinder() {
@@ -225,7 +272,7 @@ export function AiTaskFinder() {
   return (
     <section className="ai-task-finder wrap" aria-labelledby="ai-task-finder-heading" id="ai-task-finder">
       <div className="ai-task-finder-heading">
-        <span className="ai-tools-eyebrow">Smart Finder 2.6 / Start with your job</span>
+        <span className="ai-tools-eyebrow">Smart Finder 3.0 / Start with your job</span>
         <h2 id="ai-task-finder-heading">What do you want AI to help you do?</h2>
         <p>Describe your goal or choose a task. We map it to documented uses among {AI_TOOLS.length} tools—without sending your words to an AI service.</p>
       </div>
@@ -264,7 +311,7 @@ export function AiTaskFinder() {
           {finderResult.matchedTasks.length === 0 ? (
             <>
               <strong>No confident task match yet.</strong>
-              <p>Try describing the output you need (app, slides, image, research, code, video, voice, writing, translation, meetings, workspace tasks, avatar videos, automation or product photography), or choose a task below. No tools are suggested for this request.</p>
+              <p>Try describing the output you need (app, slides, image, research, code, video, voice, writing, translation, meetings, workspace tasks, avatar videos, automation or product photography, music, podcast editing, video editing or everyday questions), or choose a task below. No tools are suggested for this request.</p>
             </>
           ) : finderResult.ambiguous ? (
             <>
