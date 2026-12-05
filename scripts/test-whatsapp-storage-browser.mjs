@@ -30,7 +30,7 @@ for(const [name,width,height,scheme] of [["desktop",1440,900,"light"],["tablet",
   const h1=page.locator("main article h1");
   await h1.waitFor();assert.equal(await h1.count(),1);assert.equal(await h1.innerText(),title);
   const decline=page.getByRole("button",{name:"Decline analytics"});if(await decline.isVisible())await decline.click();
-  assert.match(await page.locator("main article").innerText(),/not been independently tested on physical Android and iPhone devices/i);
+  assert.match(await page.locator("main article").filter({has:page.locator("h1")}).innerText(),/not been independently tested on physical Android and iPhone devices/i);
   const meta=await page.evaluate(()=>({title:document.title,desc:document.querySelector('meta[name="description"]')?.content,canonical:document.querySelector('link[rel="canonical"]')?.href,og:document.querySelector('meta[property="og:image"]')?.content,robots:document.querySelector('meta[name="robots"]')?.content,schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>JSON.parse(x.textContent))}));
   assert(meta.title.includes(seoTitle));assert.equal(meta.desc,description);assert.equal(meta.canonical,canonical);assert(meta.og?.endsWith("/images/uploads/whatsapp-storage-full.webp"));assert(meta.robots?.includes("index")&&!meta.robots.includes("noindex"));
   assert(meta.schema.some(x=>x["@type"]==="Article"&&x.headline===title&&x.author.name==="DECODISTA Editorial"));
