@@ -71,6 +71,8 @@ export const AI_ALTERNATIVE_JOBS = {
   "explanatory-diagrams": "Explanatory diagrams",
   "citation-context": "Citation context",
   "citation-mapping": "Citation mapping",
+  "noise-cancellation": "Noise cancellation",
+  "meeting-reports": "Meeting reports",
 } as const;
 
 export type AiAlternativeJob = keyof typeof AI_ALTERNATIVE_JOBS;
@@ -132,6 +134,9 @@ const WORKFLOWS_BY_TOOL = {
   "scite": ["academic-paper-search","evidence-synthesis","citation-context"],
   "researchrabbit": ["academic-paper-search","citation-mapping"],
   "scispace": ["academic-paper-search","uploaded-sources","evidence-synthesis"],
+  "fathom": ["meeting-transcription","meeting-summaries","action-items"],
+  "krisp": ["meeting-transcription","meeting-summaries","action-items","noise-cancellation"],
+  "tldv": ["meeting-transcription","meeting-summaries","meeting-reports"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {

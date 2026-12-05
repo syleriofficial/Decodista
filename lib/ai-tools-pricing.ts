@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -684,6 +684,39 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Review Agent credit allocations, add-on credits and current checkout.",
     evidence: "Official credit guidance lists Free, Premium, Advanced and Max with different monthly Agent allowances.",
     caution: "Agent credits depend on the work performed and can run out; plan limits and prices may change. The separate editor product has different plans.",
+  },
+  {
+    slug: "fathom",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.fathom.ai/pricing",
+    planNames: ["Free","Premium","Team","Business","Enterprise"],
+    priceSummary: "Compare individual and team plans and minimum seat requirements.",
+    evidence: "Free includes general meeting summaries; the individual plan guide documents five advanced summaries per month. Paid tiers expand AI features.",
+    caution: "Advanced summaries and MCP eligibility depend on account and plan. Review sharing permissions before distributing recordings.",
+  },
+  {
+    slug: "krisp",
+    access: "trial",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://krisp.ai/pricing/",
+    planNames: ["Core","Advanced","Enterprise"],
+    priceSummary: "Check trial terms and the subscription options for the meeting assistant.",
+    evidence: "The current meeting assistant pricing page lists Core, Advanced and Enterprise with a free trial option.",
+    caution: "Do not assume permanent free meeting assistant access from older noise cancellation plans. Confirm trial eligibility and device support.",
+  },
+  {
+    slug: "tldv",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://tldv.io/app/pricing/",
+    planNames: ["Free","Pro","Business"],
+    priceSummary: "Compare AI note allowances, team seats and integration requirements.",
+    evidence: "Free includes recording and transcription; official support describes ten full-meeting AI notes per account before limited automatic notes apply.",
+    caution: "The full-meeting AI note allowance is not a monthly renewal. Verify storage, download conditions and paid plan terms.",
   },
 ];
 

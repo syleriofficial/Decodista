@@ -591,6 +591,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Check source passages, references and extracted data before relying on AI explanations. Review document privacy and Agent credit consumption.",
     officialUrl: "https://scispace.com/",
   },
+  {
+    slug: "fathom",
+    name: "Fathom",
+    provider: "Fathom",
+    category: "meetings",
+    description: "Meeting capture and note-taking workspace for recording conversations, generating transcripts and reviewing AI summaries.",
+    useCases: ["Meeting transcription","Meeting summaries","Action items"],
+    practicalNote: "Get participant consent and review sharing defaults, retention and integration permissions before recording confidential meetings.",
+    officialUrl: "https://www.fathom.ai/",
+  },
+  {
+    slug: "krisp",
+    name: "Krisp",
+    provider: "Krisp",
+    category: "meetings",
+    description: "Meeting assistant combining audio noise reduction with transcription, summaries and action-item generation.",
+    useCases: ["Noise cancellation","Meeting transcription","Meeting summaries"],
+    practicalNote: "Check device compatibility, recording consent and data policies. Noise reduction availability varies by device and product.",
+    officialUrl: "https://krisp.ai/",
+  },
+  {
+    slug: "tldv",
+    name: "tl;dv",
+    provider: "tl;dv",
+    category: "meetings",
+    description: "AI meeting note-taking service for recording conversations, reviewing transcripts and generating meeting insights and reports.",
+    useCases: ["Meeting transcription","Meeting summaries","Meeting reports"],
+    practicalNote: "Obtain consent before recording. Review account-level AI allowances, export access, recording retention and sharing settings.",
+    officialUrl: "https://tldv.io/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
