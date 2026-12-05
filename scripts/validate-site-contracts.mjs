@@ -281,6 +281,14 @@ assert(
   aiToolsPricing.includes("Compare app-builder costs"),
   "App builder billing comparison must be official-sourced, mobile-friendly and never imply comparable credit units"
 );
+assert(aiToolsCompare.includes("compareAiDecisionEvidence(first.slug, second.slug)") &&
+  aiToolsCompare.includes('data-decision={row.id}') &&
+  aiToolsCompare.includes("Not assessed for this dimension") &&
+  aiToolsCompare.includes("Missing evidence is not a negative finding") &&
+  aiToolsCompare.includes('dateTime={evidence.checkedOn}') &&
+  packageScripts["release:check"].includes("npm run ai:decision:test"),
+  "Decision comparisons must preserve uncertainty, source dates and release tests");
+
 assert(aiToolsCompare.includes("compareListedAiWorkflows(first.slug, second.slug)") &&
   aiToolsCompare.includes('className="ai-tools-workflow-comparison"') &&
   aiToolsCompare.includes('data-workflow={item.job}') &&
