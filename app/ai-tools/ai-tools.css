@@ -205,6 +205,9 @@
 .ai-tools-monogram--design { color: #8f471f; background: #fff0db; }
 .ai-tools-monogram--video { color: #a02d65; background: #fce5f0; }
 .ai-tools-monogram--audio { color: #7a4d0e; background: #f9edc5; }
+.ai-tools-monogram--writing { color: #34528c; background: #e0eafd; }
+.ai-tools-monogram--productivity { color: #396139; background: #e5f3df; }
+.ai-tools-monogram--meetings { color: #754268; background: #f6e3f1; }
 .ai-tools-card-category { border-radius: 4px; padding: .3rem .5rem; color: var(--muted); background: var(--paper); font-size: .68rem; font-weight: 800; white-space: nowrap; }
 .ai-tools-card h3 { margin: 0; font-size: 1.32rem; line-height: 1.2; }
 .ai-tools-provider { margin: .25rem 0 .75rem; color: var(--muted); font-size: .75rem; font-weight: 700; }

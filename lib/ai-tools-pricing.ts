@@ -14,7 +14,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -353,6 +353,69 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare included credits and optional additional credit charges.",
     evidence: "Kiro offers a limited Free tier and four individual paid tiers; teams can use a pooled credit arrangement.",
     caution: "Credits consumed per prompt vary with complexity and model. Included credits expire according to plan; GovCloud and taxes can change prices.",
+  },
+  {
+    slug: "grammarly",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://www.grammarly.com/plans",
+    planNames: ["Free","Pro","Enterprise"],
+    priceSummary: "Check the official plan page for current local prices, limits and billing terms.",
+    evidence: "Free and Pro differ in advanced suggestions and AI allowances; Enterprise is quoted separately.",
+    caution: "Pro replaces older Premium offers; regional prices and trial renewal terms vary.",
+  },
+  {
+    slug: "deepl",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://www.deepl.com/en/pro",
+    planNames: ["Free","Individual","Team","Business","Enterprise"],
+    priceSummary: "Check the official plan page for current local prices, limits and billing terms.",
+    evidence: "Current Translator pricing lists Individual, Team, Business and Enterprise alongside free translation access.",
+    caution: "Write Pro, Voice and API have distinct access and billing. Check local pricing and terms.",
+  },
+  {
+    slug: "quillbot",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://quillbot.com/premium",
+    planNames: ["Free","Premium"],
+    priceSummary: "Check the official plan page for current local prices, limits and billing terms.",
+    evidence: "The published Free and Premium options differ in rewriting and advanced grammar access.",
+    caution: "Published free word limits differ across provider pages; verify in-app limits and subscription renewal terms.",
+  },
+  {
+    slug: "jasper",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://www.jasper.ai/pricing",
+    planNames: ["Pro","Business"],
+    priceSummary: "Check the official plan page for current local prices, limits and billing terms.",
+    evidence: "Pro has a time-limited trial; Business uses custom pricing and additional credit-based features.",
+    caution: "No permanent free plan is listed. Verify trial conversion, contract term and agent credit charges.",
+  },
+  {
+    slug: "notion-ai",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://www.notion.com/pricing",
+    planNames: ["Free (AI trial)","Plus (AI trial)","Business","Enterprise"],
+    priceSummary: "Check the official plan page for current local prices, limits and billing terms.",
+    evidence: "Free and Plus offer limited AI trials; Business and Enterprise include AI with plan-specific credits.",
+    caution: "A free Notion workspace is not unlimited free AI. Review credit add-ons, connected data access and retention.",
+  },
+  {
+    slug: "otter-ai",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://otter.ai/pricing",
+    planNames: ["Basic (Free)","Pro","Business","Enterprise"],
+    priceSummary: "Check the official plan page for current local prices, limits and billing terms.",
+    evidence: "Basic is free with recording and import limits; paid tiers expand meeting and administrative capabilities.",
+    caution: "Check meeting duration, storage, imports, language support and recording permissions; enterprise terms differ.",
+  },
+  {
+    slug: "fireflies-ai",
+    checkedOn: "2026-12-05",
+    pricingUrl: "https://fireflies.ai/pricing",
+    planNames: ["Free","Pro","Business","Enterprise"],
+    priceSummary: "Check the official plan page for current local prices, limits and billing terms.",
+    evidence: "Free has limited summaries and storage; paid tiers expand features and storage with separate AI-credit allowances.",
+    caution: "Check rate limits, credit costs and seat billing. Obtain participant consent and verify summaries.",
   },
 ];
 
