@@ -1,0 +1,54 @@
+name: WhatsApp storage publication preview QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'content/articles/whatsapp-storage-full.md'
+      - 'public/images/uploads/whatsapp-storage-full.webp'
+      - 'public/images/uploads/decodista-whatsapp-*.webp'
+      - 'scripts/test-whatsapp-storage-browser.mjs'
+      - '.github/workflows/whatsapp-storage-visual-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  article-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npm run build
+      - name: Install browser and Lighthouse test tools
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npm install --global lighthouse@13.6.0
+      - name: Launch built candidate without deploying
+        run: |
+          npm run start -- --port 8787 > /tmp/decodista-whatsapp-preview.log 2>&1 &
+          for i in $(seq 1 40); do
+            if curl --connect-timeout 2 --max-time 4 -fsS http://127.0.0.1:8787/articles/whatsapp-storage-full -o /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/decodista-whatsapp-preview.log
+          exit 1
+      - run: node scripts/test-whatsapp-storage-browser.mjs
+      - name: Mobile Lighthouse candidate audit
+        run: |
+          lighthouse http://127.0.0.1:8787/articles/whatsapp-storage-full --output=json --output-path=artifacts/whatsapp-storage-qa/mobile-lighthouse.json --only-categories=performance,accessibility,best-practices,seo --throttling-method=simulate --form-factor=mobile --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --quiet
+          node -e 'const r=require("./artifacts/whatsapp-storage-qa/mobile-lighthouse.json"); if(r.runtimeError) throw Error(r.runtimeError.message); console.log("LOCAL_LIGHTHOUSE",JSON.stringify(Object.fromEntries(Object.entries(r.categories).map(([id,c])=>[id,Math.round(c.score*100)]))));'
+      - name: Preserve evidence
+        if: always()
+        run: |
+          mkdir -p artifacts/whatsapp-storage-qa
+          cp /tmp/decodista-whatsapp-preview.log artifacts/whatsapp-storage-qa/server.log 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: whatsapp-storage-publication-qa
+          path: artifacts/whatsapp-storage-qa/
+          retention-days: 14
