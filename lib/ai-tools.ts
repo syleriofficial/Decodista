@@ -741,6 +741,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Free AI generations and premium assets have plan-specific limits. Check model terms, asset licensing and generated content before publishing.",
     officialUrl: "https://www.adobe.com/express",
   },
+  {
+    slug: "beautiful-ai",
+    name: "Beautiful.ai",
+    provider: "Beautiful.ai",
+    category: "design",
+    description: "AI-assisted presentation software with automatic slide layouts and editable presentation templates.",
+    useCases: ["Presentation design","Slide layouts","Presentation drafting"],
+    practicalNote: "Standard Pro and Team access starts with a 14-day trial, not an ongoing free plan. Check renewal terms and export requirements.",
+    officialUrl: "https://www.beautiful.ai/",
+  },
+  {
+    slug: "slidesai",
+    name: "SlidesAI",
+    provider: "SlidesAI",
+    category: "design",
+    description: "AI-assisted presentation maker that converts prompts and notes into editable slides with Google Slides and PowerPoint export workflows.",
+    useCases: ["Presentation design","Slide drafting","Slide editing"],
+    practicalNote: "Basic is capped at ten slides per presentation and excludes PDF and Word uploads. Review generated content and document confidentiality.",
+    officialUrl: "https://www.slidesai.io/",
+  },
+  {
+    slug: "prezi",
+    name: "Prezi",
+    provider: "Prezi",
+    category: "design",
+    description: "AI-assisted presentation platform with an interactive zooming canvas and tools for creating and refining presentation content.",
+    useCases: ["Presentation design","Visual storytelling","Presentation drafting"],
+    practicalNote: "Basic AI credits are a starting balance, not a confirmed monthly renewal. Check privacy settings before sharing sensitive presentations.",
+    officialUrl: "https://prezi.com/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
