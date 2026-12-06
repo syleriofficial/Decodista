@@ -861,6 +861,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "The current pricing page lists enterprise sales contact rather than a public amount. Review approvals and access controls.",
     officialUrl: "https://relevanceai.com/",
   },
+  {
+    slug: "meetgeek",
+    name: "MeetGeek",
+    provider: "MeetGeek",
+    category: "meetings",
+    description: "Meeting assistant for recording conversations, generating transcripts and summaries, and searching past meetings.",
+    useCases: ["Meeting transcription","Meeting summaries","Follow-up automation"],
+    practicalNote: "Basic includes three transcription hours per month and short storage periods. Obtain recording consent and verify notes.",
+    officialUrl: "https://meetgeek.ai/",
+  },
+  {
+    slug: "sembly-ai",
+    name: "Sembly AI",
+    provider: "Sembly",
+    category: "meetings",
+    description: "Meeting notes platform that transcribes conversations, extracts tasks and supports questions about recorded discussions.",
+    useCases: ["Meeting transcription","Meeting summaries","Action items"],
+    practicalNote: "Free-plan limits differ between the pricing table and Notes help page; confirm applicable recording, credit and retention limits before relying on it.",
+    officialUrl: "https://www.sembly.ai/",
+  },
+  {
+    slug: "avoma",
+    name: "Avoma",
+    provider: "Avoma",
+    category: "meetings",
+    description: "Meeting assistant and conversation intelligence platform for meeting notes, scheduling and customer-facing follow-ups.",
+    useCases: ["Meeting transcription","Meeting summaries","CRM follow-ups"],
+    practicalNote: "Recorder seats require a paid plan after the trial; free viewer access does not include full recorder access.",
+    officialUrl: "https://www.avoma.com/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
