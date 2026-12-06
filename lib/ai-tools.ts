@@ -10,7 +10,7 @@ export const AI_TOOL_CATEGORIES = [
   { slug: "coding", label: "Coding", description: "Build and maintain software" },
   { slug: "design", label: "Image & design", description: "Create and edit visual work" },
   { slug: "video", label: "Video", description: "Generate and edit moving images" },
-  { slug: "audio", label: "Audio", description: "Speech, narration, dubbing and music" },
+  { slug: "audio", label: "Audio", description: "Speech, narration, dubbing, podcasts and music" },
   { slug: "writing", label: "Writing & language", description: "Revise, translate and create written content" },
   { slug: "productivity", label: "Productivity", description: "Organize work and automate workspace tasks" },
   { slug: "meetings", label: "Meetings", description: "Transcribe meetings and capture decisions" },
