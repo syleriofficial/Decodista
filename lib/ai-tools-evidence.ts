@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -746,6 +746,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["The platform organizes business processes around specialist agents.","The provider describes integrations, approval controls and triggers.","Documented sales examples include prospect research and meeting scheduling."],
     caveat: "The current pricing page lists enterprise sales contact rather than a public amount. Review approvals and access controls.",
+  },
+  {
+    slug: "meetgeek",
+    sourceUrl: "https://meetgeek.ai/",
+    sourceLabel: "MeetGeek official meeting assistant",
+    checkedOn: "2026-12-06",
+    findings: ["Captures meetings with an agent or bot-free recording.","Provides transcripts, summaries and meeting search.","Supports follow-up workflows and integrations."],
+    caveat: "Basic includes three transcription hours per month and short storage periods. Obtain recording consent and verify notes.",
+  },
+  {
+    slug: "sembly-ai",
+    sourceUrl: "https://help.sembly.ai/en/articles/87-free-plan-conditions-for-notes",
+    sourceLabel: "Sembly official Notes free-plan help",
+    checkedOn: "2026-12-06",
+    findings: ["Provides meeting transcription and search.","Generates notes and tasks from conversations.","Supports basic AI questions about individual meetings."],
+    caveat: "Free-plan limits differ between the pricing table and Notes help page; confirm applicable recording, credit and retention limits before relying on it.",
+  },
+  {
+    slug: "avoma",
+    sourceUrl: "https://www.avoma.com/ai-meeting-assistant",
+    sourceLabel: "Avoma official meeting assistant",
+    checkedOn: "2026-12-06",
+    findings: ["Records and transcribes meetings.","Generates notes and follow-up emails.","Connects meeting notes to CRM workflows."],
+    caveat: "Recorder seats require a paid plan after the trial; free viewer access does not include full recorder access.",
   },
 ];
 
