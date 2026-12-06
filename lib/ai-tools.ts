@@ -891,6 +891,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Recorder seats require a paid plan after the trial; free viewer access does not include full recorder access.",
     officialUrl: "https://www.avoma.com/",
   },
+  {
+    slug: "hemingway-editor-plus",
+    name: "Hemingway Editor Plus",
+    provider: "Hemingway",
+    category: "writing",
+    description: "AI-assisted prose editor for readability, sentence revision and grammar feedback.",
+    useCases: ["Readability editing","Grammar review","Sentence rewriting"],
+    practicalNote: "The basic editor and desktop edition are distinct from Plus AI access. Review rewritten passages for changes in meaning.",
+    officialUrl: "https://hemingwayapp.com/hemingway-editor-plus",
+  },
+  {
+    slug: "hyperwrite",
+    name: "HyperWrite",
+    provider: "OthersideAI",
+    category: "writing",
+    description: "Writing assistant offering predictive text suggestions, drafting, revision and source-linked research.",
+    useCases: ["Drafting text","Revising text","Predictive writing suggestions"],
+    practicalNote: "Free accounts have limited monthly AI credits. Verify cited sources, especially for factual claims.",
+    officialUrl: "https://www.hyperwriteai.com/",
+  },
+  {
+    slug: "jenni-ai",
+    name: "Jenni AI",
+    provider: "Jenni",
+    category: "writing",
+    description: "Academic writing workspace combining document drafting, citation management and AI-assisted text completion.",
+    useCases: ["Academic drafting","Citation management","Research writing"],
+    practicalNote: "Free AI requests and PDF uploads are capped. Verify each citation against the original paper and follow institutional AI policies.",
+    officialUrl: "https://jenni.ai/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.

@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -1028,6 +1028,41 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare recorder-seat subscriptions and optional revenue or coaching add-ons.",
     evidence: "The Organization plan has a 14-day trial. Startup lists US$19 per recorder per month when billed annually or US$29 with monthly billing; viewers and collaborators are free.",
     caution: "Do not confuse free viewer seats with free recording. Check paid add-on requirements, minimum seats and recording consent.",
+  },
+  {
+    slug: "hemingway-editor-plus",
+    access: "trial",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://hemingwayapp.com/hemingway-editor-plus",
+    planNames: ["Individual 5K","Individual 10K","Team 10K","Enterprise"],
+    priceSummary: "Compare AI sentence allowances and annual subscription costs.",
+    evidence: "The Individual 5K plan lists US$100 per year and 5,000 AI sentence rewrites each month. Individual 10K lists US$150 per year and twice the rewrite allowance.",
+    caution: "Free basic readability features do not establish permanent free Plus AI access. Check trial terms and the selected billing period.",
+  },
+  {
+    slug: "hyperwrite",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Free accounts have limited monthly credits on basic AI; the pricing FAQ does not give a precise free-credit count.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.hyperwriteai.com/pricing",
+    planNames: ["Free","Premium","Ultra"],
+    priceSummary: "Compare limited free access with paid message allowances and personas.",
+    evidence: "The pricing page lists Premium at US$19.99 monthly with 250 AI messages per month. Ultra lists unlimited AI messages. Free access is described in the billing FAQ.",
+    caution: "Check the current account allowance, chosen billing interval and any usage policies. Independently verify AI-supplied citations.",
+  },
+  {
+    slug: "jenni-ai",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Free lists ten daily autocompletions, five shared AI requests, ten PDF uploads and three review and workflow runs each; not every free allowance has a stated reset interval.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://jenni.ai/pricing",
+    planNames: ["Free","Plus","Pro"],
+    priceSummary: "Compare free academic drafting allowances with paid AI request quotas.",
+    evidence: "Plus lists 5,000 monthly autocompletions and 500 shared AI requests each month. Pro lists unlimited AI requests and autocompletions. All plans list unlimited citations.",
+    caution: "Confirm the selected billing interval and account limits. AI-suggested citations are not proof that a source supports a claim.",
   },
 ];
 

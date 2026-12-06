@@ -182,7 +182,7 @@ check("AI Tools app builder comparison shows source-led cost drivers",
   "Pair-specific cost comparison must be present and must not claim a winner");
 const pricingHtml = snapshots["/ai-tools/pricing"]?.body ?? "";
 const alternativesHtml = snapshots["/ai-tools/alternatives?tool=claude"]?.body ?? "";
-check("AI Tools pricing includes eighty-six dated provider sources",
+check("AI Tools pricing includes eighty-nine dated provider sources",
   pricingHtml.includes("US$20") &&
   pricingHtml.includes("https://claude.com/pricing") &&
   pricingHtml.includes("21 November 2026") &&
@@ -191,9 +191,9 @@ check("AI Tools pricing includes eighty-six dated provider sources",
   pricingHtml.includes("id=\"plan-elevenlabs\"") &&
   pricingHtml.includes("id=\"plan-notebooklm\"") &&
   pricingHtml.includes("id=\"plan-runway\"") &&
-  (pricingHtml.match(/class="ai-tools-price-card"/g) || []).length === 86 &&
+  (pricingHtml.match(/class="ai-tools-price-card"/g) || []).length === 89 &&
   ["bolt","gamma","lovable","replit","elicit","consensus","pika","descript","leonardo-ai","ideogram","murf-ai","speechify-studio","suno","udio","microsoft-copilot","grok","deepseek","mistral-vibe","meta-ai","openai-codex","claude-code","devin-desktop","v0","kiro","grammarly","deepl","quillbot","jasper","notion-ai","otter-ai","fireflies-ai","heygen","synthesia","luma-ai","photoroom","clickup-brain","zapier","make-ai-agents"].every((slug) => pricingHtml.includes('id="plan-' + slug + '"')),
-  "All eighty-six sourced records must render without falsely resetting historical review dates");
+  "All eighty-nine sourced records must render without falsely resetting historical review dates");
 check("AI Tools alternatives explains task overlap with dated evidence",
   alternativesHtml.includes("Options with shared stated uses") &&
   alternativesHtml.includes("ChatGPT") &&

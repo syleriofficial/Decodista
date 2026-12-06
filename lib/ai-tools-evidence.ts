@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -770,6 +770,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Records and transcribes meetings.","Generates notes and follow-up emails.","Connects meeting notes to CRM workflows."],
     caveat: "Recorder seats require a paid plan after the trial; free viewer access does not include full recorder access.",
+  },
+  {
+    slug: "hemingway-editor-plus",
+    sourceUrl: "https://hemingwayapp.com/help/docs/intro",
+    sourceLabel: "Hemingway official editor introduction",
+    checkedOn: "2026-12-06",
+    findings: ["Highlights readability problems in prose.","Plus suggests revisions to lengthy or unclear sentences.","AI editing can simplify wording and adjust prose."],
+    caveat: "The basic editor and desktop edition are distinct from Plus AI access. Review rewritten passages for changes in meaning.",
+  },
+  {
+    slug: "hyperwrite",
+    sourceUrl: "https://www.hyperwriteai.com/",
+    sourceLabel: "HyperWrite official writing assistant",
+    checkedOn: "2026-12-06",
+    findings: ["Provides predictive writing suggestions.","Supports feedback and revision of drafts.","Includes research tools with source links."],
+    caveat: "Free accounts have limited monthly AI credits. Verify cited sources, especially for factual claims.",
+  },
+  {
+    slug: "jenni-ai",
+    sourceUrl: "https://jenni.ai/",
+    sourceLabel: "Jenni official academic writing workspace",
+    checkedOn: "2026-12-06",
+    findings: ["Supports drafting with AI autocomplete.","Offers inline citations and reference management.","Supports working with research PDFs and document references."],
+    caveat: "Free AI requests and PDF uploads are capped. Verify each citation against the original paper and follow institutional AI policies.",
   },
 ];
 
