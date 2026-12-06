@@ -8,8 +8,8 @@ const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind
 const { AI_TOOL_PRICING, AI_PRICING_ACCESS_LABELS, AI_PRICING_BILLING_LABELS, matchesAiPricingFilter, getAiToolPricing, describeAiPricingBilling } = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
 
 test("Every dated record has a single access classification and valid billing models", () => {
-  assert.equal(AI_TOOL_PRICING.length, 59);
-  assert.equal(new Set(AI_TOOL_PRICING.map(x => x.slug)).size, 59);
+  assert.equal(AI_TOOL_PRICING.length, 62);
+  assert.equal(new Set(AI_TOOL_PRICING.map(x => x.slug)).size, 62);
   for (const row of AI_TOOL_PRICING) {
     assert(Object.hasOwn(AI_PRICING_ACCESS_LABELS, row.access), row.slug);
     assert(row.billingModels.every(x => Object.hasOwn(AI_PRICING_BILLING_LABELS, x)), row.slug);
@@ -23,7 +23,7 @@ test("Every dated record has a single access classification and valid billing mo
 });
 const list = filter => AI_TOOL_PRICING.filter(x => matchesAiPricingFilter(x, filter)).map(x => x.slug).sort();
 test("Free access is not inferred from the word Free in plan names", () => {
-  assert.equal(list("named-free").length, 49);
+  assert.equal(list("named-free").length, 52);
   for (const slug of ["gemini", "perplexity", "notebooklm", "make-ai-agents", "n8n", "dify", "napkin-ai"]) assert(list("named-free").includes(slug));
   for (const slug of ["jasper", "notion-ai", "clickup-brain", "zapier", "midjourney", "claude-code", "luma-ai", "replit"]) assert(!list("named-free").includes(slug));
   assert.deepEqual(list("trial"), ["clickup-brain", "jasper", "krisp", "notion-ai", "scite"]);
