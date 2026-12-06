@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -750,6 +750,39 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare plan allowances and separate story-credit purchases.",
     evidence: "Free has limited editing and rephrasing. Paid plans expand reports and critiques; whole-story analysis uses separately purchased credits.",
     caution: "Check purchase terms for story credits and protect unpublished manuscripts.",
+  },
+  {
+    slug: "adobe-podcast",
+    access: "free",
+    billingModels: ["subscription","bundle","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://podcast.adobe.com/en/plans",
+    planNames: ["Free","Firefly Pro (Podcast Premium access)"],
+    priceSummary: "Check the free plan limits and regional Firefly Pro subscription price.",
+    evidence: "Free speech enhancement is available. Firefly Pro includes Podcast Premium with video enhancement, batch uploads and expanded Studio downloads.",
+    caution: "Premium processing is limited to four hours per day and files up to 1 GB according to the plan page. Check existing subscriber terms separately.",
+  },
+  {
+    slug: "audo-ai",
+    access: "free",
+    billingModels: ["allowance","usage"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://audo.ai/pricing",
+    planNames: ["Free","Pay as you go"],
+    priceSummary: "Check per-tool credit rates and one-time credit pack pricing.",
+    evidence: "Free includes short daily processing allowances; noise removal and speech enhancement cover the first minute three times per day. Full-file processing uses purchased credits.",
+    caution: "Legacy Audo Studio subscriptions are separate from the current product. Processing rates depend on the tool and file duration.",
+  },
+  {
+    slug: "cleanvoice-ai",
+    access: "trial",
+    billingModels: ["subscription","allowance","usage"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://cleanvoice.ai/pricing/",
+    planNames: ["Free Trial","Pay as You Go","Subscription"],
+    priceSummary: "Compare processed-audio hours, credit expiry and subscription rollover.",
+    evidence: "The trial includes 30 minutes of processing. One-time credits expire after two years; subscription credit rollover is limited to three times the plan allowance.",
+    caution: "The trial is not a recurring free processing allowance. Advertised paid prices exclude VAT; check applicable taxes.",
   },
 ];
 
