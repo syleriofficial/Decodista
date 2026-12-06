@@ -424,7 +424,7 @@ try {
       assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ElevenLabs", "Murf AI", "Speechify Studio"],
         "Voiceover search should surface the three documented speech tools");
       await page.getByRole("button", { name: "Clear tool search" }).click();
-      for (const [category, count] of [["Writing & language", 7], ["Productivity", 5], ["Meetings", 5], ["Automation", 4], ["Video", 9], ["Audio", 8], ["Image & design", 14]]) {
+      for (const [category, count] of [["Writing & language", 7], ["Productivity", 5], ["Meetings", 5], ["Automation", 7], ["Video", 9], ["Audio", 8], ["Image & design", 14]]) {
         await page.getByRole("button", { name: category, exact: true }).click();
         assert.equal(await page.locator(".ai-tools-card").count(), count);
       }
