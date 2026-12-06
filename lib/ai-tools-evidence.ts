@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -674,6 +674,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["AI generates presentations and visuals.","AI transforms existing presentation text.","Free AI actions consume a starting credit balance."],
     caveat: "Basic AI credits are a starting balance, not a confirmed monthly renewal. Check privacy settings before sharing sensitive presentations.",
+  },
+  {
+    slug: "motion",
+    sourceUrl: "https://www.usemotion.com/features/ai-task-manager",
+    sourceLabel: "Motion official AI task manager overview",
+    checkedOn: "2026-12-06",
+    findings: ["Places tasks into calendar time slots.","Supports recurring tasks and priority-based scheduling.","Combines task planning with calendar and project management."],
+    caveat: "The pricing page offers a trial rather than a permanent free plan. Check calendar permissions, credit consumption and renewal terms.",
+  },
+  {
+    slug: "reclaim-ai",
+    sourceUrl: "https://reclaim.ai/",
+    sourceLabel: "Reclaim.ai official calendar overview",
+    checkedOn: "2026-12-06",
+    findings: ["Schedules flexible tasks and recurring habits.","Protects focus time and buffers around meetings.","Offers calendar synchronization and meeting scheduling."],
+    caveat: "Lite is designed for a single user. Review calendar permissions and plan-specific scheduling windows before connecting work calendars.",
+  },
+  {
+    slug: "trevor-ai",
+    sourceUrl: "https://docs.trevorai.com/",
+    sourceLabel: "Trevor AI official documentation",
+    checkedOn: "2026-12-06",
+    findings: ["Combines task management with calendar time blocking.","Provides automated daily planning and duration predictions.","Supports manual scheduling alongside AI suggestions."],
+    caveat: "Free supports one calendar account, one task account and up to three scheduled recurring tasks. Verify calendar permissions and AI data handling.",
   },
 ];
 

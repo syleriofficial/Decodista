@@ -771,6 +771,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Basic AI credits are a starting balance, not a confirmed monthly renewal. Check privacy settings before sharing sensitive presentations.",
     officialUrl: "https://prezi.com/",
   },
+  {
+    slug: "motion",
+    name: "Motion",
+    provider: "Motion",
+    category: "productivity",
+    description: "AI-assisted work planner that schedules tasks around deadlines and calendar events and supports project planning.",
+    useCases: ["Task scheduling","Calendar planning","Project planning"],
+    practicalNote: "The pricing page offers a trial rather than a permanent free plan. Check calendar permissions, credit consumption and renewal terms.",
+    officialUrl: "https://www.usemotion.com/",
+  },
+  {
+    slug: "reclaim-ai",
+    name: "Reclaim.ai",
+    provider: "Reclaim.ai",
+    category: "productivity",
+    description: "AI calendar planning service that schedules focus time, habits, tasks and meetings around existing events.",
+    useCases: ["Calendar planning","Focus time","Task scheduling"],
+    practicalNote: "Lite is designed for a single user. Review calendar permissions and plan-specific scheduling windows before connecting work calendars.",
+    officialUrl: "https://reclaim.ai/",
+  },
+  {
+    slug: "trevor-ai",
+    name: "Trevor AI",
+    provider: "Trevor AI",
+    category: "productivity",
+    description: "AI daily planner combining task lists with calendar time blocking, duration estimates and scheduling suggestions.",
+    useCases: ["Daily planning","Task scheduling","Calendar planning"],
+    practicalNote: "Free supports one calendar account, one task account and up to three scheduled recurring tasks. Verify calendar permissions and AI data handling.",
+    officialUrl: "https://www.trevorai.com/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.

@@ -145,10 +145,13 @@ const TASKS: readonly Task[] = [
   {
     id: "productivity",
     label: "Organize workspace",
-    intro: "Explore AI-assisted document organization and workspace automation.",
+    intro: "Explore AI-assisted document organization, task planning and workspace automation.",
     options: [
       { slug: "notion-ai", purpose: "Search workspace knowledge, draft documents and explore agent workflows." },
       { slug: "clickup-brain", purpose: "Explore AI-assisted task management and workspace automation in ClickUp." },
+      { slug: "motion", purpose: "Schedule tasks around deadlines and calendar events; compare trial and credit terms." },
+      { slug: "reclaim-ai", purpose: "Protect focus time, schedule flexible tasks and manage recurring calendar events." },
+      { slug: "trevor-ai", purpose: "Plan a day by placing tasks into calendar time slots, with AI duration and scheduling suggestions." },
     ],
     caution: "Review data access, AI credits and agent permissions before connecting workplace sources.",
   },
