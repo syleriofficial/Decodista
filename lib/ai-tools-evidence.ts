@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -794,6 +794,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Supports drafting with AI autocomplete.","Offers inline citations and reference management.","Supports working with research PDFs and document references."],
     caveat: "Free AI requests and PDF uploads are capped. Verify each citation against the original paper and follow institutional AI policies.",
+  },
+  {
+    slug: "vidu",
+    sourceUrl: "https://www.vidu.com/ai-video-generator",
+    sourceLabel: "Vidu official video generator",
+    checkedOn: "2026-12-06",
+    findings: ["Generates video from text prompts.","Animates supplied still images.","Supports reference-guided generation."],
+    caveat: "Free credits are documented. Check model, resolution, watermark and commercial-use rules before publishing.",
+  },
+  {
+    slug: "invideo-ai",
+    sourceUrl: "https://invideo.io/make/ai-video-generator/",
+    sourceLabel: "invideo official AI video generator",
+    checkedOn: "2026-12-06",
+    findings: ["Turns a prompt into a script and assembled video.","Adds visuals, narration and subtitles.","Supports revisions through text commands."],
+    caveat: "Credit use depends on the selected AI models and generation settings. Review stock and generated asset rights before publishing.",
+  },
+  {
+    slug: "d-id",
+    sourceUrl: "https://www.d-id.com/creative-reality-studio/",
+    sourceLabel: "D-ID official Creative Reality Studio",
+    checkedOn: "2026-12-06",
+    findings: ["Creates videos with digital presenters from text, audio or images.","Provides multilingual video translation.","Supports avatar-led tutorials and communication."],
+    caveat: "Trial output is watermarked; obtain permission to use a person's face and voice and check commercial licensing.",
   },
 ];
 
