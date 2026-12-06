@@ -12,7 +12,7 @@ topics:
   - "Cloud Backup"
   - "Data Protection"
 heroImage: "/images/uploads/whatsapp-storage-full.webp"
-heroImageAlt: "Editorial illustration of a phone with the WhatsApp logo beside photo, video and document tiles moving toward a trash icon."
+heroImageAlt: "Editorial illustration of a phone with a generic storage icon beside photo, video and document tiles moving toward a trash icon."
 heroImageWidth: 1600
 heroImageHeight: 900
 author: "DECODISTA Editorial"
@@ -69,10 +69,6 @@ A WhatsApp storage warning can refer to your phone or your online backup. These 
 
 Buying additional cloud storage will not increase your phone's physical storage capacity.
 
-![Comparison of phone storage, which holds local WhatsApp files, and separate online backup storage, with their respective management settings.](/images/uploads/decodista-whatsapp-phone-vs-backup.webp)
-
-*DECODISTA editorial infographic, AI-generated. The phone and cloud have separate storage limits.*
-
 If you're using an iPhone, our guide to [iPhone storage and iCloud storage](https://decodista.com/articles/iphone-storage-full-icloud-has-space) explains this distinction in more detail.
 
 ## Before you delete anything
@@ -112,10 +108,6 @@ Menu labels may vary depending on your WhatsApp version.
 To check how much space WhatsApp occupies according to iOS, go to **Settings → General → iPhone Storage → WhatsApp**.
 
 Look at the application size separately from its documents and data. If documents and data account for most of the storage, removing unwanted attachments is generally more useful than offloading the application.
-
-![Four-step guide to opening WhatsApp storage settings and reviewing unwanted media, with warnings to save important files and avoid clearing chats, app data or the only backup.](/images/uploads/decodista-whatsapp-safe-cleanup.webp)
-
-*DECODISTA editorial infographic, AI-generated; not an authentic app screenshot.*
 
 ## Remove unwanted media from a single conversation
 
@@ -245,7 +237,7 @@ You don't need to erase years of messages simply to make room for new ones.
 
 ## Sources & Verification
 
-This guide is based on official documentation from WhatsApp, Meta, Apple and Google, reviewed on December 6, 2026. The storage-saving example is illustrative. The instructions have not been independently tested on physical Android and iPhone devices. The images are AI-generated editorial illustrations, not authentic screenshots.
+This guide is based on official documentation from WhatsApp, Meta, Apple and Google, reviewed on December 6, 2026. The storage-saving example is illustrative. The instructions have not been independently tested on physical Android and iPhone devices. The featured image is an AI-generated editorial illustration, not an authentic screenshot.
 
 - [WhatsApp Help Center — Manage storage on Android](https://faq.whatsapp.com/5503646096388294/?cms_platform=android&locale=en_US)
 - [WhatsApp Help Center — Manage storage on iPhone](https://faq.whatsapp.com/5503646096388294/?cms_platform=iphone&locale=en_US)

@@ -10,11 +10,7 @@ const seoTitle="WhatsApp Storage Full? Free Up Space Without Losing Chats";
 const description="Free up WhatsApp storage on Android and iPhone without deleting your chats. Safely remove unwanted media, fix backup issues and prevent storage problems.";
 const out="artifacts/whatsapp-storage-qa";
 await mkdir(out,{recursive:true});
-const assets=[
-["whatsapp-storage-full.webp",1600,900,"2f04878024e8265c340d55cb95c84eb4ea3af61d20a72c086362d34570b6c3ee"],
-["decodista-whatsapp-phone-vs-backup.webp",786,941,"51b2738662606e4805bb98785bcd424318f7eac3661698478a65ff6d34ab7c72"],
-["decodista-whatsapp-safe-cleanup.webp",886,941,"79b0420615005366affb8d74d2203346f42fd3931e4861826fdef265afbc659d"]
-];
+const assets=[["whatsapp-storage-full.webp",1600,900,"ee37fc5e31e9b74c6fbbaa6c67ba0095cd66a22f2510c85bb7111bbbbaac95e6"]];
 for(const [file,,,hash] of assets) assert.equal(createHash("sha256").update(await readFile("public/images/uploads/"+file)).digest("hex"),hash,file+" SHA-256");
 const browser=await chromium.launch({channel:"chrome",headless:true,args:["--no-sandbox"]});
 const results=[];
@@ -43,6 +39,7 @@ for(const [name,width,height,scheme] of [["desktop",1440,900,"light"],["tablet",
    if(i>0)assert(Math.abs(g.width/g.height-w/h)<.035,file+" rendered ratio");
    record.images.push({file,...g});await img.screenshot({path:out+"/"+name+"-image-"+i+".png"});
   }
+  assert.equal(await page.locator("main article figure.prose-image").count(),0,"Removed redundant infographics");
   const tables=page.locator("main article .table-scroll");assert.equal(await tables.count(),3);
   for(const table of await tables.all()){
    assert.equal(await table.getAttribute("tabindex"),"0");assert(await table.locator("thead th[scope=col]").count()>0);

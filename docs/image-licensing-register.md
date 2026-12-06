@@ -73,3 +73,10 @@ The two internal release records above document six local artwork assets and int
 49 tracked image files found under public/images, excluding responsive derivatives. This is a file inventory, not a claim that every asset is published. It includes article, editorial and weekly artwork; it does not establish a complete mapping between assets and live pages or cover generated build outputs, other directories, external embeds, or non-image third-party material. Reconcile those separately. Do not infer AI generation or licensing from filenames. Associate derivatives with their source assets during review.
 
 Add new assets and evidence before editorial approval; update this register when assets are replaced, added or removed. Review the current live pages and their image credits before monetisation. No asset has been cleared solely by this initial inventory.
+
+## WhatsApp storage guide — 6 December 2026
+
+| Tracked file | Source / provenance | Rights decision |
+| --- | --- | --- |
+| public/images/uploads/whatsapp-storage-full.webp | Original OpenAI-generated neutral editorial image, generation ID d41859e7-7415-44ef-9b00-51f963049f62; [release record](editorial-whatsapp-storage-release-qa.md) contains verified hashes, creation evidence, and visual review. [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/), effective Jan 1 2026, checked Dec 6 2026, provide output ownership as between user and OpenAI subject to law and terms. Optimized WebP; AI origin disclosed. Intended ad-supported editorial use; no recognizable third-party logo or depicted person identified. No guarantee of exclusive copyright or non-infringement. | Cleared for this editorial use on the documented basis, subject to final rendered review |
+| public/images/uploads/decodista-whatsapp-phone-vs-backup.webp and decodista-whatsapp-safe-cleanup.webp | Prior generated graphics with reconstructed third-party logos; removed from candidate. | Replace/remove |
