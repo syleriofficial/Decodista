@@ -212,6 +212,9 @@ const TASKS: readonly Task[] = [
     intro: "Explore transcript-based editing and AI-assisted changes to existing video assets.",
     options: [
       { slug: "descript", purpose: "Edit recorded media through transcripts and explore audio cleanup." },
+      { slug: "clipchamp", purpose: "Edit existing footage, add automatic subtitles and assemble clips." },
+      { slug: "kapwing", purpose: "Edit videos using a timeline or transcript and add automatic subtitles." },
+      { slug: "opusclip", purpose: "Turn longer videos into captioned short clips; advanced editing requires paid access." },
       { slug: "runway", purpose: "Explore AI-assisted creative video editing workflows." },
       { slug: "pika", purpose: "Explore AI editing tools for existing video." },
       { slug: "luma-ai", purpose: "Explore video-to-video creative transformations." },

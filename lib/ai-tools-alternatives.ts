@@ -78,6 +78,10 @@ export const AI_ALTERNATIVE_JOBS = {
   "noise-removal": "Noise removal from recordings",
   "audio-recording": "Audio recording",
   "filler-word-removal": "Filler word removal",
+  "auto-captions": "Automatic captions",
+  "video-composition": "Video composition",
+  "short-clips": "Short clips from existing footage",
+  "video-reframing": "Video reframing",
 } as const;
 
 export type AiAlternativeJob = keyof typeof AI_ALTERNATIVE_JOBS;
@@ -148,6 +152,9 @@ const WORKFLOWS_BY_TOOL = {
   "adobe-podcast": ["podcast-editing","speech-enhancement","noise-removal","audio-recording"],
   "audo-ai": ["podcast-editing","speech-enhancement","noise-removal","transcription","transcript-editing"],
   "cleanvoice-ai": ["podcast-editing","speech-enhancement","noise-removal","transcription","filler-word-removal"],
+  "clipchamp": ["video-editing","auto-captions","video-composition"],
+  "kapwing": ["video-editing","transcript-editing","auto-captions","short-clips"],
+  "opusclip": ["video-editing","short-clips","auto-captions","video-reframing"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {

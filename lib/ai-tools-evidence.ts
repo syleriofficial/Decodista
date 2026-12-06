@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -602,6 +602,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Removes filler words, mouth sounds and pauses.","Offers background noise reduction and voice enhancement.","Supports podcast transcription and video podcast editing."],
     caveat: "Review automatic cuts for lost context and natural timing. Check upload retention and consent before sharing sensitive recordings.",
+  },
+  {
+    slug: "clipchamp",
+    sourceUrl: "https://clipchamp.com/en/pricing/",
+    sourceLabel: "Microsoft Clipchamp official pricing and features",
+    checkedOn: "2026-12-06",
+    findings: ["Personal Free includes automatic subtitles, text-to-speech and silence removal.","Free personal accounts can export qualifying projects at up to 1080p without a watermark.","Premium benefits include higher-resolution exports and premium assets."],
+    caveat: "Personal and work accounts have different licenses. Premium assets and 4K personal exports require qualifying access; captions use cloud speech processing.",
+  },
+  {
+    slug: "kapwing",
+    sourceUrl: "https://www.kapwing.com/video-editor",
+    sourceLabel: "Kapwing official video editor overview",
+    checkedOn: "2026-12-06",
+    findings: ["Offers timeline and transcript-based editing.","Includes automatic subtitles and AI-assisted repurposing.","Free exports have a watermark; paid plans expand export quality and AI access."],
+    caveat: "Check caption accuracy and upload rights. Free exports are watermarked and subject to duration and resolution limits.",
+  },
+  {
+    slug: "opusclip",
+    sourceUrl: "https://www.opus.pro/pricing",
+    sourceLabel: "OpusClip official feature and plan comparison",
+    checkedOn: "2026-12-06",
+    findings: ["Free includes automated clipping based on speech, reframing and captions.","Free excludes timeline and text-based editing.","Paid plans expand editing, clip export and publishing features."],
+    caveat: "Review selected excerpts for context, caption accuracy and rights. Do not rely on predicted virality as a guarantee of views.",
   },
 ];
 
