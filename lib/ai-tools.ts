@@ -681,6 +681,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Review automatic cuts for lost context and natural timing. Check upload retention and consent before sharing sensitive recordings.",
     officialUrl: "https://cleanvoice.ai/",
   },
+  {
+    slug: "clipchamp",
+    name: "Microsoft Clipchamp",
+    provider: "Microsoft",
+    category: "video",
+    description: "Video editor with timeline editing, automated captions, voiceover and AI-assisted composition of existing footage.",
+    useCases: ["Video editing","Auto captions","Video composition"],
+    practicalNote: "Personal and work accounts have different licenses. Premium assets and 4K personal exports require qualifying access; captions use cloud speech processing.",
+    officialUrl: "https://clipchamp.com/",
+  },
+  {
+    slug: "kapwing",
+    name: "Kapwing",
+    provider: "Kapwing",
+    category: "video",
+    description: "Browser-based video editor with transcript editing, automatic subtitles and AI-assisted content repurposing.",
+    useCases: ["Video editing","Auto captions","Short clip creation"],
+    practicalNote: "Check caption accuracy and upload rights. Free exports are watermarked and subject to duration and resolution limits.",
+    officialUrl: "https://www.kapwing.com/",
+  },
+  {
+    slug: "opusclip",
+    name: "OpusClip",
+    provider: "OpusClip",
+    category: "video",
+    description: "AI-assisted video repurposing service that selects short clips from longer footage and generates captions and reframing.",
+    useCases: ["Short clip creation","Auto captions","Video editing"],
+    practicalNote: "Review selected excerpts for context, caption accuracy and rights. Do not rely on predicted virality as a guarantee of views.",
+    officialUrl: "https://www.opus.pro/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
