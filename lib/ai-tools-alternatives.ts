@@ -175,6 +175,9 @@ const WORKFLOWS_BY_TOOL = {
   "meetgeek": ["meeting-transcription","meeting-summaries"],
   "sembly-ai": ["meeting-transcription","meeting-summaries","action-items"],
   "avoma": ["meeting-transcription","meeting-summaries"],
+  "hemingway-editor-plus": ["writing","grammar-checking","paraphrasing"],
+  "hyperwrite": ["writing","paraphrasing"],
+  "jenni-ai": ["writing"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
