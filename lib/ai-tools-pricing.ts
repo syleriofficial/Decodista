@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -783,6 +783,41 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare processed-audio hours, credit expiry and subscription rollover.",
     evidence: "The trial includes 30 minutes of processing. One-time credits expire after two years; subscription credit rollover is limited to three times the plan allowance.",
     caution: "The trial is not a recurring free processing allowance. Advertised paid prices exclude VAT; check applicable taxes.",
+  },
+  {
+    slug: "clipchamp",
+    access: "free",
+    billingModels: ["subscription","bundle"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work",
+    planNames: ["Free (personal)","Qualifying Microsoft 365 subscriptions","Clipchamp Standard (work)","Clipchamp Premium (work)"],
+    priceSummary: "Check Microsoft 365 entitlements before buying additional access.",
+    evidence: "Personal Free includes core editing and AI features. Qualifying Microsoft 365 subscriptions include premium benefits; work and school licenses use different entitlements.",
+    caution: "Personal auto-compose is not available in the work version according to the feature comparison. Review premium-asset requirements and organizational policies.",
+  },
+  {
+    slug: "kapwing",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Free exports include a watermark and are limited to 720p and four minutes per video.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.kapwing.com/pricing",
+    planNames: ["Free","Pro","Business","Enterprise"],
+    priceSummary: "Compare workspace seats, AI credits and export allowances.",
+    evidence: "Free lists ten credits, 720p exports up to four minutes each and a 30-minute monthly export limit in the comparison table. Pro expands credits and removes the watermark; Business lists additional credit purchases.",
+    caution: "The headline says unlimited watermarked exports, but the comparison table lists a monthly duration limit. Verify the current allowance before committing to a workflow.",
+  },
+  {
+    slug: "opusclip",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Free clips are watermarked, have a three-day export window and exclude timeline editing.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.opus.pro/pricing",
+    planNames: ["Free","Starter","Pro","Business"],
+    priceSummary: "Compare monthly processing credits, export windows and paid top-ups.",
+    evidence: "Free includes 60 monthly credits and rendered clips up to 1080p. Starter removes watermarks and adds editing; Pro offers credit top-ups and more export workflows.",
+    caution: "Free clips become unavailable for export after three days. Check credit consumption, source video rights and plan-specific editing limits.",
   },
 ];
 
