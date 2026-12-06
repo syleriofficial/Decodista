@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -1063,6 +1063,44 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare free academic drafting allowances with paid AI request quotas.",
     evidence: "Plus lists 5,000 monthly autocompletions and 500 shared AI requests each month. Pro lists unlimited AI requests and autocompletions. All plans list unlimited citations.",
     caution: "Confirm the selected billing interval and account limits. AI-suggested citations are not proof that a source supports a claim.",
+  },
+  {
+    slug: "vidu",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Provider documentation describes watermarked free output for personal, noncommercial use; verify current entitlements before publishing.",
+    accessSource: {"url":"https://s.vidu.com/blog/free-ai-animation","checkedOn":"2026-12-06","note":"Provider's May 2026 article documents recurring free access and export limitations; current quotas may differ."},
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://s.vidu.com/pricing",
+    planNames: ["Free","Subscription"],
+    priceSummary: "Compare subscription credits, purchased credits and bonus credits; current subscription price cards were not accessible.",
+    evidence: "The official pricing FAQ describes 30-day subscription credits, purchasable credits, signup trial credits and daily login rewards.",
+    caution: "Confirm the current free balance, available plans, output license and model-specific credit costs in your account.",
+  },
+  {
+    slug: "invideo-ai",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "The free plan has limited credits that reset weekly, according to the official help page.",
+    accessSource: {"url":"https://help.invideo.io/en/articles/9380226-can-i-use-invideo-ai-for-free","checkedOn":"2026-12-06","note":"Official help confirms free access without a card and a weekly credit reset."},
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://invideo.io/pricing/",
+    planNames: ["Free","Starter","Plus","Max"],
+    priceSummary: "Compare per-seat credit allowances and monthly versus annual billing.",
+    evidence: "Starter lists 400 monthly credits per seat, Plus 2,000 and Max starts at 5,000. Additional credits can be purchased; annual promotional pricing can change.",
+    caution: "Check plan-specific model access, stock licenses, credit costs and renewal terms. Promotional annual prices are not monthly checkout prices.",
+  },
+  {
+    slug: "d-id",
+    access: "trial",
+    billingModels: ["subscription","allowance"],
+    accessSource: {"url":"https://help.d-id.com/hc/en-us/articles/31234293852433-Understanding-subscriptions-key-information-you-should-know","checkedOn":"2026-12-06","note":"Official subscription help describes a 14-day trial and paid Studio plans."},
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.d-id.com/pricing/studio/",
+    planNames: ["Free Trial","Lite","Pro","Advanced","Enterprise"],
+    priceSummary: "Compare trial and paid studio access, video minutes and watermark terms; current price cards were not available.",
+    evidence: "The studio pricing FAQ describes minute deductions rounded to 15-second increments, monthly renewal of minute allowances and full-screen trial watermarks.",
+    caution: "Trial is not a permanent free plan. Confirm commercial rights, current prices, credits, and renewal rules before use.",
   },
 ];
 

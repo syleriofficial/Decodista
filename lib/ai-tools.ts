@@ -921,6 +921,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Free AI requests and PDF uploads are capped. Verify each citation against the original paper and follow institutional AI policies.",
     officialUrl: "https://jenni.ai/",
   },
+  {
+    slug: "vidu",
+    name: "Vidu",
+    provider: "Vidu",
+    category: "video",
+    description: "Generative video platform for creating clips from text, still images and visual references.",
+    useCases: ["Text-to-video clips","Image animation","Reference-guided video"],
+    practicalNote: "Free credits are documented. Check model, resolution, watermark and commercial-use rules before publishing.",
+    officialUrl: "https://www.vidu.com/",
+  },
+  {
+    slug: "invideo-ai",
+    name: "invideo AI",
+    provider: "invideo",
+    category: "video",
+    description: "AI-assisted video production platform for assembling scripts, visuals, narration and timeline edits.",
+    useCases: ["Script-led video creation","Video editing","Video composition"],
+    practicalNote: "Credit use depends on the selected AI models and generation settings. Review stock and generated asset rights before publishing.",
+    officialUrl: "https://invideo.io/",
+  },
+  {
+    slug: "d-id",
+    name: "D-ID",
+    provider: "D-ID",
+    category: "video",
+    description: "Avatar-led video studio for turning scripts, audio or still images into presenter videos and localized content.",
+    useCases: ["Avatar videos","Script-led video creation","Video translation"],
+    practicalNote: "Trial output is watermarked; obtain permission to use a person's face and voice and check commercial licensing.",
+    officialUrl: "https://www.d-id.com/creative-reality-studio/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
