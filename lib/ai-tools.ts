@@ -801,6 +801,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Free supports one calendar account, one task account and up to three scheduled recurring tasks. Verify calendar permissions and AI data handling.",
     officialUrl: "https://www.trevorai.com/",
   },
+  {
+    slug: "scholarcy",
+    name: "Scholarcy",
+    provider: "Scholarcy",
+    category: "research",
+    description: "Research reading tool that turns supplied articles and other documents into structured summary flashcards.",
+    useCases: ["Document summaries","Research reading","Flashcard organization"],
+    practicalNote: "Free summarization is limited; verify the current allowance and check extracted claims against the original paper.",
+    officialUrl: "https://www.scholarcy.com/",
+  },
+  {
+    slug: "explainpaper",
+    name: "Explainpaper",
+    provider: "Explainpaper",
+    category: "research",
+    description: "AI-assisted paper reader that explains selected passages and supports follow-up questions about complex text.",
+    useCases: ["Research reading","Passage explanations","Document questions"],
+    practicalNote: "Free uses basic models; advanced explanations of figures and equations are listed on Pro. Verify explanations against original research.",
+    officialUrl: "https://www.explainpaper.com/",
+  },
+  {
+    slug: "humata",
+    name: "Humata",
+    provider: "Humata",
+    category: "research",
+    description: "Document question-answering platform for uploaded files with source references and team knowledge workflows.",
+    useCases: ["Document questions","Document summaries","Source verification"],
+    practicalNote: "Free lists 60 pages per month; the homepage also lists ten answers. Check OCR eligibility, document permissions and upload terms.",
+    officialUrl: "https://www.humata.ai/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
