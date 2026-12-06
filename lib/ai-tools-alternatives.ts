@@ -166,6 +166,9 @@ const WORKFLOWS_BY_TOOL = {
   "motion": ["task-scheduling","calendar-planning"],
   "reclaim-ai": ["task-scheduling","calendar-planning"],
   "trevor-ai": ["task-scheduling","calendar-planning"],
+  "scholarcy": ["uploaded-sources","source-summaries"],
+  "explainpaper": ["uploaded-sources"],
+  "humata": ["uploaded-sources","source-summaries"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
