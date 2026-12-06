@@ -621,6 +621,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Obtain consent before recording. Review account-level AI allowances, export access, recording retention and sharing settings.",
     officialUrl: "https://tldv.io/",
   },
+  {
+    slug: "wordtune",
+    name: "Wordtune",
+    provider: "AI21 Labs",
+    category: "writing",
+    description: "AI writing assistant for revising wording, adjusting tone and improving grammar.",
+    useCases: ["Paraphrasing","Grammar checking","Writing and editing"],
+    practicalNote: "Review suggested wording for changes in meaning and factual accuracy. Daily AI limits and regional pricing apply.",
+    officialUrl: "https://www.wordtune.com/",
+  },
+  {
+    slug: "languagetool",
+    name: "LanguageTool",
+    provider: "LanguageTool",
+    category: "writing",
+    description: "Multilingual writing assistant with grammar, spelling, style and AI paraphrasing tools.",
+    useCases: ["Grammar checking","Paraphrasing","Writing and editing"],
+    practicalNote: "Free grammar and paraphrasing are web-based; the browser extension requires Premium. Check language-specific coverage and privacy terms.",
+    officialUrl: "https://languagetool.org/",
+  },
+  {
+    slug: "prowritingaid",
+    name: "ProWritingAid",
+    provider: "ProWritingAid",
+    category: "writing",
+    description: "Writing and editing assistant offering grammar feedback, writing reports, AI rephrasing and story analysis features.",
+    useCases: ["Grammar checking","Manuscript editing","Paraphrasing"],
+    practicalNote: "Review suggested edits against author intent. Full manuscript analysis can require additional story credits.",
+    officialUrl: "https://prowritingaid.com/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.

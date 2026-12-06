@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -554,6 +554,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Free provides recording and transcription workflows.","Full-meeting AI notes have a limited free allowance.","Paid plans expand AI features and integration capabilities."],
     caveat: "Obtain consent before recording. Review account-level AI allowances, export access, recording retention and sharing settings.",
+  },
+  {
+    slug: "wordtune",
+    sourceUrl: "https://support.wordtune.com/en/articles/9024394-wordtune-editor-writing-features",
+    sourceLabel: "Wordtune official editor feature guide",
+    checkedOn: "2026-12-06",
+    findings: ["Suggests rewrites and grammar refinements.","Supports paragraph rewriting and tone adjustments.","Free AI generation has a daily limit."],
+    caveat: "Review suggested wording for changes in meaning and factual accuracy. Daily AI limits and regional pricing apply.",
+  },
+  {
+    slug: "languagetool",
+    sourceUrl: "https://help.languagetool.org/hc/en-us/articles/39254502438551-What-features-are-available-in-the-new-premium-only-version-of-the-LanguageTool-browser-extension",
+    sourceLabel: "LanguageTool official extension and access update",
+    checkedOn: "2026-12-06",
+    findings: ["Free web tools include grammar checking and limited paraphrasing.","Premium adds more extensive style suggestions and integrations.","The browser extension is Premium-only."],
+    caveat: "Free grammar and paraphrasing are web-based; the browser extension requires Premium. Check language-specific coverage and privacy terms.",
+  },
+  {
+    slug: "prowritingaid",
+    sourceUrl: "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free-premium-premium-pro",
+    sourceLabel: "ProWritingAid official plan feature comparison",
+    checkedOn: "2026-12-06",
+    findings: ["Free allows editing up to 500 words at a time.","Free includes ten daily Rephrases and three Sparks.","Paid plans expand editing and chapter critique access."],
+    caveat: "Review suggested edits against author intent. Full manuscript analysis can require additional story credits.",
   },
 ];
 

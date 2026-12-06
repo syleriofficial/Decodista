@@ -73,6 +73,7 @@ export const AI_ALTERNATIVE_JOBS = {
   "citation-mapping": "Citation mapping",
   "noise-cancellation": "Noise cancellation",
   "meeting-reports": "Meeting reports",
+  "manuscript-editing": "Manuscript editing",
 } as const;
 
 export type AiAlternativeJob = keyof typeof AI_ALTERNATIVE_JOBS;
@@ -137,6 +138,9 @@ const WORKFLOWS_BY_TOOL = {
   "fathom": ["meeting-transcription","meeting-summaries","action-items"],
   "krisp": ["meeting-transcription","meeting-summaries","action-items","noise-cancellation"],
   "tldv": ["meeting-transcription","meeting-summaries","meeting-reports"],
+  "wordtune": ["writing","grammar-checking","paraphrasing"],
+  "languagetool": ["writing","grammar-checking","paraphrasing"],
+  "prowritingaid": ["writing","grammar-checking","paraphrasing","manuscript-editing"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
