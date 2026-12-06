@@ -79,20 +79,20 @@ try {
 
       assert.equal(await page.locator(".ai-tools-card").count(), 24,
         "Initial rendering is bounded to 24 cards");
-      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 1–24 of 68 tools");
+      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 1–24 of 71 tools");
       const allNames = await collectDirectoryPages(page, ".ai-tools-card h3");
-      assert.equal(allNames.length, 68);
-      assert.equal(new Set(allNames).size, 68);
-      assert.equal((await collectDirectoryPages(page, ".ai-tools-card-plans a")).length, 68);
+      assert.equal(allNames.length, 71);
+      assert.equal(new Set(allNames).size, 71);
+      assert.equal((await collectDirectoryPages(page, ".ai-tools-card-plans a")).length, 71);
       await page.getByRole("button", { name: "Next page", exact: true }).click();
-      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 25–48 of 68 tools");
+      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 25–48 of 71 tools");
       await page.getByRole("button", { name: "Next page", exact: true }).click();
-      assert.equal(await page.locator(".ai-tools-card").count(), 20);
+      assert.equal(await page.locator(".ai-tools-card").count(), 23);
       assert.equal(await page.getByRole("button", { name: "Next page", exact: true }).isEnabled(), false);
       await page.locator("#ai-tool-query").fill("chat gpt");
       assert.equal(await page.locator(".ai-tools-card h3").first().innerText(), "ChatGPT");
       await page.locator("#ai-tool-query").fill("");
-      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 1–24 of 68 tools");
+      assert.equal(await page.locator("#ai-tools-results").innerText(), "Showing 1–24 of 71 tools");
       assert.equal(await page.locator(".ai-task-finder").count(), 1,
         "Task-first AI Tools discovery must remain functional");
       assert.equal(await page.locator(".ai-task-option").count(), 18,
@@ -126,7 +126,7 @@ try {
       const freeNames = await collectDirectoryPages(page, ".ai-tools-card h3");
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert.equal(freeNames.length, 57);
+      assert.equal(freeNames.length, 60);
       for (const name of ["Gemini", "Perplexity", "Photoroom"]) assert(freeNames.includes(name));
       for (const name of ["Notion AI", "ClickUp Brain²", "Jasper", "Zapier"]) assert(!freeNames.includes(name));
       await page.locator("#ai-tools-plan-filter").selectOption("trial");
@@ -135,7 +135,7 @@ try {
       assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["Zapier"]);
       await page.locator("#ai-tools-plan-filter").selectOption("named-free");
       await page.locator("#ai-tools-billing-filter").selectOption("restrictions");
-      assert.equal(await page.locator(".ai-tools-card h3").count(), 9);
+      assert.equal(await page.locator(".ai-tools-card h3").count(), 11);
       await page.locator("#ai-tools-billing-filter").selectOption("all");
       await noOverflow(page, "documented free plan filter", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
@@ -187,8 +187,8 @@ try {
         ["Organize workspace", "Organize workspace", ["ClickUp Brain²", "Notion AI"]],
         ["AI avatar videos", "Create avatar videos", ["HeyGen", "Synthesia"]],
         ["Automate workflows", "Automate workflows", ["Dify", "Make AI Agents", "Zapier", "n8n"]],
-        ["Product photography", "Edit product photos", ["Adobe Firefly", "Photoroom"]],
-        ["Remove the background from a product photo", "Edit product photos", ["Adobe Firefly", "Photoroom"]],
+        ["Product photography", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "remove.bg"]],
+        ["Remove the background from a product photo", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "remove.bg"]],
         ["Create an original song", "Generate music", ["Suno", "Udio"]],
         ["Edit a podcast transcript", "Edit podcasts", ["Adobe Podcast", "Audo AI", "Cleanvoice AI", "Descript"]],
         ["Add subtitles to a video", "Edit videos", ["Descript", "Kapwing", "Luma AI", "Microsoft Clipchamp", "OpusClip", "Pika", "Runway"]],
@@ -420,7 +420,7 @@ try {
       assert.deepEqual(await page.locator(".ai-tools-card h3").allInnerTexts(), ["ElevenLabs", "Murf AI", "Speechify Studio"],
         "Voiceover search should surface the three documented speech tools");
       await page.getByRole("button", { name: "Clear tool search" }).click();
-      for (const [category, count] of [["Writing & language", 7], ["Productivity", 2], ["Meetings", 5], ["Automation", 4], ["Video", 9], ["Audio", 8], ["Image & design", 8]]) {
+      for (const [category, count] of [["Writing & language", 7], ["Productivity", 2], ["Meetings", 5], ["Automation", 4], ["Video", 9], ["Audio", 8], ["Image & design", 11]]) {
         await page.getByRole("button", { name: category, exact: true }).click();
         assert.equal(await page.locator(".ai-tools-card").count(), count);
       }
@@ -626,15 +626,15 @@ try {
       await page.screenshot({ path: outputDir + "/" + view.label + "-profile.png", fullPage: true });
 
       await navigate(page, "/ai-tools/pricing");
-      assert.equal(await page.locator(".ai-tools-price-card").count(), 68,
-        "Show all sixty-eight official-source pricing snapshots");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 68,
+      assert.equal(await page.locator(".ai-tools-price-card").count(), 71,
+        "Show all seventy-one official-source pricing snapshots");
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 71,
         "Each plan source must show its own last-reviewed date");
-      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 68,
+      assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 71,
         "Every plan card must show official-document product details");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 68,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 71,
         "Each provider should link to its own official pricing or plan source");
-      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 68,
+      assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-capabilities a[target="_blank"]').count(), 71,
         "Each provider needs a separate source for documented capabilities");
       for (const slug of ["elicit", "consensus"]) {
         const card = page.locator("#plan-" + slug);
@@ -688,7 +688,7 @@ try {
         assert((await card.innerText()).includes("5 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
-      for (const slug of ["n8n", "dify", "napkin-ai", "scite", "researchrabbit", "scispace", "fathom", "krisp", "tldv", "wordtune", "languagetool", "prowritingaid", "adobe-podcast", "audo-ai", "cleanvoice-ai", "clipchamp", "kapwing", "opusclip"]) {
+      for (const slug of ["n8n", "dify", "napkin-ai", "scite", "researchrabbit", "scispace", "fathom", "krisp", "tldv", "wordtune", "languagetool", "prowritingaid", "adobe-podcast", "audo-ai", "cleanvoice-ai", "clipchamp", "kapwing", "opusclip", "remove-bg", "pixelcut", "adobe-express"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("6 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-capabilities a[target='_blank']").count(), 1);
@@ -701,7 +701,7 @@ try {
       assert((await page.locator("#plan-kapwing").innerText()).includes("watermark"));
       assert((await page.locator("#plan-opusclip").innerText()).includes("three days"));
       assert((await page.locator("#plan-clipchamp").innerText()).includes("Microsoft 365"));
-      assert.equal(await page.locator(".ai-tools-pricing-intelligence").count(), 68);
+      assert.equal(await page.locator(".ai-tools-pricing-intelligence").count(), 71);
       assert.equal(await page.locator(".ai-tools-access-evidence a").count(), 11);
       assert((await page.locator("#plan-notion-ai .ai-tools-pricing-intelligence").innerText()).includes("AI trial documented"));
       assert((await page.locator("#plan-zapier .ai-tools-pricing-intelligence").innerText()).includes("AI publishing restricted"));
@@ -764,7 +764,7 @@ try {
       assert((await page.locator(".ai-tools-alternatives-empty").innerText()).includes("No documented task overlap"));
 
       await navigate(page, "/ai-tools/alternatives?tool=adobe-firefly");
-      assert.deepEqual((await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts()).sort(), ["Ideogram", "Leonardo.Ai", "Midjourney", "Photoroom"],
+      assert.deepEqual((await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts()).sort(), ["Adobe Express", "Ideogram", "Leonardo.Ai", "Midjourney", "Photoroom", "Pixelcut"],
         "Image generation or creative editing is a genuine listed common use");
       assert.deepEqual(
         (await page.locator(".ai-tools-alternative-secondary-card h3").allInnerTexts()).map(x => x.trim()),
