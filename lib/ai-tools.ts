@@ -831,6 +831,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Free lists 60 pages per month; the homepage also lists ten answers. Check OCR eligibility, document permissions and upload terms.",
     officialUrl: "https://www.humata.ai/",
   },
+  {
+    slug: "activepieces",
+    name: "Activepieces",
+    provider: "Activepieces",
+    category: "automation",
+    description: "Workflow and AI agent builder connecting app actions, models and approval steps.",
+    useCases: ["Cross-app automation","AI agent workflows","Approval steps"],
+    practicalNote: "Credit costs depend on runs and AI activity. Configure permissions and human approval before allowing actions.",
+    officialUrl: "https://www.activepieces.com/",
+  },
+  {
+    slug: "gumloop",
+    name: "Gumloop",
+    provider: "Gumloop",
+    category: "automation",
+    description: "Business AI agent platform for connecting tools, sharing agents and tracking AI spending.",
+    useCases: ["Business agent building","App-connected tasks","Agent cost monitoring"],
+    practicalNote: "Current pricing emphasizes agents and describes workflows as legacy. Review connector permissions and credit charges.",
+    officialUrl: "https://www.gumloop.com/",
+  },
+  {
+    slug: "relevance-ai",
+    name: "Relevance AI",
+    provider: "Relevance AI",
+    category: "automation",
+    description: "Business agent platform focused on coordinating specialist agents for revenue and operational processes.",
+    useCases: ["Multi-agent processes","Lead research","Business process automation"],
+    practicalNote: "The current pricing page lists enterprise sales contact rather than a public amount. Review approvals and access controls.",
+    officialUrl: "https://relevanceai.com/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.

@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -722,6 +722,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Supports questions about supplied documents.","Document answers can contain page references.","Team plans add access controls and OCR."],
     caveat: "Free lists 60 pages per month; the homepage also lists ten answers. Check OCR eligibility, document permissions and upload terms.",
+  },
+  {
+    slug: "activepieces",
+    sourceUrl: "https://www.activepieces.com/product/ai-agent-builder",
+    sourceLabel: "Activepieces official agent builder",
+    checkedOn: "2026-12-06",
+    findings: ["Agents can use selected integrations, workflows and MCP tools.","Approval steps can pause consequential actions.","The provider describes both hosted and self-hosted deployment."],
+    caveat: "Credit costs depend on runs and AI activity. Configure permissions and human approval before allowing actions.",
+  },
+  {
+    slug: "gumloop",
+    sourceUrl: "https://www.gumloop.com/",
+    sourceLabel: "Gumloop official agent platform",
+    checkedOn: "2026-12-06",
+    findings: ["Build and share agents with selected business connectors.","Configure agent instructions and reusable skills.","The platform describes AI spending and adoption monitoring."],
+    caveat: "Current pricing emphasizes agents and describes workflows as legacy. Review connector permissions and credit charges.",
+  },
+  {
+    slug: "relevance-ai",
+    sourceUrl: "https://relevanceai.com/",
+    sourceLabel: "Relevance AI official platform",
+    checkedOn: "2026-12-06",
+    findings: ["The platform organizes business processes around specialist agents.","The provider describes integrations, approval controls and triggers.","Documented sales examples include prospect research and meeting scheduling."],
+    caveat: "The current pricing page lists enterprise sales contact rather than a public amount. Review approvals and access controls.",
   },
 ];
 

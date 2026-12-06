@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -959,6 +959,40 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare monthly page allowances and additional paid page charges.",
     evidence: "Expert lists 500 included pages and additional pages at US$0.02 each. Team lists 5,000 included pages and US$0.01 per extra page.",
     caution: "Verify the answer allowance, page counting, OCR access and handling of sensitive uploads. Check cited pages directly.",
+  },
+  {
+    slug: "activepieces",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "The free plan includes 1,000 monthly credits and up to five users; own AI keys are listed on paid tiers.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.activepieces.com/pricing",
+    planNames: ["Free","Plus","Team","Ultimate"],
+    priceSummary: "Compare included credits, paid overages and hosting requirements.",
+    evidence: "The monthly pricing table lists Plus at US$20 with 10,000 credits and Team at US$200 with 50,000 credits. Both show US$0.007 per additional credit.",
+    caution: "Verify reset behavior at checkout; AI calls may consume credits differently from ordinary runs. Self-hosting can add infrastructure expenses.",
+  },
+  {
+    slug: "gumloop",
+    access: "trial",
+    billingModels: ["subscription","allowance","usage"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.gumloop.com/pricing",
+    planNames: ["Pro","Enterprise"],
+    priceSummary: "Review the Pro trial, monthly credits and orchestration charges.",
+    evidence: "Pro lists US$37 per month, a 14-day trial, 20,000 monthly credits and an 8% orchestration fee. Enterprise requires a quote.",
+    caution: "A permanent free plan is not listed on the reviewed pricing page. Confirm fee calculation, additional credit costs and trial renewal before subscribing.",
+  },
+  {
+    slug: "relevance-ai",
+    access: "paid-listed",
+    billingModels: ["allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://relevanceai.com/pricing",
+    planNames: ["Enterprise"],
+    priceSummary: "Request an enterprise quote; no public amount is listed on the reviewed page.",
+    evidence: "The current pricing page describes tailored action and vendor-credit allocations, with enterprise integrations and governance features.",
+    caution: "Free access is not confirmed by the current pricing page. Ask about contract terms, vendor credits, model charges and user permissions.",
   },
 ];
 
