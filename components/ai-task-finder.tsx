@@ -197,9 +197,12 @@ const TASKS: readonly Task[] = [
   {
     id: "podcast-editing",
     label: "Edit podcasts",
-    intro: "Explore editing recorded podcast audio through an editable transcript.",
+    intro: "Explore transcript-based editing, speech cleanup and automated podcast editing.",
     options: [
       { slug: "descript", purpose: "Edit podcast recordings through transcripts and explore audio cleanup." },
+      { slug: "adobe-podcast", purpose: "Record and edit podcasts in Studio and enhance recorded speech." },
+      { slug: "audo-ai", purpose: "Clean recorded audio, remove filler words and refine speech." },
+      { slug: "cleanvoice-ai", purpose: "Remove filler words, reduce noise and clean podcast recordings." },
     ],
     caution: "Review transcription accuracy, editing decisions, export limits and consent for recorded voices.",
   },
