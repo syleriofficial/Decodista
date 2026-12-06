@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -853,6 +853,41 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare daily free generations, monthly credits and premium assets.",
     evidence: "Free lists daily generations for selected features; Premium lists 250 monthly generative credits and Firefly Pro lists 4,000 on the individual comparison.",
     caution: "Check regional plan availability, model-specific limits and asset licensing. Adobe Express is distinct from standalone Firefly.",
+  },
+  {
+    slug: "beautiful-ai",
+    access: "trial",
+    billingModels: ["subscription"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.beautiful.ai/pricing",
+    planNames: ["Pro","Team","Enterprise"],
+    priceSummary: "Compare annual Pro billing, per-seat Team subscriptions and custom Enterprise terms.",
+    evidence: "Pro and Team offer a 14-day trial; Pro includes AI content generation, unlimited slides and PowerPoint import and export.",
+    caution: "Review trial conversion and billing before signing up. Standard trial access is not a recurring free plan.",
+  },
+  {
+    slug: "slidesai",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Basic limits presentations to ten slides and excludes PDF and Word document uploads.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://help.slidesai.io/compare-basic-pro-premium-and-teams-plans-8akmi",
+    planNames: ["Basic","Pro","Premium","Teams Pro","Teams Premium"],
+    priceSummary: "Compare monthly credits, slide limits and additional credit purchases.",
+    evidence: "Basic includes 200 credits monthly; Pro permits up to 20 slides and Premium removes the per-presentation slide cap. Paid plans can buy extra credits.",
+    caution: "Legacy Paddle plans may have different allowances. Check actual checkout and credit costs.",
+  },
+  {
+    slug: "prezi",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Basic AI generation is limited to available credits and ten talking points; PDF export is listed on Plus.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://support.prezi.com/hc/en-us/articles/360003478934-Guide-to-Prezi-plans",
+    planNames: ["Basic","Standard","Plus","Premium","Business"],
+    priceSummary: "Compare initial AI credits, privacy controls and Plus export access.",
+    evidence: "Basic lists 500 AI credits and up to ten talking points. Plus lists unlimited AI creation and PDF export.",
+    caution: "Official credit guidance describes a starting balance and referral credits, not guaranteed monthly refreshes. Review privacy and export access.",
   },
 ];
 
