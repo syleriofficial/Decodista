@@ -8,8 +8,8 @@ const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind
 const { AI_TOOL_PRICING, AI_PRICING_ACCESS_LABELS, AI_PRICING_BILLING_LABELS, matchesAiPricingFilter, getAiToolPricing, describeAiPricingBilling } = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
 
 test("Every dated record has a single access classification and valid billing models", () => {
-  assert.equal(AI_TOOL_PRICING.length, 86);
-  assert.equal(new Set(AI_TOOL_PRICING.map(x => x.slug)).size, 86);
+  assert.equal(AI_TOOL_PRICING.length, 89);
+  assert.equal(new Set(AI_TOOL_PRICING.map(x => x.slug)).size, 89);
   for (const row of AI_TOOL_PRICING) {
     assert(Object.hasOwn(AI_PRICING_ACCESS_LABELS, row.access), row.slug);
     assert(row.billingModels.every(x => Object.hasOwn(AI_PRICING_BILLING_LABELS, x)), row.slug);
@@ -23,10 +23,10 @@ test("Every dated record has a single access classification and valid billing mo
 });
 const list = filter => AI_TOOL_PRICING.filter(x => matchesAiPricingFilter(x, filter)).map(x => x.slug).sort();
 test("Free access is not inferred from the word Free in plan names", () => {
-  assert.equal(list("named-free").length, 70);
+  assert.equal(list("named-free").length, 72);
   for (const slug of ["gemini", "perplexity", "notebooklm", "make-ai-agents", "n8n", "dify", "napkin-ai"]) assert(list("named-free").includes(slug));
   for (const slug of ["jasper", "notion-ai", "clickup-brain", "zapier", "midjourney", "claude-code", "luma-ai", "replit"]) assert(!list("named-free").includes(slug));
-  assert.deepEqual(list("trial"), ["avoma", "beautiful-ai", "cleanvoice-ai", "clickup-brain", "gumloop", "jasper", "krisp", "motion", "notion-ai", "scite"]);
+  assert.deepEqual(list("trial"), ["avoma", "beautiful-ai", "cleanvoice-ai", "clickup-brain", "gumloop", "hemingway-editor-plus", "jasper", "krisp", "motion", "notion-ai", "scite"]);
   assert.deepEqual(list("platform-restricted"), ["zapier"]);
   assert.deepEqual(list("unknown"), ["replit"]);
 });
@@ -37,7 +37,7 @@ test("Metered allowances, billing and restrictions are independent dimensions", 
   assert(list("bundle").includes("openai-codex"));
   assert(list("bundle").includes("notion-ai"));
   assert(!list("subscription").includes("deepseek"));
-  assert.deepEqual(list("restrictions"), ["activepieces", "elevenlabs", "explainpaper", "humata", "kapwing", "meetgeek", "murf-ai", "napkin-ai", "opusclip", "photoroom", "pixelcut", "prezi", "reclaim-ai", "remove-bg", "scholarcy", "sembly-ai", "slidesai", "speechify-studio", "suno", "trevor-ai", "udio"]);
+  assert.deepEqual(list("restrictions"), ["activepieces", "elevenlabs", "explainpaper", "humata", "hyperwrite", "jenni-ai", "kapwing", "meetgeek", "murf-ai", "napkin-ai", "opusclip", "photoroom", "pixelcut", "prezi", "reclaim-ai", "remove-bg", "scholarcy", "sembly-ai", "slidesai", "speechify-studio", "suno", "trevor-ai", "udio"]);
   assert.equal(getAiToolPricing("chatgpt").restriction, undefined);
   assert.equal(describeAiPricingBilling(getAiToolPricing("deepseek")), "No paid billing model listed for this product");
   assert.equal(matchesAiPricingFilter(undefined, "named-free"), false);
@@ -106,4 +106,14 @@ test("Meeting assistants distinguish free recording quotas from trial and viewer
   assert(list("usage").includes("meetgeek"));
   assert(list("trial").includes("avoma"));
   assert(!list("named-free").includes("avoma"));
+});
+
+test("Writing tool access distinguishes AI trials from limited free accounts", () => {
+  assert(list("trial").includes("hemingway-editor-plus"));
+  assert(!list("named-free").includes("hemingway-editor-plus"));
+  for (const slug of ["hyperwrite", "jenni-ai"]) {
+    assert(list("named-free").includes(slug));
+    assert(list("restrictions").includes(slug));
+    assert(list("allowance").includes(slug));
+  }
 });
