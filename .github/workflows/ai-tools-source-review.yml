@@ -68,7 +68,9 @@ jobs:
           {
             echo "Review queue and artifact: https://github.com/$REPOSITORY/actions/runs/$RUN_ID"
             echo
-            cat source-monitor-output/report.md
+            head -c 45000 source-monitor-output/report.md
+            echo
+            echo 'Full report is available in the workflow artifact.'
           } > review-issue.md
           if [ -z "$existing" ]; then
             gh issue create --title "$title" --body-file review-issue.md
