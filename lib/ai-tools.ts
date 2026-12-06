@@ -711,6 +711,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Review selected excerpts for context, caption accuracy and rights. Do not rely on predicted virality as a guarantee of views.",
     officialUrl: "https://www.opus.pro/",
   },
+  {
+    slug: "remove-bg",
+    name: "remove.bg",
+    provider: "remove.bg",
+    category: "design",
+    description: "Automatic image background removal for producing cutouts from uploaded photographs.",
+    useCases: ["Background removal","Photo cutouts","Transparent images"],
+    practicalNote: "Free web previews are limited to 0.25 megapixels and personal use. Check commercial-use terms, output resolution and image-upload privacy.",
+    officialUrl: "https://www.remove.bg/",
+  },
+  {
+    slug: "pixelcut",
+    name: "Pixelcut",
+    provider: "Pixelcut",
+    category: "design",
+    description: "AI photo editor for background removal, product photography, image enhancement and creative editing.",
+    useCases: ["Background removal","Product photography","Creative image editing"],
+    practicalNote: "Free access is limited; HD exports and batch processing are paid features. Verify generated product details and model-specific credit use.",
+    officialUrl: "https://www.pixelcut.ai/",
+  },
+  {
+    slug: "adobe-express",
+    name: "Adobe Express",
+    provider: "Adobe",
+    category: "design",
+    description: "Template-based design and editing workspace with AI image generation, object editing and visual content creation.",
+    useCases: ["Social graphics","Creative image editing","Image generation"],
+    practicalNote: "Free AI generations and premium assets have plan-specific limits. Check model terms, asset licensing and generated content before publishing.",
+    officialUrl: "https://www.adobe.com/express",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.

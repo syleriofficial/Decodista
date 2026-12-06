@@ -180,6 +180,9 @@ const TASKS: readonly Task[] = [
     intro: "Explore background removal, product scenes and creative image editing.",
     options: [
       { slug: "photoroom", purpose: "Remove backgrounds and edit product photographs or generate product scenes." },
+      { slug: "remove-bg", purpose: "Remove backgrounds for transparent cutouts; free previews are low-resolution and personal-use only." },
+      { slug: "pixelcut", purpose: "Edit product photos and backgrounds; verify plan-specific HD export and batch access." },
+      { slug: "adobe-express", purpose: "Edit photographs and create visual designs using templates and AI-assisted object editing." },
       { slug: "adobe-firefly", purpose: "Explore generative image editing for creative assets." },
     ],
     caution: "Verify product accuracy and commercial permissions; Photoroom Free is non-commercial.",

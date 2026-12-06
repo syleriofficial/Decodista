@@ -15,7 +15,7 @@ test("SEO inventory covers every catalog record and four product routes", async 
   const inventory = await readAiToolsSeoInventory();
   assert.deepEqual(inventory.slice(4), AI_TOOLS.map(tool => "/ai-tools/" + tool.slug));
   assert.equal(new Set(inventory).size, AI_TOOLS.length + 4);
-  assert.equal(inventory.length, 72);
+  assert.equal(inventory.length, 75);
   assert.equal(new Set(AI_TOOLS.map(tool => tool.name.toLowerCase())).size, AI_TOOLS.length);
   for (const slug of ["constructor", "__proto__", "toString", "not-a-real-tool"]) assert.equal(findAiTool(slug), undefined);
   for (const ledger of [AI_TOOL_EVIDENCE, AI_TOOL_PRICING]) {

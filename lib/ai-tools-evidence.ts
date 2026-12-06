@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -626,6 +626,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Free includes automated clipping based on speech, reframing and captions.","Free excludes timeline and text-based editing.","Paid plans expand editing, clip export and publishing features."],
     caveat: "Review selected excerpts for context, caption accuracy and rights. Do not rely on predicted virality as a guarantee of views.",
+  },
+  {
+    slug: "remove-bg",
+    sourceUrl: "https://www.remove.bg/nl/help/a/is-remove-bg-free-",
+    sourceLabel: "remove.bg official free-use guidance",
+    checkedOn: "2026-12-06",
+    findings: ["Automatically removes image backgrounds.","Free web output is limited to low-resolution personal use.","Paid access supports higher resolution and commercial use."],
+    caveat: "Free web previews are limited to 0.25 megapixels and personal use. Check commercial-use terms, output resolution and image-upload privacy.",
+  },
+  {
+    slug: "pixelcut",
+    sourceUrl: "https://www.pixelcut.ai/about-us",
+    sourceLabel: "Pixelcut official product overview",
+    checkedOn: "2026-12-06",
+    findings: ["Focuses on AI-assisted product photography.","Offers background removal and image editing tools.","Advanced third-party generative models use credits."],
+    caveat: "Free access is limited; HD exports and batch processing are paid features. Verify generated product details and model-specific credit use.",
+  },
+  {
+    slug: "adobe-express",
+    sourceUrl: "https://www.adobe.com/express",
+    sourceLabel: "Adobe Express official product overview",
+    checkedOn: "2026-12-06",
+    findings: ["Combines design templates with AI-assisted content creation.","Free includes limited generative access.","Premium expands editing and asset access."],
+    caveat: "Free AI generations and premium assets have plan-specific limits. Check model terms, asset licensing and generated content before publishing.",
   },
 ];
 

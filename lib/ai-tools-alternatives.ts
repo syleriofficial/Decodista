@@ -155,6 +155,9 @@ const WORKFLOWS_BY_TOOL = {
   "clipchamp": ["video-editing","auto-captions","video-composition"],
   "kapwing": ["video-editing","transcript-editing","auto-captions","short-clips"],
   "opusclip": ["video-editing","short-clips","auto-captions","video-reframing"],
+  "remove-bg": ["background-removal"],
+  "pixelcut": ["background-removal","product-photography","creative-image-editing"],
+  "adobe-express": ["social-graphics","creative-image-editing","image-generation"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {

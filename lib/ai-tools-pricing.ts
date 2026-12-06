@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -818,6 +818,41 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare monthly processing credits, export windows and paid top-ups.",
     evidence: "Free includes 60 monthly credits and rendered clips up to 1080p. Starter removes watermarks and adds editing; Pro offers credit top-ups and more export workflows.",
     caution: "Free clips become unavailable for export after three days. Check credit consumption, source video rights and plan-specific editing limits.",
+  },
+  {
+    slug: "remove-bg",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Free web output is limited to personal use and 0.25 megapixels.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.remove.bg/help/a/what-is-the-difference-between-the-free-plan-subscription-and-pay-as-you-go%3F.iso",
+    planNames: ["Free Account","Subscription Plan","Pay-as-you-go"],
+    priceSummary: "Compare recurring credits with one-time credit purchases.",
+    evidence: "Free account includes one bonus high-resolution credit and 50 monthly API or app previews. Subscriptions and one-time credit packs cover additional needs.",
+    caution: "Verify commercial-use terms and available credits before processing production images.",
+  },
+  {
+    slug: "pixelcut",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "HD exports and batch editing are listed as paid features.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.pixelcut.ai/pricing",
+    planNames: ["Free","Pro","Business"],
+    priceSummary: "Compare editing access, export quality, team seats and model credits.",
+    evidence: "Free provides basic editing tools. Pro includes premium editing, batch workflows and HD exports; advanced models consume plan credits.",
+    caution: "Model costs vary. Verify actual available features and generated product accuracy before publishing.",
+  },
+  {
+    slug: "adobe-express",
+    access: "free",
+    billingModels: ["subscription","bundle","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.adobe.com/express/pricing",
+    planNames: ["Adobe Express Free","Adobe Express Premium","Adobe Firefly Pro"],
+    priceSummary: "Compare daily free generations, monthly credits and premium assets.",
+    evidence: "Free lists daily generations for selected features; Premium lists 250 monthly generative credits and Firefly Pro lists 4,000 on the individual comparison.",
+    caution: "Check regional plan availability, model-specific limits and asset licensing. Adobe Express is distinct from standalone Firefly.",
   },
 ];
 
