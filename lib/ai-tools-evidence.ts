@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -650,6 +650,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Combines design templates with AI-assisted content creation.","Free includes limited generative access.","Premium expands editing and asset access."],
     caveat: "Free AI generations and premium assets have plan-specific limits. Check model terms, asset licensing and generated content before publishing.",
+  },
+  {
+    slug: "beautiful-ai",
+    sourceUrl: "https://www.beautiful.ai/presentation-software",
+    sourceLabel: "Beautiful.ai official presentation software",
+    checkedOn: "2026-12-06",
+    findings: ["Generates presentation content with AI.","Automatically arranges slide elements.","Supports PowerPoint import and export on Pro."],
+    caveat: "Standard Pro and Team access starts with a 14-day trial, not an ongoing free plan. Check renewal terms and export requirements.",
+  },
+  {
+    slug: "slidesai",
+    sourceUrl: "https://www.slidesai.io/",
+    sourceLabel: "SlidesAI official product overview",
+    checkedOn: "2026-12-06",
+    findings: ["Generates slides from prompts or notes.","Supports editing and presentation export workflows.","Document upload and longer presentations depend on plan."],
+    caveat: "Basic is capped at ten slides per presentation and excludes PDF and Word uploads. Review generated content and document confidentiality.",
+  },
+  {
+    slug: "prezi",
+    sourceUrl: "https://support.prezi.com/hc/en-us/articles/35653601291543-How-do-Prezi-AI-credits-work",
+    sourceLabel: "Prezi official AI credits documentation",
+    checkedOn: "2026-12-06",
+    findings: ["AI generates presentations and visuals.","AI transforms existing presentation text.","Free AI actions consume a starting credit balance."],
+    caveat: "Basic AI credits are a starting balance, not a confirmed monthly renewal. Check privacy settings before sharing sensitive presentations.",
   },
 ];
 

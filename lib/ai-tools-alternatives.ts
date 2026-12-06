@@ -158,6 +158,9 @@ const WORKFLOWS_BY_TOOL = {
   "remove-bg": ["background-removal"],
   "pixelcut": ["background-removal","product-photography","creative-image-editing"],
   "adobe-express": ["social-graphics","creative-image-editing","image-generation"],
+  "beautiful-ai": ["presentation-design"],
+  "slidesai": ["presentation-design"],
+  "prezi": ["presentation-design"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
