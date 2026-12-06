@@ -13,6 +13,8 @@ export const AI_ALTERNATIVE_JOBS = {
   "document-translation": "Document translation",
   "marketing-copy": "Marketing copy",
   "brand-voice": "Brand voice",
+  "task-scheduling": "Task scheduling",
+  "calendar-planning": "Calendar planning",
   "workspace-search": "Workspace knowledge search",
   "workspace-automation": "Workspace automation",
   "workflow-automation": "Cross-app workflow automation",
@@ -161,6 +163,9 @@ const WORKFLOWS_BY_TOOL = {
   "beautiful-ai": ["presentation-design"],
   "slidesai": ["presentation-design"],
   "prezi": ["presentation-design"],
+  "motion": ["task-scheduling","calendar-planning"],
+  "reclaim-ai": ["task-scheduling","calendar-planning"],
+  "trevor-ai": ["task-scheduling","calendar-planning"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
