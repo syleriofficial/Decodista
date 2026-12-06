@@ -759,7 +759,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     pricingUrl: "https://podcast.adobe.com/en/plans",
     planNames: ["Free","Firefly Pro (Podcast Premium access)"],
     priceSummary: "Check the free plan limits and regional Firefly Pro subscription price.",
-    evidence: "Free speech enhancement is available. Firefly Pro includes Podcast Premium with video enhancement, batch uploads and expanded Studio downloads.",
+    evidence: "Free Enhance Speech supports audio files up to 30 minutes and 500 MB, with one hour of processing daily. Firefly Pro includes Podcast Premium with video enhancement, batch uploads and expanded Studio downloads.",
     caution: "Premium processing is limited to four hours per day and files up to 1 GB according to the plan page. Check existing subscriber terms separately.",
   },
   {
