@@ -172,6 +172,9 @@ const WORKFLOWS_BY_TOOL = {
   "activepieces": ["workflow-automation","app-integrations","ai-workflow-steps"],
   "gumloop": ["app-integrations","ai-workflow-steps"],
   "relevance-ai": ["app-integrations","ai-workflow-steps"],
+  "meetgeek": ["meeting-transcription","meeting-summaries"],
+  "sembly-ai": ["meeting-transcription","meeting-summaries","action-items"],
+  "avoma": ["meeting-transcription","meeting-summaries"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
