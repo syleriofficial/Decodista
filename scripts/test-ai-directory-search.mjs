@@ -21,7 +21,7 @@ test("Name variants and lexical relevance work without a network request", () =>
   assert.deepEqual(slugs("voiceovers"), ["elevenlabs", "murf-ai", "speechify-studio"]);
   assert.deepEqual(slugs("unlisted-example-12345"), []);
   assert.deepEqual(slugs("!!!"), []);
-  assert.equal(slugs("")[0], "adobe-express");
+  assert.equal(slugs("")[0], "activepieces");
   assert.equal(slugs("", "name-desc")[0], "zapier");
   assert.equal(slugs("", "category")[0], "chatgpt");
 });
