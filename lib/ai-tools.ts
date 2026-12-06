@@ -651,6 +651,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Review suggested edits against author intent. Full manuscript analysis can require additional story credits.",
     officialUrl: "https://prowritingaid.com/",
   },
+  {
+    slug: "adobe-podcast",
+    name: "Adobe Podcast",
+    provider: "Adobe",
+    category: "audio",
+    description: "Browser-based audio recording and editing tools with AI-assisted speech enhancement.",
+    useCases: ["Podcast editing","Speech enhancement","Audio recording"],
+    practicalNote: "Listen to enhanced speech for artifacts and changes in clarity. Free and premium processing and export limits differ.",
+    officialUrl: "https://podcast.adobe.com/",
+  },
+  {
+    slug: "audo-ai",
+    name: "Audo AI",
+    provider: "Audo AI",
+    category: "audio",
+    description: "Browser-based audio and video tools for removing noise, enhancing speech and editing recorded material.",
+    useCases: ["Noise removal","Speech enhancement","Podcast editing"],
+    practicalNote: "Free processing applies only to short portions of files for many tools. Review output and upload privacy before processing longer recordings.",
+    officialUrl: "https://audo.ai/",
+  },
+  {
+    slug: "cleanvoice-ai",
+    name: "Cleanvoice AI",
+    provider: "Cleanvoice AI",
+    category: "audio",
+    description: "AI editing service for recorded audio and video podcasts with speech cleanup, transcription and automated removal of unwanted sounds.",
+    useCases: ["Podcast editing","Filler word removal","Noise removal"],
+    practicalNote: "Review automatic cuts for lost context and natural timing. Check upload retention and consent before sharing sensitive recordings.",
+    officialUrl: "https://cleanvoice.ai/",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
