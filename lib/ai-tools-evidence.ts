@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -578,6 +578,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Free allows editing up to 500 words at a time.","Free includes ten daily Rephrases and three Sparks.","Paid plans expand editing and chapter critique access."],
     caveat: "Review suggested edits against author intent. Full manuscript analysis can require additional story credits.",
+  },
+  {
+    slug: "adobe-podcast",
+    sourceUrl: "https://podcast.adobe.com/en/features",
+    sourceLabel: "Adobe Podcast official feature comparison",
+    checkedOn: "2026-12-06",
+    findings: ["Enhance Speech reduces noise and echo in recorded speech.","Studio provides browser-based recording and editing.","Premium expands enhancement controls and download options."],
+    caveat: "Listen to enhanced speech for artifacts and changes in clarity. Free and premium processing and export limits differ.",
+  },
+  {
+    slug: "audo-ai",
+    sourceUrl: "https://audo.ai/about",
+    sourceLabel: "Audo AI official product overview",
+    checkedOn: "2026-12-06",
+    findings: ["Includes noise removal and speech restoration tools.","Supports transcript-assisted editing and filler word removal.","The current suite uses pay-as-you-go credits instead of a subscription."],
+    caveat: "Free processing applies only to short portions of files for many tools. Review output and upload privacy before processing longer recordings.",
+  },
+  {
+    slug: "cleanvoice-ai",
+    sourceUrl: "https://cleanvoice.ai/",
+    sourceLabel: "Cleanvoice official product overview",
+    checkedOn: "2026-12-06",
+    findings: ["Removes filler words, mouth sounds and pauses.","Offers background noise reduction and voice enhancement.","Supports podcast transcription and video podcast editing."],
+    caveat: "Review automatic cuts for lost context and natural timing. Check upload retention and consent before sharing sensitive recordings.",
   },
 ];
 
