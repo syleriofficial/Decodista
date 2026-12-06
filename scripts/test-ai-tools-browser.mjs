@@ -768,8 +768,8 @@ try {
         "Image generation or creative editing is a genuine listed common use");
       assert.deepEqual(
         (await page.locator(".ai-tools-alternative-secondary-card h3").allInnerTexts()).map(x => x.trim()),
-        ["Canva", "Gamma", "Napkin AI"],
-        "Design and presentation products must remain related, not image-generation substitutes");
+        ["Canva", "Gamma", "Napkin AI", "remove.bg"],
+        "Design, presentation and background removal products must remain related, not image-generation substitutes");
 
       await navigate(page, "/ai-tools/alternatives?tool=bolt&job=app-building");
       assert.equal(await page.locator(".ai-tools-alternative-match-card").count(), 3,
