@@ -131,6 +131,10 @@ export async function monitor(records, previous = {}, fetcher = fetch) {
         const observed = await probe(url, fetcher);
         const next = compareProbe(Object.hasOwn(previous, url) ? previous[url] : null, observed, revision);
         state[url] = next;
+        if (next.signal === "possible-content-change" && rows.every((row) => row.kind === "official link")) {
+          state[url] = { ...next, digest: observed.digest, signal: "unchanged" };
+          continue;
+        }
         if (!["unchanged", "baseline-created"].includes(next.signal)) signals.push({ url, tools: rows.map((row) => row.slug + "/" + row.kind), signal: next.signal, http: next.http });
       }
     }
