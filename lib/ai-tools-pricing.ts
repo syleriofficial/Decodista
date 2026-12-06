@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -993,6 +993,41 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Request an enterprise quote; no public amount is listed on the reviewed page.",
     evidence: "The current pricing page describes tailored action and vendor-credit allocations, with enterprise integrations and governance features.",
     caution: "Free access is not confirmed by the current pricing page. Ask about contract terms, vendor credits, model charges and user permissions.",
+  },
+  {
+    slug: "meetgeek",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Basic includes three transcription hours monthly, three months of transcript storage, one month of audio storage and recordings up to two hours each.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://meetgeek.ai/pricing",
+    planNames: ["Basic","Pro","Business","Enterprise"],
+    priceSummary: "Compare transcription allowances, retention and automation features.",
+    evidence: "Pro includes 20 transcription hours monthly and lists US$0.50 for each extra hour. Business lists unlimited transcription; Enterprise uses custom pricing.",
+    caution: "Check the selected billing period, retention, consent settings and overage terms before recording.",
+  },
+  {
+    slug: "sembly-ai",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Free is single-user. The pricing table lists five meeting hours; the Notes help page lists 60 minutes for online meetings and in-app microphone capture, separate credit allowances and one-month media history.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.sembly.ai/pricing/",
+    planNames: ["Free","Basic","Pro","MAX","Enterprise"],
+    priceSummary: "Compare meeting capture limits, credits, history and team access.",
+    evidence: "Free access appears in the plan comparison table; paid Basic, Pro and MAX have seven-day trials, with annual billing amounts listed separately.",
+    caution: "The provider's published free limits differ across its pricing and Notes help pages; confirm the plan and current allowance in your account. Obtain consent before recording.",
+  },
+  {
+    slug: "avoma",
+    access: "trial",
+    billingModels: ["subscription"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.avoma.com/pricing",
+    planNames: ["Startup","Organization","Enterprise"],
+    priceSummary: "Compare recorder-seat subscriptions and optional revenue or coaching add-ons.",
+    evidence: "The Organization plan has a 14-day trial. Startup lists US$19 per recorder per month when billed annually or US$29 with monthly billing; viewers and collaborators are free.",
+    caution: "Do not confuse free viewer seats with free recording. Check paid add-on requirements, minimum seats and recording consent.",
   },
 ];
 
