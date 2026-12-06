@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -923,6 +923,42 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare free planning access with Pro calendar and automation features.",
     evidence: "Free includes task planning, time blocking and standard AI models. Pro expands account connections, recurring scheduling and AI capabilities.",
     caution: "Review connected calendar and task permissions. Mobile apps are described as public beta in the documentation.",
+  },
+  {
+    slug: "scholarcy",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Free summarization is capped; the pricing cards list ten summaries and the FAQ specifies a daily maximum of one for the free summarizer.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.scholarcy.com/pricing",
+    planNames: ["Free Article Summarizer","Monthly plan","Scholarcy Plus"],
+    priceSummary: "Compare limited free summarization with paid library access.",
+    evidence: "The free offering limits summaries and single-card exports. Paid plans offer unlimited summarization and saved collections; monthly access starts with a seven-day trial.",
+    caution: "The plan cards and FAQ describe limits differently; confirm the applicable total and daily caps at signup. Paid amounts were not visible in the reviewed page.",
+  },
+  {
+    slug: "explainpaper",
+    access: "free",
+    billingModels: ["subscription"],
+    restriction: "Free provides basic-model highlight explanations; advanced figure and equation explanations and saved highlights are listed on Pro.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.explainpaper.com/pricing",
+    planNames: ["Free","Pro","Teams"],
+    priceSummary: "Compare basic free reading support with Pro analysis and team features.",
+    evidence: "Free lists unlimited highlight explanations and follow-ups. Pro is listed at US$16 per month with a seven-day trial and additional analysis tools.",
+    caution: "Check model availability and trial renewal terms. Do not treat AI explanations as verified scientific findings.",
+  },
+  {
+    slug: "humata",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Free lists 60 monthly pages and no OCR; the homepage also lists a ten-answer limit.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.humata.ai/pricing",
+    planNames: ["Free","Expert","Team","Enterprise"],
+    priceSummary: "Compare monthly page allowances and additional paid page charges.",
+    evidence: "Expert lists 500 included pages and additional pages at US$0.02 each. Team lists 5,000 included pages and US$0.01 per extra page.",
+    caution: "Verify the answer allowance, page counting, OCR access and handling of sensitive uploads. Check cited pages directly.",
   },
 ];
 
