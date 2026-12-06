@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -698,6 +698,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Combines task management with calendar time blocking.","Provides automated daily planning and duration predictions.","Supports manual scheduling alongside AI suggestions."],
     caveat: "Free supports one calendar account, one task account and up to three scheduled recurring tasks. Verify calendar permissions and AI data handling.",
+  },
+  {
+    slug: "scholarcy",
+    sourceUrl: "https://www.scholarcy.com/article-summarizer",
+    sourceLabel: "Scholarcy official article summarizer",
+    checkedOn: "2026-12-06",
+    findings: ["Converts supplied documents into structured summaries.","Supports flashcard-based review.","Paid library access adds saved collections and enhanced summaries."],
+    caveat: "Free summarization is limited; verify the current allowance and check extracted claims against the original paper.",
+  },
+  {
+    slug: "explainpaper",
+    sourceUrl: "https://www.explainpaper.com/",
+    sourceLabel: "Explainpaper official research reader",
+    checkedOn: "2026-12-06",
+    findings: ["Upload research papers and select text for explanations.","Ask follow-up questions about highlighted passages.","Paid access expands paper-level analysis."],
+    caveat: "Free uses basic models; advanced explanations of figures and equations are listed on Pro. Verify explanations against original research.",
+  },
+  {
+    slug: "humata",
+    sourceUrl: "https://docs.humata.ai/guides/humata-api/how-to-ask",
+    sourceLabel: "Humata official document question documentation",
+    checkedOn: "2026-12-06",
+    findings: ["Supports questions about supplied documents.","Document answers can contain page references.","Team plans add access controls and OCR."],
+    caveat: "Free lists 60 pages per month; the homepage also lists ten answers. Check OCR eligibility, document permissions and upload terms.",
   },
 ];
 
