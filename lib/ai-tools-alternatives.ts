@@ -74,6 +74,10 @@ export const AI_ALTERNATIVE_JOBS = {
   "noise-cancellation": "Noise cancellation",
   "meeting-reports": "Meeting reports",
   "manuscript-editing": "Manuscript editing",
+  "speech-enhancement": "Speech enhancement",
+  "noise-removal": "Noise removal from recordings",
+  "audio-recording": "Audio recording",
+  "filler-word-removal": "Filler word removal",
 } as const;
 
 export type AiAlternativeJob = keyof typeof AI_ALTERNATIVE_JOBS;
@@ -141,6 +145,9 @@ const WORKFLOWS_BY_TOOL = {
   "wordtune": ["writing","grammar-checking","paraphrasing"],
   "languagetool": ["writing","grammar-checking","paraphrasing"],
   "prowritingaid": ["writing","grammar-checking","paraphrasing","manuscript-editing"],
+  "adobe-podcast": ["podcast-editing","speech-enhancement","noise-removal","audio-recording"],
+  "audo-ai": ["podcast-editing","speech-enhancement","noise-removal","transcription","transcript-editing"],
+  "cleanvoice-ai": ["podcast-editing","speech-enhancement","noise-removal","transcription","filler-word-removal"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
