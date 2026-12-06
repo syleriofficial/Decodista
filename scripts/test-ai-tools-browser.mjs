@@ -413,7 +413,7 @@ try {
         "Category sorting groups assistants before other categories");
       await noOverflow(page, "sorted directory", view.width);
       await page.getByRole("button", { name: "Clear filters" }).click();
-      assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "Adobe Firefly",
+      assert.equal((await page.locator(".ai-tools-card h3").first().innerText()).trim(), "Adobe Express",
         "Reset restores alphabetical name sorting");
 
       await page.locator("#ai-tool-query").fill("voiceovers");
