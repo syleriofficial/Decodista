@@ -178,6 +178,9 @@ const WORKFLOWS_BY_TOOL = {
   "hemingway-editor-plus": ["writing","grammar-checking","paraphrasing"],
   "hyperwrite": ["writing","paraphrasing"],
   "jenni-ai": ["writing"],
+  "vidu": ["video-generation"],
+  "invideo-ai": ["video-generation","video-editing","script-video","video-composition"],
+  "d-id": ["avatar-video","script-video","video-translation","training-video"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
