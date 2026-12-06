@@ -3,34 +3,77 @@ name: AI Tools source freshness review
 on:
   schedule:
     - cron: '0 9 * * 1'
+    - cron: '0 9 * * 0,2-6'
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
   issues: write
+
+concurrency:
+  group: ai-tools-source-review
+  cancel-in-progress: false
 
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check date of manual provider research
-        id: freshness
-        continue-on-error: true
-        run: node scripts/check-ai-tools-source-freshness.mjs
-      - name: Open one issue for overdue editorial review
-        if: steps.freshness.outcome == 'failure'
+      - name: Test monitoring logic
+        run: node --experimental-strip-types --test scripts/test-ai-tools-source-monitor.mjs
+      - name: Restore last available digest baseline
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          title="AI Tools source records need re-verification"
-          existing=$(gh issue list --state open --json title --jq '.[] | select(.title == "AI Tools source records need re-verification") | .title' | head -n 1)
+          set -euo pipefail
+          runs=$(gh run list --workflow ai-tools-source-review.yml --branch main --status completed --limit 10 --json databaseId --jq '.[].databaseId')
+          for id in $runs; do
+            rm -rf source-monitor-previous
+            if gh run download "$id" --name ai-tools-source-monitor --dir source-monitor-previous && test -s source-monitor-previous/state.json; then
+              break
+            fi
+            rm -rf source-monitor-previous
+          done
+      - name: Check date of manual provider research
+        id: freshness
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/check-ai-tools-source-freshness.mjs
+      - name: Monitor official sources and prepare review queue
+        id: monitor
+        run: node --experimental-strip-types scripts/run-ai-tools-source-monitor.mjs
+      - name: Store digest baseline and review report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-tools-source-monitor
+          path: source-monitor-output/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Publish review summary
+        run: cat source-monitor-output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or refresh one editorial review issue
+        if: steps.freshness.outcome == 'failure' || steps.monitor.outputs.needs_review == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          title='AI Tools source records need re-verification'
+          existing=$(gh issue list --state open --limit 100 --json title,number --jq '.[] | select(.title == "AI Tools source records need re-verification") | .number' | head -n 1)
+          {
+            echo "Review queue and artifact: https://github.com/$REPOSITORY/actions/runs/$RUN_ID"
+            echo
+            cat source-monitor-output/report.md
+          } > review-issue.md
           if [ -z "$existing" ]; then
-            gh issue create --title "$title" --body "The AI Tools source ledger is more than 30 UTC days old, invalid, or future-dated. Review each official provider source in lib/ai-tools-pricing.ts and lib/ai-tools-evidence.ts, update source-backed claims and pricing details as needed, and only then change the review dates. This workflow never republishes or invents pricing automatically."
+            gh issue create --title "$title" --body-file review-issue.md
+          else
+            gh issue edit "$existing" --body-file review-issue.md
           fi
       - name: Report overdue editorial review as unsuccessful
         if: steps.freshness.outcome == 'failure'
