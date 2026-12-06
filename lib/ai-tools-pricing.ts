@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -717,6 +717,39 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare AI note allowances, team seats and integration requirements.",
     evidence: "Free includes recording and transcription; official support describes ten full-meeting AI notes per account before limited automatic notes apply.",
     caution: "The full-meeting AI note allowance is not a monthly renewal. Verify storage, download conditions and paid plan terms.",
+  },
+  {
+    slug: "wordtune",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://support.wordtune.com/en/articles/8262930-wordtune-s-plans-pricing",
+    planNames: ["Basic (Free)","Advanced","Unlimited"],
+    priceSummary: "Check regional subscription prices and AI generation allowances.",
+    evidence: "Basic includes limited daily AI suggestions and three monthly summaries. Advanced raises allowances; Unlimited expands access.",
+    caution: "Confirm current quotas and subscription terms before upgrading.",
+  },
+  {
+    slug: "languagetool",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://languagetool.org/premium",
+    planNames: ["Basic","Premium","Teams"],
+    priceSummary: "Compare free web access with Premium and team subscriptions.",
+    evidence: "Basic has limited web paraphrasing. Premium offers expanded correction and rewriting features; Teams adds shared writing rules.",
+    caution: "Do not confuse free web access with extension access. Supported features vary by language.",
+  },
+  {
+    slug: "prowritingaid",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://prowritingaid.com/pricing",
+    planNames: ["Free","Premium","Premium Pro"],
+    priceSummary: "Compare plan allowances and separate story-credit purchases.",
+    evidence: "Free has limited editing and rephrasing. Paid plans expand reports and critiques; whole-story analysis uses separately purchased credits.",
+    caution: "Check purchase terms for story credits and protect unpublished manuscripts.",
   },
 ];
 
