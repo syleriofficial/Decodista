@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -888,6 +888,41 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare initial AI credits, privacy controls and Plus export access.",
     evidence: "Basic lists 500 AI credits and up to ten talking points. Plus lists unlimited AI creation and PDF export.",
     caution: "Official credit guidance describes a starting balance and referral credits, not guaranteed monthly refreshes. Review privacy and export access.",
+  },
+  {
+    slug: "motion",
+    access: "trial",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://www.usemotion.com/pricing",
+    planNames: ["Pro AI","Business AI"],
+    priceSummary: "Compare per-seat subscription charges and monthly credit allocations.",
+    evidence: "The pricing page lists a free trial, with 7,500 monthly credits per seat on Pro AI and 15,000 on Business AI. Business AI adds capacity planning and advanced reporting.",
+    caution: "Check the billing interval and trial conversion before subscribing. Verify which activities consume credits.",
+  },
+  {
+    slug: "reclaim-ai",
+    access: "free",
+    billingModels: ["subscription"],
+    restriction: "Lite is limited to one user and fewer scheduling and integration capabilities than paid plans.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://reclaim.ai/pricing",
+    planNames: ["Lite","Starter","Business","Enterprise"],
+    priceSummary: "Compare scheduling horizons, integrations and team features.",
+    evidence: "Lite is an ongoing free individual plan. Paid tiers extend scheduling ranges, integrations and team-level controls.",
+    caution: "Trial descriptions differ between the homepage and help center. Verify current trial terms and feature limits at signup.",
+  },
+  {
+    slug: "trevor-ai",
+    access: "free",
+    billingModels: ["subscription"],
+    restriction: "Free supports one calendar account, one task account and up to three scheduled recurring tasks.",
+    checkedOn: "2026-12-06",
+    pricingUrl: "https://docs.trevorai.com/faq",
+    planNames: ["Free","Pro"],
+    priceSummary: "Compare free planning access with Pro calendar and automation features.",
+    evidence: "Free includes task planning, time blocking and standard AI models. Pro expands account connections, recurring scheduling and AI capabilities.",
+    caution: "Review connected calendar and task permissions. Mobile apps are described as public beta in the documentation.",
   },
 ];
 
