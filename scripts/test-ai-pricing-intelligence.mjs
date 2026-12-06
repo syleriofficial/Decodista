@@ -42,3 +42,11 @@ test("Metered allowances, billing and restrictions are independent dimensions", 
   assert.equal(describeAiPricingBilling(getAiToolPricing("deepseek")), "No paid billing model listed for this product");
   assert.equal(matchesAiPricingFilter(undefined, "named-free"), false);
 });
+
+test("Audio production billing distinguishes current Audo credits from subscriptions", () => {
+  assert(list("named-free").includes("audo-ai"));
+  assert(list("usage").includes("audo-ai"));
+  assert(!list("subscription").includes("audo-ai"));
+  assert(list("bundle").includes("adobe-podcast"));
+  assert(list("trial").includes("cleanvoice-ai"));
+});
