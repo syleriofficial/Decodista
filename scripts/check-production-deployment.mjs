@@ -51,6 +51,13 @@ try {
 } catch (error) {
   check("Commerce production runtime verification", false, String(error));
 }
+// Raw private prerender artifacts must never be served directly.
+try {
+  const privateCache = await inspect("/_vinext/static-cache/index.json");
+  check("Private prerender cache is inaccessible", [403, 404].includes(privateCache.status), "HTTP " + privateCache.status);
+} catch (error) {
+  check("Private prerender cache is inaccessible", false, String(error));
+}
 const articlePath = "/articles/gmail-not-receiving-emails-google-storage-full";
 const chromeExperimentPath = "/articles/chrome-enhanced-protection-vs-standard-protection";
 const icloudExperimentPath = "/articles/does-icloud-backup-include-photos";
