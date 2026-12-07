@@ -1,6 +1,7 @@
 import "./scripts/sites-env.mjs";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import vinext from "vinext";
+import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adapter";
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { articleContent } from "./build/articles-vite-plugin";
@@ -65,7 +66,9 @@ export default defineConfig(async () => {
     plugins: [
       responsiveImagesPlugin(),
       articleContent(),
-      vinext(),
+      // Build immutable public pages once, instead of rendering on every request.
+      // Dynamic routes (search, compare, API handlers) retain request-time behavior.
+      vinext({ prerender: true, cache: { cdn: staticAssetsAdapter() } }),
       sites({ mockAuth: !managedLinux }),
       cloudflare({
         configPath: "./wrangler.jsonc",
