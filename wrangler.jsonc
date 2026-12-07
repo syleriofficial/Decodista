@@ -35,6 +35,7 @@
   "assets": {
     "directory": "dist/client",
     "not_found_handling": "none",
+    "run_worker_first": ["/_vinext/static-cache/*"],
     "binding": "ASSETS"
   },
   "observability": {
