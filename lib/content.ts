@@ -110,17 +110,17 @@ export const getArticleTopicHubs = (article: Article, limit = 3) => {
   if (!hubs) {
     const articleTags = new Set(tagsForArticle(article));
     hubs = TOPIC_HUBS.map((topic) => {
-    const matchCount = topic.tags.filter((tag) => articleTags.has(tag.toLowerCase())).length;
-    const articleCount = articlesForTopic(topic.slug).length;
-    return { topic, matchCount, articleCount };
-  })
-    .filter(({ topic, matchCount, articleCount }) =>
-      matchCount > 0 && articleCount >= topic.minimumArticles)
-    .sort((a, b) =>
-      b.matchCount - a.matchCount ||
-      b.articleCount - a.articleCount ||
-      a.topic.name.localeCompare(b.topic.name))
-    .map(({ topic, articleCount }) => ({ slug: topic.slug, name: topic.name, articleCount }));
+      const matchCount = topic.tags.filter((tag) => articleTags.has(tag.toLowerCase())).length;
+      const articleCount = articlesForTopic(topic.slug).length;
+      return { topic, matchCount, articleCount };
+    })
+      .filter(({ topic, matchCount, articleCount }) =>
+        matchCount > 0 && articleCount >= topic.minimumArticles)
+      .sort((a, b) =>
+        b.matchCount - a.matchCount ||
+        b.articleCount - a.articleCount ||
+        a.topic.name.localeCompare(b.topic.name))
+      .map(({ topic, articleCount }) => ({ slug: topic.slug, name: topic.name, articleCount }));
     articleHubCache.set(article, hubs);
   }
   return hubs.slice(0, Math.max(0, limit)).map((hub) => ({ ...hub }));
