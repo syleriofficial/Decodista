@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   },
 };
 
+const DECISION_COVERAGE = new Set(AI_DECISION_EVIDENCE.map((item) => item.slug)).size;
+
 type CompareSearchParams = Promise<{ first?: string | string[]; second?: string | string[] }>;
 
 function single(value: string | string[] | undefined) {
@@ -82,7 +84,7 @@ export default async function CompareAiToolsPage({ searchParams }: { searchParam
   const firstPlans = getAiToolPricing(first.slug);
   const secondPlans = getAiToolPricing(second.slug);
   const decisionRows = compareAiDecisionEvidence(first.slug, second.slug);
-  const decisionCoverage = new Set(AI_DECISION_EVIDENCE.map((item) => item.slug)).size;
+  const decisionCoverage = DECISION_COVERAGE;
   const rows = [
     { title: "Made by", a: first.provider, b: second.provider },
     { title: "Primary category", a: getCategoryLabel(first.category), b: getCategoryLabel(second.category) },
