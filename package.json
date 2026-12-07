@@ -21,7 +21,7 @@
     "content:validate": "node scripts/validate-content.mjs",
     "issue78:images": "node scripts/generate-issue78-heroes.mjs",
     "editorial:quality": "node scripts/audit-editorial-quality.mjs",
-    "content:links:test": "node --test scripts/test-article-links.mjs",
+    "content:links:test": "node --test scripts/test-article-links.mjs scripts/test-content-indexes.mjs",
     "cms:test": "node scripts/test-cms-content.mjs",
     "contact:test": "node --test scripts/test-contact.mjs",
     "contact:leak-check": "node scripts/check-contact-leaks.mjs",

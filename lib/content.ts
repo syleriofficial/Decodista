@@ -61,8 +61,13 @@ export const articles: Article[] = [
   ...cmsArticles,
 ].sort(publicationOrder);
 
-export const getArticle = (slug: string) =>
-  articles.find((article) => article.slug === slug);
+// Published records are immutable for the lifetime of this build. Initialize
+// lookups lazily so unrelated routes pay no indexing cost.
+let articlesBySlug: Map<string, Article> | undefined;
+export const getArticle = (slug: string) => {
+  articlesBySlug ??= new Map(articles.map((article) => [article.slug, article]));
+  return articlesBySlug.get(slug);
+};
 
 export const getArticlesByCategory = (category: CategorySlug) =>
   articles.filter((article) => article.category === category);
@@ -70,30 +75,55 @@ export const getArticlesByCategory = (category: CategorySlug) =>
 export const getArticlesByContentType = (contentType: ContentTypeSlug) =>
   articles.filter((article) => article.contentType === contentType);
 
-export const getArticlesByTopic = (topic: TopicSlug) => {
-  const acceptedTags = new Set(TOPIC_MAP[topic].tags.map((tag) => tag.toLowerCase()));
-  return articles.filter((article) =>
-    article.tags.some((tag) => acceptedTags.has(tag.toLowerCase())),
-  );
-};
+const articlesByTopic = new Map<TopicSlug, Article[]>();
+const normalizedArticleTags = new WeakMap<Article, string[]>();
+function tagsForArticle(article: Article) {
+  let tags = normalizedArticleTags.get(article);
+  if (!tags) {
+    tags = article.tags.map((tag) => tag.toLowerCase());
+    normalizedArticleTags.set(article, tags);
+  }
+  return tags;
+}
+
+function articlesForTopic(topic: TopicSlug) {
+  let matching = articlesByTopic.get(topic);
+  if (!matching) {
+    const acceptedTags = new Set(TOPIC_MAP[topic].tags.map((tag) => tag.toLowerCase()));
+    matching = articles.filter((article) =>
+      tagsForArticle(article).some((tag) => acceptedTags.has(tag)),
+    );
+    articlesByTopic.set(topic, matching);
+  }
+  return matching;
+}
+
+// Return a fresh array so callers cannot mutate a cached result.
+export const getArticlesByTopic = (topic: TopicSlug) => articlesForTopic(topic).slice();
 
 // Link only to published topic hubs with enough genuine articles to render.
 // The count reflects available guides, not projected coverage.
+type ArticleHub = { slug: TopicSlug; name: string; articleCount: number };
+const articleHubCache = new WeakMap<Article, ArticleHub[]>();
 export const getArticleTopicHubs = (article: Article, limit = 3) => {
-  const articleTags = new Set(article.tags.map((tag) => tag.toLowerCase()));
-  return TOPIC_HUBS.map((topic) => {
-    const matchCount = topic.tags.filter((tag) => articleTags.has(tag.toLowerCase())).length;
-    const articleCount = getArticlesByTopic(topic.slug).length;
-    return { topic, matchCount, articleCount };
-  })
-    .filter(({ topic, matchCount, articleCount }) =>
-      matchCount > 0 && articleCount >= topic.minimumArticles)
-    .sort((a, b) =>
-      b.matchCount - a.matchCount ||
-      b.articleCount - a.articleCount ||
-      a.topic.name.localeCompare(b.topic.name))
-    .slice(0, Math.max(0, limit))
-    .map(({ topic, articleCount }) => ({ slug: topic.slug, name: topic.name, articleCount }));
+  let hubs = articleHubCache.get(article);
+  if (!hubs) {
+    const articleTags = new Set(tagsForArticle(article));
+    hubs = TOPIC_HUBS.map((topic) => {
+      const matchCount = topic.tags.filter((tag) => articleTags.has(tag.toLowerCase())).length;
+      const articleCount = articlesForTopic(topic.slug).length;
+      return { topic, matchCount, articleCount };
+    })
+      .filter(({ topic, matchCount, articleCount }) =>
+        matchCount > 0 && articleCount >= topic.minimumArticles)
+      .sort((a, b) =>
+        b.matchCount - a.matchCount ||
+        b.articleCount - a.articleCount ||
+        a.topic.name.localeCompare(b.topic.name))
+      .map(({ topic, articleCount }) => ({ slug: topic.slug, name: topic.name, articleCount }));
+    articleHubCache.set(article, hubs);
+  }
+  return hubs.slice(0, Math.max(0, limit)).map((hub) => ({ ...hub }));
 };
 
 export const getEditorsPicks = () =>
@@ -105,12 +135,12 @@ export const getRelatedArticles = (article: Article, limit = 3) => {
     .map((slug) => getArticle(slug))
     .filter((candidate): candidate is Article => Boolean(candidate));
   const excluded = new Set([article.slug, ...manual.map((candidate) => candidate.slug)]);
-  const sourceTags = new Set(article.tags.map((tag) => tag.toLowerCase()));
+  const sourceTags = new Set(tagsForArticle(article));
   const sourceHubs = new Set(getArticleTopicHubs(article, TOPIC_HUBS.length).map(({ slug }) => slug));
   const automaticallyRelated = articles
     .filter((candidate) => !excluded.has(candidate.slug))
     .map((candidate) => {
-      const sharedTags = candidate.tags.filter((tag) => sourceTags.has(tag.toLowerCase())).length;
+      const sharedTags = tagsForArticle(candidate).filter((tag) => sourceTags.has(tag)).length;
       const sharedHubs = getArticleTopicHubs(candidate, TOPIC_HUBS.length)
         .filter(({ slug }) => sourceHubs.has(slug)).length;
       // Reward subject overlap before broad category/content-type similarity.
@@ -133,10 +163,13 @@ export const getRelatedArticles = (article: Article, limit = 3) => {
   return [...manual, ...automaticallyRelated].slice(0, limit);
 };
 
-export const formatDate = (date: string) =>
-  new Intl.DateTimeFormat("en", {
+let dateFormatter: Intl.DateTimeFormat | undefined;
+export const formatDate = (date: string) => {
+  dateFormatter ??= new Intl.DateTimeFormat("en", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  }).format(new Date(`${date}T00:00:00Z`));
+  });
+  return dateFormatter.format(new Date(`${date}T00:00:00Z`));
+};
