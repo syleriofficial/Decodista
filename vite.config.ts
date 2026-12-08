@@ -5,6 +5,7 @@ import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adap
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { articleContent } from "./build/articles-vite-plugin";
+import { publishStaticMetadata } from "./build/static-metadata-assets";
 import { responsiveImagesPlugin } from "./build/responsive-images-vite-plugin";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { sites } from "./build/sites-vite-plugin";
@@ -15,6 +16,20 @@ const PRODUCTION_SITE_URL = "https://decodista.com";
 const GOOGLE_ANALYTICS_ID = "G-1T57TWPXM6";
 
 const { d1, r2 } = hostingConfig;
+
+// Extend the official adapter at build time, including direct Cloudflare builds.
+// Only public, request-independent discovery documents bypass the Worker.
+const baseStaticCache = staticAssetsAdapter();
+const staticCache = {
+  ...baseStaticCache,
+  output: {
+    ...baseStaticCache.output,
+    finalizePrerenderOutput(options: { root: string; clientOutDir: string }) {
+      baseStaticCache.output.finalizePrerenderOutput(options);
+      publishStaticMetadata(options);
+    },
+  },
+};
 
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
@@ -68,7 +83,7 @@ export default defineConfig(async () => {
       articleContent(),
       // Build immutable public pages once, instead of rendering on every request.
       // Dynamic routes (search, compare, API handlers) retain request-time behavior.
-      vinext({ prerender: true, cache: { cdn: staticAssetsAdapter() } }),
+      vinext({ prerender: true, cache: { cdn: staticCache } }),
       sites({ mockAuth: !managedLinux }),
       cloudflare({
         configPath: "./wrangler.jsonc",
