@@ -23,6 +23,11 @@ async function inspect(path) {
       contentType: response.headers.get("content-type"),
       xContentTypeOptions: response.headers.get("x-content-type-options"),
       strictTransportSecurity: response.headers.get("strict-transport-security"),
+      discoveryAsset: response.headers.get("x-decodista-asset"),
+      contentSecurityPolicy: response.headers.get("content-security-policy"),
+      referrerPolicy: response.headers.get("referrer-policy"),
+      frameOptions: response.headers.get("x-frame-options"),
+      permissionsPolicy: response.headers.get("permissions-policy"),
     },
   };
 }
@@ -331,6 +336,15 @@ if (latestHtml) {
 }
 const reviewHtml = snapshots["/review-methodology"]?.body ?? "";
 if (reviewHtml) check("Review Methodology content", reviewHtml.includes("Research versus hands-on testing"), "Policy page should be rendered");
+for (const path of ["/robots.txt", "/sitemap.xml"]) {
+  const page = snapshots[path];
+  const h = page?.headers;
+  const mime = path.endsWith(".txt") ? /^text\/plain\b/i : /^(application|text)\/xml\b/i;
+  check("Discovery asset-first response " + path, page?.status === 200 && h?.discoveryAsset === "discovery-v1" && mime.test(h.contentType ?? ""), "Expected exact public asset marker and MIME");
+  check("Discovery security headers " + path, h?.xContentTypeOptions === "nosniff" && h?.strictTransportSecurity === "max-age=31536000" &&
+    h?.contentSecurityPolicy?.includes("frame-ancestors 'none'") && h?.referrerPolicy === "strict-origin-when-cross-origin" &&
+    h?.frameOptions === "DENY" && h?.permissionsPolicy?.includes("geolocation=()"), "Preserve global security policy for direct static assets");
+}
 const robots = snapshots["/robots.txt"]?.body ?? "";
 if (robots) {
   check("Robots contains sitemap", robots.includes("/sitemap.xml"), "Sitemap discovery");
