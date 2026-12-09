@@ -26,3 +26,18 @@ for (const [id, entry] of Object.entries(index)) {
 }
 assert(htmlCount >= profiles.length + 2, "Static cache does not include sufficient public HTML");
 console.log("Static page cache: " + htmlCount + " HTML artifacts; " + profiles.length + " profiles prerendered; dynamic routes excluded.");
+
+// The asset-first pilot may publish only the exact two crawler documents.
+const headers = await readFile("dist/client/_headers", "utf8");
+for (const name of ["robots.txt", "sitemap.xml"]) {
+  const original = await readFile("dist/server/prerendered-routes/" + name + ".route");
+  const packaged = await readFile("dist/client/" + name);
+  assert.deepEqual(packaged, original, "Static discovery bytes must match prerender output");
+  const block = headers.split(/\r?\n\r?\n/).find(section => section.startsWith("/" + name + "\n"));
+  assert(block && block.includes("X-Decodista-Asset: discovery-v1"), "Missing asset-first marker for " + name);
+  for (const header of ["Content-Security-Policy", "Strict-Transport-Security", "X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"]) {
+    assert(block.includes(header + ":"), "Missing direct-asset security header " + header);
+  }
+  assert(block.includes("Cache-Control: public, max-age=0, must-revalidate"), "Discovery content must be revalidated on navigation");
+}
+console.log("Asset-first pilot: robots.txt and sitemap.xml exactly match the generated metadata; security headers present.");

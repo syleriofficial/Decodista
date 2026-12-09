@@ -17,7 +17,7 @@ const contentSecurityPolicy = [
   "manifest-src 'self'",
 ].join("; ");
 
-const securityHeaders = [
+export const securityHeaders = [
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "X-Content-Type-Options", value: "nosniff" },
