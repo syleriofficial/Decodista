@@ -349,6 +349,7 @@ const robots = snapshots["/robots.txt"]?.body ?? "";
 if (robots) {
   check("Robots contains sitemap", robots.includes("/sitemap.xml"), "Sitemap discovery");
   check("Robots excludes admin", robots.includes("/admin"), "Admin should not be crawled");
+  check("Robots excludes CMS API", /Disallow:\s*\/api\/decap\//i.test(robots), "Preserve the existing CMS crawler exclusion in the asset-first response");
 }
 const sitemap = snapshots["/sitemap.xml"]?.body ?? "";
 if (sitemap) {
