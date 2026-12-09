@@ -48,10 +48,10 @@ export function publishStaticMetadata({ root, clientOutDir }: { root: string; cl
       if (lower === "vary") assert(/^accept-encoding$/i.test(text.trim()), "Request-dependent metadata");
       if (lower === "cache-control") assert(!/\b(?:private|no-store)\b/i.test(text), "Private metadata cache policy");
     }
-    const source = fs.readFileSync(path.join(root, "dist/server/prerendered-routes", name + ".route"));
-    assert(signature.test(source.toString("utf8")), "Unexpected metadata contents: " + name);
-    // The prerenderer owns the bytes. We only publish an additional asset.
-    fs.writeFileSync(path.join(clientOutDir, name), source);
+    const sourcePath = path.join(root, "dist/server/prerendered-routes", name + ".route");
+    assert(signature.test(fs.readFileSync(sourcePath, "utf8")), "Unexpected metadata contents: " + name);
+    // Preserve exact bytes without relying on Buffer-specific type overloads.
+    fs.copyFileSync(sourcePath, path.join(clientOutDir, name));
     blocks.push([
       pathname,
       "  Content-Type: " + mime,
