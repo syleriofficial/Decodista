@@ -131,37 +131,25 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     slug: "gamma",
     sourceUrl: "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma",
     sourceLabel: "Gamma Help: create presentations, documents and webpages",
-    checkedOn: "2026-11-23",
-    findings: [
-      "Gamma's creation flow supports presentation, document and webpage formats.",
-      "Users can generate a new visual project from a prompt or supplied content.",
-      "The editor permits AI-assisted revisions after generation."
-    ],
-    caveat: "Export format, branding options, AI credits and team permissions depend on the active plan.",
+    checkedOn: "2026-12-10",
+    findings: ["Supports AI-generated presentations, documents, webpages and other visual assets.","Free supports up to ten slides per prompt and ordinary exports.","Paid tiers expand monthly AI credits, models, branding and publishing options."],
+    caveat: "Free starts with 400 non-renewing AI credits; manual editing and ordinary exports do not consume credits. Paid credits refill monthly with up to twice the plan allocation in rollover. Individual workspaces allow AI training by default and offer opt-out in Data Controls; Business and Enterprise exclude training automatically. Verify generated facts, asset rights and sharing settings.",
   },
   {
     slug: "lovable",
     sourceUrl: "https://lovable.dev/build/web-app-builder",
     sourceLabel: "Lovable: AI web app builder",
-    checkedOn: "2026-11-23",
-    findings: [
-      "Lovable describes prompt-driven creation of full-stack web applications.",
-      "The product supports app databases, logins and hosting capabilities.",
-      "It describes integrations for services such as payments and email."
-    ],
-    caveat: "Generated code needs independent security review; cloud and AI credit charges can be separate from workspace subscription terms.",
+    checkedOn: "2026-12-10",
+    findings: ["Builds full-stack web apps with prompts, databases and hosting.","Workspace credits cover building, Cloud, app AI and eligible connectors.","Usage varies by task complexity and app traffic; collaborators share a workspace balance."],
+    caveat: "Free has five daily build credits capped at 30 monthly, plus 20 monthly Cloud credits. Paid workspaces share usage credits across members and services. Hosting and in-app AI may consume credits beyond included grants. Free and Pro users can opt out of future model training; Business and Enterprise content is excluded by default. Provider states users own projects and output subject to third-party rights. Review generated code, database permissions and spending.",
   },
   {
     slug: "replit",
     sourceUrl: "https://replit.com/products/agent",
     sourceLabel: "Replit: Agent product overview",
-    checkedOn: "2026-11-23",
-    findings: [
-      "Replit Agent supports building apps and websites from natural-language requirements.",
-      "Replit provides a cloud environment to edit and work on app code.",
-      "Publishing and deployments are supported within the platform."
-    ],
-    caveat: "Agent usage, hosting, compute, collaboration and deployment allowances vary by plan and resource use.",
+    checkedOn: "2026-12-10",
+    findings: ["Agent builds websites and applications from natural-language requests.","Starter includes limited daily AI usage; Core and Pro offer larger allowances.","Cloud publishing, databases and effort-based AI usage can consume credits."],
+    caveat: "Starter offers limited free daily Agent usage according to provider documentation; exact allowance is unconfirmed. Agent, hosting and database usage can consume paid credits. Replit's current Pro Agreement permits training on customer content unless opted out; Enterprise Agreement restricts such use subject to its exceptions. Do not equate private projects with a blanket training exclusion. Review secrets, code, licensing and spending controls.",
   },
   {
     slug: "elicit",
