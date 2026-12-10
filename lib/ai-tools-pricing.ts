@@ -1146,7 +1146,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     planNames: ["Free","Standard","Pro"],
     priceSummary: "Annual Standard lists €11 per month plus VAT; annual Pro lists €33 per month plus VAT.",
     evidence: "Free and Standard include MP3 and MIDI. Standard allows monetization only on YouTube, Twitch, TikTok and Instagram and includes 15 downloads monthly. Pro includes 300 monthly downloads and high-quality WAV export.",
-    caution: "AIVA retains copyright under Free and Standard; Pro assigns copyright under its terms. That is not a guarantee of copyright protection in every jurisdiction. Only upload reference material you have rights to use.",
+    caution: "Free is noncommercial with attribution and three downloads per month. Standard monetization is limited to four named social platforms; Pro assigns copyrights under the license, not a guarantee of legal copyright protection. AIVA's EULA section 5 grants a perpetual transferable license to train its AI on audio or MIDI supplied through Upload Influence. Only upload material you have rights to license.",
   },
   {
     slug: "mubert",
@@ -1156,9 +1156,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     checkedOn: "2026-12-10",
     pricingUrl: "https://mubert.com/render/pricing",
     planNames: ["Ambassador","Creator","Pro","Ultra"],
-    priceSummary: "Compare generation quotas, download limits and license scope rather than treating all plans as commercial.",
-    evidence: "Creator is for noncommercial projects (100 monthly generations and 50 downloads). Pro includes 500 monthly generations; Ultra includes 1,000. Both list unlimited downloads, with different commercial license scopes.",
-    caution: "Standalone redistribution, streaming-platform music releases and Content ID registration are prohibited. Verify current license and checkout.",
+    priceSummary: "Monthly Creator US$14, Pro US$39 and Ultra US$89; annual totals displayed as US$140, US$390 and US$750.",
+    evidence: "Creator is noncommercial (100 monthly generations and 50 downloads). Pro includes 500 monthly generations; Ultra includes 1,000. Both list unlimited downloads, with different commercial license scopes.",
+    caution: "Ambassador and Creator are noncommercial; Creator permits limited promotion of eligible non-monetized own posts. Pro covers monetized own content and ads; Ultra adds client work and finished apps or games. No standalone distribution or Content ID registration. Previously published eligible projects can remain after expiry, but new uses require an active license. General training treatment of uploaded material is unconfirmed.",
   },
   {
     slug: "soundraw",
@@ -1167,9 +1167,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     checkedOn: "2026-12-10",
     pricingUrl: "https://soundraw.io/pricing",
     planNames: ["Creator","Artist Starter","Artist Pro","Artist Unlimited","Enterprise"],
-    priceSummary: "Compare paid Creator and Artist subscriptions by download quota, format and license.",
+    priceSummary: "Displayed prices vary by region and offer; confirm currency and billing at checkout.",
     evidence: "Creator lists unlimited MP3 downloads; Artist Starter lists ten monthly; Artist Pro lists twenty and WAV or stems; Artist Unlimited lists unlimited downloads.",
-    caution: "This covers the main SOUNDRAW generator, not Grid. Preview access is not a free licensed export. Artist distribution requires a clearly different final song; unmodified tracks in meditation, lo-fi or relaxation content may remain published only during an active subscription. Content ID registration is prohibited.",
+    caution: "Paid Creator covers eligible background music; Artist plans permit distribution only of clearly modified songs. Content ID is prohibited. Unmodified tracks in meditation, lo-fi or relaxation content require an active subscription to remain published. The provider describes in-house music training data, not a blanket promise about user-data training. Preview is not a licensed free download.",
   },
   {
     slug: "reflect",
