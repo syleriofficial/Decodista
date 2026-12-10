@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id" | "coda-ai" | "asana-ai" | "todoist-assist";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -1101,6 +1101,40 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Compare trial and paid studio access, video minutes and watermark terms; current price cards were not available.",
     evidence: "The studio pricing FAQ describes minute deductions rounded to 15-second increments, monthly renewal of minute allowances and full-screen trial watermarks.",
     caution: "Trial is not a permanent free plan. Confirm commercial rights, current prices, credits, and renewal rules before use.",
+  },
+  {
+    slug: "coda-ai",
+    access: "trial",
+    billingModels: ["subscription","bundle","allowance","usage"],
+    checkedOn: "2026-12-10",
+    pricingUrl: "https://help.coda.io/hc/en-us/articles/39555859321357-Coda-AI-credits",
+    planNames: ["Free (AI trial)","Pro","Team","Enterprise"],
+    priceSummary: "Compare paid Doc Maker seats, shared monthly credits and optional additional credit packages.",
+    evidence: "The credits help lists 2,000 monthly credits per Pro Doc Maker, 6,000 for Team and 12,000 for Enterprise, pooled by workspace. Additional credit packages are offered; Superhuman bundle customers must contact support for extra credits.",
+    caution: "The Free workspace AI trial ends when credits run out. Confirm current workspace costs, seat roles, and credit terms; the main pricing cards were not accessible.",
+  },
+  {
+    slug: "asana-ai",
+    access: "paid-listed",
+    billingModels: ["subscription","bundle","allowance"],
+    checkedOn: "2026-12-10",
+    pricingUrl: "https://asana.com/pricing",
+    planNames: ["Personal","Starter","Advanced","Enterprise","Enterprise+"],
+    priceSummary: "Starter is listed at US$10.99 per user per month billed annually; Advanced at US$24.99 per user per month billed annually.",
+    evidence: "Starter includes Asana AI, including AI Studio and Dash. Advanced also lists AI Meetings. Personal lists core work management rather than the paid AI package.",
+    caution: "Do not treat free Personal access as full AI access. Confirm plan-specific credits, add-ons, administrative settings and final local checkout.",
+  },
+  {
+    slug: "todoist-assist",
+    access: "free",
+    billingModels: ["subscription","bundle","allowance"],
+    restriction: "Beginner lists ten monthly AI task capture sessions; Pro and Business list unlimited sessions. Other AI features may have distinct allowances.",
+    checkedOn: "2026-12-10",
+    pricingUrl: "https://www.todoist.com/pricing",
+    planNames: ["Beginner","Pro","Business"],
+    priceSummary: "Pro lists US$7 monthly or US$60 yearly. Business lists US$10 per user monthly or US$96 per user yearly, plus local tax.",
+    evidence: "The current plan table lists AI task capture, including Ramble, at ten sessions per month on Beginner and unlimited sessions on Pro and Business. The AI feature page confirms some free features including Filter Assist.",
+    caution: "Unlimited task capture does not establish unlimited use of every AI feature. Confirm the account's feature availability and billing region.",
   },
 ];
 

@@ -13,6 +13,7 @@ export const AI_ALTERNATIVE_JOBS = {
   "document-translation": "Document translation",
   "marketing-copy": "Marketing copy",
   "brand-voice": "Brand voice",
+  "task-capture": "Capturing tasks from input",
   "task-scheduling": "Task scheduling",
   "calendar-planning": "Calendar planning",
   "workspace-search": "Workspace knowledge search",
@@ -181,6 +182,9 @@ const WORKFLOWS_BY_TOOL = {
   "vidu": ["video-generation"],
   "invideo-ai": ["video-generation","video-editing","script-video","video-composition"],
   "d-id": ["avatar-video","script-video","video-translation","training-video"],
+  "coda-ai": ["workspace-search","document-creation","workspace-automation"],
+  "asana-ai": ["workspace-search","workspace-automation"],
+  "todoist-assist": ["task-capture"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {

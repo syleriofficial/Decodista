@@ -951,6 +951,36 @@ export const AI_TOOLS: readonly AiTool[] = [
     practicalNote: "Trial output is watermarked; obtain permission to use a person's face and voice and check commercial licensing.",
     officialUrl: "https://www.d-id.com/creative-reality-studio/",
   },
+  {
+    slug: "coda-ai",
+    name: "Coda AI",
+    provider: "Coda",
+    category: "productivity",
+    description: "AI tools within Coda documents for drafting content, asking questions about workspace documents and generating structured table content.",
+    useCases: ["Document drafting","Document questions","AI table columns"],
+    practicalNote: "Free workspace users and paid-plan Editors receive a limited AI trial. Continued generation requires eligible paid Doc Maker access; review shared credit limits and data handling.",
+    officialUrl: "https://help.coda.io/hc/en-us/articles/39555802361613-Coda-AI-features",
+  },
+  {
+    slug: "asana-ai",
+    name: "Asana AI",
+    provider: "Asana",
+    category: "productivity",
+    description: "AI work-management features integrated into Asana projects, including work summaries, priority assistance and AI-powered workflows.",
+    useCases: ["Project status summaries","Workspace questions","AI workflow automation"],
+    practicalNote: "Asana Personal is free, but the pricing page lists these AI capabilities with paid tiers. Verify feature availability, AI credits and organization permissions.",
+    officialUrl: "https://help.asana.com/s/article/get-started-with-asana-ai",
+  },
+  {
+    slug: "todoist-assist",
+    name: "Todoist Assist",
+    provider: "Doist",
+    category: "productivity",
+    description: "AI-assisted task management features within Todoist for turning inputs into tasks and creating natural-language task filters.",
+    useCases: ["AI task capture","Email task extraction","Natural-language task filters"],
+    practicalNote: "The free Beginner plan lists ten AI task capture sessions monthly. Check feature-specific limits and verify extracted dates and task details.",
+    officialUrl: "https://www.todoist.com/ai-tools",
+  },
 ] as const;
 
 // A null-prototype lookup prevents inherited property names from resolving as tools.
