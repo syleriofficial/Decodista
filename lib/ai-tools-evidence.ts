@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id" | "coda-ai" | "asana-ai" | "todoist-assist";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -818,6 +818,30 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-06",
     findings: ["Creates videos with digital presenters from text, audio or images.","Provides multilingual video translation.","Supports avatar-led tutorials and communication."],
     caveat: "Trial output is watermarked; obtain permission to use a person's face and voice and check commercial licensing.",
+  },
+  {
+    slug: "coda-ai",
+    sourceUrl: "https://help.coda.io/hc/en-us/articles/39555802361613-Coda-AI-features",
+    sourceLabel: "Coda official AI features help",
+    checkedOn: "2026-12-10",
+    findings: ["Provides a document-aware chat panel.","Creates text and tables from instructions.","AI columns and blocks can refresh generated content as data changes."],
+    caveat: "Free workspace users and paid-plan Editors receive a limited AI trial. Continued generation requires eligible paid Doc Maker access; review shared credit limits and data handling.",
+  },
+  {
+    slug: "asana-ai",
+    sourceUrl: "https://help.asana.com/s/article/get-started-with-asana-ai",
+    sourceLabel: "Asana official AI help",
+    checkedOn: "2026-12-10",
+    findings: ["Smart summaries and status features help review project work.","Dash can surface priorities and follow-up actions.","AI Studio supports no-code workflow steps for routing and approvals."],
+    caveat: "Asana Personal is free, but the pricing page lists these AI capabilities with paid tiers. Verify feature availability, AI credits and organization permissions.",
+  },
+  {
+    slug: "todoist-assist",
+    sourceUrl: "https://www.todoist.com/ai-tools",
+    sourceLabel: "Todoist official AI tools",
+    checkedOn: "2026-12-10",
+    findings: ["Ramble and task capture turn spoken or other input into tasks.","Email Assist extracts actionable information from email.","Filter Assist generates filters from natural-language instructions."],
+    caveat: "The free Beginner plan lists ten AI task capture sessions monthly. Check feature-specific limits and verify extracted dates and task details.",
   },
 ];
 
