@@ -498,7 +498,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted photo editing workspace for removing backgrounds, editing product images and creating product scenes.",
     useCases: ["Background removal","Product photography","Creative image editing"],
-    practicalNote: "Free is for personal, non-commercial use only. Review generated product images for accuracy and confirm rights before using in listings.",
+    practicalNote: "Free is for personal, noncommercial use only. Paid templates and AI outputs may be used commercially subject to source rights and applicable terms. App uploads may be used for training by default; Data Control offers a prospective opt-out. API images are excluded from model improvement. Check the active Space, export limits, product fidelity and third-party asset licenses.",
     officialUrl: "https://www.photoroom.com/",
   },
   {
@@ -508,7 +508,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI features within ClickUp workspaces for knowledge search, task assistance and automation.",
     useCases: ["Workspace knowledge search","Workspace automation","Task assistance"],
-    practicalNote: "Review which workspace data and connected apps the AI can access. Confirm premium model allowances and agent permissions.",
+    practicalNote: "New plans bundle AI allowances; Core includes a Brain trial, and Free Forever has no Brain entitlement on the plan comparison. Legacy add-ons and staged migration differ. ClickUp says workspace data is not used for training and covered model providers have zero retention; ByteDance Seedance and ElevenLabs are expressly excluded from those commitments. Connected agent knowledge can be visible to people who interact with the agent; review permissions and model choice.",
     officialUrl: "https://clickup.com/brain",
   },
   {
@@ -518,7 +518,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Workflow automation platform for connecting apps, using AI-assisted workflow building and executing scheduled or event-triggered tasks.",
     useCases: ["App integrations","Workflow automation","AI workflow steps"],
-    practicalNote: "Review app permissions, approval requirements and task consumption; test workflows on safe sample data before enabling actions.",
+    practicalNote: "Free platform automation is available, but publishing an AI by Zapier step requires a paid plan; free Standard preview is allowed. Model tiers and tool calls affect shared task consumption. Zapier may train on de-identified derived data; opt-out form is available and Company/Enterprise accounts are automatically opted out under current Terms. AI subprocessors are prohibited from training on customer content; own-key and connected-app terms differ. Test workflows and review permissions and costs.",
     officialUrl: "https://zapier.com/",
   },
   {
