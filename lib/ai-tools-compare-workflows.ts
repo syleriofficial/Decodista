@@ -11,9 +11,13 @@ export type AiWorkflowComparisonRow = {
   secondListed: boolean;
 };
 
+let workflowCollator: Intl.Collator | undefined;
+
 export function compareListedAiWorkflows(firstSlug: string, secondSlug: string) {
   const firstJobs = new Set(getAiToolJobs(firstSlug));
   const secondJobs = new Set(getAiToolJobs(secondSlug));
+  workflowCollator ??= new Intl.Collator("en");
+  const collator = workflowCollator;
   const rows: AiWorkflowComparisonRow[] = [...new Set([...firstJobs, ...secondJobs])]
     .map((job) => ({
       job,
@@ -24,7 +28,7 @@ export function compareListedAiWorkflows(firstSlug: string, secondSlug: string) 
     .sort((a, b) => {
       const rank = (row: AiWorkflowComparisonRow) =>
         row.firstListed && row.secondListed ? 0 : row.firstListed ? 1 : 2;
-      return rank(a) - rank(b) || a.label.localeCompare(b.label, "en");
+      return rank(a) - rank(b) || collator.compare(a.label, b.label);
     });
 
   const sharedCount = rows.filter((row) => row.firstListed && row.secondListed).length;
