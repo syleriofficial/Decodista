@@ -168,7 +168,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted visual communication workspace for presentations, documents and web pages.",
     useCases: ["Presentations","Document layouts","Web pages"],
-    practicalNote: "Inspect generated facts, branding, exports and sharing permissions before sending presentations.",
+    practicalNote: "Free starts with 400 non-renewing AI credits; manual editing and ordinary exports do not consume credits. Paid credits refill monthly with up to twice the plan allocation in rollover. Individual workspaces allow AI training by default and offer opt-out in Data Controls; Business and Enterprise exclude training automatically. Verify generated facts, asset rights and sharing settings.",
     officialUrl: "https://gamma.app/",
   },
   {
@@ -178,7 +178,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "AI app builder for generating and iterating on full-stack web applications using natural-language instructions.",
     useCases: ["Build web apps","Create app backends","Publish apps"],
-    practicalNote: "Verify generated authentication, database permissions, runtime costs and code before launching an app.",
+    practicalNote: "Free has five daily build credits capped at 30 monthly, plus 20 monthly Cloud credits. Paid workspaces share usage credits across members and services. Hosting and in-app AI may consume credits beyond included grants. Free and Pro users can opt out of future model training; Business and Enterprise content is excluded by default. Provider states users own projects and output subject to third-party rights. Review generated code, database permissions and spending.",
     officialUrl: "https://lovable.dev/",
   },
   {
@@ -188,7 +188,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Cloud development platform with an AI Agent for building, testing and deploying apps from prompts.",
     useCases: ["Build web apps","Edit software","Deploy projects"],
-    practicalNote: "Check production infrastructure spend, secrets, generated code security and agent usage before deployment.",
+    practicalNote: "Starter offers limited free daily Agent usage according to provider documentation; exact allowance is unconfirmed. Agent, hosting and database usage can consume paid credits. Replit's current Pro Agreement permits training on customer content unless opted out; Enterprise Agreement restricts such use subject to its exceptions. Do not equate private projects with a blanket training exclusion. Review secrets, code, licensing and spending controls.",
     officialUrl: "https://replit.com/",
   },
   {
