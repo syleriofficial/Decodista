@@ -738,7 +738,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "Template-based design and editing workspace with AI image generation, object editing and visual content creation.",
     useCases: ["Social graphics","Creative image editing","Image generation"],
-    practicalNote: "Free AI generations and premium assets have plan-specific limits. Check model terms, asset licensing and generated content before publishing.",
+    practicalNote: "Adobe Express Free provides selected daily AI generations with limited presentation and assistant access. Adobe General Terms exclude customer content from generative AI training except voluntary Stock contributions and customer-requested custom model training. Firefly outputs may be used commercially unless a beta feature expressly prohibits it; separate stock, partner model and third-party rights apply. Exact Express-specific retention and free daily counts were not established.",
     officialUrl: "https://www.adobe.com/express",
   },
   {
@@ -748,7 +748,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted presentation software with automatic slide layouts and editable presentation templates.",
     useCases: ["Presentation design","Slide layouts","Presentation drafting"],
-    practicalNote: "Standard Pro and Team access starts with a 14-day trial, not an ongoing free plan. Check renewal terms and export requirements.",
+    practicalNote: "Beautiful.ai's security documentation states that AI subprocessors cannot train on customer data; business-tier AI APIs retain processed data for at most 30 days for abuse prevention. Directly added content is described as not processed by generative backends; this does not cover information explicitly supplied to AI features. Current Pro pricing differs from older official pages. The standard trial is not ongoing free access; check renewal, sharing and asset rights.",
     officialUrl: "https://www.beautiful.ai/",
   },
   {
@@ -758,7 +758,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted presentation maker that converts prompts and notes into editable slides with Google Slides and PowerPoint export workflows.",
     useCases: ["Presentation design","Slide drafting","Slide editing"],
-    practicalNote: "Basic is capped at ten slides per presentation and excludes PDF and Word uploads. Review generated content and document confidentiality.",
+    practicalNote: "SlidesAI's add-in privacy policy describes sending input text to OpenAI for slide generation. Its connected-assistant policy describes separate presentation storage and deletion within 30 days after deletion, with technical logs retained at most 30 days. These scopes do not establish a universal no-training commitment or every upstream model's retention. Free credits recur monthly; annual paid credits arrive upfront and do not roll over. Review confidential inputs and generated content.",
     officialUrl: "https://www.slidesai.io/",
   },
   {
@@ -768,7 +768,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted presentation platform with an interactive zooming canvas and tools for creating and refining presentation content.",
     useCases: ["Presentation design","Visual storytelling","Presentation drafting"],
-    practicalNote: "Basic AI credits are a starting balance, not a confirmed monthly renewal. Check privacy settings before sharing sensitive presentations.",
+    practicalNote: "Prezi Basic presentations can be publicly visible; paid Standard and higher plans offer privacy controls. Prezi's privacy policy permits training on public user content, and reusable public content may be shared with third-party AI partners for their own training. Terms also permit retaining anonymized or aggregated AI chats for improvement. Basic credit help describes an initial balance plus referrals, not a guaranteed monthly renewal. Review sharing settings, content rights and plan-specific export access.",
     officialUrl: "https://prezi.com/",
   },
   {
