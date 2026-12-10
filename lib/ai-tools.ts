@@ -38,7 +38,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "Generative tools for creating and editing visual content within Adobe's creative ecosystem.",
     useCases: ["Image generation", "Creative editing", "Visual assets"],
-    practicalNote: "Check the specific model, rights guidance and plan limits for your workflow.",
+    practicalNote: "Free has limited daily generations. Paid tiers include monthly credits and unlimited use of select Adobe image models, not every model or feature. Adobe says it does not train Firefly on Creative Cloud subscribers' personal content; Stock contributor licenses and custom training are separate. Commercial use of Adobe-model outputs is allowed unless explicitly restricted; check partner-model terms and third-party rights.",
     officialUrl: "https://www.adobe.com/products/firefly.html",
   },
   {
@@ -48,7 +48,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "Visual design workspace with AI-assisted creation for graphics, presentations and social content.",
     useCases: ["Presentations", "Social graphics", "Design workflows"],
-    practicalNote: "Templates, exports and AI features can differ between plans.",
+    practicalNote: "AI allowance resets monthly; different tools use different amounts and some paid design tools are subject to fair use instead. Canva's November 30 AI Product Terms make AI improvement use by Canva and technology partners subject to privacy settings. Library assets remain licensed, not owned individually. Review asset licenses, third-party app terms and provenance requirements.",
     officialUrl: "https://www.canva.com/magic/",
   },
   {
@@ -58,7 +58,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "General-purpose AI assistant for writing, questions, analysis and everyday problem-solving.",
     useCases: ["Writing & editing", "Learning & research", "Coding assistance"],
-    practicalNote: "Capabilities, limits and connected features depend on the current plan.",
+    practicalNote: "Personal accounts offer model-training controls; Business, Enterprise and Edu workspace content is excluded from training by default. Feedback can allow use of the associated conversation despite an opt-out. Review connected-app permissions, plan-specific usage limits and regional checkout. API billing is separate.",
     officialUrl: "https://chatgpt.com/",
   },
   {
@@ -68,18 +68,18 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "AI assistant used for writing, working with documents and coding-related tasks.",
     useCases: ["Writing & editing", "Document analysis", "Coding assistance"],
-    practicalNote: "Check current model access and plan-specific usage limits.",
+    practicalNote: "Consumer model improvement is configurable; safety review and feedback are separate exceptions. Commercial inputs and outputs are not used for training by default, subject to explicit feedback or opt-in. Check model access, usage limits and local tax. Max and Ultra include monthly API credits under current terms.",
     officialUrl: "https://claude.ai/",
   },
   {
     slug: "cursor",
-    name: "Cursor",
-    provider: "Anysphere",
+    name: "Grok Build (formerly Cursor)",
+    provider: "SpaceXSI",
     category: "coding",
-    description: "AI-focused code editor with assistance for understanding and changing software projects.",
+    description: "AI coding IDE and terminal agent formerly known as Cursor, with codebase assistance and plan-dependent cloud workflows.",
     useCases: ["Codebase navigation", "Code changes", "Developer workflows"],
-    practicalNote: "Review, test and validate any generated code before shipping.",
-    officialUrl: "https://cursor.com/",
+    practicalNote: "Renamed Grok Build on November 30, 2026; the desktop IDE and terminal agent continue under one brand. Legacy Cursor data-use policy describes no training in Privacy Mode, with abuse-review and designated non-ZDR exceptions; disabling it permits training. October 2026 security incident affected some non-Privacy Mode traces and support data. Verify current post-transition terms, review permissions and test all code changes.",
+    officialUrl: "https://grok.com/product/build",
   },
   {
     slug: "elevenlabs",
@@ -88,7 +88,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI audio platform for text-to-speech, voice and dubbing workflows.",
     useCases: ["Voiceovers", "Text to speech", "Dubbing"],
-    practicalNote: "Use voices only with the necessary permissions; check commercial-use terms.",
+    practicalNote: "Free audio output is noncommercial with attribution; paid content has commercial rights subject to product-specific terms and third-party rights. Obtain necessary voice permissions. Data use settings exclude newly submitted data from training after opt-out; Enterprise data is excluded by default except as needed to provide its services.",
     officialUrl: "https://elevenlabs.io/",
   },
   {
@@ -98,7 +98,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "Google's AI assistant for questions, content work and multimodal tasks.",
     useCases: ["Everyday questions", "Writing & planning", "Multimodal tasks"],
-    practicalNote: "Integrations and available models can vary by account and region.",
+    practicalNote: "Gemini History offers chat-content training controls. The November 16 privacy notice states anonymized service-improvement processing and safety review can continue; even with History off, new chats are retained for around two months. Human-reviewed chats may be retained up to three years. Connected services have separate policies.",
     officialUrl: "https://gemini.google.com/",
   },
   {
@@ -108,7 +108,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "AI coding assistance across supported editors and developer workflows.",
     useCases: ["Code suggestions", "Developer questions", "Programming tasks"],
-    practicalNote: "Check supported environments and review suggested changes carefully.",
+    practicalNote: "Individual Copilot interaction data may be used for model improvement; personal settings allow opt-out. GitHub states Business and Enterprise customer data is not used to train AI models. Provider hosting arrangements vary. Review generated code, dependencies, public-code matches and licenses before shipping.",
     officialUrl: "https://github.com/features/copilot",
   },
   {
@@ -116,9 +116,9 @@ export const AI_TOOLS: readonly AiTool[] = [
     name: "Midjourney",
     provider: "Midjourney",
     category: "design",
-    description: "Image-generation tool for developing visual ideas and creative artwork.",
+    description: "AI image and video generation platform with plan-dependent GPU allowances and privacy controls.",
     useCases: ["Concept art", "Visual exploration", "Image generation"],
-    practicalNote: "Check creation controls and current licensing terms for each intended use.",
+    practicalNote: "Creations are public and remixable by default. Pro and Mega offer Stealth, but shared Discord spaces remain visible and Stealth is not a no-training commitment. Midjourney discloses training on user text/image interactions and receives a broad perpetual license to inputs and outputs. Businesses above US$1 million annual revenue require Pro or Mega for asset ownership under the terms; third-party rights and legal copyright eligibility still apply.",
     officialUrl: "https://www.midjourney.com/",
   },
   {
@@ -128,7 +128,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Formerly NotebookLM, Google's source-based research workspace for documents, study and cited answers.",
     useCases: ["Source summaries", "Studying material", "Research notes"],
-    practicalNote: "Formerly called NotebookLM. Check generated answers and citations against original sources.",
+    practicalNote: "Gemini Notebook is the renamed NotebookLM. Google says notebook content is not used directly to train foundational models unless feedback is provided; reviewed feedback may be retained up to three years. Workspace and Education have stronger protections, and data shared with other Google services follows those services' notices. Verify citations and source permissions.",
     officialUrl: "https://notebook.google.com/",
   },
   {
@@ -138,7 +138,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI-assisted answer and research service that can present linked sources.",
     useCases: ["Web research", "Source discovery", "Follow-up questions"],
-    practicalNote: "Open the cited sources; a citation does not guarantee a claim is correct.",
+    practicalNote: "Consumer AI Data Retention can be disabled to opt out of model improvement; memory settings are separate. The provider says Enterprise memory content is not used for model improvement. Check connected-app and third-party terms, and open cited sources to verify claims.",
     officialUrl: "https://www.perplexity.ai/",
   },
   {
@@ -148,7 +148,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Creative AI workspace for generating and working with video.",
     useCases: ["Video generation", "Creative motion", "Video workflows"],
-    practicalNote: "Check the current video models, output limits and credit requirements.",
+    practicalNote: "Free includes a one-time 125-credit grant for eligible accounts, not monthly credits. Unlimited is migrating to Max in stages from December 1, 2026. Runway's standard terms section 4.4 permits training on inputs and outputs and grants broad license rights; commercial output use is permitted subject to the agreement. Enterprise third-party model commitments differ. Check rights to source media and selected model.",
     officialUrl: "https://runwayml.com/",
   },
   {
@@ -158,7 +158,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "AI-powered builder for creating websites and web apps through prompts, with editing and publishing workflows.",
     useCases: ["Build websites","Prototype web apps","Publish projects"],
-    practicalNote: "Review generated code, deployment settings and token limits before relying on a hosted app.",
+    practicalNote: "Free has 1 million monthly tokens and a 300,000 daily cap. Paid plans expand usage and hosting. Bolt describes training exclusions for Enterprise and Team customers under an MSA or DPA. Forge's September announcement describes optional de-identified session sharing for training and dataset licensing; the initial promotion ended October 14. Current Forge allowance and standard consumer training scope require confirmation. Review code, secrets and deployment security.",
     officialUrl: "https://bolt.new/",
   },
   {
@@ -168,7 +168,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted visual communication workspace for presentations, documents and web pages.",
     useCases: ["Presentations","Document layouts","Web pages"],
-    practicalNote: "Inspect generated facts, branding, exports and sharing permissions before sending presentations.",
+    practicalNote: "Free starts with 400 non-renewing AI credits; manual editing and ordinary exports do not consume credits. Paid credits refill monthly with up to twice the plan allocation in rollover. Individual workspaces allow AI training by default and offer opt-out in Data Controls; Business and Enterprise exclude training automatically. Verify generated facts, asset rights and sharing settings.",
     officialUrl: "https://gamma.app/",
   },
   {
@@ -178,7 +178,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "AI app builder for generating and iterating on full-stack web applications using natural-language instructions.",
     useCases: ["Build web apps","Create app backends","Publish apps"],
-    practicalNote: "Verify generated authentication, database permissions, runtime costs and code before launching an app.",
+    practicalNote: "Free has five daily build credits capped at 30 monthly, plus 20 monthly Cloud credits. Paid workspaces share usage credits across members and services. Hosting and in-app AI may consume credits beyond included grants. Free and Pro users can opt out of future model training; Business and Enterprise content is excluded by default. Provider states users own projects and output subject to third-party rights. Review generated code, database permissions and spending.",
     officialUrl: "https://lovable.dev/",
   },
   {
@@ -188,7 +188,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Cloud development platform with an AI Agent for building, testing and deploying apps from prompts.",
     useCases: ["Build web apps","Edit software","Deploy projects"],
-    practicalNote: "Check production infrastructure spend, secrets, generated code security and agent usage before deployment.",
+    practicalNote: "Starter offers limited free daily Agent usage according to provider documentation; exact allowance is unconfirmed. Agent, hosting and database usage can consume paid credits. Replit's current Pro Agreement permits training on customer content unless opted out; Enterprise Agreement restricts such use subject to its exceptions. Do not equate private projects with a blanket training exclusion. Review secrets, code, licensing and spending controls.",
     officialUrl: "https://replit.com/",
   },
   {
@@ -198,7 +198,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI research workspace for finding academic papers, synthesizing findings and conducting structured literature reviews.",
     useCases: ["Academic paper search","Literature reviews","Data extraction"],
-    practicalNote: "Check search coverage, extraction accuracy and the original papers; systematic review access depends on the subscription.",
+    practicalNote: "Basic includes paper discovery and limited advanced research. Advanced workflows share a complexity-based monthly usage pool; unused usage does not roll over. Enterprise data is excluded from training by default according to the provider; individual training terms and retention are not confirmed. Verify extracted data against original papers.",
     officialUrl: "https://elicit.com/",
   },
   {
@@ -208,7 +208,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Academic search engine that uses AI to locate scientific studies and synthesize findings with citations.",
     useCases: ["Academic paper search","Evidence synthesis","Study comparison"],
-    practicalNote: "Inspect the original research, methods and limitations rather than relying on an AI summary or a consensus score.",
+    practicalNote: "The November 1, 2026 privacy policy states that queries, uploads and personal information are not used to train its or third-party AI models. External providers process content to return results and may briefly retain it. Verify cited papers, methods and limitations rather than relying on AI synthesis alone.",
     officialUrl: "https://consensus.app/",
   },
   {
@@ -218,7 +218,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Creative AI video platform for generating short clips from text or images and applying visual effects.",
     useCases: ["Text-to-video","Image-to-video","Creative effects"],
-    practicalNote: "Check model-specific credit costs, clip limits and commercial-use permissions before publishing.",
+    practicalNote: "The current Free account has no recurring generation credits and requires purchasing credit packs for generation; purchases do not grant commercial rights. Paid subscriptions include commercial use subject to model terms and source rights. Pika's terms permit training on anonymized or aggregated content; its privacy policy also describes broader training where legally permitted, API inputs and distinct AI Self rules. Check selected third-party model terms.",
     officialUrl: "https://pika.art/",
   },
   {
@@ -228,7 +228,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Audio and video editing workspace that transcribes recordings and lets creators edit media through the transcript.",
     useCases: ["Transcript-based editing","Podcast editing","Video transcription"],
-    practicalNote: "Review transcript accuracy, export limits and AI usage allowances; obtain permission before uploading recordings.",
+    practicalNote: "Free includes one hour of media processing monthly and 100 one-time AI credits. Descript says project information is used to provide the service unless the user opts into improvement or requests support; Custom Voice training audio is also used for service improvement and samples may undergo human quality review. Enterprise lists training opt-out and custom retention. Obtain recording and voice permissions and verify exports.",
     officialUrl: "https://www.descript.com/",
   },
   {
@@ -238,7 +238,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI creative workspace for generating images from prompts and reference images, then refining them through instruction-based editing.",
     useCases: ["Image generation","Reference-guided creation","Creative image editing"],
-    practicalNote: "Check visibility before uploading confidential assets. Model access, token use and rights depend on the subscription.",
+    practicalNote: "Free generations using only daily tokens without an active paid subscription are owned by Leonardo under its terms, with a perpetual nonexclusive commercial-use license to the user. Paid generations are assigned to the user subject to law and terms. Public content may be used for training; private content is excluded absent express consent. Making public content private cannot undo prior use. Free creations are public per pricing. Check model-specific rights and visibility.",
     officialUrl: "https://leonardo.ai/",
   },
   {
@@ -248,7 +248,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI image creation and editing workspace for illustrations, posters and designs containing text.",
     useCases: ["Image generation","Poster design","Creative image editing"],
-    practicalNote: "Proofread generated lettering and check image visibility, licensing and credit costs before publishing.",
+    practicalNote: "New ordinary accounts from November 26, 2026 start with zero free credits; some older accounts and creator-badge accounts retain weekly credits. Paid packs or subscriptions enable private generation, but app privacy does not imply training exclusion. Provider permits commercial use of app outputs subject to third-party rights; hosted API excludes training except flagged policy violations, and Enterprise shared-model training is excluded. Self-hosted model licensing is separate.",
     officialUrl: "https://ideogram.ai/",
   },
   {
@@ -258,7 +258,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "Speech generation workspace for turning scripts into narration with adjustable voices, speed and tone.",
     useCases: ["Voiceovers","Text to speech","Training narration"],
-    practicalNote: "The free Studio workspace does not support downloads. Check generation time, rights and consent before publishing.",
+    practicalNote: "Free Studio provides ten minutes of generation without downloads or commercial rights. Paid voiceover rights do not permit reselling Murf's voices or training other models. Murf's API agreement and MSA exclude customer-data model training; this is not automatically a blanket commitment for ordinary Studio accounts. Obtain consent for voice use and confirm workspace-specific quotas.",
     officialUrl: "https://murf.ai/text-to-speech",
   },
   {
@@ -268,7 +268,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "Creator-focused speech workspace for producing voiceovers, dubbing and adjusting synthetic narration.",
     useCases: ["Voiceovers","Text to speech","Dubbing"],
-    practicalNote: "Studio and the reading app are separate subscriptions. Free Studio access does not include commercial rights; check export eligibility.",
+    practicalNote: "Studio is separate from the reader and API. Free pricing excludes commercial rights and MP3 export. The Studio terms allow commercial use subject to rights and applicable terms, and permit content analysis for research and service improvement; voice samples and models are separately governed by biometric policy or consent. Do not infer a blanket no-training promise or free commercial rights. Obtain voice-owner permission and required verification.",
     officialUrl: "https://speechify.com/ai-voice-generator/",
   },
   {
@@ -278,7 +278,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music creation platform for generating songs from prompts or supplied lyrics, with editing and arrangement tools on eligible plans.",
     useCases: ["Music generation","Song creation","Music editing"],
-    practicalNote: "Song downloads have plan-specific limits. Check permissions for supplied material and commercial use; provider permission does not guarantee copyright protection.",
+    practicalNote: "Free offers 50 daily generation credits but no recurring downloads or commercial rights; help describes up to seven lifetime trial downloads. Paid song generation and download allowances are distinct. Current terms authorize use of submissions for model development and training; voice models must resemble the user's own voice. Commercial rights are subject to permitted downloads and remix restrictions; older free-song rights guidance differs, so confirm eligibility before monetizing old tracks.",
     officialUrl: "https://suno.com/",
   },
   {
@@ -288,7 +288,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music creation service for generating and refining songs from prompts, with in-platform listening and sharing.",
     useCases: ["Music generation","Song creation","Music variations"],
-    practicalNote: "Official help states audio, video and stem downloads are disabled. Check current export availability and rights before subscribing.",
+    practicalNote: "Official Help Center states audio, video and stem downloads are disabled, including for subscribers. Free has 10 daily credits and an additional 100 monthly credits, with three 130-second songs per day. Current terms and privacy pages did not render readable text; commercial rights, user-content training and retention are unverified. Do not subscribe expecting export or commercial distribution.",
     officialUrl: "https://www.udio.com/",
   },
   {
@@ -298,7 +298,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "Personal AI assistant for everyday questions, writing and web-based tasks, with separate Microsoft 365 subscription integrations.",
     useCases: ["Everyday questions","Writing and editing","Web research"],
-    practicalNote: "Microsoft 365 desktop integration and AI limits depend on the subscription and account owner. Check consumer privacy settings before sharing documents.",
+    practicalNote: "Standalone consumer Copilot offers model-training opt-out separate from personalization; Microsoft documents 18-month conversation history with deletion controls. Copilot inside Microsoft 365 home apps has a separate commitment that prompts, responses and file contents are not used for foundation-model training. AI benefits in shared subscriptions are for the subscription owner. Check local plan and usage limits.",
     officialUrl: "https://copilot.cloud.microsoft/",
   },
   {
@@ -308,7 +308,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "AI assistant with chat, image and video creation, and access through Grok apps or X, subject to account features.",
     useCases: ["Everyday questions","Writing and editing","Image generation"],
-    practicalNote: "X Subscription bundles Grok, Cursor and X; older plans can remain active. Review the applicable training and privacy settings for your access surface.",
+    practicalNote: "The X Subscription combines Grok, Grok Build (formerly Cursor) and X; legacy subscriptions may continue. X Help documents training opt-out for public data and Grok interactions, separate personalization controls, feedback exceptions and deleted conversation removal within 30 days subject to security/legal exceptions. Standalone Grok and organizational terms are separate. Check the relevant privacy settings and verify outputs.",
     officialUrl: "https://grok.com/",
   },
   {
@@ -318,7 +318,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "Consumer AI assistant for asking questions, learning and creating text using DeepSeek models.",
     useCases: ["Everyday questions","Writing and editing","Learning support"],
-    practicalNote: "DeepSeek's privacy policy describes processing and storage of personal data in China. Do not upload confidential information without assessing applicable requirements.",
+    practicalNote: "The hosted consumer assistant is advertised as free; API and Harness are separate. Its privacy policy permits data processing for model improvement, describes training opt-out rights and chat deletion controls, and states personal data is collected, processed and stored in China. Input and account data may be retained while the account exists, with legal and other exceptions. Assess confidentiality and local organizational rules before uploading sensitive material.",
     officialUrl: "https://chat.deepseek.com/",
   },
   {
@@ -328,7 +328,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "Mistral's AI workspace combines a chat assistant for work and a coding agent, previously known as Le Chat on the chat side.",
     useCases: ["Writing and editing","Coding assistance","Web research"],
-    practicalNote: "Review training opt-out settings, connector permissions and plan usage before sharing work material or authorizing coding actions.",
+    practicalNote: "Vibe combines the former Le Chat assistant with coding workflows. Mistral states that ordinary Vibe input and output data are used for training by default, with an opt-out in admin or mobile settings; Enterprise is opted out by default. Feedback with a comment can authorize use regardless of plan. Uploaded documents count as inputs. Review connector permissions, agent actions, fair-use limits and separate API billing.",
     officialUrl: "https://chat.mistral.ai/",
   },
   {
@@ -338,7 +338,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "AI assistant for questions, creative work and multimodal chat through the web, Meta AI app and supported Meta messaging surfaces.",
     useCases: ["Everyday questions","Writing and editing","Multimodal questions"],
-    practicalNote: "Feature availability and privacy controls differ across apps and regions. Meta describes use of AI interactions for improvement; review the applicable settings.",
+    practicalNote: "Everyday Meta AI remains free; some advanced features have usage limits. Meta states ordinary AI interactions are used to improve AI and selected partners may receive AI messages and general region information to answer queries. Meta describes Incognito Chats as processed in an environment inaccessible to Meta, but availability and scope are feature-specific. Do not infer blanket no-training protection; check relevant app and region terms.",
     officialUrl: "https://www.meta.ai/",
   },
   {
@@ -348,7 +348,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Coding agent for working in software repositories through desktop, terminal, IDE and cloud workflows.",
     useCases: ["Code changes","Codebase navigation","Software testing"],
-    practicalNote: "Review generated changes, tests, sandbox settings and approvals before granting repository access or deploying code.",
+    practicalNote: "Codex is included in ChatGPT plans including Free and Go. Eligible agent features share usage; optional credits and eligible paid resets are separate. Personal ChatGPT model-training settings apply to Codex conversations; feedback may authorize use even after opt-out. Business, Enterprise and Edu exclude workspace content from training by default. Review sandbox, repository permissions and generated changes before deployment.",
     officialUrl: "https://openai.com/codex/",
   },
   {
@@ -358,7 +358,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Agentic coding tool for delegating repository changes, debugging and tests through terminal, IDE and other supported clients.",
     useCases: ["Code changes","Debugging","Software testing"],
-    practicalNote: "Check permissions before executing commands. An ANTHROPIC_API_KEY environment variable can cause separate API charges.",
+    practicalNote: "Claude and Claude Code share subscription limits. Pro and Max have five-hour and weekly caps; verified Ultra accounts have weekly caps without a five-hour cap. Max and Ultra included monthly API credits cannot be used in Claude Code. An ANTHROPIC_API_KEY can override subscription authentication and incur charges. Consumer training is configurable, with feedback and safety exceptions; commercial inputs and outputs are excluded by default, subject to opt-in. Review agent permissions and tests.",
     officialUrl: "https://claude.com/product/claude-code",
   },
   {
@@ -368,7 +368,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "AI development workspace built on the Windsurf editor, combining an IDE with agent management and task delegation.",
     useCases: ["Code changes","Developer workflows","Agent management"],
-    practicalNote: "Existing Windsurf settings and plans migrate to Devin Desktop. Review delegated work and permissions before merging code.",
+    practicalNote: "Formerly Windsurf, Devin Desktop offers an IDE and agent management. Cognition's November 16 platform terms permit customer data training; paid tiers can opt out, with Teams admin control. Opt-out enables zero data retention at model providers, subject to safety and legal exceptions. Free-tier opt-out is not documented in these terms. Outputs are assigned to users to the extent permitted by law; integrations and third-party rights remain separate. Review access and generated changes.",
     officialUrl: "https://devin.ai/desktop",
   },
   {
@@ -378,7 +378,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Prompt-driven application builder for generating interfaces, connecting backend services and deploying web projects.",
     useCases: ["Build web apps","Build websites","Deploy projects"],
-    practicalNote: "Validate generated code, authentication, database access and hosting costs; generation credits do not cover every running-app expense.",
+    practicalNote: "Free has a seven-message daily limit. Plus and Business include $30 monthly credits per user and $2 daily credits on login. The Business card specifies training opt-out by default; Enterprise excludes training. Vercel's AI Policy distinguishes Hobby, trial Pro and paid Pro settings; do not assume identical controls for all v0 tiers. Verify team settings, deployment costs, generated code and third-party licenses.",
     officialUrl: "https://v0.app/",
   },
   {
@@ -388,7 +388,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Agentic development workspace with specification-driven coding, IDE and terminal workflows.",
     useCases: ["Spec-driven development","Code changes","Developer workflows"],
-    practicalNote: "Review specifications and code changes. Task complexity and model choice affect credit consumption; add-on credits can incur charges.",
+    practicalNote: "Kiro Free and individual subscriptions permit content use for service improvement including training by default; opt-out is available. Enterprise content and eligible Amazon Q Developer Pro access are excluded from improvement. Free inputs may still be stored for up to 60 days for abuse detection, and model-specific retention may apply. Individual content is stored in US East (N. Virginia). Review permissions and generated code.",
     officialUrl: "https://kiro.dev/",
   },
   {
@@ -398,7 +398,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Writing assistant for checking grammar, improving clarity and revising text in supported apps.",
     useCases: ["Grammar checking","Writing and editing","Tone adjustment"],
-    practicalNote: "Review suggestions for meaning and accuracy; check organizational rules before sending sensitive drafts.",
+    practicalNote: "Grammarly Free and single-user Pro allow training opt-out, with training on by default; self-serve multi-user Pro also defaults on with admin controls. Enterprise, Education and eligible sales-purchased organizational accounts default off. Editor documents remain until deleted; tailored assistance has separate controls. Check suggestions and avoid uploading confidential material without permission.",
     officialUrl: "https://www.grammarly.com/",
   },
   {
@@ -408,7 +408,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Language AI platform for translating text and documents, with separate writing and voice products.",
     useCases: ["Text translation","Document translation","Translation glossaries"],
-    practicalNote: "Free-service terms prohibit submitting confidential or personal data. Review translations of important documents with a qualified human.",
+    practicalNote: "Free Translator terms prohibit submitting personal or confidential data and allow temporary processing for model improvement. Paid Translator plans advertise no data training; paid document translation content is generally deleted after processing, while saved translations, glossaries and reference materials have separate storage rules. Review important translations with a qualified human.",
     officialUrl: "https://www.deepl.com/translator",
   },
   {
@@ -418,7 +418,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Text revision workspace with paraphrasing, grammar checking, translation and summarization tools.",
     useCases: ["Paraphrasing","Grammar checking","Text translation"],
-    practicalNote: "Verify meaning and citations. AI detection is not proof of authorship; follow academic and workplace rules.",
+    practicalNote: "Official October 22 help lists 100 words per free paraphrase, while some premium landing pages still list 125; verify the active surface. QuillBot uses inputs for improvement and personalization; supported extensions offer separate prospective text-storage and training opt-outs. Team inputs are excluded from training. AI detection is not proof of authorship.",
     officialUrl: "https://quillbot.com/",
   },
   {
@@ -428,7 +428,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Marketing-focused content workspace with brand voice settings, campaign assets and configurable agents.",
     useCases: ["Marketing copy","Brand voice","Content drafting"],
-    practicalNote: "Review marketing claims and brand assets before publishing. Do not treat generated copy as independently verified.",
+    practicalNote: "Jasper states customer content is not used to train underlying LLMs. Its SaaS agreement explicitly prohibits training on customer property, but general Terms section 3 grants broad rights for service and AI-model improvement; do not infer an unconditional no-training promise for all accounts. Review applicable contract, output rights and marketing claims.",
     officialUrl: "https://www.jasper.ai/",
   },
   {
@@ -438,7 +438,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI features inside a workspace for documents, knowledge search, meeting notes and agent workflows.",
     useCases: ["Workspace knowledge search","Document drafting","Workspace automation"],
-    practicalNote: "Check permissions for connected sources and agent actions. AI credits and data retention depend on workspace plan.",
+    practicalNote: "Free and Plus include a limited AI trial, not recurring unrestricted AI access. Business includes separate Standard and Select credit pools; extra shared credits may cost more. Notion's AI subprocessors are contractually prohibited from training on customer data. Free, Plus and Business providers retain AI data for up to 30 days; Enterprise defaults to zero retention for most models, with opt-in exceptions and separate External Agent rules. Review connector and recording permissions.",
     officialUrl: "https://www.notion.com/product/ai",
   },
   {
@@ -448,7 +448,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting assistant for live transcription, speaker identification, searchable conversations and AI meeting workflows.",
     useCases: ["Meeting transcription","Meeting summaries","Recording search"],
-    practicalNote: "Notify participants and obtain necessary consent before recording. Verify speaker names and decisions.",
+    practicalNote: "Otter's general privacy policy permits training its own models using de-identified recordings and transcripts; third-party AI providers are prohibited from training on customer data. Enterprise workspaces are opted out by default under their agreement. Ordinary deleted conversations leave Trash after 30 days, subject to applicable controls. Notify participants and obtain necessary recording consent; verify speaker names, transcripts and decisions.",
     officialUrl: "https://otter.ai/",
   },
   {
@@ -458,7 +458,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "AI meeting assistant for transcribing calls, searching discussions and producing summaries and action items.",
     useCases: ["Meeting transcription","Meeting summaries","Action items"],
-    practicalNote: "Get recording consent and review access controls, retention and sharing settings before enabling automatic attendance.",
+    practicalNote: "Fireflies states meeting content and personal data are excluded from AI training and vendors are contractually barred from training on them. Free has 400 minutes of team storage; unlimited transcription depends on eligible auto-join. Free-plan help describes 20 monthly AI credits, but billing help describes one-time credits, so do not assume renewal. Paid advanced AI credit purchases and auto-upgrades can add charges; check billing settings. Obtain recording consent and review sharing and retention.",
     officialUrl: "https://fireflies.ai/",
   },
   {
@@ -468,7 +468,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Avatar video platform for creating presenter-led videos from scripts and translating existing videos.",
     useCases: ["Avatar videos","Script-to-video","Video translation"],
-    practicalNote: "Use only voices and likenesses you have permission to reproduce; check language support, export limits and credit charges.",
+    practicalNote: "Free allows three videos monthly, up to one minute each, for personal/noncommercial evaluation only. Paid output rights are subject to terms and third-party rights. HeyGen's privacy policy permits model training with opt-out by contacting the provider; business/enterprise contractual processing is separate. Video-based Digital Twins require a consent video; voice cloning requires permission regardless of plan. Review biometric handling and credit consumption.",
     officialUrl: "https://www.heygen.com/",
   },
   {
@@ -478,7 +478,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "AI presenter video workspace for turning scripts into training, onboarding and communication videos.",
     useCases: ["Avatar videos","Script-to-video","Training videos"],
-    practicalNote: "Check consent for custom avatars, language accuracy and content usage permissions before distributing videos.",
+    practicalNote: "Basic includes monthly video and survey allowances plus credits; downloads and watermark removal are paid benefits. Customer terms limit use of customer data to instructions and consent, while allowing usage information to improve integrated services. Custom avatars require the person's consent; stock avatars in paid social advertising require written permission from Synthesia. Verify script accuracy and use rights.",
     officialUrl: "https://www.synthesia.io/",
   },
   {
@@ -488,7 +488,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Creative workspace for generating and refining images and moving-image assets with Luma and supported third-party models.",
     useCases: ["Text-to-video","Image-to-video","Video editing"],
-    practicalNote: "Review model-specific usage, resolution and commercial rights. Video-to-video processing may cost more than short draft generation.",
+    practicalNote: "Current Luma creative workspace incorporates Dream Machine workflows. The pricing page lists paid Plus, Pro and Ultra; older help describes free trial access but current trial allocation is unconfirmed. Standard terms authorize input use for model development; Enterprise and API terms have distinct no-training commitments. Commercial output must be generated under an eligible active paid subscription. Check third-party models, source rights and credit costs.",
     officialUrl: "https://lumalabs.ai/app",
   },
   {
@@ -498,7 +498,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted photo editing workspace for removing backgrounds, editing product images and creating product scenes.",
     useCases: ["Background removal","Product photography","Creative image editing"],
-    practicalNote: "Free is for personal, non-commercial use only. Review generated product images for accuracy and confirm rights before using in listings.",
+    practicalNote: "Free is for personal, noncommercial use only. Paid templates and AI outputs may be used commercially subject to source rights and applicable terms. App uploads may be used for training by default; Data Control offers a prospective opt-out. API images are excluded from model improvement. Check the active Space, export limits, product fidelity and third-party asset licenses.",
     officialUrl: "https://www.photoroom.com/",
   },
   {
@@ -508,7 +508,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI features within ClickUp workspaces for knowledge search, task assistance and automation.",
     useCases: ["Workspace knowledge search","Workspace automation","Task assistance"],
-    practicalNote: "Review which workspace data and connected apps the AI can access. Confirm premium model allowances and agent permissions.",
+    practicalNote: "New plans bundle AI allowances; Core includes a Brain trial, and Free Forever has no Brain entitlement on the plan comparison. Legacy add-ons and staged migration differ. ClickUp says workspace data is not used for training and covered model providers have zero retention; ByteDance Seedance and ElevenLabs are expressly excluded from those commitments. Connected agent knowledge can be visible to people who interact with the agent; review permissions and model choice.",
     officialUrl: "https://clickup.com/brain",
   },
   {
@@ -518,7 +518,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Workflow automation platform for connecting apps, using AI-assisted workflow building and executing scheduled or event-triggered tasks.",
     useCases: ["App integrations","Workflow automation","AI workflow steps"],
-    practicalNote: "Review app permissions, approval requirements and task consumption; test workflows on safe sample data before enabling actions.",
+    practicalNote: "Free platform automation is available, but publishing an AI by Zapier step requires a paid plan; free Standard preview is allowed. Model tiers and tool calls affect shared task consumption. Zapier may train on de-identified derived data; opt-out form is available and Company/Enterprise accounts are automatically opted out under current Terms. AI subprocessors are prohibited from training on customer content; own-key and connected-app terms differ. Test workflows and review permissions and costs.",
     officialUrl: "https://zapier.com/",
   },
   {
@@ -528,7 +528,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Visual automation workspace for combining AI agents with app integrations and configured workflow steps.",
     useCases: ["App integrations","Workflow automation","AI workflow steps"],
-    practicalNote: "Limit agent permissions, test action paths and set spending controls; review external model billing when using your own provider connection.",
+    practicalNote: "Free includes 1,000 monthly platform credits; Make AI Provider is available on all plans, whereas custom provider connections require paid access. Built-in agent operations and model tokens can consume credits separately; custom providers may bill tokens separately. Make's Toolkit and Maia document no-training commitments for those features, not a verified blanket commitment for every agent workflow. Agent processing region depends on model and connection, and an EU organization zone does not guarantee EU-only processing. Limit permissions and review spend.",
     officialUrl: "https://www.make.com/ai-agents",
   },
   {
@@ -538,7 +538,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Visual workflow automation platform combining application integrations, data transformation and AI agent steps, with cloud and self-hosted deployment options.",
     useCases: ["Workflow automation","App integrations","AI workflow steps"],
-    practicalNote: "Self-hosting requires infrastructure and maintenance. Review the Sustainable Use License and external model costs before commercial deployment.",
+    practicalNote: "The free self-hosted Community Edition is not a free managed cloud plan. The October 6 license FAQ permits internal workflows and client services where only your organization configures workflow logic; hosting n8n as a service, white-labeling or letting external users configure workflows requires a commercial license. n8n AI Terms exclude customer content and output from model training, with aggregated de-identified prompts and usage data permitted for improvement. Third-party LLM terms, execution logs and infrastructure costs remain separate.",
     officialUrl: "https://n8n.io/",
   },
   {
@@ -548,7 +548,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "AI application development platform for configuring chatflows, agents, model integrations and knowledge retrieval pipelines.",
     useCases: ["AI workflow steps","Knowledge retrieval","AI application building"],
-    practicalNote: "Review model API expenses, knowledge-base limits, permissions and deployment responsibilities before using private documents or production workloads.",
+    practicalNote: "Dify Cloud Sandbox includes 200 introductory model message credits, not a monthly recurring allowance. Starting December 14, 2026, new Sandbox workspaces have 500 monthly app runs; existing Sandbox workspaces start that cap January 1, 2027. All Cloud plans receive workspace RPM limits from December 14. Dify's June 30 privacy policy excludes AI interaction data from model training by Dify and managed model subprocessors; bring-your-own-key providers follow their own terms. Self-hosting requires infrastructure and a review of the applicable Community license.",
     officialUrl: "https://dify.ai/",
   },
   {
@@ -558,7 +558,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "Visual communication workspace for turning written ideas into diagrams and other explanatory graphics, with presentation and export workflows.",
     useCases: ["Text-to-visuals","Explanatory diagrams","Presentations"],
-    practicalNote: "Check generated labels and relationships for accuracy. Free exports carry branding and some formats have export limits.",
+    practicalNote: "Napkin may use anonymized interaction data for AI improvement on self-serve accounts; opt out in Data Privacy or via the Teamspace administrator. Enterprise customer data is excluded from training. AI inference providers cannot train general-purpose models on Customer Personal Data. Generated outputs may be used commercially under the terms, but individual design components cannot be extracted for separate use. Check generated labels, relationships, branding and export formats.",
     officialUrl: "https://www.napkin.ai/",
   },
   {
@@ -568,7 +568,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Scholarly research assistant and citation search platform for exploring papers and the context in which research is cited.",
     useCases: ["Academic paper search","Citation context","Research evidence synthesis"],
-    practicalNote: "Inspect the original citation passage and study design. Supporting or contrasting citations are not independent proof of a claim; full-text access may vary.",
+    practicalNote: "Scite's terms and privacy policy exclude Customer Data, including inputs, outputs, queries and usage data, from model training. Pro API keys are for evaluation and do not grant unrestricted production or commercial access. Terms restrict bulk extraction, redistribution and training on Scite-derived content. Inspect underlying papers and citation context; a citation classification is not proof of study quality.",
     officialUrl: "https://scite.ai/",
   },
   {
@@ -578,7 +578,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI-assisted literature discovery platform for exploring related papers, citation networks and organized research collections.",
     useCases: ["Academic paper search","Citation mapping","Research collections"],
-    practicalNote: "Use multiple seed papers and independent database searches to reduce discovery bias. Citation connections do not establish study quality.",
+    practicalNote: "ResearchRabbit states that it does not train AI models using users' articles or notes, or sell that research data. Institutional guidance describes encrypted US-based AWS storage. Full privacy and terms pages did not expose readable policy text in this review; exact retention and licensing remain unverified. Use multiple seed papers and independent database searches to reduce discovery bias.",
     officialUrl: "https://www.researchrabbit.ai/",
   },
   {
@@ -588,7 +588,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI research workspace for literature searches, questions about PDF papers and multi-step research tasks.",
     useCases: ["Academic paper search","PDF research","Research evidence synthesis"],
-    practicalNote: "Check source passages, references and extracted data before relying on AI explanations. Review document privacy and Agent credit consumption.",
+    practicalNote: "SciSpace Help states uploaded PDFs are private and excluded from AI training on Free and Paid accounts. This is not a verified universal commitment for every input, integration or account type. Agent credit documentation differs on Advanced annual and Max allowances; verify account-specific entitlement. Check original research passages, citations and extracted data.",
     officialUrl: "https://scispace.com/",
   },
   {
@@ -598,7 +598,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting capture and note-taking workspace for recording conversations, generating transcripts and reviewing AI summaries.",
     useCases: ["Meeting transcription","Meeting summaries","Action items"],
-    practicalNote: "Get participant consent and review sharing defaults, retention and integration permissions before recording confidential meetings.",
+    practicalNote: "Fathom uses de-identified customer data to improve its own AI models; individual and organization opt-out controls are available. Its AI subprocessors are contractually prohibited from training on customer data. Free includes limited advanced summary templates and time-limited MCP access. Obtain recording consent, review sharing defaults and connected assistant policies, and verify meeting summaries.",
     officialUrl: "https://www.fathom.ai/",
   },
   {
@@ -608,7 +608,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting assistant combining audio noise reduction with transcription, summaries and action-item generation.",
     useCases: ["Noise cancellation","Meeting transcription","Meeting summaries"],
-    practicalNote: "Check device compatibility, recording consent and data policies. Noise reduction availability varies by device and product.",
+    practicalNote: "Krisp's current Meeting AI plans offer a seven-day trial, not permanent free access. Noise cancellation and English desktop transcription process locally; non-English transcription, mobile and uploaded media use cloud processing. Saved recordings and summaries remain in cloud storage until deleted, subject to retention policies. Krisp states third-party AI providers are opted out of training. Obtain participant consent and check device support and storage.",
     officialUrl: "https://krisp.ai/",
   },
   {
@@ -618,7 +618,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "AI meeting note-taking service for recording conversations, reviewing transcripts and generating meeting insights and reports.",
     useCases: ["Meeting transcription","Meeting summaries","Meeting reports"],
-    practicalNote: "Obtain consent before recording. Review account-level AI allowances, export access, recording retention and sharing settings.",
+    practicalNote: "tl;dv states that neither it nor its model providers train on customer meetings, and describes EU hosting and processing. Free recordings are archived after three days and scheduled for deletion after three months; the download window opens four weeks before scheduled deletion. The first ten meetings receive full AI notes, then automatic notes cover only the first ten minutes. Obtain participant consent and check connected-app sharing, export and retention controls.",
     officialUrl: "https://tldv.io/",
   },
   {
@@ -628,7 +628,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "AI writing assistant for revising wording, adjusting tone and improving grammar.",
     useCases: ["Paraphrasing","Grammar checking","Writing and editing"],
-    practicalNote: "Review suggested wording for changes in meaning and factual accuracy. Daily AI limits and regional pricing apply.",
+    practicalNote: "Wordtune's consumer terms permit use of user content for algorithm improvement; its privacy policy describes training and de-identified data use. Business terms permit anonymized input/output training unless a subscription provides otherwise, including the separately contracted Traceless Model. Consumer summarization-derived content is restricted to personal use by the terms. Verify meaning, source rights and plan-specific permissions before publishing.",
     officialUrl: "https://www.wordtune.com/",
   },
   {
@@ -638,7 +638,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Multilingual writing assistant with grammar, spelling, style and AI paraphrasing tools.",
     useCases: ["Grammar checking","Paraphrasing","Writing and editing"],
-    practicalNote: "Free grammar and paraphrasing are web-based; the browser extension requires Premium. Check language-specific coverage and privacy terms.",
+    practicalNote: "LanguageTool's current Learneo privacy policy explicitly excludes individual and team user inputs from language algorithm/model training by default. This is not a zero-storage commitment; editor, account and integration data have separate processing rules. Free web grammar and paraphrasing remain available; the March 24, 2026 update restricts browser extensions to Premium. Verify language coverage, text limits and sensitive-document permissions.",
     officialUrl: "https://languagetool.org/",
   },
   {
@@ -648,7 +648,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Writing and editing assistant offering grammar feedback, writing reports, AI rephrasing and story analysis features.",
     useCases: ["Grammar checking","Manuscript editing","Paraphrasing"],
-    practicalNote: "Review suggested edits against author intent. Full manuscript analysis can require additional story credits.",
+    practicalNote: "ProWritingAid states that user text is not used to train its models or improve its services; submitted grammar-checking text and corrections are deleted after checking. Saved documents are a separate feature, and access may occur with permission or when legally required. Users retain ownership of uploaded content. Review edits and AI-generated suggestions; originality is not guaranteed. Whole-manuscript critiques can require separately purchased Story Credits.",
     officialUrl: "https://prowritingaid.com/",
   },
   {
@@ -658,7 +658,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "Browser-based audio recording and editing tools with AI-assisted speech enhancement.",
     useCases: ["Podcast editing","Speech enhancement","Audio recording"],
-    practicalNote: "Listen to enhanced speech for artifacts and changes in clarity. Free and premium processing and export limits differ.",
+    practicalNote: "Adobe's general terms exclude local and cloud content from generative AI training except voluntary Adobe Stock submissions. Its Creative Cloud and Document Cloud content-analysis FAQ distinguishes product improvement from generative training and offers controls. Podcast-specific retention and precise processing terms are not established here. Free enhancement is audio-only; Firefly Pro includes Podcast Premium with video, adjustable enhancement and expanded downloads. Obtain recording permissions and listen for altered speech.",
     officialUrl: "https://podcast.adobe.com/",
   },
   {
@@ -668,7 +668,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "Browser-based audio and video tools for removing noise, enhancing speech and editing recorded material.",
     useCases: ["Noise removal","Speech enhancement","Podcast editing"],
-    practicalNote: "Free processing applies only to short portions of files for many tools. Review output and upload privacy before processing longer recordings.",
+    practicalNote: "Current Audo uses prepaid credits, not the legacy Studio subscription. Terms limit permission to processing files for requested tools and preserve user ownership of files and results. November 7 privacy policy states signed-in files/results are deleted after 24 hours and signed-out free runs after one hour; analytics session recordings may contain filenames or text, and third-party AI providers can retain data under their own terms. No blanket no-training or zero-retention claim verified. Obtain voice consent and review output.",
     officialUrl: "https://audo.ai/",
   },
   {
@@ -678,7 +678,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI editing service for recorded audio and video podcasts with speech cleanup, transcription and automated removal of unwanted sounds.",
     useCases: ["Podcast editing","Filler word removal","Noise removal"],
-    practicalNote: "Review automatic cuts for lost context and natural timing. Check upload retention and consent before sharing sensitive recordings.",
+    practicalNote: "Cleanvoice states that it does not train on user data, hosts data in the EU and deletes guest uploads within four hours. Terms section 11 specifies deletion of uploaded content and results within seven days, subject to technical and legal exceptions; operational metadata may remain. Text features can involve third-party language models, whose exact retention and training commitments were not independently established. Review automatic cuts and obtain recording permissions.",
     officialUrl: "https://cleanvoice.ai/",
   },
   {
@@ -688,7 +688,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Video editor with timeline editing, automated captions, voiceover and AI-assisted composition of existing footage.",
     useCases: ["Video editing","Auto captions","Video composition"],
-    practicalNote: "Personal and work accounts have different licenses. Premium assets and 4K personal exports require qualifying access; captions use cloud speech processing.",
+    practicalNote: "Personal free editing supports watermark-free 1080p exports for eligible projects. Microsoft's auto-compose documentation states that media processing occurs in the browser without training on media files; this is feature-specific. Autocaptions send audio to Azure Cognitive Services and store generated captions with the project. Media backup and organizational accounts have separate cloud processing and sharing controls. Check stock licenses and premium entitlements.",
     officialUrl: "https://clipchamp.com/",
   },
   {
@@ -698,7 +698,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Browser-based video editor with transcript editing, automatic subtitles and AI-assisted content repurposing.",
     useCases: ["Video editing","Auto captions","Short clip creation"],
-    practicalNote: "Check caption accuracy and upload rights. Free exports are watermarked and subject to duration and resolution limits.",
+    practicalNote: "Kapwing states it does not train models on customer content or personal data. It seeks contractual restrictions on AI subprocessors where available; Enterprise protections differ, so do not assume universal third-party no-training or zero retention. Free projects have watermarks, 720p and four-minute export caps; the comparison table lists 30 monthly export minutes despite an unlimited-export headline. Storage and upload quotas conflict across official pages. Verify workspace limits, sharing settings, source rights and voice consent.",
     officialUrl: "https://www.kapwing.com/",
   },
   {
@@ -708,18 +708,18 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "AI-assisted video repurposing service that selects short clips from longer footage and generates captions and reframing.",
     useCases: ["Short clip creation","Auto captions","Video editing"],
-    practicalNote: "Review selected excerpts for context, caption accuracy and rights. Do not rely on predicted virality as a guarantee of views.",
+    practicalNote: "Free includes 60 monthly credits without rollover, watermarked exports and a three-day export window. Paid OpusClip and Agent Opus share a credit balance; Agent Opus has a separate free allowance. OpusClip's privacy policy allows AI research and model-development processing and explicitly offers EU/EEA residents an objection/opt-out by email. A worldwide no-training commitment is not established. Check source rights, editing context and caption accuracy; virality predictions are not guarantees.",
     officialUrl: "https://www.opus.pro/",
   },
   {
-    slug: "remove-bg",
-    name: "remove.bg",
-    provider: "remove.bg",
+    slug: "removal-ai",
+    name: "Removal.AI",
+    provider: "Removal.AI",
     category: "design",
-    description: "Automatic image background removal for producing cutouts from uploaded photographs.",
+    description: "AI background removal and photo cutout service with web editing, bulk processing and desktop tools.",
     useCases: ["Background removal","Photo cutouts","Transparent images"],
-    practicalNote: "Free web previews are limited to 0.25 megapixels and personal use. Check commercial-use terms, output resolution and image-upload privacy.",
-    officialUrl: "https://www.remove.bg/",
+    practicalNote: "Free web downloads are personal-use low-resolution (0.25 MP); registration grants one high-resolution credit. Current pricing advertises paid commercial use, but Terms section 2.1 has contradictory wording about private use; obtain written confirmation before commercial output use. Privacy policy says uploaded and result images are used only for background removal, not shared and deleted within one hour; the FAQ says image-free logs last up to three months. Explicit comprehensive training and upstream terms are not independently established.",
+    officialUrl: "https://removal.ai/",
   },
   {
     slug: "pixelcut",
@@ -728,7 +728,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI photo editor for background removal, product photography, image enhancement and creative editing.",
     useCases: ["Background removal","Product photography","Creative image editing"],
-    practicalNote: "Free access is limited; HD exports and batch processing are paid features. Verify generated product details and model-specific credit use.",
+    practicalNote: "Pixelcut Free offers limited basic editing and watermark-free exports; paid Pro and Business advertise commercial licensing and higher allowances. Help describes typical free usage of three times daily and paid soft limits for some generative tools, so unlimited basic editing is not unlimited generation. Terms grant a processing license limited to operation and maintenance; saved projects are encrypted and private according to help. A comprehensive no-training promise and upstream retention rules were not established. Check model-specific costs and rights.",
     officialUrl: "https://www.pixelcut.ai/",
   },
   {
@@ -738,7 +738,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "Template-based design and editing workspace with AI image generation, object editing and visual content creation.",
     useCases: ["Social graphics","Creative image editing","Image generation"],
-    practicalNote: "Free AI generations and premium assets have plan-specific limits. Check model terms, asset licensing and generated content before publishing.",
+    practicalNote: "Adobe Express Free provides selected daily AI generations with limited presentation and assistant access. Adobe General Terms exclude customer content from generative AI training except voluntary Stock contributions and customer-requested custom model training. Firefly outputs may be used commercially unless a beta feature expressly prohibits it; separate stock, partner model and third-party rights apply. Exact Express-specific retention and free daily counts were not established.",
     officialUrl: "https://www.adobe.com/express",
   },
   {
@@ -748,7 +748,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted presentation software with automatic slide layouts and editable presentation templates.",
     useCases: ["Presentation design","Slide layouts","Presentation drafting"],
-    practicalNote: "Standard Pro and Team access starts with a 14-day trial, not an ongoing free plan. Check renewal terms and export requirements.",
+    practicalNote: "Beautiful.ai's security documentation states that AI subprocessors cannot train on customer data; business-tier AI APIs retain processed data for at most 30 days for abuse prevention. Directly added content is described as not processed by generative backends; this does not cover information explicitly supplied to AI features. Current Pro pricing differs from older official pages. The standard trial is not ongoing free access; check renewal, sharing and asset rights.",
     officialUrl: "https://www.beautiful.ai/",
   },
   {
@@ -758,7 +758,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted presentation maker that converts prompts and notes into editable slides with Google Slides and PowerPoint export workflows.",
     useCases: ["Presentation design","Slide drafting","Slide editing"],
-    practicalNote: "Basic is capped at ten slides per presentation and excludes PDF and Word uploads. Review generated content and document confidentiality.",
+    practicalNote: "SlidesAI's add-in privacy policy describes sending input text to OpenAI for slide generation. Its connected-assistant policy describes separate presentation storage and deletion within 30 days after deletion, with technical logs retained at most 30 days. These scopes do not establish a universal no-training commitment or every upstream model's retention. Free credits recur monthly; annual paid credits arrive upfront and do not roll over. Review confidential inputs and generated content.",
     officialUrl: "https://www.slidesai.io/",
   },
   {
@@ -768,7 +768,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted presentation platform with an interactive zooming canvas and tools for creating and refining presentation content.",
     useCases: ["Presentation design","Visual storytelling","Presentation drafting"],
-    practicalNote: "Basic AI credits are a starting balance, not a confirmed monthly renewal. Check privacy settings before sharing sensitive presentations.",
+    practicalNote: "Prezi Basic presentations can be publicly visible; paid Standard and higher plans offer privacy controls. Prezi's privacy policy permits training on public user content, and reusable public content may be shared with third-party AI partners for their own training. Terms also permit retaining anonymized or aggregated AI chats for improvement. Basic credit help describes an initial balance plus referrals, not a guaranteed monthly renewal. Review sharing settings, content rights and plan-specific export access.",
     officialUrl: "https://prezi.com/",
   },
   {
@@ -778,7 +778,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI-assisted work planner that schedules tasks around deadlines and calendar events and supports project planning.",
     useCases: ["Task scheduling","Calendar planning","Project planning"],
-    practicalNote: "The pricing page offers a trial rather than a permanent free plan. Check calendar permissions, credit consumption and renewal terms.",
+    practicalNote: "The pricing page lists a free trial rather than permanent free access. Motion's security policy states that neither Motion nor its third-party LLM providers train models on customer data; LLM inputs and outputs may be stored temporarily. Check calendar permissions, credit consumption and renewal terms.",
     officialUrl: "https://www.usemotion.com/",
   },
   {
@@ -788,7 +788,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI calendar planning service that schedules focus time, habits, tasks and meetings around existing events.",
     useCases: ["Calendar planning","Focus time","Task scheduling"],
-    practicalNote: "Lite is designed for a single user. Review calendar permissions and plan-specific scheduling windows before connecting work calendars.",
+    practicalNote: "Lite is designed for a single user and lists five AI agents and a one-week scheduling horizon. Reclaim states that customer data is not used for AI training. Review calendar permissions, version-specific limits and retention before connecting work calendars.",
     officialUrl: "https://reclaim.ai/",
   },
   {
@@ -798,7 +798,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI daily planner combining task lists with calendar time blocking, duration estimates and scheduling suggestions.",
     useCases: ["Daily planning","Task scheduling","Calendar planning"],
-    practicalNote: "Free supports one calendar account, one task account and up to three scheduled recurring tasks. Verify calendar permissions and AI data handling.",
+    practicalNote: "Free supports one calendar account, one task account and up to three scheduled recurring tasks according to the FAQ. Trevor describes a personal scheduling model trained on calendar data; its site also lists third-party LLM features. Do not infer a blanket no-training policy. Review calendar permissions and external model terms.",
     officialUrl: "https://www.trevorai.com/",
   },
   {
@@ -808,7 +808,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Research reading tool that turns supplied articles and other documents into structured summary flashcards.",
     useCases: ["Document summaries","Research reading","Flashcard organization"],
-    practicalNote: "Free summarization is limited; verify the current allowance and check extracted claims against the original paper.",
+    practicalNote: "Free summarization is limited. The provider's FAQ says imported originals are deleted after processing; its privacy policy distinguishes stored summaries and account information from originals. Model-training terms were not established. Verify claims against the paper and upload only material you are permitted to share.",
     officialUrl: "https://www.scholarcy.com/",
   },
   {
@@ -818,7 +818,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI-assisted paper reader that explains selected passages and supports follow-up questions about complex text.",
     useCases: ["Research reading","Passage explanations","Document questions"],
-    practicalNote: "Free uses basic models; advanced explanations of figures and equations are listed on Pro. Verify explanations against original research.",
+    practicalNote: "Free uses basic models; advanced visual and mathematical explanations are listed on Pro. Public privacy-policy routes could not be verified in this review, so retention, training and third-party processing remain unconfirmed. Avoid sensitive or unpublished uploads until terms are clear; verify explanations against the paper.",
     officialUrl: "https://www.explainpaper.com/",
   },
   {
@@ -828,7 +828,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Document question-answering platform for uploaded files with source references and team knowledge workflows.",
     useCases: ["Document questions","Document summaries","Source verification"],
-    practicalNote: "Free lists 60 pages per month; the homepage also lists ten answers. Check OCR eligibility, document permissions and upload terms.",
+    practicalNote: "Free lists 60 monthly pages; the homepage also lists ten answers without a reset interval. Humata states it does not train models on documents or questions. Its privacy policy separately prohibits generalized AI training on connected-storage data and explains that selected imports remain until deleted even after disconnecting the storage service. Review OCR access, sharing permissions and third-party processing.",
     officialUrl: "https://www.humata.ai/",
   },
   {
@@ -838,7 +838,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Workflow and AI agent builder connecting app actions, models and approval steps.",
     useCases: ["Cross-app automation","AI agent workflows","Approval steps"],
-    practicalNote: "Credit costs depend on runs and AI activity. Configure permissions and human approval before allowing actions.",
+    practicalNote: "Credit costs depend on runs and AI activity. The provider's security page says workflow data and prompts are not used for model training, but model inputs and outputs are stored in run history. Check retention and separately connected providers; require human approval for consequential actions.",
     officialUrl: "https://www.activepieces.com/",
   },
   {
@@ -848,7 +848,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Business AI agent platform for connecting tools, sharing agents and tracking AI spending.",
     useCases: ["Business agent building","App-connected tasks","Agent cost monitoring"],
-    practicalNote: "Current pricing emphasizes agents and describes workflows as legacy. Review connector permissions and credit charges.",
+    practicalNote: "Current pricing emphasizes agents and describes workflows as legacy. Section 21 of the privacy policy permits training on Self-Serve content; Enterprise content is excluded unless requested in writing. OpenAI and Anthropic API agreements are described as prohibiting training on Gumloop API data. Review connector permissions and plan-specific terms before sharing sensitive content.",
     officialUrl: "https://www.gumloop.com/",
   },
   {
@@ -858,7 +858,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Business agent platform focused on coordinating specialist agents for revenue and operational processes.",
     useCases: ["Multi-agent processes","Lead research","Business process automation"],
-    practicalNote: "The current pricing page lists enterprise sales contact rather than a public amount. Review approvals and access controls.",
+    practicalNote: "Enterprise pricing is by quote. The provider advertises no training on customer data and regional hosting in the EU, US or Australia on its platform page. Confirm contractual scope, retention and third-party model terms; review approvals and access controls.",
     officialUrl: "https://relevanceai.com/",
   },
   {
@@ -868,7 +868,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting assistant for recording conversations, generating transcripts and summaries, and searching past meetings.",
     useCases: ["Meeting transcription","Meeting summaries","Follow-up automation"],
-    practicalNote: "Basic includes three transcription hours per month and short storage periods. Obtain recording consent and verify notes.",
+    practicalNote: "Basic includes three transcription hours monthly and limited storage. The provider's DPA prohibits training on customer data absent express written opt-in and requires AI subprocessors not to train on it. Review retention, connected services and recording consent; verify notes.",
     officialUrl: "https://meetgeek.ai/",
   },
   {
@@ -878,7 +878,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting notes platform that transcribes conversations, extracts tasks and supports questions about recorded discussions.",
     useCases: ["Meeting transcription","Meeting summaries","Action items"],
-    practicalNote: "Free-plan limits differ between the pricing table and Notes help page; confirm applicable recording, credit and retention limits before relying on it.",
+    practicalNote: "Free Notes includes five one-time meeting-recording hours, not five hours each month. Media uploads have a separate cap and consume credits. The privacy policy excludes Enterprise content from model training; other plans have an opt-out. Check that setting and obtain consent before recording.",
     officialUrl: "https://www.sembly.ai/",
   },
   {
@@ -888,7 +888,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting assistant and conversation intelligence platform for meeting notes, scheduling and customer-facing follow-ups.",
     useCases: ["Meeting transcription","Meeting summaries","CRM follow-ups"],
-    practicalNote: "Recorder seats require a paid plan after the trial; free viewer access does not include full recorder access.",
+    practicalNote: "Recorder seats require paid access after the trial. Avoma's help states it does not train its models on customer data; its enterprise agreements can document that commitment. Review subprocessors, sharing permissions and recording consent before use.",
     officialUrl: "https://www.avoma.com/",
   },
   {
@@ -898,7 +898,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "AI-assisted prose editor for readability, sentence revision and grammar feedback.",
     useCases: ["Readability editing","Grammar review","Sentence rewriting"],
-    practicalNote: "The basic editor and desktop edition are distinct from Plus AI access. Review rewritten passages for changes in meaning.",
+    practicalNote: "Basic and desktop editing are separate from Plus AI. The provider states neither Hemingway nor its AI providers train on your writing, documents are not stored on its servers, and users retain ownership of their edits. Review rewritten text for changes in meaning.",
     officialUrl: "https://hemingwayapp.com/hemingway-editor-plus",
   },
   {
@@ -908,7 +908,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Writing assistant offering predictive text suggestions, drafting, revision and source-linked research.",
     useCases: ["Drafting text","Revising text","Predictive writing suggestions"],
-    practicalNote: "Free accounts have limited monthly AI credits. Verify cited sources, especially for factual claims.",
+    practicalNote: "Free accounts have limited monthly credits. The provider's terms allow certain usage and interaction data to improve and train its systems; users can request an opt-out from general-system training, which does not exclude personalized training. Check terms before sharing sensitive material; verify citations.",
     officialUrl: "https://www.hyperwriteai.com/",
   },
   {
@@ -918,7 +918,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Academic writing workspace combining document drafting, citation management and AI-assisted text completion.",
     useCases: ["Academic drafting","Citation management","Research writing"],
-    practicalNote: "Free AI requests and PDF uploads are capped. Verify each citation against the original paper and follow institutional AI policies.",
+    practicalNote: "Free AI requests and uploads are capped. Jenni says drafts, prompts and outputs are not used to train its own models; relevant context can be processed by third-party AI providers. Check current provider terms and verify citations against original papers.",
     officialUrl: "https://jenni.ai/",
   },
   {
@@ -988,7 +988,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music composition assistant for generating and editing tracks using styles and audio or MIDI influences.",
     useCases: ["Music composition","Instrumental arrangements","MIDI editing"],
-    practicalNote: "Free compositions are noncommercial, require attribution, and have three monthly downloads. Review the license before using reference audio or monetizing output.",
+    practicalNote: "Free is noncommercial with attribution and three downloads per month. Standard monetization is limited to four named social platforms; Pro assigns copyrights under the license, not a guarantee of legal copyright protection. AIVA's EULA section 5 grants a perpetual transferable license to train its AI on audio or MIDI supplied through Upload Influence. Only upload material you have rights to license.",
     officialUrl: "https://www.aiva.ai/",
   },
   {
@@ -998,7 +998,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music generation and editing workspace for background tracks guided by text, image, mood, genre and tempo.",
     useCases: ["Background music","Prompt-guided music","Track editing"],
-    practicalNote: "Free Ambassador tracks are for noncommercial projects with attribution. Generation and download allowances differ, and direct standalone music distribution is prohibited.",
+    practicalNote: "Ambassador and Creator are noncommercial; Creator permits limited promotion of eligible non-monetized own posts. Pro covers monetized own content and ads; Ultra adds client work and finished apps or games. No standalone distribution or Content ID registration. Previously published eligible projects can remain after expiry, but new uses require an active license. General training treatment of uploaded material is unconfirmed.",
     officialUrl: "https://mubert.com/render",
   },
   {
@@ -1008,7 +1008,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music generator for background scores and instrumental beats with plan-dependent downloads and export formats.",
     useCases: ["Background scores","Instrumental beats","Music production"],
-    practicalNote: "Paid licenses differ for background use and modified tracks for music distribution. Do not assume preview generation includes licensed downloads.",
+    practicalNote: "Paid Creator covers eligible background music; Artist plans permit distribution only of clearly modified songs. Content ID is prohibited. Unmodified tracks in meditation, lo-fi or relaxation content require an active subscription to remain published. The provider describes in-house music training data, not a blanket promise about user-data training. Preview is not a licensed free download.",
     officialUrl: "https://soundraw.io/",
   },
   {
@@ -1018,7 +1018,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "Local Markdown note-taking app with an optional bring-your-own-key AI assistant for searching notes, summaries and writing improvements.",
     useCases: ["Note search","Text summaries","Writing improvement"],
-    practicalNote: "The Mac app is free, but AI requires your own provider API key and is billed separately. Mobile subscriptions are separate from AI usage.",
+    practicalNote: "Reflect Open for Mac is free, but optional AI requires a separately billed provider key. Notes marked private are excluded from AI note access, not from sync or backup. Review the chosen AI and sync providers' terms. Reflect Classic is a separate maintained product.",
     officialUrl: "https://reflect.app/",
   },
   {
@@ -1028,7 +1028,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI email assistant operating within Gmail or Outlook to organize messages, prepare drafts and surface follow-ups.",
     useCases: ["Inbox triage","Email drafting","Follow-up reminders"],
-    practicalNote: "The dedicated assistant page lists a 30-day trial. Review email and calendar permissions, and confirm the subscription before connecting an inbox.",
+    practicalNote: "The dedicated Email Assistant page lists a 30-day trial and states that email is not used to train external AI models. The Go privacy FAQ separately describes configurable first-party training and optional connector indexing; do not generalize across products. Review inbox permissions and drafts before sending.",
     officialUrl: "https://superhuman.com/agents/email-assistant",
   },
 ] as const;

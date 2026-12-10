@@ -361,7 +361,7 @@ assert(aiToolsPricingData.includes('PRICING_CHECKED_ON = "2026-11-21"') &&
   aiToolsPricingData.includes('https://chatgpt.com/pricing/') &&
   aiToolsPricingData.includes('https://claude.com/pricing') &&
   aiToolsPricingData.includes('https://one.google.com/intl/en_in/about/google-ai-plans/') &&
-  aiToolsPricingData.includes('https://www.perplexity.ai/pro') &&
+  aiToolsPricingData.includes('https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you') &&
   aiToolsPricingData.includes('US$200/year'),
   "Dated pricing claims must point to official provider sources with billing context");
 assert(
@@ -389,16 +389,33 @@ assert(aiToolsPricingData.includes("matchesAiPricingFilter") &&
   packageScripts["release:check"].includes("npm run ai:pricing:test"),
   "Pricing classifications must drive discovery, pricing and comparisons");
 
+// Check every current record rather than requiring the initial November batch dates.
+const pricingRecords = [...aiToolsPricingData.matchAll(/^  \{\n    slug: "([^"]+)",\n([\s\S]*?)^  \},$/gm)];
+const evidenceRecords = [...aiToolsEvidence.matchAll(/^  \{\n    slug: "([^"]+)",\n([\s\S]*?)^  \},$/gm)];
+const catalogSlugs = [...aiToolsData.matchAll(/^    slug: "([^"]+)",$/gm)].map(match => match[1]);
+assert.equal(pricingRecords.length, 100, "All 100 AI tools need dated official plan records");
+assert.equal(evidenceRecords.length, 100, "All 100 AI tools need dated provider evidence");
+assert.equal(new Set(catalogSlugs).size, 100, "Catalog must contain 100 distinct slugs");
+assert.deepEqual(pricingRecords.map(record => record[1]).sort(), [...catalogSlugs].sort(), "Pricing records must match the active catalog");
+assert.deepEqual(evidenceRecords.map(record => record[1]).sort(), [...catalogSlugs].sort(), "Evidence records must match the active catalog");
+for (const [records, urlField] of [[pricingRecords, "pricingUrl"], [evidenceRecords, "sourceUrl"]]) {
+  for (const [, slug, record] of records) {
+    const checkedOn = record.match(/^    checkedOn: "(\d{4}-\d{2}-\d{2})",$/m)?.[1];
+    const date = new Date(checkedOn + "T00:00:00Z");
+    assert(Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === checkedOn, "Valid dated source required: " + slug);
+    assert(record.includes('    ' + urlField + ': "https://'), "HTTPS provider source required: " + slug);
+    if (urlField === "pricingUrl") {
+      assert(/^    priceSummary: ".+",$/m.test(record) && /^    billingModels: \[.*\],$/m.test(record), "Pricing and billing context required: " + slug);
+    }
+  }
+}
 assert(aiToolsPricingData.includes('PRICING_LAST_EXPANDED_ON = "2026-11-23"') &&
-  aiToolsPricingData.includes("checkedOn: PRICING_CHECKED_ON") &&
-  (aiToolsPricingData.match(/    slug: "/g) || []).length === 100 &&
-  (aiToolsPricingData.match(/checkedOn: PRICING_LAST_EXPANDED_ON/g) || []).length === 12 &&
-  aiToolsPricingData.includes('https://cursor.com/pricing') &&
+  aiToolsPricingData.includes('https://docs.grok.com/build/agents-window/models-and-pricing') &&
   aiToolsPricingData.includes('https://docs.github.com/en/copilot/get-started/plans') &&
   aiToolsPricingData.includes('https://elevenlabs.io/pricing') &&
   aiToolsPricingData.includes('https://support.google.com/gemininotebook/answer/16213268') &&
   aiToolsPricingData.includes('https://www.canva.com/pricing/'),
-  "All 100 AI tools need dated official plan records, with separate dates for earlier reviews");
+  "Current official plan sources must remain documented");
 assert(aiToolsExplorer.includes('href={`/ai-tools/pricing#plan-${tool.slug}`}') &&
   aiToolsProfile.includes('href={`/ai-tools/pricing#plan-${tool.slug}`}') &&
   aiToolsCompare.includes('firstPlans.planNames.join(" · ")') &&

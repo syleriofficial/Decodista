@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
+import ts from "typescript";
 import { chromium } from "playwright";
 import { readAiToolsSeoInventory, inspectAiToolsSeo } from "./ai-tools-seo-audit.mjs";
 
@@ -9,6 +10,17 @@ const outputDir = "artifacts/ai-tools-qa";
 await mkdir(outputDir, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const results = [];
+// Use the dated source ledger to verify that the rendered date is the record's
+// actual date, rather than pinning the browser to superseded audit batches.
+const pricingSource = await readFile(new URL("../lib/ai-tools-pricing.ts", import.meta.url), "utf8");
+const pricingJs = ts.transpileModule(pricingSource, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+const { AI_TOOL_PRICING } = await import("data:text/javascript;base64," + Buffer.from(pricingJs).toString("base64"));
+const pricingBySlug = new Map(AI_TOOL_PRICING.map(record => [record.slug, record]));
+async function assertPlanReviewDate(card, slug) {
+  const record = pricingBySlug.get(slug);
+  assert(record, "Missing dated plan record: " + slug);
+  assert.equal(await card.locator(".ai-tools-price-reviewed time").getAttribute("datetime"), record.checkedOn, "Rendered review date must match source ledger: " + slug);
+}
 
 async function navigate(page, path) {
   const response = await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 45000 });
@@ -134,7 +146,7 @@ try {
       const freeNames = await collectDirectoryPages(page, ".ai-tools-card h3");
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert.equal(freeNames.length, 77);
+      assert.equal(freeNames.length, 76);
       for (const name of ["Gemini", "Perplexity", "Photoroom"]) assert(freeNames.includes(name));
       for (const name of ["Notion AI", "ClickUp Brain²", "Jasper", "Zapier"]) assert(!freeNames.includes(name));
       await page.locator("#ai-tools-plan-filter").selectOption("trial");
@@ -195,8 +207,8 @@ try {
         ["Organize workspace", "Organize workspace", ["Asana AI", "ClickUp Brain²", "Coda AI", "Motion", "Notion AI", "Reclaim.ai", "Reflect", "Superhuman Email Assistant", "Todoist Assist", "Trevor AI"]],
         ["AI avatar videos", "Create avatar videos", ["D-ID", "HeyGen", "Synthesia"]],
         ["Automate workflows", "Automate workflows", ["Activepieces", "Dify", "Gumloop", "Make AI Agents", "Relevance AI", "Zapier", "n8n"]],
-        ["Product photography", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "remove.bg"]],
-        ["Remove the background from a product photo", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "remove.bg"]],
+        ["Product photography", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "Removal.AI"]],
+        ["Remove the background from a product photo", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "Removal.AI"]],
         ["Create an original song", "Generate music", ["AIVA", "Mubert Render", "SOUNDRAW", "Suno", "Udio"]],
         ["Edit a podcast transcript", "Edit podcasts", ["Adobe Podcast", "Audo AI", "Cleanvoice AI", "Descript"]],
         ["Add subtitles to a video", "Edit videos", ["Descript", "Kapwing", "Luma AI", "Microsoft Clipchamp", "OpusClip", "Pika", "Runway", "invideo AI"]],
@@ -372,7 +384,7 @@ try {
         "An explicit task choice must restore its documented shortlist");
       assert.deepEqual(
         (await tasks.locator(".ai-task-match h4").allInnerTexts()).map(x => x.trim()).sort(),
-        ["Claude Code", "Cursor", "Devin Desktop (formerly Windsurf)", "GitHub Copilot", "Kiro", "OpenAI Codex"]);
+        ["Claude Code", "Devin Desktop (formerly Windsurf)", "GitHub Copilot", "Grok Build (formerly Cursor)", "Kiro", "OpenAI Codex"]);
       assert((await tasks.getByRole("link", { name: "Compare two starting points" }).getAttribute("href"))?.includes("first=cursor&second=github-copilot"));
       await tasks.getByRole("button", { name: "Build an app" }).click();
       assert.deepEqual(
@@ -591,7 +603,7 @@ try {
         await noOverflow(page, "development profile " + slug, view.width);
       }
       await navigate(page, "/ai-tools/kiro");
-      assert((await page.locator("main").innerText()).includes("April 30, 2027"));
+      assert((await page.locator("main").innerText()).includes("up to 60 days for abuse detection"), "Kiro privacy caveat must disclose possible free-input retention");
       await navigate(page, "/ai-tools/compare?first=otter-ai&second=fireflies-ai");
       assert.deepEqual(await page.locator('[data-workflow="meeting-transcription"] td').allInnerTexts(), ["Listed use", "Listed use"]);
       assert.deepEqual(await page.locator('[data-workflow="action-items"] td').allInnerTexts(), ["Not listed here", "Listed use"]);
@@ -687,6 +699,7 @@ try {
         "Show all one hundred official-source pricing snapshots");
       assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 100,
         "Each plan source must show its own last-reviewed date");
+      for (const record of AI_TOOL_PRICING) await assertPlanReviewDate(page.locator("#plan-" + record.slug), record.slug);
       assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-capabilities").count(), 100,
         "Every plan card must show official-document product details");
       assert.equal(await page.locator('.ai-tools-price-card .ai-tools-price-actions a[target="_blank"]').count(), 100,
@@ -695,71 +708,71 @@ try {
         "Each provider needs a separate source for documented capabilities");
       for (const slug of ["elicit", "consensus"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("30 November 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       for (const slug of ["pika", "descript"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("30 November 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       for (const slug of ["leonardo-ai", "ideogram"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("30 November 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       for (const slug of ["murf-ai", "speechify-studio", "suno", "udio"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("30 November 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
       assert((await page.locator("#plan-suno").innerText()).includes("Platinum"));
-      assert((await page.locator("#plan-udio").innerText()).includes("disabled downloads"));
-      assert((await page.locator("#plan-murf-ai").innerText()).includes("cannot be downloaded"));
+      assert((await page.locator("#plan-udio").innerText()).includes("downloads are disabled"));
+      assert((await page.locator("#plan-murf-ai").innerText()).includes("no project downloads or commercial rights"));
       for (const slug of ["microsoft-copilot", "grok", "deepseek", "mistral-vibe", "meta-ai"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("30 November 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
-      assert((await page.locator("#plan-grok").innerText()).includes("legacy plans"));
+      assert((await page.locator("#plan-grok").innerText()).toLowerCase().includes("legacy plans"));
       assert((await page.locator("#plan-deepseek").innerText()).includes("developer API"));
       assert((await page.locator("#plan-meta-ai").innerText()).includes("Meta One Core"));
       for (const slug of ["openai-codex", "claude-code", "devin-desktop", "v0", "kiro"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("5 December 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
-      assert((await page.locator("#plan-openai-codex").innerText()).includes("shared ChatGPT subscriptions"));
-      assert((await page.locator("#plan-claude-code").innerText()).includes("API charges"));
+      assert((await page.locator("#plan-openai-codex").innerText()).includes("share allowances and credit pools"));
+      assert((await page.locator("#plan-claude-code").innerText()).includes("API key authentication can cause separate charges"));
       assert((await page.locator("#plan-devin-desktop").innerText()).includes("Windsurf"));
       assert((await page.locator("#plan-kiro").innerText()).includes("Power"));
       for (const slug of ["grammarly", "deepl", "quillbot", "jasper", "notion-ai", "otter-ai", "fireflies-ai"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("5 December 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
-      assert((await page.locator("#plan-notion-ai").innerText()).includes("limited AI trials"));
+      assert((await page.locator("#plan-notion-ai").innerText()).includes("limited AI trial access"));
       assert((await page.locator("#plan-jasper").innerText()).includes("No permanent free plan"));
       for (const slug of ["heygen", "synthesia", "luma-ai", "photoroom", "clickup-brain", "zapier", "make-ai-agents"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("5 December 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
-      for (const slug of ["n8n", "dify", "napkin-ai", "scite", "researchrabbit", "scispace", "fathom", "krisp", "tldv", "wordtune", "languagetool", "prowritingaid", "adobe-podcast", "audo-ai", "cleanvoice-ai", "clipchamp", "kapwing", "opusclip", "remove-bg", "pixelcut", "adobe-express", "beautiful-ai", "slidesai", "prezi", "motion", "reclaim-ai", "trevor-ai", "scholarcy", "explainpaper", "humata", "activepieces", "gumloop", "relevance-ai", "meetgeek", "sembly-ai", "avoma", "hemingway-editor-plus", "hyperwrite", "jenni-ai", "vidu", "invideo-ai", "d-id"]) {
+      for (const slug of ["n8n", "dify", "napkin-ai", "scite", "researchrabbit", "scispace", "fathom", "krisp", "tldv", "wordtune", "languagetool", "prowritingaid", "adobe-podcast", "audo-ai", "cleanvoice-ai", "clipchamp", "kapwing", "opusclip", "removal-ai", "pixelcut", "adobe-express", "beautiful-ai", "slidesai", "prezi", "motion", "reclaim-ai", "trevor-ai"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("6 December 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-capabilities a[target='_blank']").count(), 1);
       }
-      assert((await page.locator("#plan-languagetool").innerText()).includes("extension access"));
-      assert((await page.locator("#plan-prowritingaid").innerText()).includes("story credits"));
+      assert((await page.locator("#plan-languagetool").innerText()).includes("Browser extension is Premium-only"));
+      assert((await page.locator("#plan-prowritingaid").innerText()).includes("Story Credits"));
       assert((await page.locator("#plan-audo-ai").innerText()).includes("pay as you go") || (await page.locator("#plan-audo-ai").innerText()).includes("Pay as you go"));
       assert((await page.locator("#plan-cleanvoice-ai").innerText()).includes("30 minutes"));
       assert((await page.locator("#plan-adobe-podcast").innerText()).includes("Firefly Pro"));
       assert((await page.locator("#plan-kapwing").innerText()).includes("watermark"));
       assert((await page.locator("#plan-opusclip").innerText()).includes("three days"));
-      for (const slug of ["coda-ai", "asana-ai", "todoist-assist", "aiva", "mubert", "soundraw", "reflect", "superhuman-email-assistant"]) {
+      for (const slug of ["scholarcy", "explainpaper", "humata", "activepieces", "gumloop", "relevance-ai", "meetgeek", "sembly-ai", "avoma", "hemingway-editor-plus", "hyperwrite", "jenni-ai", "vidu", "invideo-ai", "d-id", "coda-ai", "asana-ai", "todoist-assist", "aiva", "mubert", "soundraw", "reflect", "superhuman-email-assistant"]) {
         const card = page.locator("#plan-" + slug);
-        assert((await card.innerText()).includes("10 December 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-capabilities a[target='_blank']").count(), 1);
       }
       assert((await page.locator("#plan-clipchamp").innerText()).includes("Microsoft 365"));
@@ -775,17 +788,16 @@ try {
       const cursorCard = page.locator("#plan-cursor");
       assert((await cursorCard.innerText()).includes("Premium"),
         "New Cursor X Subscription tiers must not reuse legacy Pro-only data");
-      assert((await cursorCard.innerText()).includes("23 November 2026"));
-      assert((await page.locator("#plan-claude").innerText()).includes("21 November 2026"),
-        "Old provider review dates must not be silently reset when new providers are added");
-      assert((await page.locator("#plan-notebooklm").innerText()).includes("not four separate Notebook checkouts"),
+      await assertPlanReviewDate(cursorCard, "cursor");
+      await assertPlanReviewDate(page.locator("#plan-claude"), "claude");
+      assert((await page.locator("#plan-notebooklm").innerText()).includes("not standalone Notebook subscription prices"),
         "Gemini Notebook plan labels must be identified as Google subscription access levels");
-      assert((await page.locator("#plan-runway").innerText()).includes("legacy Unlimited"),
+      assert((await page.locator("#plan-runway").innerText()).includes("Legacy Unlimited"),
         "Runway transitions should not mislead existing subscribers");
       for (const slug of ["bolt", "gamma", "lovable", "replit"]) {
         const card = page.locator("#plan-" + slug);
         assert.equal(await card.count(), 1, "Plan card missing: " + slug);
-        assert((await card.innerText()).includes("23 November 2026"));
+        await assertPlanReviewDate(card, slug);
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2,
           "New plan cards must link both pricing and product documentation");
       }
@@ -830,7 +842,7 @@ try {
         "Image generation or creative editing is a genuine listed common use");
       assert.deepEqual(
         (await page.locator(".ai-tools-alternative-secondary-card h3").allInnerTexts()).map(x => x.trim()),
-        ["Beautiful.ai", "Canva", "Gamma", "Napkin AI", "Prezi", "remove.bg", "SlidesAI"],
+        ["Beautiful.ai", "Canva", "Gamma", "Napkin AI", "Prezi", "Removal.AI", "SlidesAI"],
         "Design, presentation and background removal products must remain related, not image-generation substitutes");
 
       await navigate(page, "/ai-tools/alternatives?tool=bolt&job=app-building");
@@ -966,6 +978,9 @@ try {
           const seo = inspectAiToolsSeo(await response.text(), canonicalOrigin + route.split("?")[0]);
           assert(seo.canonical && seo.noindex, route + " must use the base canonical and noindex");
         }
+        const legacy = await page.request.get(base + "/ai-tools/remove-bg", { maxRedirects: 0 });
+        assert.equal(legacy.status(), 308, "Retired remove.bg profile must permanently redirect");
+        assert.equal(new URL(legacy.headers().location, base).pathname, "/ai-tools/canva");
         for (const slug of ["not-a-real-tool", "constructor", "__proto__", "toString"]) {
           const unknown = await page.request.get(base + "/ai-tools/" + slug);
           assert.equal(unknown.status(), 404, "Unknown product must 404: " + slug);

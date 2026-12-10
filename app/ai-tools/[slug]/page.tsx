@@ -6,7 +6,7 @@ import { getAiToolPricing, describeAiPricingAccess, describeAiPricingBilling } f
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitCompareArrows, Info, ShieldCheck } from "lucide-react";
 import { AI_TOOLS, findAiTool, getCategoryLabel } from "@/lib/ai-tools";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import "../ai-tools.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function AiToolProfilePage({ params }: PageProps) {
   const { slug } = await params;
+  if (slug === "remove-bg") permanentRedirect("/ai-tools/canva");
   const tool = findAiTool(slug);
   if (!tool) notFound();
 
