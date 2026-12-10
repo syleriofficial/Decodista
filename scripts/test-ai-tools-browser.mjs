@@ -611,7 +611,17 @@ try {
       await navigate(page, "/ai-tools/alternatives?tool=heygen");
       assert.deepEqual(await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts(), ["D-ID", "invideo AI", "Synthesia"]);
       await navigate(page, "/ai-tools/alternatives?tool=notion-ai");
-      assert.deepEqual(await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts(), ["ClickUp Brain²"]);
+      assert.deepEqual(await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts(), ["Asana AI", "ClickUp Brain²", "Coda AI"]);
+      await navigate(page, "/ai-tools/compare?first=coda-ai&second=asana-ai");
+      assert.deepEqual(await page.locator('[data-workflow="workspace-automation"] td').allInnerTexts(), ["Listed use", "Listed use"]);
+      assert.deepEqual(await page.locator('[data-workflow="document-creation"] td').allInnerTexts(), ["Listed use", "Not listed here"]);
+      await noOverflow(page, "productivity comparison", view.width);
+      for (const slug of ["coda-ai", "asana-ai", "todoist-assist"]) {
+        await navigate(page, "/ai-tools/" + slug);
+        assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
+        assert.equal(await page.locator('.ai-tools-profile-summary a[href="/ai-tools/pricing#plan-' + slug + '"]').count(), 1);
+        await noOverflow(page, "new productivity profile " + slug, view.width);
+      }
       for (const slug of ["heygen", "synthesia", "luma-ai", "photoroom", "clickup-brain", "zapier", "make-ai-agents", "n8n", "dify", "napkin-ai"]) {
         await navigate(page, "/ai-tools/" + slug);
         assert.equal(await page.locator(".ai-tools-profile-evidence-panel").count(), 1);
