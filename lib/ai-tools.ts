@@ -348,7 +348,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Coding agent for working in software repositories through desktop, terminal, IDE and cloud workflows.",
     useCases: ["Code changes","Codebase navigation","Software testing"],
-    practicalNote: "Review generated changes, tests, sandbox settings and approvals before granting repository access or deploying code.",
+    practicalNote: "Codex is included in ChatGPT plans including Free and Go. Eligible agent features share usage; optional credits and eligible paid resets are separate. Personal ChatGPT model-training settings apply to Codex conversations; feedback may authorize use even after opt-out. Business, Enterprise and Edu exclude workspace content from training by default. Review sandbox, repository permissions and generated changes before deployment.",
     officialUrl: "https://openai.com/codex/",
   },
   {
@@ -358,7 +358,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Agentic coding tool for delegating repository changes, debugging and tests through terminal, IDE and other supported clients.",
     useCases: ["Code changes","Debugging","Software testing"],
-    practicalNote: "Check permissions before executing commands. An ANTHROPIC_API_KEY environment variable can cause separate API charges.",
+    practicalNote: "Claude and Claude Code share subscription limits. Pro and Max have five-hour and weekly caps; verified Ultra accounts have weekly caps without a five-hour cap. Max and Ultra included monthly API credits cannot be used in Claude Code. An ANTHROPIC_API_KEY can override subscription authentication and incur charges. Consumer training is configurable, with feedback and safety exceptions; commercial inputs and outputs are excluded by default, subject to opt-in. Review agent permissions and tests.",
     officialUrl: "https://claude.com/product/claude-code",
   },
   {
@@ -368,7 +368,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "AI development workspace built on the Windsurf editor, combining an IDE with agent management and task delegation.",
     useCases: ["Code changes","Developer workflows","Agent management"],
-    practicalNote: "Existing Windsurf settings and plans migrate to Devin Desktop. Review delegated work and permissions before merging code.",
+    practicalNote: "Formerly Windsurf, Devin Desktop offers an IDE and agent management. Cognition's November 16 platform terms permit customer data training; paid tiers can opt out, with Teams admin control. Opt-out enables zero data retention at model providers, subject to safety and legal exceptions. Free-tier opt-out is not documented in these terms. Outputs are assigned to users to the extent permitted by law; integrations and third-party rights remain separate. Review access and generated changes.",
     officialUrl: "https://devin.ai/desktop",
   },
   {
