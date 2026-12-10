@@ -128,7 +128,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Formerly NotebookLM, Google's source-based research workspace for documents, study and cited answers.",
     useCases: ["Source summaries", "Studying material", "Research notes"],
-    practicalNote: "Formerly called NotebookLM. Check generated answers and citations against original sources.",
+    practicalNote: "Gemini Notebook is the renamed NotebookLM. Google says notebook content is not used directly to train foundational models unless feedback is provided; reviewed feedback may be retained up to three years. Workspace and Education have stronger protections, and data shared with other Google services follows those services' notices. Verify citations and source permissions.",
     officialUrl: "https://notebook.google.com/",
   },
   {
@@ -148,7 +148,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Creative AI workspace for generating and working with video.",
     useCases: ["Video generation", "Creative motion", "Video workflows"],
-    practicalNote: "Check the current video models, output limits and credit requirements.",
+    practicalNote: "Free includes a one-time 125-credit grant for eligible accounts, not monthly credits. Unlimited is migrating to Max in stages from December 1, 2026. Runway's standard terms section 4.4 permits training on inputs and outputs and grants broad license rights; commercial output use is permitted subject to the agreement. Enterprise third-party model commitments differ. Check rights to source media and selected model.",
     officialUrl: "https://runwayml.com/",
   },
   {
@@ -158,7 +158,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "AI-powered builder for creating websites and web apps through prompts, with editing and publishing workflows.",
     useCases: ["Build websites","Prototype web apps","Publish projects"],
-    practicalNote: "Review generated code, deployment settings and token limits before relying on a hosted app.",
+    practicalNote: "Free has 1 million monthly tokens and a 300,000 daily cap. Paid plans expand usage and hosting. Bolt describes training exclusions for Enterprise and Team customers under an MSA or DPA. Forge's September announcement describes optional de-identified session sharing for training and dataset licensing; the initial promotion ended October 14. Current Forge allowance and standard consumer training scope require confirmation. Review code, secrets and deployment security.",
     officialUrl: "https://bolt.new/",
   },
   {
