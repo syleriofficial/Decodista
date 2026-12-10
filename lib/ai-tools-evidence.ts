@@ -849,7 +849,7 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     sourceLabel: "AIVA official product and plans",
     checkedOn: "2026-12-10",
     findings: ["Generates music in many styles.","Supports audio or MIDI influences and editing generated tracks.","Offers plan-dependent audio and MIDI export formats."],
-    caveat: "Free compositions are noncommercial, require attribution and have three monthly downloads.",
+    caveat: "Free is noncommercial with attribution and three downloads per month. Standard monetization is limited to four named social platforms; Pro assigns copyrights under the license, not a guarantee of legal copyright protection. AIVA's EULA section 5 grants a perpetual transferable license to train its AI on audio or MIDI supplied through Upload Influence. Only upload material you have rights to license.",
   },
   {
     slug: "mubert",
@@ -857,7 +857,7 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     sourceLabel: "Mubert official Render FAQ",
     checkedOn: "2026-12-10",
     findings: ["Generates music and supports detailed track editing.","Provides plan-dependent stem separation and processing tools.","Distinguishes generation allowances from download allowances."],
-    caveat: "Free Ambassador tracks are for noncommercial projects with attribution; direct standalone music distribution is prohibited.",
+    caveat: "Ambassador and Creator are noncommercial; Creator permits limited promotion of eligible non-monetized own posts. Pro covers monetized own content and ads; Ultra adds client work and finished apps or games. No standalone distribution or Content ID registration. Previously published eligible projects can remain after expiry, but new uses require an active license. General training treatment of uploaded material is unconfirmed.",
   },
   {
     slug: "soundraw",
@@ -865,7 +865,7 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     sourceLabel: "SOUNDRAW official licensing guide",
     checkedOn: "2026-12-10",
     findings: ["Creator licensing covers background music for eligible projects.","Artist licensing allows distribution of suitably modified beats.","Content ID registration and unmodified music distribution are prohibited."],
-    caveat: "Paid licenses differ for background use and modified tracks. Unmodified music in meditation, lo-fi or relaxation content requires an active subscription to remain published.",
+    caveat: "Paid Creator covers eligible background music; Artist plans permit distribution only of clearly modified songs. Content ID is prohibited. Unmodified tracks in meditation, lo-fi or relaxation content require an active subscription to remain published. The provider describes in-house music training data, not a blanket promise about user-data training. Preview is not a licensed free download.",
   },
   {
     slug: "reflect",
