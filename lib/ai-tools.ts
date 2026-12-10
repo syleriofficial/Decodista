@@ -198,7 +198,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI research workspace for finding academic papers, synthesizing findings and conducting structured literature reviews.",
     useCases: ["Academic paper search","Literature reviews","Data extraction"],
-    practicalNote: "Check search coverage, extraction accuracy and the original papers; systematic review access depends on the subscription.",
+    practicalNote: "Basic includes paper discovery and limited advanced research. Advanced workflows share a complexity-based monthly usage pool; unused usage does not roll over. Enterprise data is excluded from training by default according to the provider; individual training terms and retention are not confirmed. Verify extracted data against original papers.",
     officialUrl: "https://elicit.com/",
   },
   {
@@ -208,7 +208,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Academic search engine that uses AI to locate scientific studies and synthesize findings with citations.",
     useCases: ["Academic paper search","Evidence synthesis","Study comparison"],
-    practicalNote: "Inspect the original research, methods and limitations rather than relying on an AI summary or a consensus score.",
+    practicalNote: "The November 1, 2026 privacy policy states that queries, uploads and personal information are not used to train its or third-party AI models. External providers process content to return results and may briefly retain it. Verify cited papers, methods and limitations rather than relying on AI synthesis alone.",
     officialUrl: "https://consensus.app/",
   },
   {
@@ -218,7 +218,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Creative AI video platform for generating short clips from text or images and applying visual effects.",
     useCases: ["Text-to-video","Image-to-video","Creative effects"],
-    practicalNote: "Check model-specific credit costs, clip limits and commercial-use permissions before publishing.",
+    practicalNote: "The current Free account has no recurring generation credits and requires purchasing credit packs for generation; purchases do not grant commercial rights. Paid subscriptions include commercial use subject to model terms and source rights. Pika's terms permit training on anonymized or aggregated content; its privacy policy also describes broader training where legally permitted, API inputs and distinct AI Self rules. Check selected third-party model terms.",
     officialUrl: "https://pika.art/",
   },
   {
