@@ -148,3 +148,13 @@ test("Music and productivity access distinguishes limited free downloads, separa
   assert(list("trial").includes("superhuman-email-assistant"));
   assert(!list("named-free").includes("superhuman-email-assistant"));
 });
+
+ test("Music license caveats distinguish platform monetization and ongoing subscription obligations", () => {
+  const aiva = getAiToolPricing("aiva");
+  assert(aiva.evidence.includes("YouTube, Twitch, TikTok and Instagram"));
+  assert(aiva.caution.includes("retains copyright under Free and Standard"));
+  assert(getAiToolPricing("mubert").evidence.includes("noncommercial projects (100 monthly generations and 50 downloads)"));
+  const soundraw = getAiToolPricing("soundraw");
+  assert(soundraw.caution.includes("active subscription"));
+  assert(soundraw.caution.includes("Content ID registration is prohibited"));
+});
