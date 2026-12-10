@@ -648,7 +648,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Writing and editing assistant offering grammar feedback, writing reports, AI rephrasing and story analysis features.",
     useCases: ["Grammar checking","Manuscript editing","Paraphrasing"],
-    practicalNote: "Review suggested edits against author intent. Full manuscript analysis can require additional story credits.",
+    practicalNote: "ProWritingAid states that user text is not used to train its models or improve its services; submitted grammar-checking text and corrections are deleted after checking. Saved documents are a separate feature, and access may occur with permission or when legally required. Users retain ownership of uploaded content. Review edits and AI-generated suggestions; originality is not guaranteed. Whole-manuscript critiques can require separately purchased Story Credits.",
     officialUrl: "https://prowritingaid.com/",
   },
   {
@@ -658,7 +658,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "Browser-based audio recording and editing tools with AI-assisted speech enhancement.",
     useCases: ["Podcast editing","Speech enhancement","Audio recording"],
-    practicalNote: "Listen to enhanced speech for artifacts and changes in clarity. Free and premium processing and export limits differ.",
+    practicalNote: "Adobe's general terms exclude local and cloud content from generative AI training except voluntary Adobe Stock submissions. Its Creative Cloud and Document Cloud content-analysis FAQ distinguishes product improvement from generative training and offers controls. Podcast-specific retention and precise processing terms are not established here. Free enhancement is audio-only; Firefly Pro includes Podcast Premium with video, adjustable enhancement and expanded downloads. Obtain recording permissions and listen for altered speech.",
     officialUrl: "https://podcast.adobe.com/",
   },
   {
@@ -668,7 +668,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "Browser-based audio and video tools for removing noise, enhancing speech and editing recorded material.",
     useCases: ["Noise removal","Speech enhancement","Podcast editing"],
-    practicalNote: "Free processing applies only to short portions of files for many tools. Review output and upload privacy before processing longer recordings.",
+    practicalNote: "Current Audo uses prepaid credits, not the legacy Studio subscription. Terms limit permission to processing files for requested tools and preserve user ownership of files and results. November 7 privacy policy states signed-in files/results are deleted after 24 hours and signed-out free runs after one hour; analytics session recordings may contain filenames or text, and third-party AI providers can retain data under their own terms. No blanket no-training or zero-retention claim verified. Obtain voice consent and review output.",
     officialUrl: "https://audo.ai/",
   },
   {
