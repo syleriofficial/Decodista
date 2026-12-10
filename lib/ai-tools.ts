@@ -378,7 +378,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Prompt-driven application builder for generating interfaces, connecting backend services and deploying web projects.",
     useCases: ["Build web apps","Build websites","Deploy projects"],
-    practicalNote: "Validate generated code, authentication, database access and hosting costs; generation credits do not cover every running-app expense.",
+    practicalNote: "Free has a seven-message daily limit. Plus and Business include $30 monthly credits per user and $2 daily credits on login. The Business card specifies training opt-out by default; Enterprise excludes training. Vercel's AI Policy distinguishes Hobby, trial Pro and paid Pro settings; do not assume identical controls for all v0 tiers. Verify team settings, deployment costs, generated code and third-party licenses.",
     officialUrl: "https://v0.app/",
   },
   {
@@ -388,7 +388,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "Agentic development workspace with specification-driven coding, IDE and terminal workflows.",
     useCases: ["Spec-driven development","Code changes","Developer workflows"],
-    practicalNote: "Review specifications and code changes. Task complexity and model choice affect credit consumption; add-on credits can incur charges.",
+    practicalNote: "Kiro Free and individual subscriptions permit content use for service improvement including training by default; opt-out is available. Enterprise content and eligible Amazon Q Developer Pro access are excluded from improvement. Free inputs may still be stored for up to 60 days for abuse detection, and model-specific retention may apply. Individual content is stored in US East (N. Virginia). Review permissions and generated code.",
     officialUrl: "https://kiro.dev/",
   },
   {
@@ -398,7 +398,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Writing assistant for checking grammar, improving clarity and revising text in supported apps.",
     useCases: ["Grammar checking","Writing and editing","Tone adjustment"],
-    practicalNote: "Review suggestions for meaning and accuracy; check organizational rules before sending sensitive drafts.",
+    practicalNote: "Grammarly Free and single-user Pro allow training opt-out, with training on by default; self-serve multi-user Pro also defaults on with admin controls. Enterprise, Education and eligible sales-purchased organizational accounts default off. Editor documents remain until deleted; tailored assistance has separate controls. Check suggestions and avoid uploading confidential material without permission.",
     officialUrl: "https://www.grammarly.com/",
   },
   {
