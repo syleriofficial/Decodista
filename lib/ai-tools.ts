@@ -258,7 +258,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "Speech generation workspace for turning scripts into narration with adjustable voices, speed and tone.",
     useCases: ["Voiceovers","Text to speech","Training narration"],
-    practicalNote: "The free Studio workspace does not support downloads. Check generation time, rights and consent before publishing.",
+    practicalNote: "Free Studio provides ten minutes of generation without downloads or commercial rights. Paid voiceover rights do not permit reselling Murf's voices or training other models. Murf's API agreement and MSA exclude customer-data model training; this is not automatically a blanket commitment for ordinary Studio accounts. Obtain consent for voice use and confirm workspace-specific quotas.",
     officialUrl: "https://murf.ai/text-to-speech",
   },
   {
@@ -268,7 +268,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "Creator-focused speech workspace for producing voiceovers, dubbing and adjusting synthetic narration.",
     useCases: ["Voiceovers","Text to speech","Dubbing"],
-    practicalNote: "Studio and the reading app are separate subscriptions. Free Studio access does not include commercial rights; check export eligibility.",
+    practicalNote: "Studio is separate from the reader and API. Free pricing excludes commercial rights and MP3 export. The Studio terms allow commercial use subject to rights and applicable terms, and permit content analysis for research and service improvement; voice samples and models are separately governed by biometric policy or consent. Do not infer a blanket no-training promise or free commercial rights. Obtain voice-owner permission and required verification.",
     officialUrl: "https://speechify.com/ai-voice-generator/",
   },
   {
@@ -278,7 +278,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music creation platform for generating songs from prompts or supplied lyrics, with editing and arrangement tools on eligible plans.",
     useCases: ["Music generation","Song creation","Music editing"],
-    practicalNote: "Song downloads have plan-specific limits. Check permissions for supplied material and commercial use; provider permission does not guarantee copyright protection.",
+    practicalNote: "Free offers 50 daily generation credits but no recurring downloads or commercial rights; help describes up to seven lifetime trial downloads. Paid song generation and download allowances are distinct. Current terms authorize use of submissions for model development and training; voice models must resemble the user's own voice. Commercial rights are subject to permitted downloads and remix restrictions; older free-song rights guidance differs, so confirm eligibility before monetizing old tracks.",
     officialUrl: "https://suno.com/",
   },
   {
