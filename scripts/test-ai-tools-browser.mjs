@@ -372,7 +372,7 @@ try {
         "An explicit task choice must restore its documented shortlist");
       assert.deepEqual(
         (await tasks.locator(".ai-task-match h4").allInnerTexts()).map(x => x.trim()).sort(),
-        ["Claude Code", "Cursor", "Devin Desktop (formerly Windsurf)", "GitHub Copilot", "Kiro", "OpenAI Codex"]);
+        ["Claude Code", "Devin Desktop (formerly Windsurf)", "GitHub Copilot", "Grok Build (formerly Cursor)", "Kiro", "OpenAI Codex"]);
       assert((await tasks.getByRole("link", { name: "Compare two starting points" }).getAttribute("href"))?.includes("first=cursor&second=github-copilot"));
       await tasks.getByRole("button", { name: "Build an app" }).click();
       assert.deepEqual(
