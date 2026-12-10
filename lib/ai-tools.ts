@@ -778,7 +778,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI-assisted work planner that schedules tasks around deadlines and calendar events and supports project planning.",
     useCases: ["Task scheduling","Calendar planning","Project planning"],
-    practicalNote: "The pricing page offers a trial rather than a permanent free plan. Check calendar permissions, credit consumption and renewal terms.",
+    practicalNote: "The pricing page lists a free trial rather than permanent free access. Motion's security policy states that neither Motion nor its third-party LLM providers train models on customer data; LLM inputs and outputs may be stored temporarily. Check calendar permissions, credit consumption and renewal terms.",
     officialUrl: "https://www.usemotion.com/",
   },
   {
@@ -788,7 +788,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI calendar planning service that schedules focus time, habits, tasks and meetings around existing events.",
     useCases: ["Calendar planning","Focus time","Task scheduling"],
-    practicalNote: "Lite is designed for a single user. Review calendar permissions and plan-specific scheduling windows before connecting work calendars.",
+    practicalNote: "Lite is designed for a single user and lists five AI agents and a one-week scheduling horizon. Reclaim states that customer data is not used for AI training. Review calendar permissions, version-specific limits and retention before connecting work calendars.",
     officialUrl: "https://reclaim.ai/",
   },
   {
@@ -798,7 +798,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI daily planner combining task lists with calendar time blocking, duration estimates and scheduling suggestions.",
     useCases: ["Daily planning","Task scheduling","Calendar planning"],
-    practicalNote: "Free supports one calendar account, one task account and up to three scheduled recurring tasks. Verify calendar permissions and AI data handling.",
+    practicalNote: "Free supports one calendar account, one task account and up to three scheduled recurring tasks according to the FAQ. Trevor describes a personal scheduling model trained on calendar data; its site also lists third-party LLM features. Do not infer a blanket no-training policy. Review calendar permissions and external model terms.",
     officialUrl: "https://www.trevorai.com/",
   },
   {
