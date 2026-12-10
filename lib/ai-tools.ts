@@ -678,7 +678,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI editing service for recorded audio and video podcasts with speech cleanup, transcription and automated removal of unwanted sounds.",
     useCases: ["Podcast editing","Filler word removal","Noise removal"],
-    practicalNote: "Review automatic cuts for lost context and natural timing. Check upload retention and consent before sharing sensitive recordings.",
+    practicalNote: "Cleanvoice states that it does not train on user data, hosts data in the EU and deletes guest uploads within four hours. Terms section 11 specifies deletion of uploaded content and results within seven days, subject to technical and legal exceptions; operational metadata may remain. Text features can involve third-party language models, whose exact retention and training commitments were not independently established. Review automatic cuts and obtain recording permissions.",
     officialUrl: "https://cleanvoice.ai/",
   },
   {
@@ -688,7 +688,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Video editor with timeline editing, automated captions, voiceover and AI-assisted composition of existing footage.",
     useCases: ["Video editing","Auto captions","Video composition"],
-    practicalNote: "Personal and work accounts have different licenses. Premium assets and 4K personal exports require qualifying access; captions use cloud speech processing.",
+    practicalNote: "Personal free editing supports watermark-free 1080p exports for eligible projects. Microsoft's auto-compose documentation states that media processing occurs in the browser without training on media files; this is feature-specific. Autocaptions send audio to Azure Cognitive Services and store generated captions with the project. Media backup and organizational accounts have separate cloud processing and sharing controls. Check stock licenses and premium entitlements.",
     officialUrl: "https://clipchamp.com/",
   },
   {
@@ -698,7 +698,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Browser-based video editor with transcript editing, automatic subtitles and AI-assisted content repurposing.",
     useCases: ["Video editing","Auto captions","Short clip creation"],
-    practicalNote: "Check caption accuracy and upload rights. Free exports are watermarked and subject to duration and resolution limits.",
+    practicalNote: "Kapwing states it does not train models on customer content or personal data. It seeks contractual restrictions on AI subprocessors where available; Enterprise protections differ, so do not assume universal third-party no-training or zero retention. Free projects have watermarks, 720p and four-minute export caps; the comparison table lists 30 monthly export minutes despite an unlimited-export headline. Storage and upload quotas conflict across official pages. Verify workspace limits, sharing settings, source rights and voice consent.",
     officialUrl: "https://www.kapwing.com/",
   },
   {
