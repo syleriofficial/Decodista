@@ -318,7 +318,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "Consumer AI assistant for asking questions, learning and creating text using DeepSeek models.",
     useCases: ["Everyday questions","Writing and editing","Learning support"],
-    practicalNote: "DeepSeek's privacy policy describes processing and storage of personal data in China. Do not upload confidential information without assessing applicable requirements.",
+    practicalNote: "The hosted consumer assistant is advertised as free; API and Harness are separate. Its privacy policy permits data processing for model improvement, describes training opt-out rights and chat deletion controls, and states personal data is collected, processed and stored in China. Input and account data may be retained while the account exists, with legal and other exceptions. Assess confidentiality and local organizational rules before uploading sensitive material.",
     officialUrl: "https://chat.deepseek.com/",
   },
   {
@@ -328,7 +328,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "Mistral's AI workspace combines a chat assistant for work and a coding agent, previously known as Le Chat on the chat side.",
     useCases: ["Writing and editing","Coding assistance","Web research"],
-    practicalNote: "Review training opt-out settings, connector permissions and plan usage before sharing work material or authorizing coding actions.",
+    practicalNote: "Vibe combines the former Le Chat assistant with coding workflows. Mistral states that ordinary Vibe input and output data are used for training by default, with an opt-out in admin or mobile settings; Enterprise is opted out by default. Feedback with a comment can authorize use regardless of plan. Uploaded documents count as inputs. Review connector permissions, agent actions, fair-use limits and separate API billing.",
     officialUrl: "https://chat.mistral.ai/",
   },
   {
@@ -338,7 +338,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "AI assistant for questions, creative work and multimodal chat through the web, Meta AI app and supported Meta messaging surfaces.",
     useCases: ["Everyday questions","Writing and editing","Multimodal questions"],
-    practicalNote: "Feature availability and privacy controls differ across apps and regions. Meta describes use of AI interactions for improvement; review the applicable settings.",
+    practicalNote: "Everyday Meta AI remains free; some advanced features have usage limits. Meta states ordinary AI interactions are used to improve AI and selected partners may receive AI messages and general region information to answer queries. Meta describes Incognito Chats as processed in an environment inaccessible to Meta, but availability and scope are feature-specific. Do not infer blanket no-training protection; check relevant app and region terms.",
     officialUrl: "https://www.meta.ai/",
   },
   {
