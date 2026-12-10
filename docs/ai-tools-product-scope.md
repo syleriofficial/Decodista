@@ -24,7 +24,7 @@ AI Tools is a **global English-first discovery and comparison application**, not
 
 ### Controlled SEO release gate
 
-- Current approved indexable AI Tools URLs: **none**. All 92 introductory profiles and four product pages remain noindex and outside the sitemap; crawlers can fetch their noindex directives.
+- Current approved indexable AI Tools URLs: **none**. All 95 introductory profiles and four product pages remain noindex and outside the sitemap; crawlers can fetch their noindex directives.
 - Release and browser tests derive the URL inventory from the catalog, validate evidence and pricing coverage, and inspect rendered title, description, canonical URL, noindex and breadcrumb markup. Production checks repeat these metadata assertions.
 - Comparison and alternatives query variants canonicalize to their respective product routes and remain noindex. Do not create indexable URLs for all possible pairs or parameter combinations.
 - Before an individual URL can be approved for indexing, record its actual original user-focused contribution, current official sources, limitations and editorial review; verify its canonical, crawlability, rendered content and internal links. Provider descriptions alone are insufficient. The directory landing page needs a separate substantive utility review.
