@@ -588,7 +588,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI research workspace for literature searches, questions about PDF papers and multi-step research tasks.",
     useCases: ["Academic paper search","PDF research","Research evidence synthesis"],
-    practicalNote: "Check source passages, references and extracted data before relying on AI explanations. Review document privacy and Agent credit consumption.",
+    practicalNote: "SciSpace Help states uploaded PDFs are private and excluded from AI training on Free and Paid accounts. This is not a verified universal commitment for every input, integration or account type. Agent credit documentation differs on Advanced annual and Max allowances; verify account-specific entitlement. Check original research passages, citations and extracted data.",
     officialUrl: "https://scispace.com/",
   },
   {
@@ -598,7 +598,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting capture and note-taking workspace for recording conversations, generating transcripts and reviewing AI summaries.",
     useCases: ["Meeting transcription","Meeting summaries","Action items"],
-    practicalNote: "Get participant consent and review sharing defaults, retention and integration permissions before recording confidential meetings.",
+    practicalNote: "Fathom uses de-identified customer data to improve its own AI models; individual and organization opt-out controls are available. Its AI subprocessors are contractually prohibited from training on customer data. Free includes limited advanced summary templates and time-limited MCP access. Obtain recording consent, review sharing defaults and connected assistant policies, and verify meeting summaries.",
     officialUrl: "https://www.fathom.ai/",
   },
   {
@@ -608,7 +608,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting assistant combining audio noise reduction with transcription, summaries and action-item generation.",
     useCases: ["Noise cancellation","Meeting transcription","Meeting summaries"],
-    practicalNote: "Check device compatibility, recording consent and data policies. Noise reduction availability varies by device and product.",
+    practicalNote: "Krisp's current Meeting AI plans offer a seven-day trial, not permanent free access. Noise cancellation and English desktop transcription process locally; non-English transcription, mobile and uploaded media use cloud processing. Saved recordings and summaries remain in cloud storage until deleted, subject to retention policies. Krisp states third-party AI providers are opted out of training. Obtain participant consent and check device support and storage.",
     officialUrl: "https://krisp.ai/",
   },
   {
