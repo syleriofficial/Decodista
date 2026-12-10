@@ -288,7 +288,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music creation service for generating and refining songs from prompts, with in-platform listening and sharing.",
     useCases: ["Music generation","Song creation","Music variations"],
-    practicalNote: "Official help states audio, video and stem downloads are disabled. Check current export availability and rights before subscribing.",
+    practicalNote: "Official Help Center states audio, video and stem downloads are disabled, including for subscribers. Free has 10 daily credits and an additional 100 monthly credits, with three 130-second songs per day. Current terms and privacy pages did not render readable text; commercial rights, user-content training and retention are unverified. Do not subscribe expecting export or commercial distribution.",
     officialUrl: "https://www.udio.com/",
   },
   {
@@ -298,7 +298,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "Personal AI assistant for everyday questions, writing and web-based tasks, with separate Microsoft 365 subscription integrations.",
     useCases: ["Everyday questions","Writing and editing","Web research"],
-    practicalNote: "Microsoft 365 desktop integration and AI limits depend on the subscription and account owner. Check consumer privacy settings before sharing documents.",
+    practicalNote: "Standalone consumer Copilot offers model-training opt-out separate from personalization; Microsoft documents 18-month conversation history with deletion controls. Copilot inside Microsoft 365 home apps has a separate commitment that prompts, responses and file contents are not used for foundation-model training. AI benefits in shared subscriptions are for the subscription owner. Check local plan and usage limits.",
     officialUrl: "https://copilot.cloud.microsoft/",
   },
   {
@@ -308,7 +308,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "AI assistant with chat, image and video creation, and access through Grok apps or X, subject to account features.",
     useCases: ["Everyday questions","Writing and editing","Image generation"],
-    practicalNote: "X Subscription bundles Grok, Cursor and X; older plans can remain active. Review the applicable training and privacy settings for your access surface.",
+    practicalNote: "The X Subscription combines Grok, Grok Build (formerly Cursor) and X; legacy subscriptions may continue. X Help documents training opt-out for public data and Grok interactions, separate personalization controls, feedback exceptions and deleted conversation removal within 30 days subject to security/legal exceptions. Standalone Grok and organizational terms are separate. Check the relevant privacy settings and verify outputs.",
     officialUrl: "https://grok.com/",
   },
   {
