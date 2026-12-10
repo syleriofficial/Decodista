@@ -22,13 +22,13 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     slug: "chatgpt",
     sourceUrl: "https://chatgpt.com/pricing/",
     sourceLabel: "ChatGPT official plans",
-    checkedOn: AI_EVIDENCE_CHECKED_ON,
+    checkedOn: "2026-12-10",
     findings: [
       "The public individual plans include Free, Go, Plus and Pro.",
       "The Free plan lists limits for uploads, image creation, voice and research.",
       "The Go plan describes expanded usage compared with Free.",
     ],
-    caveat: "Limits, tools and checkout currencies can differ by plan, region and time.",
+    caveat: "Personal accounts offer model-training controls; Business, Enterprise and Edu workspace content is excluded from training by default. Feedback can allow use of the associated conversation despite an opt-out. Review connected-app permissions, plan-specific usage limits and regional checkout. API billing is separate.",
   },
   {
     slug: "claude",
@@ -873,7 +873,7 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     sourceLabel: "Reflect Open announcement and AI privacy details",
     checkedOn: "2026-12-10",
     findings: ["Stores notes as local Markdown files with backlinks.","Supports AI answers linked to source notes and writing assistance.","Notes marked private are excluded from AI note access according to the provider."],
-    caveat: "The Mac app is free, but AI requires your own API key and is billed separately.",
+    caveat: "Reflect Open for Mac is free, but optional AI requires a separately billed provider key. Notes marked private are excluded from AI note access, not from sync or backup. Review the chosen AI and sync providers' terms. Reflect Classic is a separate maintained product.",
   },
   {
     slug: "superhuman-email-assistant",
@@ -881,7 +881,7 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     sourceLabel: "Superhuman official Email Assistant",
     checkedOn: "2026-12-10",
     findings: ["Labels and prioritizes incoming Gmail or Outlook messages.","Prepares draft replies for review rather than sending automatically.","Surfaces follow-up reminders and organizes lower-priority messages."],
-    caveat: "Dedicated assistant page lists a 30-day trial; review email and calendar permissions.",
+    caveat: "The dedicated Email Assistant page lists a 30-day trial and states that email is not used to train external AI models. The Go privacy FAQ separately describes configurable first-party training and optional connector indexing; do not generalize across products. Review inbox permissions and drafts before sending.",
   },
 ];
 
