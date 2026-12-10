@@ -463,8 +463,8 @@ try {
       await page.screenshot({ path: outputDir + "/" + view.label + "-workflow-comparison.png", fullPage: true });
 
       // Changing a pair or swapping it must not request another document.
-      let compareDocumentRequests = 0;
-      const countCompareRequest = request => { if ((request.isNavigationRequest() && request.resourceType() === "document") || new URL(request.url()).pathname === "/ai-tools/compare") compareDocumentRequests++; };
+      const compareRequests = [];
+      const countCompareRequest = request => { if ((request.isNavigationRequest() && request.resourceType() === "document") || new URL(request.url()).pathname === "/ai-tools/compare") compareRequests.push({ url: request.url(), type: request.resourceType(), method: request.method() }); };
       page.on("request", countCompareRequest);
       await page.locator("#compare-first").selectOption("cleanvoice-ai");
       await page.locator("#compare-second").selectOption("elevenlabs");
@@ -473,14 +473,16 @@ try {
       await page.waitForFunction(() => document.querySelector("#ai-tools-quick-heading")?.textContent?.includes("Cleanvoice AI vs ElevenLabs"));
       assert.equal(await page.locator("#compare-first").inputValue(), "cleanvoice-ai");
       assert.match(await page.locator("#ai-tools-quick-heading").innerText(), /Cleanvoice AI vs ElevenLabs/i);
+      assert.deepEqual(compareRequests, [], "Pair selection must stay local");
       await page.getByRole("link", { name: "Swap tools" }).click();
       await page.waitForURL("**/ai-tools/compare?first=elevenlabs&second=cleanvoice-ai");
       await page.waitForFunction(() => document.querySelector("#ai-tools-quick-heading")?.textContent?.includes("ElevenLabs vs Cleanvoice AI"));
       assert.match(await page.locator("#ai-tools-quick-heading").innerText(), /ElevenLabs vs Cleanvoice AI/i);
+      assert.deepEqual(compareRequests, [], "Swap must stay local");
       await page.goBack();
       await page.waitForURL("**/ai-tools/compare?first=cleanvoice-ai&second=elevenlabs");
       await page.waitForFunction(() => document.querySelector("#compare-first")?.value === "cleanvoice-ai");
-      assert.equal(compareDocumentRequests, 0, "Pair selection, swap and history must stay local");
+      assert.deepEqual(compareRequests, [], "Pair selection, swap and history must stay local");
       page.off("request", countCompareRequest);
       if (view.label === "desktop") {
         const fallback = await browser.newPage({ javaScriptEnabled: false });
