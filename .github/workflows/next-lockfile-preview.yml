@@ -1,0 +1,30 @@
+name: Next.js lockfile preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/next-lockfile-preview.yml'
+permissions:
+  contents: read
+jobs:
+  lockfile:
+    if: github.event.pull_request.number == 232
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate candidate lockfile without lifecycle scripts
+        run: npm install next@16.5.1 --save-exact --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Upload candidate files
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-lockfile-candidate
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 3
