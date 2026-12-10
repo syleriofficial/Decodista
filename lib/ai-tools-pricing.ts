@@ -1110,7 +1110,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     pricingUrl: "https://help.coda.io/hc/en-us/articles/39555859321357-Coda-AI-credits",
     planNames: ["Free (AI trial)","Pro","Team","Enterprise"],
     priceSummary: "Compare paid Doc Maker seats, shared monthly credits and optional additional credit packages.",
-    evidence: "The credits help lists 2,000 monthly credits per Pro Doc Maker, 6,000 for Team and 12,000 for Enterprise, pooled by workspace. Additional credit packages are offered; Superhuman bundle customers must contact support for extra credits.",
+    evidence: "The credits help lists 2,000 monthly credits per Pro Doc Maker, 6,000 for Team and 12,000 for Enterprise, pooled by workspace. Credits measure both prompt and generated text. Optional add-ons per Doc Maker are US$2/month for 2,000 credits, US$6/month for 6,000, or US$12/month for unlimited AI; workspace-wide purchase applies. Superhuman bundle customers contact support.",
     caution: "The Free workspace AI trial ends when credits run out. Confirm current workspace costs, seat roles, and credit terms; the main pricing cards were not accessible.",
   },
   {
@@ -1121,7 +1121,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     pricingUrl: "https://asana.com/pricing",
     planNames: ["Personal","Starter","Advanced","Enterprise","Enterprise+"],
     priceSummary: "Starter is listed at US$10.99 per user per month billed annually; Advanced at US$24.99 per user per month billed annually.",
-    evidence: "Starter includes Asana AI, including AI Studio and Dash. Advanced also lists AI Meetings. Personal lists core work management rather than the paid AI package.",
+    evidence: "Starter lists AI Teammates, AI Studio and Dash. Advanced also lists AI Meetings. Personal lists core work management rather than the paid AI package.",
     caution: "Do not treat free Personal access as full AI access. Confirm plan-specific credits, add-ons, administrative settings and final local checkout.",
   },
   {
