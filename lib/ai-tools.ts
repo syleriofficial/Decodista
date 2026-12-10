@@ -618,7 +618,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "AI meeting note-taking service for recording conversations, reviewing transcripts and generating meeting insights and reports.",
     useCases: ["Meeting transcription","Meeting summaries","Meeting reports"],
-    practicalNote: "Obtain consent before recording. Review account-level AI allowances, export access, recording retention and sharing settings.",
+    practicalNote: "tl;dv states that neither it nor its model providers train on customer meetings, and describes EU hosting and processing. Free recordings are archived after three days and scheduled for deletion after three months; the download window opens four weeks before scheduled deletion. The first ten meetings receive full AI notes, then automatic notes cover only the first ten minutes. Obtain participant consent and check connected-app sharing, export and retention controls.",
     officialUrl: "https://tldv.io/",
   },
   {
@@ -628,7 +628,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "AI writing assistant for revising wording, adjusting tone and improving grammar.",
     useCases: ["Paraphrasing","Grammar checking","Writing and editing"],
-    practicalNote: "Review suggested wording for changes in meaning and factual accuracy. Daily AI limits and regional pricing apply.",
+    practicalNote: "Wordtune's consumer terms permit use of user content for algorithm improvement; its privacy policy describes training and de-identified data use. Business terms permit anonymized input/output training unless a subscription provides otherwise, including the separately contracted Traceless Model. Consumer summarization-derived content is restricted to personal use by the terms. Verify meaning, source rights and plan-specific permissions before publishing.",
     officialUrl: "https://www.wordtune.com/",
   },
   {
@@ -638,7 +638,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Multilingual writing assistant with grammar, spelling, style and AI paraphrasing tools.",
     useCases: ["Grammar checking","Paraphrasing","Writing and editing"],
-    practicalNote: "Free grammar and paraphrasing are web-based; the browser extension requires Premium. Check language-specific coverage and privacy terms.",
+    practicalNote: "LanguageTool's current Learneo privacy policy explicitly excludes individual and team user inputs from language algorithm/model training by default. This is not a zero-storage commitment; editor, account and integration data have separate processing rules. Free web grammar and paraphrasing remain available; the March 24, 2026 update restricts browser extensions to Premium. Verify language coverage, text limits and sensitive-document permissions.",
     officialUrl: "https://languagetool.org/",
   },
   {
