@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "@/components/app-link";
 import { CompareView, type CompareParams } from "@/components/ai-tools-compare-view";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../../ai-tools.css";
@@ -34,7 +35,7 @@ export default async function ServerComparison({ searchParams }: { searchParams:
         ],
       }) }} />
       <CompareView params={params} />
-      <p className="wrap ai-tools-form-hint"><a href="/ai-tools/compare">Use the local browser comparison</a></p>
+      <p className="wrap ai-tools-form-hint"><Link href="/ai-tools/compare">Use the local browser comparison</Link></p>
     </main>
   );
 }
