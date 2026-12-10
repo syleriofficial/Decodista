@@ -88,7 +88,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI audio platform for text-to-speech, voice and dubbing workflows.",
     useCases: ["Voiceovers", "Text to speech", "Dubbing"],
-    practicalNote: "Use voices only with the necessary permissions; check commercial-use terms.",
+    practicalNote: "Free audio output is noncommercial with attribution; paid content has commercial rights subject to product-specific terms and third-party rights. Obtain necessary voice permissions. Data use settings exclude newly submitted data from training after opt-out; Enterprise data is excluded by default except as needed to provide its services.",
     officialUrl: "https://elevenlabs.io/",
   },
   {
@@ -108,7 +108,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "coding",
     description: "AI coding assistance across supported editors and developer workflows.",
     useCases: ["Code suggestions", "Developer questions", "Programming tasks"],
-    practicalNote: "Check supported environments and review suggested changes carefully.",
+    practicalNote: "Individual Copilot interaction data may be used for model improvement; personal settings allow opt-out. GitHub states Business and Enterprise customer data is not used to train AI models. Provider hosting arrangements vary. Review generated code, dependencies, public-code matches and licenses before shipping.",
     officialUrl: "https://github.com/features/copilot",
   },
   {
@@ -116,9 +116,9 @@ export const AI_TOOLS: readonly AiTool[] = [
     name: "Midjourney",
     provider: "Midjourney",
     category: "design",
-    description: "Image-generation tool for developing visual ideas and creative artwork.",
+    description: "AI image and video generation platform with plan-dependent GPU allowances and privacy controls.",
     useCases: ["Concept art", "Visual exploration", "Image generation"],
-    practicalNote: "Check creation controls and current licensing terms for each intended use.",
+    practicalNote: "Creations are public and remixable by default. Pro and Mega offer Stealth, but shared Discord spaces remain visible and Stealth is not a no-training commitment. Midjourney discloses training on user text/image interactions and receives a broad perpetual license to inputs and outputs. Businesses above US$1 million annual revenue require Pro or Mega for asset ownership under the terms; third-party rights and legal copyright eligibility still apply.",
     officialUrl: "https://www.midjourney.com/",
   },
   {
