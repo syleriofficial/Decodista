@@ -228,7 +228,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Audio and video editing workspace that transcribes recordings and lets creators edit media through the transcript.",
     useCases: ["Transcript-based editing","Podcast editing","Video transcription"],
-    practicalNote: "Review transcript accuracy, export limits and AI usage allowances; obtain permission before uploading recordings.",
+    practicalNote: "Free includes one hour of media processing monthly and 100 one-time AI credits. Descript says project information is used to provide the service unless the user opts into improvement or requests support; Custom Voice training audio is also used for service improvement and samples may undergo human quality review. Enterprise lists training opt-out and custom retention. Obtain recording and voice permissions and verify exports.",
     officialUrl: "https://www.descript.com/",
   },
   {
@@ -238,7 +238,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI creative workspace for generating images from prompts and reference images, then refining them through instruction-based editing.",
     useCases: ["Image generation","Reference-guided creation","Creative image editing"],
-    practicalNote: "Check visibility before uploading confidential assets. Model access, token use and rights depend on the subscription.",
+    practicalNote: "Free generations using only daily tokens without an active paid subscription are owned by Leonardo under its terms, with a perpetual nonexclusive commercial-use license to the user. Paid generations are assigned to the user subject to law and terms. Public content may be used for training; private content is excluded absent express consent. Making public content private cannot undo prior use. Free creations are public per pricing. Check model-specific rights and visibility.",
     officialUrl: "https://leonardo.ai/",
   },
   {
@@ -248,7 +248,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI image creation and editing workspace for illustrations, posters and designs containing text.",
     useCases: ["Image generation","Poster design","Creative image editing"],
-    practicalNote: "Proofread generated lettering and check image visibility, licensing and credit costs before publishing.",
+    practicalNote: "New ordinary accounts from November 26, 2026 start with zero free credits; some older accounts and creator-badge accounts retain weekly credits. Paid packs or subscriptions enable private generation, but app privacy does not imply training exclusion. Provider permits commercial use of app outputs subject to third-party rights; hosted API excludes training except flagged policy violations, and Enterprise shared-model training is excluded. Self-hosted model licensing is separate.",
     officialUrl: "https://ideogram.ai/",
   },
   {
