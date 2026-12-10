@@ -9,7 +9,7 @@ export const AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30;
 export type AiToolEvidence = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity" | "github-copilot"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id" | "coda-ai" | "asana-ai" | "todoist-assist";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id" | "coda-ai" | "asana-ai" | "todoist-assist" | "aiva" | "mubert" | "soundraw" | "reflect" | "superhuman-email-assistant";
   sourceUrl: string;
   sourceLabel: string;
   checkedOn: string;
@@ -842,6 +842,46 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     checkedOn: "2026-12-10",
     findings: ["Ramble and task capture turn spoken or other input into tasks.","Email Assist extracts actionable information from email.","Filter Assist generates filters from natural-language instructions."],
     caveat: "The free Beginner plan lists ten AI task capture sessions monthly. Check feature-specific limits and verify extracted dates and task details.",
+  },
+  {
+    slug: "aiva",
+    sourceUrl: "https://www.aiva.ai/",
+    sourceLabel: "AIVA official product and plans",
+    checkedOn: "2026-12-10",
+    findings: ["Generates music in many styles.","Supports audio or MIDI influences and editing generated tracks.","Offers plan-dependent audio and MIDI export formats."],
+    caveat: "Free compositions are noncommercial, require attribution and have three monthly downloads.",
+  },
+  {
+    slug: "mubert",
+    sourceUrl: "https://mubert.com/render/faq",
+    sourceLabel: "Mubert official Render FAQ",
+    checkedOn: "2026-12-10",
+    findings: ["Generates music and supports detailed track editing.","Provides plan-dependent stem separation and processing tools.","Distinguishes generation allowances from download allowances."],
+    caveat: "Free Ambassador tracks are for noncommercial projects with attribution; direct standalone music distribution is prohibited.",
+  },
+  {
+    slug: "soundraw",
+    sourceUrl: "https://soundraw.io/license",
+    sourceLabel: "SOUNDRAW official licensing guide",
+    checkedOn: "2026-12-10",
+    findings: ["Creator licensing covers background music for eligible projects.","Artist licensing allows distribution of suitably modified beats.","Content ID registration and unmodified music distribution are prohibited."],
+    caveat: "Paid licenses differ for background use and modified tracks; preview generation does not establish licensed downloads.",
+  },
+  {
+    slug: "reflect",
+    sourceUrl: "https://reflect.app/",
+    sourceLabel: "Reflect official product and access details",
+    checkedOn: "2026-12-10",
+    findings: ["Stores notes as local Markdown files with backlinks.","Supports AI answers linked to source notes and writing assistance.","Notes marked private are excluded from AI note access according to the provider."],
+    caveat: "The Mac app is free, but AI requires your own API key and is billed separately.",
+  },
+  {
+    slug: "superhuman-email-assistant",
+    sourceUrl: "https://superhuman.com/agents/email-assistant",
+    sourceLabel: "Superhuman official Email Assistant",
+    checkedOn: "2026-12-10",
+    findings: ["Labels and prioritizes incoming Gmail or Outlook messages.","Prepares draft replies for review rather than sending automatically.","Surfaces follow-up reminders and organizes lower-priority messages."],
+    caveat: "Dedicated assistant page lists a 30-day trial; review email and calendar permissions.",
   },
 ];
 

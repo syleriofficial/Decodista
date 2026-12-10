@@ -166,6 +166,8 @@ const TASKS: readonly Task[] = [
       { slug: "coda-ai", purpose: "Draft documents, ask questions about workspace content and generate table columns; check Doc Maker access." },
       { slug: "asana-ai", purpose: "Explore project summaries, work priorities and AI-assisted project workflows on eligible plans." },
       { slug: "todoist-assist", purpose: "Capture tasks from natural-language input and email, and create task filters; check the free allowance." },
+      { slug: "reflect", purpose: "Search and summarize personal notes using your own AI provider; review separate AI charges." },
+      { slug: "superhuman-email-assistant", purpose: "Organize an inbox, prepare drafts and track replies; review permissions and trial terms." },
     ],
     caution: "Review data access, AI credits and agent permissions before connecting workplace sources.",
   },
@@ -215,6 +217,9 @@ const TASKS: readonly Task[] = [
     options: [
       { slug: "suno", purpose: "Generate songs from prompts or lyrics and explore eligible editing workflows." },
       { slug: "udio", purpose: "Explore prompt-based song creation and variations; check current download restrictions." },
+      { slug: "aiva", purpose: "Generate and edit compositions in different styles, including MIDI workflows; check noncommercial free terms." },
+      { slug: "mubert", purpose: "Create background tracks and edit music; verify usage rights and generation versus download limits." },
+      { slug: "soundraw", purpose: "Generate instrumental background scores or beats; check paid download and distribution licenses." },
     ],
     caution: "Check licensing, download availability and permissions for musical material before publishing.",
   },

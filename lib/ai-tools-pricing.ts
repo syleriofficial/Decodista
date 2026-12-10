@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id" | "coda-ai" | "asana-ai" | "todoist-assist";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id" | "coda-ai" | "asana-ai" | "todoist-assist" | "aiva" | "mubert" | "soundraw" | "reflect" | "superhuman-email-assistant";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -1135,6 +1135,63 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     priceSummary: "Pro lists US$7 monthly or US$60 yearly. Business lists US$10 per user monthly or US$96 per user yearly, plus local tax.",
     evidence: "The current plan table lists AI task capture, including Ramble, at ten sessions per month on Beginner and unlimited sessions on Pro and Business. The AI feature page confirms some free features including Filter Assist.",
     caution: "Unlimited task capture does not establish unlimited use of every AI feature. Confirm the account's feature availability and billing region.",
+  },
+  {
+    slug: "aiva",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Free: three monthly downloads, three-minute tracks, attribution required and noncommercial use only.",
+    checkedOn: "2026-12-10",
+    pricingUrl: "https://www.aiva.ai/",
+    planNames: ["Free","Standard","Pro"],
+    priceSummary: "Annual Standard lists €11 per month plus VAT; annual Pro lists €33 per month plus VAT.",
+    evidence: "Free includes MP3 and MIDI exports; Standard lists 15 downloads monthly and limited monetization; Pro lists 300 downloads and WAV export.",
+    caution: "Contractual copyright assignment is not a guarantee of copyright protection. Only upload influences you have rights to use.",
+  },
+  {
+    slug: "mubert",
+    access: "free",
+    billingModels: ["subscription","allowance"],
+    restriction: "Ambassador is noncommercial, requires credit, and lists 25 generations and five MP3 downloads monthly.",
+    checkedOn: "2026-12-10",
+    pricingUrl: "https://mubert.com/render/pricing",
+    planNames: ["Ambassador","Creator","Pro","Ultra"],
+    priceSummary: "Compare generation quotas, download limits and license scope rather than treating all plans as commercial.",
+    evidence: "Creator remains noncommercial. Pro lists 500 monthly generations and unlimited downloads; Ultra lists 1,000 generations and broader client, app and game usage.",
+    caution: "Standalone redistribution, streaming-platform music releases and Content ID registration are prohibited. Verify current license and checkout.",
+  },
+  {
+    slug: "soundraw",
+    access: "paid-listed",
+    billingModels: ["subscription","allowance"],
+    checkedOn: "2026-12-10",
+    pricingUrl: "https://soundraw.io/pricing",
+    planNames: ["Creator","Artist Starter","Artist Pro","Artist Unlimited","Enterprise"],
+    priceSummary: "Compare paid Creator and Artist subscriptions by download quota, format and license.",
+    evidence: "Creator lists unlimited MP3 downloads; Artist Starter lists ten monthly; Artist Pro lists twenty and WAV or stems; Artist Unlimited lists unlimited downloads.",
+    caution: "This covers the main SOUNDRAW generator, not Grid. Preview access is not proof of a free licensed export. Artist distribution requires substantial modification.",
+  },
+  {
+    slug: "reflect",
+    access: "paid-listed",
+    billingModels: ["subscription","usage"],
+    checkedOn: "2026-12-10",
+    pricingUrl: "https://reflect.app/",
+    planNames: ["Mac (free app)","iPhone & iPad (subscription)","Separate AI provider"],
+    priceSummary: "Mac app has no subscription; mobile uses regional App Store pricing; AI provider charges are separate.",
+    evidence: "Current Reflect requires users to connect their own API key for optional AI. No included free AI allowance is established by its product page.",
+    caution: "This covers current open-source Reflect, not Reflect Classic. Check provider rates, retention and sync settings before sharing sensitive notes.",
+  },
+  {
+    slug: "superhuman-email-assistant",
+    access: "trial",
+    billingModels: ["subscription","bundle"],
+    checkedOn: "2026-12-10",
+    pricingUrl: "https://superhuman.com/plans/go",
+    planNames: ["30-day Email Assistant trial","Superhuman Pro","Superhuman Business","Superhuman Enterprise"],
+    priceSummary: "Go Pro lists US$15 monthly or US$12 per member per month billed annually; Business lists US$40 monthly or US$33 per member per month billed annually.",
+    evidence: "The Go pricing page lists Email Assistant with Pro and higher paid tiers; the dedicated assistant page describes a 30-day trial.",
+    caution: "Go bundle pricing is not a verified standalone Email Assistant checkout price. Check trial renewal and inbox or calendar access; review drafts before sending.",
   },
 ];
 

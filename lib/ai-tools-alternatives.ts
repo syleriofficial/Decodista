@@ -14,6 +14,8 @@ export const AI_ALTERNATIVE_JOBS = {
   "marketing-copy": "Marketing copy",
   "brand-voice": "Brand voice",
   "task-capture": "Capturing tasks from input",
+  "email-triage": "Inbox triage",
+  "email-drafting": "Email drafting",
   "task-scheduling": "Task scheduling",
   "calendar-planning": "Calendar planning",
   "workspace-search": "Workspace knowledge search",
@@ -185,6 +187,11 @@ const WORKFLOWS_BY_TOOL = {
   "coda-ai": ["workspace-search","document-creation","workspace-automation"],
   "asana-ai": ["workspace-search","workspace-automation"],
   "todoist-assist": ["task-capture"],
+  "aiva": ["music-generation","music-editing"],
+  "mubert": ["music-generation","music-editing"],
+  "soundraw": ["music-generation"],
+  "reflect": ["workspace-search"],
+  "superhuman-email-assistant": ["email-triage","email-drafting"],
 } as const satisfies Record<string, readonly AiAlternativeJob[]>;
 
 export function getAiToolJobs(slug: string): readonly AiAlternativeJob[] {
