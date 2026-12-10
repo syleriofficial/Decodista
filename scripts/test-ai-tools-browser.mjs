@@ -464,16 +464,18 @@ try {
 
       // Changing a pair or swapping it must not request another document.
       let compareDocumentRequests = 0;
-      const countCompareRequest = request => { if (request.isNavigationRequest() && request.resourceType() === "document") compareDocumentRequests++; };
+      const countCompareRequest = request => { if ((request.isNavigationRequest() && request.resourceType() === "document") || new URL(request.url()).pathname === "/ai-tools/compare") compareDocumentRequests++; };
       page.on("request", countCompareRequest);
       await page.locator("#compare-first").selectOption("cleanvoice-ai");
       await page.locator("#compare-second").selectOption("elevenlabs");
       await page.locator(".ai-tools-compare-form").getByRole("button", { name: "Compare" }).click();
       await page.waitForURL("**/ai-tools/compare?first=cleanvoice-ai&second=elevenlabs");
+      await page.waitForFunction(() => document.querySelector("#ai-tools-quick-heading")?.textContent?.includes("Cleanvoice AI vs ElevenLabs"));
       assert.equal(await page.locator("#compare-first").inputValue(), "cleanvoice-ai");
       assert.match(await page.locator("#ai-tools-quick-heading").innerText(), /Cleanvoice AI vs ElevenLabs/i);
       await page.getByRole("link", { name: "Swap tools" }).click();
       await page.waitForURL("**/ai-tools/compare?first=elevenlabs&second=cleanvoice-ai");
+      await page.waitForFunction(() => document.querySelector("#ai-tools-quick-heading")?.textContent?.includes("ElevenLabs vs Cleanvoice AI"));
       assert.match(await page.locator("#ai-tools-quick-heading").innerText(), /ElevenLabs vs Cleanvoice AI/i);
       await page.goBack();
       await page.waitForURL("**/ai-tools/compare?first=cleanvoice-ai&second=elevenlabs");
@@ -483,6 +485,10 @@ try {
       if (view.label === "desktop") {
         const fallback = await browser.newPage({ javaScriptEnabled: false });
         try {
+          const shell = await fallback.goto(base + "/ai-tools/compare?first=lovable&second=bolt", { waitUntil: "domcontentloaded" });
+          assert.equal(shell?.status(), 200);
+          await fallback.getByRole("link", { name: "Use server comparison (no JavaScript required)" }).click();
+          await fallback.waitForURL("**/ai-tools/compare/server");
           await navigate(fallback, "/ai-tools/compare/server?first=lovable&second=bolt");
           assert.equal(await fallback.locator("#compare-first").inputValue(), "lovable");
           assert.equal(await fallback.locator(".ai-tools-app-cost-card").count(), 2);
