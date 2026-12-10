@@ -528,7 +528,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Visual automation workspace for combining AI agents with app integrations and configured workflow steps.",
     useCases: ["App integrations","Workflow automation","AI workflow steps"],
-    practicalNote: "Limit agent permissions, test action paths and set spending controls; review external model billing when using your own provider connection.",
+    practicalNote: "Free includes 1,000 monthly platform credits; Make AI Provider is available on all plans, whereas custom provider connections require paid access. Built-in agent operations and model tokens can consume credits separately; custom providers may bill tokens separately. Make's Toolkit and Maia document no-training commitments for those features, not a verified blanket commitment for every agent workflow. Agent processing region depends on model and connection, and an EU organization zone does not guarantee EU-only processing. Limit permissions and review spend.",
     officialUrl: "https://www.make.com/ai-agents",
   },
   {
@@ -538,7 +538,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Visual workflow automation platform combining application integrations, data transformation and AI agent steps, with cloud and self-hosted deployment options.",
     useCases: ["Workflow automation","App integrations","AI workflow steps"],
-    practicalNote: "Self-hosting requires infrastructure and maintenance. Review the Sustainable Use License and external model costs before commercial deployment.",
+    practicalNote: "The free self-hosted Community Edition is not a free managed cloud plan. The October 6 license FAQ permits internal workflows and client services where only your organization configures workflow logic; hosting n8n as a service, white-labeling or letting external users configure workflows requires a commercial license. n8n AI Terms exclude customer content and output from model training, with aggregated de-identified prompts and usage data permitted for improvement. Third-party LLM terms, execution logs and infrastructure costs remain separate.",
     officialUrl: "https://n8n.io/",
   },
   {
@@ -548,7 +548,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "AI application development platform for configuring chatflows, agents, model integrations and knowledge retrieval pipelines.",
     useCases: ["AI workflow steps","Knowledge retrieval","AI application building"],
-    practicalNote: "Review model API expenses, knowledge-base limits, permissions and deployment responsibilities before using private documents or production workloads.",
+    practicalNote: "Dify Cloud Sandbox includes 200 introductory model message credits, not a monthly recurring allowance. Starting December 14, 2026, new Sandbox workspaces have 500 monthly app runs; existing Sandbox workspaces start that cap January 1, 2027. All Cloud plans receive workspace RPM limits from December 14. Dify's June 30 privacy policy excludes AI interaction data from model training by Dify and managed model subprocessors; bring-your-own-key providers follow their own terms. Self-hosting requires infrastructure and a review of the applicable Community license.",
     officialUrl: "https://dify.ai/",
   },
   {
