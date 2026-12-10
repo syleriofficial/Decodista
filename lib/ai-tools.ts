@@ -808,7 +808,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Research reading tool that turns supplied articles and other documents into structured summary flashcards.",
     useCases: ["Document summaries","Research reading","Flashcard organization"],
-    practicalNote: "Free summarization is limited; verify the current allowance and check extracted claims against the original paper.",
+    practicalNote: "Free summarization is limited. The provider's FAQ says imported originals are deleted after processing; its privacy policy distinguishes stored summaries and account information from originals. Model-training terms were not established. Verify claims against the paper and upload only material you are permitted to share.",
     officialUrl: "https://www.scholarcy.com/",
   },
   {
@@ -818,7 +818,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI-assisted paper reader that explains selected passages and supports follow-up questions about complex text.",
     useCases: ["Research reading","Passage explanations","Document questions"],
-    practicalNote: "Free uses basic models; advanced explanations of figures and equations are listed on Pro. Verify explanations against original research.",
+    practicalNote: "Free uses basic models; advanced visual and mathematical explanations are listed on Pro. Public privacy-policy routes could not be verified in this review, so retention, training and third-party processing remain unconfirmed. Avoid sensitive or unpublished uploads until terms are clear; verify explanations against the paper.",
     officialUrl: "https://www.explainpaper.com/",
   },
   {
@@ -828,7 +828,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Document question-answering platform for uploaded files with source references and team knowledge workflows.",
     useCases: ["Document questions","Document summaries","Source verification"],
-    practicalNote: "Free lists 60 pages per month; the homepage also lists ten answers. Check OCR eligibility, document permissions and upload terms.",
+    practicalNote: "Free lists 60 monthly pages; the homepage also lists ten answers without a reset interval. Humata states it does not train models on documents or questions. Its privacy policy separately prohibits generalized AI training on connected-storage data and explains that selected imports remain until deleted even after disconnecting the storage service. Review OCR access, sharing permissions and third-party processing.",
     officialUrl: "https://www.humata.ai/",
   },
   {
