@@ -20,6 +20,30 @@ jobs:
           node-version: '22'
       - name: Generate candidate lockfile without lifecycle scripts
         run: npm install next@16.5.1 --save-exact --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Verify and export public dependency changes
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          const original = JSON.parse(execFileSync('git', ['show','HEAD:package-lock.json'], {encoding:'utf8'}));
+          const candidate = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const pkg = JSON.parse(fs.readFileSync('package.json','utf8'));
+          if (pkg.dependencies.next !== '16.5.1' || candidate.packages['node_modules/next'].version !== '16.5.1') throw Error('Version mismatch');
+          for (const record of Object.values(candidate.packages)) {
+            if (record.resolved) {
+              const u = new URL(record.resolved);
+              if (u.origin !== 'https://registry.npmjs.org' || u.username || u.password || u.search || u.hash) throw Error('Non-public package URL');
+            }
+          }
+          const changed = Object.keys(candidate.packages).filter(k => JSON.stringify(candidate.packages[k]) !== JSON.stringify(original.packages[k]));
+          const removed = Object.keys(original.packages).filter(k => !(k in candidate.packages));
+          const canonical = JSON.stringify(Object.keys(candidate.packages).sort().map(k => [k,candidate.packages[k]]));
+          let hash = 2166136261;
+          for (let i=0;i<canonical.length;i++) hash = Math.imul(hash ^ canonical.charCodeAt(i),16777619);
+          console.log('LOCK_META ' + JSON.stringify({count:Object.keys(candidate.packages).length,changed:changed.length,removed,hash:(hash>>>0).toString(16),sha256:createHash('sha256').update(fs.readFileSync('package-lock.json')).digest('hex')}));
+          for (const key of changed) console.log('LOCK_ENTRY ' + JSON.stringify([key,candidate.packages[key]]));
+          NODE
       - name: Upload candidate files
         uses: actions/upload-artifact@v4
         with:
