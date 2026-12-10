@@ -558,7 +558,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "Visual communication workspace for turning written ideas into diagrams and other explanatory graphics, with presentation and export workflows.",
     useCases: ["Text-to-visuals","Explanatory diagrams","Presentations"],
-    practicalNote: "Check generated labels and relationships for accuracy. Free exports carry branding and some formats have export limits.",
+    practicalNote: "Napkin may use anonymized interaction data for AI improvement on self-serve accounts; opt out in Data Privacy or via the Teamspace administrator. Enterprise customer data is excluded from training. AI inference providers cannot train general-purpose models on Customer Personal Data. Generated outputs may be used commercially under the terms, but individual design components cannot be extracted for separate use. Check generated labels, relationships, branding and export formats.",
     officialUrl: "https://www.napkin.ai/",
   },
   {
@@ -568,7 +568,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "Scholarly research assistant and citation search platform for exploring papers and the context in which research is cited.",
     useCases: ["Academic paper search","Citation context","Research evidence synthesis"],
-    practicalNote: "Inspect the original citation passage and study design. Supporting or contrasting citations are not independent proof of a claim; full-text access may vary.",
+    practicalNote: "Scite's terms and privacy policy exclude Customer Data, including inputs, outputs, queries and usage data, from model training. Pro API keys are for evaluation and do not grant unrestricted production or commercial access. Terms restrict bulk extraction, redistribution and training on Scite-derived content. Inspect underlying papers and citation context; a citation classification is not proof of study quality.",
     officialUrl: "https://scite.ai/",
   },
   {
@@ -578,7 +578,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI-assisted literature discovery platform for exploring related papers, citation networks and organized research collections.",
     useCases: ["Academic paper search","Citation mapping","Research collections"],
-    practicalNote: "Use multiple seed papers and independent database searches to reduce discovery bias. Citation connections do not establish study quality.",
+    practicalNote: "ResearchRabbit states that it does not train AI models using users' articles or notes, or sell that research data. Institutional guidance describes encrypted US-based AWS storage. Full privacy and terms pages did not expose readable policy text in this review; exact retention and licensing remain unverified. Use multiple seed papers and independent database searches to reduce discovery bias.",
     officialUrl: "https://www.researchrabbit.ai/",
   },
   {
