@@ -68,7 +68,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "AI assistant used for writing, working with documents and coding-related tasks.",
     useCases: ["Writing & editing", "Document analysis", "Coding assistance"],
-    practicalNote: "Check current model access and plan-specific usage limits.",
+    practicalNote: "Consumer model improvement is configurable; safety review and feedback are separate exceptions. Commercial inputs and outputs are not used for training by default, subject to explicit feedback or opt-in. Check model access, usage limits and local tax. Max and Ultra include monthly API credits under current terms.",
     officialUrl: "https://claude.ai/",
   },
   {
@@ -98,7 +98,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "Google's AI assistant for questions, content work and multimodal tasks.",
     useCases: ["Everyday questions", "Writing & planning", "Multimodal tasks"],
-    practicalNote: "Integrations and available models can vary by account and region.",
+    practicalNote: "Gemini History offers chat-content training controls. The November 16 privacy notice states anonymized service-improvement processing and safety review can continue; even with History off, new chats are retained for around two months. Human-reviewed chats may be retained up to three years. Connected services have separate policies.",
     officialUrl: "https://gemini.google.com/",
   },
   {
@@ -138,7 +138,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI-assisted answer and research service that can present linked sources.",
     useCases: ["Web research", "Source discovery", "Follow-up questions"],
-    practicalNote: "Open the cited sources; a citation does not guarantee a claim is correct.",
+    practicalNote: "Consumer AI Data Retention can be disabled to opt out of model improvement; memory settings are separate. The provider says Enterprise memory content is not used for model improvement. Check connected-app and third-party terms, and open cited sources to verify claims.",
     officialUrl: "https://www.perplexity.ai/",
   },
   {
