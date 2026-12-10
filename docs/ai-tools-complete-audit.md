@@ -1,0 +1,118 @@
+# Complete AI Tools editorial audit — December 2026
+
+**Release hold:** Do not merge this branch or deploy incremental batches. All 100 records must receive a documented disposition, followed by final release and browser QA. This is an editorial source audit, not a hands-on benchmark or independent security certification. Existing review dates are not evidence of a new audit. Do not mark privacy, licensing or other dimensions confirmed without specific source evidence. Record unavailable information as unknown, not as a positive claim.
+
+## Inventory and progress
+
+Pricing and product-feature verification is tracked separately from privacy, licensing and functional testing. Pending rows have not yet been independently rechecked in this audit. The five records updated in PR #231 are included as pending for the new full audit.
+
+| Slug | Pricing source | Product source | Pricing/features review | Privacy/licensing review |
+|---|---|---|---|---|
+| chatgpt | [Pricing](https://chatgpt.com/pricing/) | [Product](https://chatgpt.com/pricing/) | Pending | Pending |
+| claude | [Pricing](https://claude.com/pricing) | [Product](https://claude.com/pricing) | Pending | Pending |
+| gemini | [Pricing](https://one.google.com/intl/en_in/about/google-ai-plans/) | [Product](https://one.google.com/intl/en_in/about/google-ai-plans/) | Pending | Pending |
+| perplexity | [Pricing](https://www.perplexity.ai/pro) | [Product](https://www.perplexity.ai/pro) | Pending | Pending |
+| adobe-firefly | [Pricing](https://www.adobe.com/products/firefly/plans.html) | [Product](https://www.adobe.com/in/products/firefly.html) | Pending | Pending |
+| canva | [Pricing](https://www.canva.com/pricing/) | [Product](https://www.canva.com/help/use-magic-design/) | Pending | Pending |
+| cursor | [Pricing](https://cursor.com/pricing) | [Product](https://cursor.com/docs/agent/overview) | Pending | Pending |
+| elevenlabs | [Pricing](https://elevenlabs.io/pricing) | [Product](https://elevenlabs.io/docs/eleven-creative/quickstart) | Pending | Pending |
+| github-copilot | [Pricing](https://docs.github.com/en/copilot/get-started/plans) | [Product](https://docs.github.com/en/copilot/get-started/plans) | Pending | Pending |
+| midjourney | [Pricing](https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans) | [Product](https://docs.midjourney.com/hc/en-us/articles/32764383466893-Editor) | Pending | Pending |
+| notebooklm | [Pricing](https://support.google.com/gemininotebook/answer/16213268) | [Product](https://workspace.google.com/intl/en_in/products/gemini-notebook/) | Pending | Pending |
+| runway | [Pricing](https://help.runwayml.com/hc/en-us/articles/21664961171475-Which-plan-is-right-for-me) | [Product](https://help.runwayml.com/hc/en-us/articles/37425232841875-Getting-Started-with-Generative-Video) | Pending | Pending |
+| bolt | [Pricing](https://bolt.new/pricing) | [Product](https://support.bolt.new/building/intro-bolt) | Pending | Pending |
+| gamma | [Pricing](https://gamma.app/en/pricing) | [Product](https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma) | Pending | Pending |
+| lovable | [Pricing](https://lovable.dev/pricing) | [Product](https://lovable.dev/build/web-app-builder) | Pending | Pending |
+| replit | [Pricing](https://replit.com/pricing) | [Product](https://replit.com/products/agent) | Pending | Pending |
+| elicit | [Pricing](https://elicit.com/pricing) | [Product](https://support.elicit.com/en/articles/14757543-getting-started-with-elicit-which-workflow-should-i-use) | Pending | Pending |
+| consensus | [Pricing](https://help.consensus.app/en/articles/10087865-subscription-plans) | [Product](https://help.consensus.app/en/articles/9922673-how-consensus-works) | Pending | Pending |
+| pika | [Pricing](https://pika.art/pricing) | [Product](https://pika.art/video-studio) | Pending | Pending |
+| descript | [Pricing](https://www.descript.com/pricing) | [Product](https://www.descript.com/video-editing) | Pending | Pending |
+| leonardo-ai | [Pricing](https://leonardo.ai/pricing) | [Product](https://intercom.help/leonardo-ai/en/articles/11483692-using-omni-models-and-the-inline-editor) | Pending | Pending |
+| ideogram | [Pricing](https://ideogram.ai/pricing/) | [Product](https://docs.ideogram.ai/create/create) | Pending | Pending |
+| murf-ai | [Pricing](https://help.murf.ai/what-is-a-workspace) | [Product](https://murf.ai/text-to-speech) | Pending | Pending |
+| speechify-studio | [Pricing](https://speechify.com/pricing-studio/) | [Product](https://speechify.com/ai-voice-generator/) | Pending | Pending |
+| suno | [Pricing](https://suno.com/pricing) | [Product](https://suno.com/) | Pending | Pending |
+| udio | [Pricing](https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership) | [Product](https://help.udio.com/en/articles/10716509-explore-the-udio-interface) | Pending | Pending |
+| microsoft-copilot | [Pricing](https://www.microsoft.com/en-in/copilot/pricing/individuals) | [Product](https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365) | Pending | Pending |
+| grok | [Pricing](https://x.ai/pricing) | [Product](https://x.ai/news/x-subscription) | Pending | Pending |
+| deepseek | [Pricing](https://www.deepseek.com/en/download/) | [Product](https://www.deepseek.com/en/download/) | Pending | Pending |
+| mistral-vibe | [Pricing](https://mistral.ai/pricing/) | [Product](https://mistral.ai/products/vibe/) | Pending | Pending |
+| meta-ai | [Pricing](https://www.meta.com/meta-one-plans/) | [Product](https://ai.meta.com/meta-ai/assistant/) | Pending | Pending |
+| openai-codex | [Pricing](https://chatgpt.com/pricing/) | [Product](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan) | Pending | Pending |
+| claude-code | [Pricing](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan) | [Product](https://claude.com/product/claude-code) | Pending | Pending |
+| devin-desktop | [Pricing](https://devin.ai/desktop) | [Product](https://windsurf.com/editor) | Pending | Pending |
+| v0 | [Pricing](https://v0.app/pricing) | [Product](https://v0.app/docs) | Pending | Pending |
+| kiro | [Pricing](https://kiro.dev/pricing/) | [Product](https://kiro.dev/ide/) | Pending | Pending |
+| grammarly | [Pricing](https://www.grammarly.com/plans) | [Product](https://www.grammarly.com/plans) | Pending | Pending |
+| deepl | [Pricing](https://www.deepl.com/en/pro) | [Product](https://www.deepl.com/en/pro) | Pending | Pending |
+| quillbot | [Pricing](https://quillbot.com/premium) | [Product](https://quillbot.com/premium) | Pending | Pending |
+| jasper | [Pricing](https://www.jasper.ai/pricing) | [Product](https://www.jasper.ai/pricing) | Pending | Pending |
+| notion-ai | [Pricing](https://www.notion.com/pricing) | [Product](https://www.notion.com/product/ai) | Pending | Pending |
+| otter-ai | [Pricing](https://otter.ai/pricing) | [Product](https://otter.ai/pricing) | Pending | Pending |
+| fireflies-ai | [Pricing](https://fireflies.ai/pricing) | [Product](https://fireflies.ai/pricing) | Pending | Pending |
+| heygen | [Pricing](https://help.heygen.com/en/articles/15125761-heygen-credit-based-pricing-plans-subscriptions-explained) | [Product](https://help.heygen.com/en/articles/15125761-heygen-credit-based-pricing-plans-subscriptions-explained) | Pending | Pending |
+| synthesia | [Pricing](https://help.synthesia.io/en/articles/15972650-what-are-synthesia-s-pricing-plans) | [Product](https://help.synthesia.io/en/articles/15972650-what-are-synthesia-s-pricing-plans) | Pending | Pending |
+| luma-ai | [Pricing](https://lumalabs.ai/pricing) | [Product](https://lumalabs.ai/pricing) | Pending | Pending |
+| photoroom | [Pricing](https://www.photoroom.com/pricing) | [Product](https://help.photoroom.com/en/articles/6976012-what-are-photoroom-s-plans) | Pending | Pending |
+| clickup-brain | [Pricing](https://clickup.com/pricing) | [Product](https://clickup.com/brain) | Pending | Pending |
+| zapier | [Pricing](https://zapier.com/pricing) | [Product](https://zapier.com/pricing) | Pending | Pending |
+| make-ai-agents | [Pricing](https://www.make.com/pricing) | [Product](https://www.make.com/ai-agents) | Pending | Pending |
+| n8n | [Pricing](https://n8n.io/pricing/) | [Product](https://docs.n8n.io/) | Pending | Pending |
+| dify | [Pricing](https://dify.ai/pricing/dify-cloud) | [Product](https://dify.ai/dify-cloud) | Pending | Pending |
+| napkin-ai | [Pricing](https://www.napkin.ai/pricing/) | [Product](https://help.napkin.ai/en/articles/15923738-getting-started-with-napkin-ai) | Pending | Pending |
+| scite | [Pricing](https://scite.ai/pricing) | [Product](https://scite.ai/features) | Pending | Pending |
+| researchrabbit | [Pricing](https://www.researchrabbit.ai/pricing) | [Product](https://learn.researchrabbit.ai/en/articles/12454456-what-is-researchrabbit-and-how-does-it-use-the-citation-network) | Pending | Pending |
+| scispace | [Pricing](https://scispace.com/pricing) | [Product](https://scispace.com/literature-review) | Pending | Pending |
+| fathom | [Pricing](https://www.fathom.ai/pricing) | [Product](https://help.fathom.video/en/articles/5290881) | Pending | Pending |
+| krisp | [Pricing](https://krisp.ai/pricing/) | [Product](https://help.krisp.ai/hc/en-us/articles/8214720684956-AI-Meeting-Assistant-overview) | Pending | Pending |
+| tldv | [Pricing](https://tldv.io/app/pricing/) | [Product](https://support.tldv.io/en/articles/8919450-what-are-the-limits-of-the-free-plan) | Pending | Pending |
+| wordtune | [Pricing](https://support.wordtune.com/en/articles/8262930-wordtune-s-plans-pricing) | [Product](https://support.wordtune.com/en/articles/9024394-wordtune-editor-writing-features) | Pending | Pending |
+| languagetool | [Pricing](https://languagetool.org/premium) | [Product](https://help.languagetool.org/hc/en-us/articles/39254502438551-What-features-are-available-in-the-new-premium-only-version-of-the-LanguageTool-browser-extension) | Pending | Pending |
+| prowritingaid | [Pricing](https://prowritingaid.com/pricing) | [Product](https://help.prowritingaid.com/article/95-what-is-the-difference-between-free-premium-premium-pro) | Pending | Pending |
+| adobe-podcast | [Pricing](https://podcast.adobe.com/en/plans) | [Product](https://podcast.adobe.com/en/features) | Pending | Pending |
+| audo-ai | [Pricing](https://audo.ai/pricing) | [Product](https://audo.ai/about) | Pending | Pending |
+| cleanvoice-ai | [Pricing](https://cleanvoice.ai/pricing/) | [Product](https://cleanvoice.ai/) | Pending | Pending |
+| clipchamp | [Pricing](https://support.microsoft.com/en-us/clipchamp/what-are-the-clipchamp-paid-plans-and-how-do-they-work) | [Product](https://clipchamp.com/en/pricing/) | Pending | Pending |
+| kapwing | [Pricing](https://www.kapwing.com/pricing) | [Product](https://www.kapwing.com/video-editor) | Pending | Pending |
+| opusclip | [Pricing](https://www.opus.pro/pricing) | [Product](https://www.opus.pro/pricing) | Pending | Pending |
+| remove-bg | [Pricing](https://www.remove.bg/help/a/what-is-the-difference-between-the-free-plan-subscription-and-pay-as-you-go%3F.iso) | [Product](https://www.remove.bg/nl/help/a/is-remove-bg-free-) | Pending | Pending |
+| pixelcut | [Pricing](https://www.pixelcut.ai/pricing) | [Product](https://www.pixelcut.ai/about-us) | Pending | Pending |
+| adobe-express | [Pricing](https://www.adobe.com/express/pricing) | [Product](https://www.adobe.com/express) | Pending | Pending |
+| beautiful-ai | [Pricing](https://www.beautiful.ai/pricing) | [Product](https://www.beautiful.ai/presentation-software) | Pending | Pending |
+| slidesai | [Pricing](https://help.slidesai.io/compare-basic-pro-premium-and-teams-plans-8akmi) | [Product](https://www.slidesai.io/) | Pending | Pending |
+| prezi | [Pricing](https://support.prezi.com/hc/en-us/articles/360003478934-Guide-to-Prezi-plans) | [Product](https://support.prezi.com/hc/en-us/articles/35653601291543-How-do-Prezi-AI-credits-work) | Pending | Pending |
+| motion | [Pricing](https://www.usemotion.com/pricing) | [Product](https://www.usemotion.com/features/ai-task-manager) | Pending | Pending |
+| reclaim-ai | [Pricing](https://reclaim.ai/pricing) | [Product](https://reclaim.ai/) | Pending | Pending |
+| trevor-ai | [Pricing](https://docs.trevorai.com/faq) | [Product](https://docs.trevorai.com/) | Pending | Pending |
+| scholarcy | [Pricing](https://www.scholarcy.com/pricing) | [Product](https://www.scholarcy.com/article-summarizer) | Pending | Pending |
+| explainpaper | [Pricing](https://www.explainpaper.com/pricing) | [Product](https://www.explainpaper.com/) | Pending | Pending |
+| humata | [Pricing](https://www.humata.ai/pricing) | [Product](https://docs.humata.ai/guides/humata-api/how-to-ask) | Pending | Pending |
+| activepieces | [Pricing](https://www.activepieces.com/pricing) | [Product](https://www.activepieces.com/product/ai-agent-builder) | Pending | Pending |
+| gumloop | [Pricing](https://www.gumloop.com/pricing) | [Product](https://www.gumloop.com/) | Pending | Pending |
+| relevance-ai | [Pricing](https://relevanceai.com/pricing) | [Product](https://relevanceai.com/) | Pending | Pending |
+| meetgeek | [Pricing](https://meetgeek.ai/pricing) | [Product](https://meetgeek.ai/) | Pending | Pending |
+| sembly-ai | [Pricing](https://www.sembly.ai/pricing/) | [Product](https://help.sembly.ai/en/articles/87-free-plan-conditions-for-notes) | Pending | Pending |
+| avoma | [Pricing](https://www.avoma.com/pricing) | [Product](https://www.avoma.com/ai-meeting-assistant) | Pending | Pending |
+| hemingway-editor-plus | [Pricing](https://hemingwayapp.com/hemingway-editor-plus) | [Product](https://hemingwayapp.com/help/docs/intro) | Pending | Pending |
+| hyperwrite | [Pricing](https://www.hyperwriteai.com/pricing) | [Product](https://www.hyperwriteai.com/) | Pending | Pending |
+| jenni-ai | [Pricing](https://jenni.ai/pricing) | [Product](https://jenni.ai/) | Pending | Pending |
+| vidu | [Pricing](https://s.vidu.com/pricing) | [Product](https://www.vidu.com/ai-video-generator) | Pending | Pending |
+| invideo-ai | [Pricing](https://invideo.io/pricing/) | [Product](https://invideo.io/make/ai-video-generator/) | Pending | Pending |
+| d-id | [Pricing](https://www.d-id.com/pricing/studio/) | [Product](https://www.d-id.com/creative-reality-studio/) | Pending | Pending |
+| coda-ai | [Pricing](https://help.coda.io/hc/en-us/articles/39555859321357-Coda-AI-credits) | [Product](https://help.coda.io/hc/en-us/articles/39555802361613-Coda-AI-features) | 2026-12-10: Features, finite trial, pooled credits and add-on costs checked; clarify input/output metering. | Pending |
+| asana-ai | [Pricing](https://asana.com/pricing) | [Product](https://help.asana.com/s/article/get-started-with-asana-ai) | 2026-12-10: Pricing and feature help checked; include AI Teammates. | Pending |
+| todoist-assist | [Pricing](https://www.todoist.com/pricing) | [Product](https://www.todoist.com/ai-tools) | 2026-12-10: Plan prices, task-capture quota, free Filter Assist and feature descriptions checked. | Pending |
+| aiva | [Pricing](https://www.aiva.ai/) | [Product](https://www.aiva.ai/) | Pending | Pending |
+| mubert | [Pricing](https://mubert.com/render/pricing) | [Product](https://mubert.com/render/faq) | Pending | Pending |
+| soundraw | [Pricing](https://soundraw.io/pricing) | [Product](https://soundraw.io/license) | Pending | Pending |
+| reflect | [Pricing](https://reflect.app/) | [Product](https://reflect.app/blog/reflect-open) | Pending | Pending |
+| superhuman-email-assistant | [Pricing](https://superhuman.com/plans/go) | [Product](https://superhuman.com/agents/email-assistant) | Pending | Pending |
+
+## Final release gates
+
+- [ ] All 100 pricing and product entries independently rechecked, or claims qualified where evidence is unavailable.
+- [ ] Privacy and licensing reviewed with scoped sources; unknowns explicitly identified.
+- [ ] Smart Finder and Alternatives reviewed; all 4,950 unique pairs pass regression validation.
+- [ ] Final release, browser and performance QA pass; no paid API or infrastructure introduced.
+- [ ] Owner's single combined deployment instruction honored; no intermediate merge.
