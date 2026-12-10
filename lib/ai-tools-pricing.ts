@@ -31,7 +31,7 @@ export type AiToolPricingRecord = {
   slug: "chatgpt" | "claude" | "gemini" | "perplexity"
     | "adobe-firefly" | "canva" | "cursor" | "elevenlabs"
     | "github-copilot" | "midjourney" | "notebooklm" | "runway"
-    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "remove-bg" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id" | "coda-ai" | "asana-ai" | "todoist-assist" | "aiva" | "mubert" | "soundraw" | "reflect" | "superhuman-email-assistant";
+    | "bolt" | "gamma" | "lovable" | "replit" | "elicit" | "consensus" | "pika" | "descript" | "leonardo-ai" | "ideogram" | "murf-ai" | "speechify-studio" | "suno" | "udio" | "microsoft-copilot" | "grok" | "deepseek" | "mistral-vibe" | "meta-ai" | "openai-codex" | "claude-code" | "devin-desktop" | "v0" | "kiro" | "grammarly" | "deepl" | "quillbot" | "jasper" | "notion-ai" | "otter-ai" | "fireflies-ai" | "heygen" | "synthesia" | "luma-ai" | "photoroom" | "clickup-brain" | "zapier" | "make-ai-agents" | "n8n" | "dify" | "napkin-ai" | "scite" | "researchrabbit" | "scispace" | "fathom" | "krisp" | "tldv" | "wordtune" | "languagetool" | "prowritingaid" | "adobe-podcast" | "audo-ai" | "cleanvoice-ai" | "clipchamp" | "kapwing" | "opusclip" | "removal-ai" | "pixelcut" | "adobe-express" | "beautiful-ai" | "slidesai" | "prezi" | "motion" | "reclaim-ai" | "trevor-ai" | "scholarcy" | "explainpaper" | "humata" | "activepieces" | "gumloop" | "relevance-ai" | "meetgeek" | "sembly-ai" | "avoma" | "hemingway-editor-plus" | "hyperwrite" | "jenni-ai" | "vidu" | "invideo-ai" | "d-id" | "coda-ai" | "asana-ai" | "todoist-assist" | "aiva" | "mubert" | "soundraw" | "reflect" | "superhuman-email-assistant";
   pricingUrl: string;
   checkedOn: string;
   planNames: readonly string[];
@@ -820,16 +820,16 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     caution: "Free exports expire after three days. Current pricing advertises two-month Pro credit rollover; check plan-specific rules, regional checkout and shared credit consumption. Agent Opus free allowance is separate.",
   },
   {
-    slug: "remove-bg",
-    access: "unknown",
-    billingModels: [],
-    restriction: "Standalone service closed December 1, 2026; migrated to Canva. Not a separate active tool.",
+    slug: "removal-ai",
+    access: "free",
+    billingModels: ["subscription","allowance","usage"],
+    restriction: "Free web downloads are for personal use at up to 0.25 megapixels; paid commercial terms require confirmation.",
     checkedOn: "2026-12-11",
-    pricingUrl: "https://www.canva.com/features/background-remover/",
-    planNames: ["Legacy remove.bg (discontinued)","Canva Background Remover (successor)"],
-    priceSummary: "No current standalone remove.bg plan. Canva offers limited free HD downloads and paid unlimited downloads.",
-    evidence: "Provider migration announcement states background removal is moving to Canva. Current Canva feature and help pages describe free limited downloads, sign-in and plan-dependent usage.",
-    caution: "Do not use historical remove.bg preview or API credit quotas as current entitlements. Standalone site and pricing URL were inaccessible during review. Successor is part of the existing Canva entry; resolve duplicate active-tool counting before release.",
+    pricingUrl: "https://removal.ai/pricing/",
+    planNames: ["Free","Monthly","Lifetime (one-time credits)","High-Volume"],
+    priceSummary: "Displayed USD monthly plan $5.99 for 100 credits; one-time pack $1.89 for 3 credits. The FAQ instead lists 40 monthly credits and one one-time credit at those prices.",
+    evidence: "Free low-resolution personal-use downloads and one high-resolution signup credit are listed. Paid credits are shared across web, desktop and API. Monthly rollover capped at five times the allowance while subscribed; one-time credits expire after three years. High-volume quotes for 10,000+ images/month.",
+    caution: "Current pricing and FAQ credit quantities conflict; confirm checkout. Pricing advertises commercial plans but Terms section 2.1 is ambiguous; confirm commercial rights in writing. API and bulk rates vary.",
   },
   {
     slug: "pixelcut",

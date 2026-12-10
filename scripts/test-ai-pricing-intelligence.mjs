@@ -37,7 +37,7 @@ test("Metered allowances, billing and restrictions are independent dimensions", 
   assert(list("bundle").includes("openai-codex"));
   assert(list("bundle").includes("notion-ai"));
   assert(!list("subscription").includes("deepseek"));
-  assert.deepEqual(list("restrictions"), ["activepieces", "aiva", "elevenlabs", "explainpaper", "humata", "hyperwrite", "invideo-ai", "jenni-ai", "kapwing", "meetgeek", "mubert", "murf-ai", "napkin-ai", "opusclip", "photoroom", "pixelcut", "prezi", "reclaim-ai", "remove-bg", "scholarcy", "sembly-ai", "slidesai", "speechify-studio", "suno", "todoist-assist", "trevor-ai", "udio", "vidu"]);
+  assert.deepEqual(list("restrictions"), ["activepieces", "aiva", "elevenlabs", "explainpaper", "humata", "hyperwrite", "invideo-ai", "jenni-ai", "kapwing", "meetgeek", "mubert", "murf-ai", "napkin-ai", "opusclip", "photoroom", "pixelcut", "prezi", "reclaim-ai", "removal-ai", "scholarcy", "sembly-ai", "slidesai", "speechify-studio", "suno", "todoist-assist", "trevor-ai", "udio", "vidu"]);
   assert.equal(getAiToolPricing("chatgpt").restriction, undefined);
   assert.equal(describeAiPricingBilling(getAiToolPricing("deepseek")), "No paid billing model listed for this product");
   assert.equal(matchesAiPricingFilter(undefined, "named-free"), false);
@@ -60,10 +60,10 @@ test("Video editing export restrictions remain explicit", () => {
 });
 
 test("Image editing plan restrictions stay explicit", () => {
-  assert(list("restrictions").includes("remove-bg"));
+  assert(list("restrictions").includes("removal-ai"));
   assert(list("restrictions").includes("pixelcut"));
   assert(list("named-free").includes("adobe-express"));
-  assert(list("usage").includes("remove-bg"));
+  assert(list("usage").includes("removal-ai"));
 });
 
 test("Presentation access distinguishes free credits and trials", () => {

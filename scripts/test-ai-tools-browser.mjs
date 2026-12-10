@@ -195,8 +195,8 @@ try {
         ["Organize workspace", "Organize workspace", ["Asana AI", "ClickUp Brain²", "Coda AI", "Motion", "Notion AI", "Reclaim.ai", "Reflect", "Superhuman Email Assistant", "Todoist Assist", "Trevor AI"]],
         ["AI avatar videos", "Create avatar videos", ["D-ID", "HeyGen", "Synthesia"]],
         ["Automate workflows", "Automate workflows", ["Activepieces", "Dify", "Gumloop", "Make AI Agents", "Relevance AI", "Zapier", "n8n"]],
-        ["Product photography", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "remove.bg"]],
-        ["Remove the background from a product photo", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "remove.bg"]],
+        ["Product photography", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "Removal.AI"]],
+        ["Remove the background from a product photo", "Edit product photos", ["Adobe Express", "Adobe Firefly", "Photoroom", "Pixelcut", "Removal.AI"]],
         ["Create an original song", "Generate music", ["AIVA", "Mubert Render", "SOUNDRAW", "Suno", "Udio"]],
         ["Edit a podcast transcript", "Edit podcasts", ["Adobe Podcast", "Audo AI", "Cleanvoice AI", "Descript"]],
         ["Add subtitles to a video", "Edit videos", ["Descript", "Kapwing", "Luma AI", "Microsoft Clipchamp", "OpusClip", "Pika", "Runway", "invideo AI"]],
@@ -745,7 +745,7 @@ try {
         assert((await card.innerText()).includes("5 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
-      for (const slug of ["n8n", "dify", "napkin-ai", "scite", "researchrabbit", "scispace", "fathom", "krisp", "tldv", "wordtune", "languagetool", "prowritingaid", "adobe-podcast", "audo-ai", "cleanvoice-ai", "clipchamp", "kapwing", "opusclip", "remove-bg", "pixelcut", "adobe-express", "beautiful-ai", "slidesai", "prezi", "motion", "reclaim-ai", "trevor-ai"]) {
+      for (const slug of ["n8n", "dify", "napkin-ai", "scite", "researchrabbit", "scispace", "fathom", "krisp", "tldv", "wordtune", "languagetool", "prowritingaid", "adobe-podcast", "audo-ai", "cleanvoice-ai", "clipchamp", "kapwing", "opusclip", "removal-ai", "pixelcut", "adobe-express", "beautiful-ai", "slidesai", "prezi", "motion", "reclaim-ai", "trevor-ai"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("6 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-capabilities a[target='_blank']").count(), 1);
@@ -830,7 +830,7 @@ try {
         "Image generation or creative editing is a genuine listed common use");
       assert.deepEqual(
         (await page.locator(".ai-tools-alternative-secondary-card h3").allInnerTexts()).map(x => x.trim()),
-        ["Beautiful.ai", "Canva", "Gamma", "Napkin AI", "Prezi", "remove.bg", "SlidesAI"],
+        ["Beautiful.ai", "Canva", "Gamma", "Napkin AI", "Prezi", "Removal.AI", "SlidesAI"],
         "Design, presentation and background removal products must remain related, not image-generation substitutes");
 
       await navigate(page, "/ai-tools/alternatives?tool=bolt&job=app-building");
