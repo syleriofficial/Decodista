@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "@/components/app-link";
 import { CompareClient } from "@/components/ai-tools-compare-client";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../ai-tools.css";
@@ -33,7 +34,7 @@ export default function CompareAiToolsPage() {
         ],
       }) }} />
       <CompareClient />
-      <p className="wrap ai-tools-form-hint"><a href="/ai-tools/compare/server">Use server comparison (no JavaScript required)</a></p>
+      <p className="wrap ai-tools-form-hint"><Link href="/ai-tools/compare/server">Use server comparison (no JavaScript required)</Link></p>
     </main>
   );
 }
