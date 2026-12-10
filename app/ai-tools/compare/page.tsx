@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   },
 };
 
+// These immutable catalog option elements are shared across both selects and requests.
+const TOOL_OPTIONS = AI_TOOLS.map((tool) => <option key={tool.slug} value={tool.slug}>{tool.name}</option>);
+
 const DECISION_COVERAGE = new Set(AI_DECISION_EVIDENCE.map((item) => item.slug)).size;
 
 type CompareSearchParams = Promise<{ first?: string | string[]; second?: string | string[] }>;
@@ -129,13 +132,13 @@ export default async function CompareAiToolsPage({ searchParams }: { searchParam
         <form className="ai-tools-compare-form" action="/ai-tools/compare" method="get">
           <label htmlFor="compare-first">First tool
             <select id="compare-first" name="first" defaultValue={first.slug}>
-              {AI_TOOLS.map((tool) => <option key={tool.slug} value={tool.slug}>{tool.name}</option>)}
+              {TOOL_OPTIONS}
             </select>
           </label>
           <GitCompareArrows size={23} aria-hidden="true" className="ai-tools-compare-switch" />
           <label htmlFor="compare-second">Second tool
             <select id="compare-second" name="second" defaultValue={second.slug}>
-              {AI_TOOLS.map((tool) => <option key={tool.slug} value={tool.slug}>{tool.name}</option>)}
+              {TOOL_OPTIONS}
             </select>
           </label>
           <button type="submit">Compare <ArrowRight size={16} aria-hidden="true" /></button>
