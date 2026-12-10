@@ -868,7 +868,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting assistant for recording conversations, generating transcripts and summaries, and searching past meetings.",
     useCases: ["Meeting transcription","Meeting summaries","Follow-up automation"],
-    practicalNote: "Basic includes three transcription hours per month and short storage periods. Obtain recording consent and verify notes.",
+    practicalNote: "Basic includes three transcription hours monthly and limited storage. The provider's DPA prohibits training on customer data absent express written opt-in and requires AI subprocessors not to train on it. Review retention, connected services and recording consent; verify notes.",
     officialUrl: "https://meetgeek.ai/",
   },
   {
@@ -878,7 +878,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting notes platform that transcribes conversations, extracts tasks and supports questions about recorded discussions.",
     useCases: ["Meeting transcription","Meeting summaries","Action items"],
-    practicalNote: "Free-plan limits differ between the pricing table and Notes help page; confirm applicable recording, credit and retention limits before relying on it.",
+    practicalNote: "Free Notes includes five one-time meeting-recording hours, not five hours each month. Media uploads have a separate cap and consume credits. The privacy policy excludes Enterprise content from model training; other plans have an opt-out. Check that setting and obtain consent before recording.",
     officialUrl: "https://www.sembly.ai/",
   },
   {
@@ -888,7 +888,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting assistant and conversation intelligence platform for meeting notes, scheduling and customer-facing follow-ups.",
     useCases: ["Meeting transcription","Meeting summaries","CRM follow-ups"],
-    practicalNote: "Recorder seats require a paid plan after the trial; free viewer access does not include full recorder access.",
+    practicalNote: "Recorder seats require paid access after the trial. Avoma's help states it does not train its models on customer data; its enterprise agreements can document that commitment. Review subprocessors, sharing permissions and recording consent before use.",
     officialUrl: "https://www.avoma.com/",
   },
   {
