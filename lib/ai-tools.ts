@@ -838,7 +838,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Workflow and AI agent builder connecting app actions, models and approval steps.",
     useCases: ["Cross-app automation","AI agent workflows","Approval steps"],
-    practicalNote: "Credit costs depend on runs and AI activity. Configure permissions and human approval before allowing actions.",
+    practicalNote: "Credit costs depend on runs and AI activity. The provider's security page says workflow data and prompts are not used for model training, but model inputs and outputs are stored in run history. Check retention and separately connected providers; require human approval for consequential actions.",
     officialUrl: "https://www.activepieces.com/",
   },
   {
@@ -848,7 +848,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Business AI agent platform for connecting tools, sharing agents and tracking AI spending.",
     useCases: ["Business agent building","App-connected tasks","Agent cost monitoring"],
-    practicalNote: "Current pricing emphasizes agents and describes workflows as legacy. Review connector permissions and credit charges.",
+    practicalNote: "Current pricing emphasizes agents and describes workflows as legacy. Section 21 of the privacy policy permits training on Self-Serve content; Enterprise content is excluded unless requested in writing. OpenAI and Anthropic API agreements are described as prohibiting training on Gumloop API data. Review connector permissions and plan-specific terms before sharing sensitive content.",
     officialUrl: "https://www.gumloop.com/",
   },
   {
@@ -858,7 +858,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "automation",
     description: "Business agent platform focused on coordinating specialist agents for revenue and operational processes.",
     useCases: ["Multi-agent processes","Lead research","Business process automation"],
-    practicalNote: "The current pricing page lists enterprise sales contact rather than a public amount. Review approvals and access controls.",
+    practicalNote: "Enterprise pricing is by quote. The provider advertises no training on customer data and regional hosting in the EU, US or Australia on its platform page. Confirm contractual scope, retention and third-party model terms; review approvals and access controls.",
     officialUrl: "https://relevanceai.com/",
   },
   {
