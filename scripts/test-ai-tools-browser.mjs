@@ -745,7 +745,7 @@ try {
         assert((await card.innerText()).includes("5 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2);
       }
-      for (const slug of ["n8n", "dify", "napkin-ai", "scite", "researchrabbit", "scispace", "fathom", "krisp", "tldv", "wordtune", "languagetool", "prowritingaid", "adobe-podcast", "audo-ai", "cleanvoice-ai", "clipchamp", "kapwing", "opusclip", "remove-bg", "pixelcut", "adobe-express", "beautiful-ai", "slidesai", "prezi", "motion", "reclaim-ai", "trevor-ai", "scholarcy", "explainpaper", "humata"]) {
+      for (const slug of ["n8n", "dify", "napkin-ai", "scite", "researchrabbit", "scispace", "fathom", "krisp", "tldv", "wordtune", "languagetool", "prowritingaid", "adobe-podcast", "audo-ai", "cleanvoice-ai", "clipchamp", "kapwing", "opusclip", "remove-bg", "pixelcut", "adobe-express", "beautiful-ai", "slidesai", "prezi", "motion", "reclaim-ai", "trevor-ai"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("6 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-capabilities a[target='_blank']").count(), 1);
@@ -757,7 +757,7 @@ try {
       assert((await page.locator("#plan-adobe-podcast").innerText()).includes("Firefly Pro"));
       assert((await page.locator("#plan-kapwing").innerText()).includes("watermark"));
       assert((await page.locator("#plan-opusclip").innerText()).includes("three days"));
-      for (const slug of ["activepieces", "gumloop", "relevance-ai", "meetgeek", "sembly-ai", "avoma", "hemingway-editor-plus", "hyperwrite", "jenni-ai", "vidu", "invideo-ai", "d-id", "coda-ai", "asana-ai", "todoist-assist", "aiva", "mubert", "soundraw", "reflect", "superhuman-email-assistant"]) {
+      for (const slug of ["scholarcy", "explainpaper", "humata", "activepieces", "gumloop", "relevance-ai", "meetgeek", "sembly-ai", "avoma", "hemingway-editor-plus", "hyperwrite", "jenni-ai", "vidu", "invideo-ai", "d-id", "coda-ai", "asana-ai", "todoist-assist", "aiva", "mubert", "soundraw", "reflect", "superhuman-email-assistant"]) {
         const card = page.locator("#plan-" + slug);
         assert((await card.innerText()).includes("10 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-capabilities a[target='_blank']").count(), 1);
