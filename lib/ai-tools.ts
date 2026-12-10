@@ -988,7 +988,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music composition assistant for generating and editing tracks using styles and audio or MIDI influences.",
     useCases: ["Music composition","Instrumental arrangements","MIDI editing"],
-    practicalNote: "Free compositions are noncommercial, require attribution, and have three monthly downloads. Review the license before using reference audio or monetizing output.",
+    practicalNote: "Free is noncommercial with attribution and three downloads per month. Standard monetization is limited to four named social platforms; Pro assigns copyrights under the license, not a guarantee of legal copyright protection. AIVA's EULA section 5 grants a perpetual transferable license to train its AI on audio or MIDI supplied through Upload Influence. Only upload material you have rights to license.",
     officialUrl: "https://www.aiva.ai/",
   },
   {
@@ -998,7 +998,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music generation and editing workspace for background tracks guided by text, image, mood, genre and tempo.",
     useCases: ["Background music","Prompt-guided music","Track editing"],
-    practicalNote: "Free Ambassador tracks are for noncommercial projects with attribution. Generation and download allowances differ, and direct standalone music distribution is prohibited.",
+    practicalNote: "Ambassador and Creator are noncommercial; Creator permits limited promotion of eligible non-monetized own posts. Pro covers monetized own content and ads; Ultra adds client work and finished apps or games. No standalone distribution or Content ID registration. Previously published eligible projects can remain after expiry, but new uses require an active license. General training treatment of uploaded material is unconfirmed.",
     officialUrl: "https://mubert.com/render",
   },
   {
@@ -1008,7 +1008,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI music generator for background scores and instrumental beats with plan-dependent downloads and export formats.",
     useCases: ["Background scores","Instrumental beats","Music production"],
-    practicalNote: "Paid licenses differ for background use and modified tracks for music distribution. Do not assume preview generation includes licensed downloads.",
+    practicalNote: "Paid Creator covers eligible background music; Artist plans permit distribution only of clearly modified songs. Content ID is prohibited. Unmodified tracks in meditation, lo-fi or relaxation content require an active subscription to remain published. The provider describes in-house music training data, not a blanket promise about user-data training. Preview is not a licensed free download.",
     officialUrl: "https://soundraw.io/",
   },
   {
