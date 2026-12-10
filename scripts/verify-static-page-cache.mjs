@@ -26,3 +26,13 @@ for (const [id, entry] of Object.entries(index)) {
 }
 assert(htmlCount >= profiles.length + 2, "Static cache does not include sufficient public HTML");
 console.log("Static page cache: " + htmlCount + " HTML artifacts; " + profiles.length + " profiles prerendered; dynamic routes excluded.");
+
+// Verify the actual deployable legacy favicon, not just the SVG source.
+const favicon = await readFile("dist/client/favicon.ico");
+assert.equal(favicon.readUInt16LE(0), 0);
+assert.equal(favicon.readUInt16LE(2), 1, "ICO file type");
+assert.equal(favicon.readUInt16LE(4), 2, "16px and 32px icon entries");
+assert.equal(favicon[6], 16);
+assert.equal(favicon[22], 32);
+assert.deepEqual(favicon, await readFile("public/favicon.ico"), "Build must copy the generated icon unchanged");
+console.log("Static legacy favicon packaged successfully.");

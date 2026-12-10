@@ -51,6 +51,18 @@ try {
 } catch (error) {
   check("Commerce production runtime verification", false, String(error));
 }
+// Verify the exact binary asset, not an HTML error or redirect.
+try {
+  const response = await fetch(new URL("/favicon.ico", base), { signal: AbortSignal.timeout(20000), redirect: "manual" });
+  const bytes = Buffer.from(await response.arrayBuffer());
+  check("Legacy favicon is a public static ICO", response.status === 200 &&
+    /image\/(?:x-icon|vnd\.microsoft\.icon)/i.test(response.headers.get("content-type") ?? "") &&
+    bytes.length > 38 && bytes.readUInt16LE(0) === 0 && bytes.readUInt16LE(2) === 1 &&
+    bytes.readUInt16LE(4) === 2 && response.headers.get("x-content-type-options") === "nosniff",
+    "HTTP " + response.status + "; valid two-size icon and static security header");
+} catch (error) {
+  check("Legacy favicon is a public static ICO", false, String(error));
+}
 // Raw private prerender artifacts must never be served directly.
 try {
   const privateCache = await inspect("/_vinext/static-cache/index.json");
@@ -76,7 +88,7 @@ const removedEditorialRoutes = [
   "/ai-tools/samples/library-hours-notice-v1.txt",
   "/ai-tools/samples/library-hours-notice-v2.txt",
 ];
-const requiredPaths = ["/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", "/ai-tools/elicit", "/ai-tools/consensus", "/ai-tools/pika", "/ai-tools/descript", "/ai-tools/leonardo-ai", "/ai-tools/ideogram", "/ai-tools/murf-ai", "/ai-tools/speechify-studio", "/ai-tools/suno", "/ai-tools/udio", "/ai-tools/microsoft-copilot", "/ai-tools/grok", "/ai-tools/deepseek", "/ai-tools/mistral-vibe", "/ai-tools/meta-ai", "/ai-tools/openai-codex", "/ai-tools/claude-code", "/ai-tools/devin-desktop", "/ai-tools/v0", "/ai-tools/kiro", "/ai-tools/grammarly", "/ai-tools/deepl", "/ai-tools/quillbot", "/ai-tools/jasper", "/ai-tools/notion-ai", "/ai-tools/otter-ai", "/ai-tools/fireflies-ai", "/ai-tools/heygen", "/ai-tools/synthesia", "/ai-tools/luma-ai", "/ai-tools/photoroom", "/ai-tools/clickup-brain", "/ai-tools/zapier", "/ai-tools/make-ai-agents", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml", "/rss.xml"];
+const requiredPaths = ["/ai-tools/compare?first=cleanvoice-ai&second=elevenlabs","/ai-tools/compare?first=lovable&second=bolt","/", ...currentSections, ...editorialSections, "/ai-tools", "/ai-tools/compare", "/ai-tools/chatgpt", "/ai-tools/lovable", "/ai-tools/bolt", "/ai-tools/replit", "/ai-tools/gamma", "/ai-tools/elicit", "/ai-tools/consensus", "/ai-tools/pika", "/ai-tools/descript", "/ai-tools/leonardo-ai", "/ai-tools/ideogram", "/ai-tools/murf-ai", "/ai-tools/speechify-studio", "/ai-tools/suno", "/ai-tools/udio", "/ai-tools/microsoft-copilot", "/ai-tools/grok", "/ai-tools/deepseek", "/ai-tools/mistral-vibe", "/ai-tools/meta-ai", "/ai-tools/openai-codex", "/ai-tools/claude-code", "/ai-tools/devin-desktop", "/ai-tools/v0", "/ai-tools/kiro", "/ai-tools/grammarly", "/ai-tools/deepl", "/ai-tools/quillbot", "/ai-tools/jasper", "/ai-tools/notion-ai", "/ai-tools/otter-ai", "/ai-tools/fireflies-ai", "/ai-tools/heygen", "/ai-tools/synthesia", "/ai-tools/luma-ai", "/ai-tools/photoroom", "/ai-tools/clickup-brain", "/ai-tools/zapier", "/ai-tools/make-ai-agents", ...aiToolsDiscoveryRoutes, "/entertainment", "/latest", "/search", "/search?q=Google%20Photos&q=ignored", "/about", "/review-methodology", articlePath, chromeExperimentPath, icloudExperimentPath, "/robots.txt", "/sitemap.xml", "/rss.xml"];
 for (const path of new Set([...requiredPaths, ...seoInventory])) {
   try {
     const result = await inspect(path);

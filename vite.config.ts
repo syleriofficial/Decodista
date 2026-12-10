@@ -5,6 +5,7 @@ import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adap
 import { defineConfig } from "vite";
 import hostingConfig from "./.openai/hosting.json";
 import { articleContent } from "./build/articles-vite-plugin";
+import { generateFavicon } from "./scripts/generate-favicon.mjs";
 import { responsiveImagesPlugin } from "./build/responsive-images-vite-plugin";
 import { readExecutionProfile } from "./scripts/execution-profile.mjs";
 import { sites } from "./build/sites-vite-plugin";
@@ -41,6 +42,8 @@ const localBindingConfig = {
 };
 
 export default defineConfig(async () => {
+  // Generate the legacy icon before Vite copies public assets, including direct deploys.
+  await generateFavicon();
   process.env.NEXT_PUBLIC_SITE_URL ??= PRODUCTION_SITE_URL;
   process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ??= GOOGLE_ANALYTICS_ID;
 
