@@ -10,3 +10,9 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/favicon.ico
+  Cache-Control: public, max-age=86400
+  Content-Type: image/x-icon
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000
