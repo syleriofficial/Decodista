@@ -58,7 +58,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "assistants",
     description: "General-purpose AI assistant for writing, questions, analysis and everyday problem-solving.",
     useCases: ["Writing & editing", "Learning & research", "Coding assistance"],
-    practicalNote: "Capabilities, limits and connected features depend on the current plan.",
+    practicalNote: "Personal accounts offer model-training controls; Business, Enterprise and Edu workspace content is excluded from training by default. Feedback can allow use of the associated conversation despite an opt-out. Review connected-app permissions, plan-specific usage limits and regional checkout. API billing is separate.",
     officialUrl: "https://chatgpt.com/",
   },
   {
@@ -1018,7 +1018,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "Local Markdown note-taking app with an optional bring-your-own-key AI assistant for searching notes, summaries and writing improvements.",
     useCases: ["Note search","Text summaries","Writing improvement"],
-    practicalNote: "The Mac app is free, but AI requires your own provider API key and is billed separately. Mobile subscriptions are separate from AI usage.",
+    practicalNote: "Reflect Open for Mac is free, but optional AI requires a separately billed provider key. Notes marked private are excluded from AI note access, not from sync or backup. Review the chosen AI and sync providers' terms. Reflect Classic is a separate maintained product.",
     officialUrl: "https://reflect.app/",
   },
   {
@@ -1028,7 +1028,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI email assistant operating within Gmail or Outlook to organize messages, prepare drafts and surface follow-ups.",
     useCases: ["Inbox triage","Email drafting","Follow-up reminders"],
-    practicalNote: "The dedicated assistant page lists a 30-day trial. Review email and calendar permissions, and confirm the subscription before connecting an inbox.",
+    practicalNote: "The dedicated Email Assistant page lists a 30-day trial and states that email is not used to train external AI models. The Go privacy FAQ separately describes configurable first-party training and optional connector indexing; do not generalize across products. Review inbox permissions and drafts before sending.",
     officialUrl: "https://superhuman.com/agents/email-assistant",
   },
 ] as const;
