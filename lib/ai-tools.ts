@@ -38,7 +38,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "Generative tools for creating and editing visual content within Adobe's creative ecosystem.",
     useCases: ["Image generation", "Creative editing", "Visual assets"],
-    practicalNote: "Check the specific model, rights guidance and plan limits for your workflow.",
+    practicalNote: "Free has limited daily generations. Paid tiers include monthly credits and unlimited use of select Adobe image models, not every model or feature. Adobe says it does not train Firefly on Creative Cloud subscribers' personal content; Stock contributor licenses and custom training are separate. Commercial use of Adobe-model outputs is allowed unless explicitly restricted; check partner-model terms and third-party rights.",
     officialUrl: "https://www.adobe.com/products/firefly.html",
   },
   {
@@ -48,7 +48,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "Visual design workspace with AI-assisted creation for graphics, presentations and social content.",
     useCases: ["Presentations", "Social graphics", "Design workflows"],
-    practicalNote: "Templates, exports and AI features can differ between plans.",
+    practicalNote: "AI allowance resets monthly; different tools use different amounts and some paid design tools are subject to fair use instead. Canva's November 30 AI Product Terms make AI improvement use by Canva and technology partners subject to privacy settings. Library assets remain licensed, not owned individually. Review asset licenses, third-party app terms and provenance requirements.",
     officialUrl: "https://www.canva.com/magic/",
   },
   {
@@ -73,13 +73,13 @@ export const AI_TOOLS: readonly AiTool[] = [
   },
   {
     slug: "cursor",
-    name: "Cursor",
-    provider: "Anysphere",
+    name: "Grok Build (formerly Cursor)",
+    provider: "SpaceXSI",
     category: "coding",
-    description: "AI-focused code editor with assistance for understanding and changing software projects.",
+    description: "AI coding IDE and terminal agent formerly known as Cursor, with codebase assistance and plan-dependent cloud workflows.",
     useCases: ["Codebase navigation", "Code changes", "Developer workflows"],
-    practicalNote: "Review, test and validate any generated code before shipping.",
-    officialUrl: "https://cursor.com/",
+    practicalNote: "Renamed Grok Build on November 30, 2026; the desktop IDE and terminal agent continue under one brand. Legacy Cursor data-use policy describes no training in Privacy Mode, with abuse-review and designated non-ZDR exceptions; disabling it permits training. October 2026 security incident affected some non-Privacy Mode traces and support data. Verify current post-transition terms, review permissions and test all code changes.",
+    officialUrl: "https://grok.com/product/build",
   },
   {
     slug: "elevenlabs",
