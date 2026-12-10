@@ -30,7 +30,10 @@ export function CompareClient() {
     const next = new URLSearchParams({ first, second });
     const href = "/ai-tools/compare?" + next.toString();
     if (window.location.pathname + window.location.search !== href) {
-      window.history.pushState(window.history.state, "", href);
+      // Do not copy Vinext's internal app-owned history state. A fresh
+      // external entry lets its router preserve the current static tree
+      // across same-page back/forward navigation.
+      window.history.pushState(null, "", href);
       window.dispatchEvent(new Event(CHANGE_EVENT));
     }
   }
