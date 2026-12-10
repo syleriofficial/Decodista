@@ -1145,8 +1145,8 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     pricingUrl: "https://www.aiva.ai/",
     planNames: ["Free","Standard","Pro"],
     priceSummary: "Annual Standard lists €11 per month plus VAT; annual Pro lists €33 per month plus VAT.",
-    evidence: "Free includes MP3 and MIDI exports; Standard lists 15 downloads monthly and limited monetization; Pro lists 300 downloads and WAV export.",
-    caution: "Contractual copyright assignment is not a guarantee of copyright protection. Only upload influences you have rights to use.",
+    evidence: "Free and Standard include MP3 and MIDI. Standard allows monetization only on YouTube, Twitch, TikTok and Instagram and includes 15 downloads monthly. Pro includes 300 monthly downloads and high-quality WAV export.",
+    caution: "AIVA retains copyright under Free and Standard; Pro assigns copyright under its terms. That is not a guarantee of copyright protection in every jurisdiction. Only upload reference material you have rights to use.",
   },
   {
     slug: "mubert",
@@ -1157,7 +1157,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     pricingUrl: "https://mubert.com/render/pricing",
     planNames: ["Ambassador","Creator","Pro","Ultra"],
     priceSummary: "Compare generation quotas, download limits and license scope rather than treating all plans as commercial.",
-    evidence: "Creator remains noncommercial. Pro lists 500 monthly generations and unlimited downloads; Ultra lists 1,000 generations and broader client, app and game usage.",
+    evidence: "Creator is for noncommercial projects (100 monthly generations and 50 downloads). Pro includes 500 monthly generations; Ultra includes 1,000. Both list unlimited downloads, with different commercial license scopes.",
     caution: "Standalone redistribution, streaming-platform music releases and Content ID registration are prohibited. Verify current license and checkout.",
   },
   {
@@ -1169,7 +1169,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     planNames: ["Creator","Artist Starter","Artist Pro","Artist Unlimited","Enterprise"],
     priceSummary: "Compare paid Creator and Artist subscriptions by download quota, format and license.",
     evidence: "Creator lists unlimited MP3 downloads; Artist Starter lists ten monthly; Artist Pro lists twenty and WAV or stems; Artist Unlimited lists unlimited downloads.",
-    caution: "This covers the main SOUNDRAW generator, not Grid. Preview access is not proof of a free licensed export. Artist distribution requires substantial modification.",
+    caution: "This covers the main SOUNDRAW generator, not Grid. Preview access is not a free licensed export. Artist distribution requires a clearly different final song; unmodified tracks in meditation, lo-fi or relaxation content may remain published only during an active subscription. Content ID registration is prohibited.",
   },
   {
     slug: "reflect",
