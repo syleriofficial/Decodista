@@ -54,12 +54,12 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     slug: "chatgpt",
     access: "free",
     billingModels: ["subscription"],
-    checkedOn: PRICING_CHECKED_ON,
+    checkedOn: "2026-12-10",
     pricingUrl: "https://chatgpt.com/pricing/",
-    planNames: ["Free", "Go", "Plus", "Pro"],
-    priceSummary: "Check pricing for your country and subscription tier.",
-    evidence: "The official ChatGPT pricing page lists individual Free, Go, Plus and Pro tiers and their feature differences.",
-    caution: "The public page did not expose a stable localized numeric subscription price in the source we checked; verify the checkout total in your country.",
+    planNames: ["Free","Go","Plus","Pro","Business","Enterprise"],
+    priceSummary: "Plus US$20/month; official Pro help lists US$100, US$200 and US$500 monthly tiers. Check local Go and business rates.",
+    evidence: "Official plans include Free, Go, Plus, Pro, Business and Enterprise; Free has limited uploads, image creation, voice and research. Paid plans expand access, with tier-dependent Work and Codex usage.",
+    caution: "Regional prices and limits vary; Pro availability and entitlements can change. API billing is separate. See the official Plus and Pro help pages for USD prices.",
   },
   {
     slug: "claude",
@@ -1180,7 +1180,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     planNames: ["Mac (free app)","iPhone & iPad (subscription)","Separate AI provider"],
     priceSummary: "Mac app has no subscription; mobile uses regional App Store pricing; AI provider charges are separate.",
     evidence: "Current Reflect requires users to connect their own API key for optional AI. No included free AI allowance is established by its product page.",
-    caution: "This covers current open-source Reflect, not Reflect Classic. Check provider rates, retention and sync settings before sharing sensitive notes.",
+    caution: "Reflect Open for Mac is free, but optional AI requires a separately billed provider key. Notes marked private are excluded from AI note access, not from sync or backup. Review the chosen AI and sync providers' terms. Reflect Classic is a separate maintained product.",
   },
   {
     slug: "superhuman-email-assistant",
@@ -1189,9 +1189,9 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     checkedOn: "2026-12-10",
     pricingUrl: "https://superhuman.com/plans/go",
     planNames: ["30-day Email Assistant trial","Superhuman Pro","Superhuman Business","Superhuman Enterprise"],
-    priceSummary: "Go Pro lists US$15 monthly or US$12 per member per month billed annually; Business lists US$40 monthly or US$33 per member per month billed annually.",
+    priceSummary: "Reviewed Go page displays EUR 12/member/month annually or EUR 15 monthly for Pro; EUR 33 annually per member/month or EUR 40 monthly for Business.",
     evidence: "The Go pricing page lists Email Assistant with Pro and higher paid tiers; the dedicated assistant page describes a 30-day trial.",
-    caution: "Go bundle pricing is not a verified standalone Email Assistant checkout price. Check trial renewal and inbox or calendar access; review drafts before sending.",
+    caution: "These are displayed Go bundle rates in EUR, not verified standalone assistant prices or universal USD rates. Check renewal, regional checkout and inbox permissions.",
   },
 ];
 
