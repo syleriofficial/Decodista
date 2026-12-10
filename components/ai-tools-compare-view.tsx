@@ -89,6 +89,7 @@ export function CompareView({ params, onCompare }: { params: CompareParams; onCo
   const submit = onCompare ? (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    event.currentTarget.reset();
     onCompare(String(data.get("first") ?? ""), String(data.get("second") ?? ""));
   } : undefined;
   const swap = onCompare ? (event: MouseEvent<HTMLAnchorElement>) => {
@@ -130,6 +131,7 @@ export function CompareView({ params, onCompare }: { params: CompareParams; onCo
         <div className="ai-tools-compare-actions">
           <p className="ai-tools-form-hint">Selecting the same tool twice will use a different second tool. This is a descriptive overview, not an evaluation of model quality.</p>
           <Link className="ai-tools-swap-link" href={`${action}?first=${second.slug}&second=${first.slug}`} onClick={swap}>Swap tools <GitCompareArrows size={16} aria-hidden="true" /></Link>
+          {onCompare && <Link href={`/ai-tools/compare/server?first=${first.slug}&second=${second.slug}`} className="ai-tools-form-hint">Open this pair in server comparison</Link>}
         </div>
 
         <section className="ai-tools-quick-compare" aria-labelledby="ai-tools-quick-heading">
