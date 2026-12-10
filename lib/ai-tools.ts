@@ -408,7 +408,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Language AI platform for translating text and documents, with separate writing and voice products.",
     useCases: ["Text translation","Document translation","Translation glossaries"],
-    practicalNote: "Free-service terms prohibit submitting confidential or personal data. Review translations of important documents with a qualified human.",
+    practicalNote: "Free Translator terms prohibit submitting personal or confidential data and allow temporary processing for model improvement. Paid Translator plans advertise no data training; paid document translation content is generally deleted after processing, while saved translations, glossaries and reference materials have separate storage rules. Review important translations with a qualified human.",
     officialUrl: "https://www.deepl.com/translator",
   },
   {
@@ -418,7 +418,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Text revision workspace with paraphrasing, grammar checking, translation and summarization tools.",
     useCases: ["Paraphrasing","Grammar checking","Text translation"],
-    practicalNote: "Verify meaning and citations. AI detection is not proof of authorship; follow academic and workplace rules.",
+    practicalNote: "Official October 22 help lists 100 words per free paraphrase, while some premium landing pages still list 125; verify the active surface. QuillBot uses inputs for improvement and personalization; supported extensions offer separate prospective text-storage and training opt-outs. Team inputs are excluded from training. AI detection is not proof of authorship.",
     officialUrl: "https://quillbot.com/",
   },
   {
@@ -428,7 +428,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "writing",
     description: "Marketing-focused content workspace with brand voice settings, campaign assets and configurable agents.",
     useCases: ["Marketing copy","Brand voice","Content drafting"],
-    practicalNote: "Review marketing claims and brand assets before publishing. Do not treat generated copy as independently verified.",
+    practicalNote: "Jasper states customer content is not used to train underlying LLMs. Its SaaS agreement explicitly prohibits training on customer property, but general Terms section 3 grants broad rights for service and AI-model improvement; do not infer an unconditional no-training promise for all accounts. Review applicable contract, output rights and marketing claims.",
     officialUrl: "https://www.jasper.ai/",
   },
   {
