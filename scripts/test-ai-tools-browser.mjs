@@ -134,7 +134,7 @@ try {
       const freeNames = await collectDirectoryPages(page, ".ai-tools-card h3");
       assert(freeNames.includes("ChatGPT") && freeNames.includes("Adobe Firefly"));
       assert(!freeNames.includes("Midjourney"));
-      assert.equal(freeNames.length, 77);
+      assert.equal(freeNames.length, 76);
       for (const name of ["Gemini", "Perplexity", "Photoroom"]) assert(freeNames.includes(name));
       for (const name of ["Notion AI", "ClickUp Brain²", "Jasper", "Zapier"]) assert(!freeNames.includes(name));
       await page.locator("#ai-tools-plan-filter").selectOption("trial");
@@ -775,17 +775,17 @@ try {
       const cursorCard = page.locator("#plan-cursor");
       assert((await cursorCard.innerText()).includes("Premium"),
         "New Cursor X Subscription tiers must not reuse legacy Pro-only data");
-      assert((await cursorCard.innerText()).includes("23 November 2026"));
-      assert((await page.locator("#plan-claude").innerText()).includes("21 November 2026"),
-        "Old provider review dates must not be silently reset when new providers are added");
-      assert((await page.locator("#plan-notebooklm").innerText()).includes("not four separate Notebook checkouts"),
+      assert((await cursorCard.innerText()).includes("10 December 2026"));
+      assert((await page.locator("#plan-claude").innerText()).includes("10 December 2026"),
+        "Claude review date must match its independently reviewed source record");
+      assert((await page.locator("#plan-notebooklm").innerText()).includes("not standalone Notebook subscription prices"),
         "Gemini Notebook plan labels must be identified as Google subscription access levels");
-      assert((await page.locator("#plan-runway").innerText()).includes("legacy Unlimited"),
+      assert((await page.locator("#plan-runway").innerText()).includes("Legacy Unlimited"),
         "Runway transitions should not mislead existing subscribers");
       for (const slug of ["bolt", "gamma", "lovable", "replit"]) {
         const card = page.locator("#plan-" + slug);
         assert.equal(await card.count(), 1, "Plan card missing: " + slug);
-        assert((await card.innerText()).includes("23 November 2026"));
+        assert((await card.innerText()).includes("10 December 2026"));
         assert.equal(await card.locator(".ai-tools-price-actions a[target='_blank'], .ai-tools-price-capabilities a[target='_blank']").count(), 2,
           "New plan cards must link both pricing and product documentation");
       }
@@ -966,6 +966,9 @@ try {
           const seo = inspectAiToolsSeo(await response.text(), canonicalOrigin + route.split("?")[0]);
           assert(seo.canonical && seo.noindex, route + " must use the base canonical and noindex");
         }
+        const legacy = await page.request.get(base + "/ai-tools/remove-bg", { maxRedirects: 0 });
+        assert.equal(legacy.status(), 308, "Retired remove.bg profile must permanently redirect");
+        assert.equal(new URL(legacy.headers().location, base).pathname, "/ai-tools/canva");
         for (const slug of ["not-a-real-tool", "constructor", "__proto__", "toString"]) {
           const unknown = await page.request.get(base + "/ai-tools/" + slug);
           assert.equal(unknown.status(), 404, "Unknown product must 404: " + slug);
