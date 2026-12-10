@@ -438,7 +438,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "productivity",
     description: "AI features inside a workspace for documents, knowledge search, meeting notes and agent workflows.",
     useCases: ["Workspace knowledge search","Document drafting","Workspace automation"],
-    practicalNote: "Check permissions for connected sources and agent actions. AI credits and data retention depend on workspace plan.",
+    practicalNote: "Free and Plus include a limited AI trial, not recurring unrestricted AI access. Business includes separate Standard and Select credit pools; extra shared credits may cost more. Notion's AI subprocessors are contractually prohibited from training on customer data. Free, Plus and Business providers retain AI data for up to 30 days; Enterprise defaults to zero retention for most models, with opt-in exceptions and separate External Agent rules. Review connector and recording permissions.",
     officialUrl: "https://www.notion.com/product/ai",
   },
   {
@@ -448,7 +448,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting assistant for live transcription, speaker identification, searchable conversations and AI meeting workflows.",
     useCases: ["Meeting transcription","Meeting summaries","Recording search"],
-    practicalNote: "Notify participants and obtain necessary consent before recording. Verify speaker names and decisions.",
+    practicalNote: "Otter's general privacy policy permits training its own models using de-identified recordings and transcripts; third-party AI providers are prohibited from training on customer data. Enterprise workspaces are opted out by default under their agreement. Ordinary deleted conversations leave Trash after 30 days, subject to applicable controls. Notify participants and obtain necessary recording consent; verify speaker names, transcripts and decisions.",
     officialUrl: "https://otter.ai/",
   },
   {
@@ -458,7 +458,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "AI meeting assistant for transcribing calls, searching discussions and producing summaries and action items.",
     useCases: ["Meeting transcription","Meeting summaries","Action items"],
-    practicalNote: "Get recording consent and review access controls, retention and sharing settings before enabling automatic attendance.",
+    practicalNote: "Fireflies states meeting content and personal data are excluded from AI training and vendors are contractually barred from training on them. Free has 400 minutes of team storage; unlimited transcription depends on eligible auto-join. Free-plan help describes 20 monthly AI credits, but billing help describes one-time credits, so do not assume renewal. Paid advanced AI credit purchases and auto-upgrades can add charges; check billing settings. Obtain recording consent and review sharing and retention.",
     officialUrl: "https://fireflies.ai/",
   },
   {
