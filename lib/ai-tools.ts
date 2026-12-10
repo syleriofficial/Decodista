@@ -468,7 +468,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Avatar video platform for creating presenter-led videos from scripts and translating existing videos.",
     useCases: ["Avatar videos","Script-to-video","Video translation"],
-    practicalNote: "Use only voices and likenesses you have permission to reproduce; check language support, export limits and credit charges.",
+    practicalNote: "Free allows three videos monthly, up to one minute each, for personal/noncommercial evaluation only. Paid output rights are subject to terms and third-party rights. HeyGen's privacy policy permits model training with opt-out by contacting the provider; business/enterprise contractual processing is separate. Video-based Digital Twins require a consent video; voice cloning requires permission regardless of plan. Review biometric handling and credit consumption.",
     officialUrl: "https://www.heygen.com/",
   },
   {
@@ -478,7 +478,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "AI presenter video workspace for turning scripts into training, onboarding and communication videos.",
     useCases: ["Avatar videos","Script-to-video","Training videos"],
-    practicalNote: "Check consent for custom avatars, language accuracy and content usage permissions before distributing videos.",
+    practicalNote: "Basic includes monthly video and survey allowances plus credits; downloads and watermark removal are paid benefits. Customer terms limit use of customer data to instructions and consent, while allowing usage information to improve integrated services. Custom avatars require the person's consent; stock avatars in paid social advertising require written permission from Synthesia. Verify script accuracy and use rights.",
     officialUrl: "https://www.synthesia.io/",
   },
   {
@@ -488,7 +488,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "video",
     description: "Creative workspace for generating and refining images and moving-image assets with Luma and supported third-party models.",
     useCases: ["Text-to-video","Image-to-video","Video editing"],
-    practicalNote: "Review model-specific usage, resolution and commercial rights. Video-to-video processing may cost more than short draft generation.",
+    practicalNote: "Current Luma creative workspace incorporates Dream Machine workflows. The pricing page lists paid Plus, Pro and Ultra; older help describes free trial access but current trial allocation is unconfirmed. Standard terms authorize input use for model development; Enterprise and API terms have distinct no-training commitments. Commercial output must be generated under an eligible active paid subscription. Check third-party models, source rights and credit costs.",
     officialUrl: "https://lumalabs.ai/app",
   },
   {
