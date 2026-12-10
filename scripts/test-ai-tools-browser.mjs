@@ -14,6 +14,7 @@ async function navigate(page, path) {
   const response = await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 45000 });
   assert.equal(response?.status(), 200, path + " should load");
   await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => undefined);
+  if (path.split("?")[0] === "/ai-tools/compare") await page.locator('[data-compare-ready="true"]').waitFor({ timeout: 30000 });
   return response;
 }
 
@@ -461,6 +462,45 @@ try {
       await noOverflow(page, "workflow comparison", view.width);
       await page.screenshot({ path: outputDir + "/" + view.label + "-workflow-comparison.png", fullPage: true });
 
+      // Changing a pair or swapping it must not request another document.
+      const compareRequests = [];
+      const countCompareRequest = request => { if ((request.isNavigationRequest() && request.resourceType() === "document") || new URL(request.url()).pathname === "/ai-tools/compare") compareRequests.push({ url: request.url(), type: request.resourceType(), method: request.method() }); };
+      page.on("request", countCompareRequest);
+      await page.locator("#compare-first").selectOption("cleanvoice-ai");
+      await page.locator("#compare-second").selectOption("elevenlabs");
+      await page.locator(".ai-tools-compare-form").getByRole("button", { name: "Compare" }).click();
+      await page.waitForURL("**/ai-tools/compare?first=cleanvoice-ai&second=elevenlabs");
+      await page.waitForFunction(() => document.querySelector("#ai-tools-quick-heading")?.textContent?.includes("Cleanvoice AI vs ElevenLabs"));
+      assert.equal(await page.locator("#compare-first").inputValue(), "cleanvoice-ai");
+      assert.match(await page.locator("#ai-tools-quick-heading").innerText(), /Cleanvoice AI vs ElevenLabs/i);
+      assert.deepEqual(compareRequests, [], "Pair selection must stay local");
+      await page.getByRole("link", { name: "Swap tools" }).click();
+      await page.waitForURL("**/ai-tools/compare?first=elevenlabs&second=cleanvoice-ai");
+      await page.waitForFunction(() => document.querySelector("#ai-tools-quick-heading")?.textContent?.includes("ElevenLabs vs Cleanvoice AI"));
+      assert.match(await page.locator("#ai-tools-quick-heading").innerText(), /ElevenLabs vs Cleanvoice AI/i);
+      assert.deepEqual(compareRequests, [], "Swap must stay local");
+      await page.goBack();
+      await page.waitForURL("**/ai-tools/compare?first=cleanvoice-ai&second=elevenlabs");
+      await page.waitForFunction(() => document.querySelector("#compare-first")?.value === "cleanvoice-ai");
+      assert.deepEqual(compareRequests, [], "Pair selection, swap and history must stay local");
+      page.off("request", countCompareRequest);
+      if (view.label === "desktop") {
+        const fallback = await browser.newPage({ javaScriptEnabled: false });
+        try {
+          const shell = await fallback.goto(base + "/ai-tools/compare?first=lovable&second=bolt", { waitUntil: "domcontentloaded" });
+          assert.equal(shell?.status(), 200);
+          await fallback.getByRole("link", { name: "Use server comparison (no JavaScript required)" }).click();
+          await fallback.waitForURL("**/ai-tools/compare/server");
+          await navigate(fallback, "/ai-tools/compare/server?first=lovable&second=bolt");
+          assert.equal(await fallback.locator("#compare-first").inputValue(), "lovable");
+          assert.equal(await fallback.locator(".ai-tools-app-cost-card").count(), 2);
+          await fallback.locator("#compare-first").selectOption("suno");
+          await fallback.locator("#compare-second").selectOption("udio");
+          await fallback.locator(".ai-tools-compare-form").getByRole("button", { name: "Compare" }).click();
+          await fallback.waitForURL("**/ai-tools/compare/server?first=suno&second=udio");
+          assert.match(await fallback.locator("#ai-tools-quick-heading").innerText(), /Suno vs Udio/i);
+        } finally { await fallback.close(); }
+      }
       await navigate(page, "/ai-tools/compare?first=perplexity&second=notebooklm");
       const noShared = page.locator(".ai-tools-workflow-comparison");
       assert.equal(await noShared.locator(".ai-tools-workflow-zero").count(), 1,

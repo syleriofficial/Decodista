@@ -126,7 +126,11 @@ assert.deepEqual(
 );
 
 const aiToolsPage = read("app/ai-tools/page.tsx");
-const aiToolsCompare = read("app/ai-tools/compare/page.tsx");
+const compareShell = read("app/ai-tools/compare/page.tsx");
+const compareClient = read("components/ai-tools-compare-client.tsx");
+const compareServer = read("app/ai-tools/compare/server/page.tsx");
+const aiToolsCompare = compareShell + read("components/ai-tools-compare-view.tsx");
+assert(!compareShell.includes("searchParams") && compareShell.includes("CompareClient") && compareClient.includes("window.location.search") && compareClient.includes("window.history.pushState") && compareClient.includes("popstate") && compareServer.includes("searchParams") && compareServer.includes("index: false"), "Comparison shell must stay static, local and retain noindex server fallback");
 const aiToolsWorkflowCompare = read("lib/ai-tools-compare-workflows.ts");
 const aiToolsAppCostData = read("lib/ai-tools-app-builder-costs.ts");
 const aiToolsAppCostPanel = read("components/ai-app-builder-cost-comparison.tsx");
@@ -262,7 +266,7 @@ assert(aiToolsPage.includes("<AiToolsExplorer />") && aiToolsPage.includes('href
   "AI Tools directory must expose actual discovery and a comparison destination");
 assert(aiToolsCompare.includes('title: "Compare AI Tools"') && aiToolsCompare.includes('index: false'),
   "AI tools comparison must be honest, functional and noindex until editorial review");
-assert(aiToolsCompare.includes('action="/ai-tools/compare"') && aiToolsCompare.includes('findAiTool('),
+assert(aiToolsCompare.includes('action={action}') && aiToolsCompare.includes('"/ai-tools/compare/server"') && aiToolsCompare.includes('findAiTool('),
   "Comparisons must support shareable form-based tool selection");
 assert(
   aiToolsCompare.includes('<AiAppBuilderCostComparison firstSlug={first.slug} secondSlug={second.slug} />') &&

@@ -8,10 +8,10 @@ const manifest = JSON.parse(await readFile("dist/server/vinext-prerender.json", 
 assert(manifest.buildId && Array.isArray(manifest.routes), "Missing prerender manifest");
 const rendered = new Set(manifest.routes.filter(route => route.status === "rendered").map(route => route.path ?? route.route));
 const profiles = (await readAiToolsSeoInventory()).slice(4);
-for (const route of ["/", "/ai-tools", ...profiles]) {
+for (const route of ["/", "/ai-tools", "/ai-tools/compare", ...profiles]) {
   assert(rendered.has(route), "Expected prerendered public page: " + route);
 }
-for (const route of ["/search", "/ai-tools/compare", "/ai-tools/alternatives", "/api/commerce", "/api/commerce/market", "/api/contact"]) {
+for (const route of ["/search", "/ai-tools/compare/server", "/ai-tools/alternatives", "/api/commerce", "/api/commerce/market", "/api/contact"]) {
   assert(!rendered.has(route), "Request-dependent route must not be prerendered: " + route);
 }
 const dir = "dist/client/_vinext/static-cache";
@@ -24,7 +24,7 @@ for (const [id, entry] of Object.entries(index)) {
   assert(files.has(id + "." + entry.kind), "Missing packaged static response: " + id);
   if (entry.kind === "html") htmlCount++;
 }
-assert(htmlCount >= profiles.length + 2, "Static cache does not include sufficient public HTML");
+assert(htmlCount >= profiles.length + 3, "Static cache does not include sufficient public HTML");
 console.log("Static page cache: " + htmlCount + " HTML artifacts; " + profiles.length + " profiles prerendered; dynamic routes excluded.");
 
 // Verify the actual deployable legacy favicon, not just the SVG source.
@@ -36,3 +36,8 @@ assert.equal(favicon[6], 16);
 assert.equal(favicon[22], 32);
 assert.deepEqual(favicon, await readFile("public/favicon.ico"), "Build must copy the generated icon unchanged");
 console.log("Static legacy favicon packaged successfully.");
+
+const comparisonShell = await readFile("dist/server/prerendered-routes/ai-tools/compare.html", "utf8");
+assert(comparisonShell.includes('data-compare-shell="local-v1"'), "Build must contain the local comparison shell");
+assert(!comparisonShell.includes('data-compare-ready="true"'), "Prerender must not choose a request-specific pair");
+assert(comparisonShell.includes('href="/ai-tools/compare/server"'), "No-JS fallback must be discoverable");
