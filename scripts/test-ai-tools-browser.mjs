@@ -499,6 +499,30 @@ try {
       await page.waitForFunction(() => document.querySelector("#compare-first")?.value === "cleanvoice-ai");
       assert.deepEqual(compareRequests, [], "Pair selection, swap and history must stay local");
       page.off("request", countCompareRequest);
+      // Compare the pre-hydration shell with the real form at every viewport.
+      // The neutral shell must never expose a wrong pair on a shared URL.
+      const staticCompare = await browser.newPage({ viewport: { width: view.width, height: view.height }, javaScriptEnabled: false });
+      try {
+        const response = await staticCompare.goto(base + "/ai-tools/compare?first=lovable&second=bolt", { waitUntil: "load" });
+        assert.equal(response?.status(), 200);
+        await staticCompare.evaluate(() => document.fonts.ready.then(() => true));
+        await page.evaluate(() => document.fonts.ready.then(() => true));
+        await staticCompare.locator('[data-compare-shell="local-v1"]').waitFor();
+        assert.equal(await staticCompare.locator('[data-compare-ready="true"]').count(), 0);
+        assert.equal(await staticCompare.locator(".ai-tools-compare-form select:disabled").count(), 2);
+        assert.equal(await staticCompare.locator(".ai-tools-quick-compare").count(), 0);
+        assert.equal(await staticCompare.locator('[data-compare-shell="local-v1"] a[href="/ai-tools/compare/server"]').count(), 1);
+        for (const selector of [".ai-tools-compare-hero", ".ai-tools-compare-form"]) {
+          const before = await staticCompare.locator(selector).boundingBox();
+          const after = await page.locator(selector).boundingBox();
+          assert(before && after, "Comparison geometry must be measurable: " + selector);
+          assert(Math.abs(before.y - after.y) <= 3 && Math.abs(before.height - after.height) <= 3,
+            "Static and hydrated comparison geometry must match at " + view.width + "px: " + selector + " " + JSON.stringify({ before, after }));
+        }
+        const shellBox = await staticCompare.locator('[data-compare-shell="local-v1"]').boundingBox();
+        assert(shellBox && shellBox.height >= view.height - 1, "Reserve at least one viewport before hydration");
+        await noOverflow(staticCompare, "comparison loading shell", view.width);
+      } finally { await staticCompare.close(); }
       if (view.label === "desktop") {
         const fallback = await browser.newPage({ javaScriptEnabled: false });
         try {
