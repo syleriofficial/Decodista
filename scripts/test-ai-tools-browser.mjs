@@ -512,11 +512,17 @@ try {
         assert.equal(await staticCompare.locator(".ai-tools-compare-form select:disabled").count(), 2);
         assert.equal(await staticCompare.locator(".ai-tools-quick-compare").count(), 0);
         assert.equal(await staticCompare.locator('[data-compare-shell="local-v1"] a[href="/ai-tools/compare/server"]').count(), 1);
+        // Prior interaction tests can scroll the hydrated page. Measure in
+        // document coordinates rather than comparing viewport-relative offsets.
         for (const selector of [".ai-tools-compare-hero", ".ai-tools-compare-form"]) {
-          const before = await staticCompare.locator(selector).boundingBox();
-          const after = await page.locator(selector).boundingBox();
-          assert(before && after, "Comparison geometry must be measurable: " + selector);
-          assert(Math.abs(before.y - after.y) <= 3 && Math.abs(before.height - after.height) <= 3,
+          const documentBox = locator => locator.evaluate(element => {
+            const rect = element.getBoundingClientRect();
+            return { x: rect.x + window.scrollX, y: rect.y + window.scrollY, width: rect.width, height: rect.height };
+          });
+          const before = await documentBox(staticCompare.locator(selector));
+          const after = await documentBox(page.locator(selector));
+          assert(before.width > 0 && after.width > 0 && before.height > 0 && after.height > 0, "Comparison geometry must be measurable: " + selector);
+          assert(["x", "y", "width", "height"].every(key => Math.abs(before[key] - after[key]) <= 3),
             "Static and hydrated comparison geometry must match at " + view.width + "px: " + selector + " " + JSON.stringify({ before, after }));
         }
         const shellBox = await staticCompare.locator('[data-compare-shell="local-v1"]').boundingBox();
