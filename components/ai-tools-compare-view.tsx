@@ -55,6 +55,17 @@ function DecisionCell({ evidence, dimension, pricing }: { evidence?: AiDecisionE
   );
 }
 
+export function CompareHero() {
+  return (
+    <section className="ai-tools-compare-hero wrap">
+        <Link href="/ai-tools" className="ai-tools-back"><ArrowLeft size={16} aria-hidden="true" /> Back to AI Tools</Link>
+        <span className="ai-tools-eyebrow">A side-by-side starting point</span>
+        <h1>Compare <em>AI tools</em> with context.</h1>
+        <p>No fictional ratings, winner badges or unsupported performance claims. Use this view to understand each tool&apos;s general role—and investigate before buying.</p>
+      </section>
+  );
+}
+
 export function CompareView({ params, onCompare }: { params: CompareParams; onCompare?: (first: string, second: string) => void }) {
   const first = findAiTool(single(params.first) ?? "") ?? findAiTool("chatgpt");
   const requestedSecond = findAiTool(single(params.second) ?? "");
@@ -100,12 +111,7 @@ export function CompareView({ params, onCompare }: { params: CompareParams; onCo
 
   return (
     <>
-      <section className="ai-tools-compare-hero wrap">
-        <Link href="/ai-tools" className="ai-tools-back"><ArrowLeft size={16} aria-hidden="true" /> Back to AI Tools</Link>
-        <span className="ai-tools-eyebrow">A side-by-side starting point</span>
-        <h1>Compare <em>AI tools</em> with context.</h1>
-        <p>No fictional ratings, winner badges or unsupported performance claims. Use this view to understand each tool&apos;s general role—and investigate before buying.</p>
-      </section>
+      <CompareHero />
 
       <section className="ai-tools-compare-main wrap" aria-labelledby="ai-tools-compare-title">
         <div className="ai-tools-section-heading">
