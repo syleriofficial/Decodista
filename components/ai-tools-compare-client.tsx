@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import Link from "@/components/app-link";
 import { ArrowRight, GitCompareArrows } from "lucide-react";
 import { CompareHero, CompareView } from "@/components/ai-tools-compare-view";
 
@@ -40,7 +41,7 @@ export function CompareClient() {
           </label>
           <button type="button" disabled>Compare <ArrowRight size={16} aria-hidden="true" /></button>
         </form>
-        <p className="ai-tools-form-hint" role="status">Loading the local comparison. <a href="/ai-tools/compare/server">Open server comparison instead.</a></p>
+        <p className="ai-tools-form-hint" role="status">Loading the local comparison. <Link href="/ai-tools/compare/server">Open server comparison instead.</Link></p>
       </section>
     </div>
   );
