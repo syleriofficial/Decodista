@@ -1,7 +1,9 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CompareView } from "@/components/ai-tools-compare-view";
+import Link from "@/components/app-link";
+import { ArrowRight, GitCompareArrows } from "lucide-react";
+import { CompareHero, CompareView } from "@/components/ai-tools-compare-view";
 
 const CHANGE_EVENT = "decodista:comparison-change";
 function subscribe(notify: () => void) {
@@ -20,10 +22,28 @@ export function CompareClient() {
   // shell has no request-specific state; all pair selection remains local.
   const search = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   if (search === null) return (
-    <section className="ai-tools-compare-hero wrap" data-compare-shell="local-v1">
-      <h1>Compare <em>AI tools</em> with context.</h1>
-      <p>Loading the local comparison. If JavaScript is unavailable, use the server comparison below.</p>
-    </section>
+    <div data-compare-shell="local-v1" style={{ minHeight: "100svh" }}>
+      <CompareHero />
+      <section className="ai-tools-compare-main wrap" aria-labelledby="ai-tools-compare-title">
+        <div className="ai-tools-section-heading">
+          <div>
+            <span className="ai-tools-eyebrow">Choose two</span>
+            <h2 id="ai-tools-compare-title">Make a comparison</h2>
+          </div>
+        </div>
+        <form className="ai-tools-compare-form" aria-busy="true">
+          <label>First tool
+            <select disabled aria-label="First tool loading"><option>Loading…</option></select>
+          </label>
+          <GitCompareArrows size={23} aria-hidden="true" className="ai-tools-compare-switch" />
+          <label>Second tool
+            <select disabled aria-label="Second tool loading"><option>Loading…</option></select>
+          </label>
+          <button type="button" disabled>Compare <ArrowRight size={16} aria-hidden="true" /></button>
+        </form>
+        <p className="ai-tools-form-hint" role="status">Loading the local comparison. <Link href="/ai-tools/compare/server">Open server comparison instead.</Link></p>
+      </section>
+    </div>
   );
   const query = new URLSearchParams(search);
   function choose(first: string, second: string) {

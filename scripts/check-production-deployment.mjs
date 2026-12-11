@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { readAiToolsSeoInventory, inspectAiToolsSeo } from "./ai-tools-seo-audit.mjs";
 
 // Network-only checks against the PUBLIC production deployment.
@@ -207,18 +207,30 @@ check("AI Tools app builder comparison shows source-led cost drivers",
   "Pair-specific cost comparison must be present and must not claim a winner");
 const pricingHtml = snapshots["/ai-tools/pricing"]?.body ?? "";
 const alternativesHtml = snapshots["/ai-tools/alternatives?tool=claude"]?.body ?? "";
+// This HTTP check runs before dependency installation, so read the ledger's
+// top-level records using a strict source format and fail closed on drift.
+const pricingSource = await readFile(new URL("../lib/ai-tools-pricing.ts", import.meta.url), "utf8");
+const pricingRecords = [...pricingSource.matchAll(/^  \{\s*\n    slug: "([a-z0-9-]+)",[\s\S]*?^  \},?$/gm)].map(match => ({
+  slug: match[1],
+  checkedOn: match[0].match(/^    checkedOn: "(\d{4}-\d{2}-\d{2})",$/m)?.[1],
+  pricingUrl: match[0].match(/^    pricingUrl: "(https:\/\/[^"]+)",$/m)?.[1],
+}));
+const pricingCards = [...pricingHtml.matchAll(/<article\b[^>]*class="ai-tools-price-card"[^>]*>[\s\S]*?<\/article>/g)].map(match => match[0]);
+const pricingMismatches = pricingRecords.filter(record => {
+  const cards = pricingCards.filter(card => card.split(">", 1)[0].includes('id="plan-' + record.slug + '"'));
+  if (cards.length !== 1 || !record.checkedOn || !record.pricingUrl) return true;
+  const date = cards[0].match(/<p class="ai-tools-price-reviewed">[\s\S]*?<time\b[^>]*datetime="([^"]+)"[^>]*>/)?.[1];
+  const href = 'href="' + record.pricingUrl.replaceAll("&", "&amp;").replaceAll('"', "&quot;") + '"';
+  const actions = cards[0].match(/<div class="ai-tools-price-actions">[\s\S]*?<\/div>/)?.[0] ?? "";
+  return date !== record.checkedOn || !actions.includes(href);
+}).map(record => record.slug);
 check("AI Tools pricing includes one hundred dated provider sources",
   pricingHtml.includes("US$20") &&
-  pricingHtml.includes("https://claude.com/pricing") &&
-  pricingHtml.includes("21 November 2026") &&
-  pricingHtml.includes("23 November 2026") &&
-  pricingHtml.includes("id=\"plan-cursor\"") &&
-  pricingHtml.includes("id=\"plan-elevenlabs\"") &&
-  pricingHtml.includes("id=\"plan-notebooklm\"") &&
-  pricingHtml.includes("id=\"plan-runway\"") &&
-  (pricingHtml.match(/class="ai-tools-price-card"/g) || []).length === 100 &&
-  ["bolt","gamma","lovable","replit","elicit","consensus","pika","descript","leonardo-ai","ideogram","murf-ai","speechify-studio","suno","udio","microsoft-copilot","grok","deepseek","mistral-vibe","meta-ai","openai-codex","claude-code","devin-desktop","v0","kiro","grammarly","deepl","quillbot","jasper","notion-ai","otter-ai","fireflies-ai","heygen","synthesia","luma-ai","photoroom","clickup-brain","zapier","make-ai-agents"].every((slug) => pricingHtml.includes('id="plan-' + slug + '"')),
-  "All one hundred sourced records must render without falsely resetting historical review dates");
+  pricingRecords.length === 100 &&
+  new Set(pricingRecords.map(record => record.slug)).size === 100 &&
+  pricingCards.length === 100 &&
+  pricingMismatches.length === 0,
+  "Every dated provider card must match its ledger slug, review date and official pricing URL; mismatches: " + (pricingMismatches.join(", ") || "none"));
 check("AI Tools alternatives explains task overlap with dated evidence",
   alternativesHtml.includes("Options with shared stated uses") &&
   alternativesHtml.includes("ChatGPT") &&
