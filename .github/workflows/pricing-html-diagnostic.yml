@@ -9,7 +9,7 @@ permissions:
 jobs:
   diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,3 +33,5 @@ jobs:
           }
           if(!response.ok||cards.length!==100||records.length!==100)throw Error('Unexpected production inventory');
           NODE
+      - name: Run corrected full production HTTP verification
+        run: node scripts/check-production-deployment.mjs
