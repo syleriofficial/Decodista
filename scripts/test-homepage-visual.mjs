@@ -11,6 +11,16 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const results = [];
 const failed = [];
 
+// Check real HTTP redirects without auto-following them.
+for (const [source, destination] of [["/guides", "/how-to"], ["/apps", "/apps-software"]]) {
+  const response = await fetch(new URL(source, base), { redirect: "manual", signal: AbortSignal.timeout(20000) });
+  assert.equal(response.status, 308, source + " must permanently redirect");
+  assert.equal(new URL(response.headers.get("location"), base).href, new URL(destination, base).href, source + " redirect destination");
+  const target = await fetch(new URL(destination, base), { redirect: "manual", signal: AbortSignal.timeout(20000) });
+  assert.equal(target.status, 200, destination + " must load directly");
+}
+
+
 for (const sample of [
   { name: "desktop-light", width: 1440, height: 900, theme: "light" },
   { name: "desktop-dark", width: 1440, height: 900, theme: "dark" },
