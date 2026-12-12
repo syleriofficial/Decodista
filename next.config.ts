@@ -39,6 +39,13 @@ const nextConfig: NextConfig = {
   // HTML-only crawlers and link previews. All site metadata is local (no API
   // calls), limiting the cost of waiting for metadata before the head flushes.
   htmlLimitedBots: /.*/,
+  // Preserve only retired category URLs with clear editorial successors.
+  async redirects() {
+    return [
+      { source: "/guides", destination: "/how-to", permanent: true },
+      { source: "/apps", destination: "/apps-software", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/", headers: securityHeaders },
