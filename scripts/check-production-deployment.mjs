@@ -135,6 +135,16 @@ for (const path of ["/", "/how-to", "/latest", "/search", "/about", "/review-met
 }
 
 
+for (const [source, destination] of [["/guides", "/how-to"], ["/apps", "/apps-software"]]) {
+  try {
+    const response = await fetch(new URL(source, base), { redirect: "manual", signal: AbortSignal.timeout(20000) });
+    const location = response.headers.get("location");
+    check("Legacy category redirect " + source,
+      [301, 308].includes(response.status) && Boolean(location) && new URL(location, base).href === new URL(destination, base).href && snapshots[destination]?.status === 200,
+      "Permanent single-hop redirect to " + destination + "; HTTP " + response.status + "; location: " + location);
+    await response.body?.cancel();
+  } catch (error) { check("Legacy category redirect " + source, false, String(error)); }
+}
 for (const route of removedEditorialRoutes) {
   try {
     const result = await inspect(route);
