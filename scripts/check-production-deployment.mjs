@@ -219,7 +219,8 @@ const pricingCards = [...pricingHtml.matchAll(/<article\b[^>]*class="ai-tools-pr
 const pricingMismatches = pricingRecords.filter(record => {
   const cards = pricingCards.filter(card => card.split(">", 1)[0].includes('id="plan-' + record.slug + '"'));
   if (cards.length !== 1 || !record.checkedOn || !record.pricingUrl) return true;
-  const date = cards[0].match(/<p class="ai-tools-price-reviewed">[\s\S]*?<time\b[^>]*datetime="([^"]+)"[^>]*>/)?.[1];
+  // HTML attribute names are case-insensitive; Vinext emits dateTime in raw SSR.
+  const date = cards[0].match(/<p class="ai-tools-price-reviewed">[\s\S]*?<time\b[^>]*datetime="([^"]+)"[^>]*>/i)?.[1];
   const href = 'href="' + record.pricingUrl.replaceAll("&", "&amp;").replaceAll('"', "&quot;") + '"';
   const actions = cards[0].match(/<div class="ai-tools-price-actions">[\s\S]*?<\/div>/)?.[0] ?? "";
   return date !== record.checkedOn || !actions.includes(href);
