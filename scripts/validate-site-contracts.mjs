@@ -334,11 +334,12 @@ assert(aiToolsCss.includes('@media (max-width: 600px)') &&
   "AI Tools needs responsive directory and comparison styles");
 assert(packageScripts["release:check"].includes("npm run ai:seo:test") &&
   aiToolsPage.includes("BreadcrumbList") && aiToolsPage.includes("index: true") &&
-  [aiToolsCompare, aiToolsProfile, aiToolsPricing, aiToolsAlternatives].every(page => page.includes("BreadcrumbList") && page.includes("index: false")),
-  "All AI Tools routes retain breadcrumbs; only the root is indexable in Phase 3A");
+  aiToolsProfile.includes("BreadcrumbList") && aiToolsProfile.includes("index: isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug))") &&
+  [aiToolsCompare, aiToolsPricing, aiToolsAlternatives].every(page => page.includes("BreadcrumbList") && page.includes("index: false")),
+  "All AI Tools routes retain breadcrumbs; only the root and approved guided profiles are indexable");
 assert(aiToolsProfile.includes("generateStaticParams()") &&
   aiToolsProfile.includes("notFound()") && aiToolsProfile.includes("index: false"),
-  "Individual tool profile pages must exist, return real 404s and remain noindex pending original editorial research");
+  "Profile pages must return real 404s and default to noindex when not approved");
 assert(aiToolsProfile.includes('candidate.category === tool.category') &&
   aiToolsProfile.includes('/ai-tools/compare?first=') &&
   aiToolsProfile.includes('tool.officialUrl'),
@@ -348,8 +349,9 @@ assert(aiToolsExplorer.includes('href={`/ai-tools/${tool.slug}`}') &&
   "Tool directory and comparison must link to individual tool profiles");
 assert(aiToolsCss.includes('.ai-tools-profile-body') && aiToolsCss.includes('.ai-tools-profile-related'),
   "Individual tool profiles require responsive content and related-tool styles");
-assert(!sitemap.includes('AI_TOOLS.map(') && sitemap.includes('${SITE_URL}/ai-tools`'),
-  "Only the approved root directory enters the sitemap; profiles stay excluded");
+assert(!sitemap.includes('AI_TOOLS.map(') && sitemap.includes('${SITE_URL}/ai-tools`') &&
+  sitemap.includes('AI_TOOLS.filter(tool => isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug)))'),
+  "Only the root and explicitly approved guided profiles enter the sitemap");
 assert(aiToolsPricing.includes('title: "AI Tool Pricing & Plans"') &&
   aiToolsPricing.includes('index: false') &&
   aiToolsPricing.includes('record.pricingUrl') &&
