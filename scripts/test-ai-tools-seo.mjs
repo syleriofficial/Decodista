@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
-import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, APPROVED_AI_TOOLS_ROUTES } from "./ai-tools-seo-audit.mjs";
 async function loadTs(path) {
   const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -35,26 +35,33 @@ test("Rendered SEO audit detects absent and duplicate canonical tags", () => {
   assert.equal(inspectAiToolsSeo(head + '</head>', url).breadcrumb, false);
 });
 
-test("Phase 3A permits only the root directory, with explicit index and no header conflict", () => {
+test("Phase 3B allows only eleven canonical AI Tools URLs, with explicit index and no header conflict", async () => {
+  const { APPROVED_AI_PROFILE_SLUGS, isApprovedAiProfile } = await loadTs("lib/ai-tools-index-policy.ts");
+  const expected = ["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"];
+  assert.deepEqual(APPROVED_AI_PROFILE_SLUGS, expected);
+  assert.deepEqual(APPROVED_AI_TOOLS_ROUTES, ["/ai-tools", ...expected.map(slug => "/ai-tools/" + slug)]);
   const index = {index: true, noindex: false};
   const noindex = {index: false, noindex: true};
-  assert(matchesAiToolsIndexPolicy("/ai-tools", index));
-  assert(!matchesAiToolsIndexPolicy("/ai-tools", noindex));
-  assert(!matchesAiToolsIndexPolicy("/ai-tools", index, "googlebot: noindex"));
-  assert(!matchesAiToolsIndexPolicy("/ai-tools", index, "none"));
-  for (const route of ["/ai-tools/chatgpt", "/ai-tools/compare", "/ai-tools/pricing", "/ai-tools/alternatives"]) {
-    assert(matchesAiToolsIndexPolicy(route, noindex));
-    assert(!matchesAiToolsIndexPolicy(route, index));
+  const inventory = await readAiToolsSeoInventory();
+  assert.equal(inventory.filter(route => APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 11);
+  assert.equal(inventory.filter(route => !APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 93);
+  for (const route of inventory) {
+    const allowed = APPROVED_AI_TOOLS_ROUTES.includes(route);
+    assert.equal(matchesAiToolsIndexPolicy(route, index), allowed, route);
+    assert.equal(matchesAiToolsIndexPolicy(route, noindex), !allowed, route);
+    assert(!matchesAiToolsIndexPolicy(route, index, "googlebot: noindex"), route);
+    assert(!matchesAiToolsIndexPolicy(route, index, "none"), route);
   }
+  for (const tool of AI_TOOLS) assert.equal(isApprovedAiProfile(tool.slug), expected.includes(tool.slug));
+  for (const slug of ["constructor","__proto__","remove-bg","not-a-real-tool","compare","pricing","alternatives"]) assert(!isApprovedAiProfile(slug));
   const origin = "https://decodista.com";
-  const entry = "<loc>" + origin + "/ai-tools</loc>";
-  assert(hasApprovedAiToolsSitemap(entry, origin));
-  for (const extra of [entry, "<loc>" + origin + "/ai-tools/chatgpt</loc>", "<loc>" + origin + "/ai-tools?tool=chatgpt</loc>"]) assert(!hasApprovedAiToolsSitemap(entry + extra, origin));
-  assert(!hasApprovedAiToolsSitemap("", origin));
+  const entries = APPROVED_AI_TOOLS_ROUTES.map(route => "<loc>" + origin + route + "</loc>");
+  assert(hasApprovedAiToolsSitemap(entries.join(""), origin));
+  for (const entry of entries) assert(!hasApprovedAiToolsSitemap(entries.filter(x => x !== entry).join(""), origin));
+  for (const extra of [entries[0], ...["/ai-tools/runway","/ai-tools/compare","/ai-tools/alternatives","/ai-tools/pricing","/ai-tools?tool=chatgpt","/ai-tools/chatgpt?ref=foo"].map(route => "<loc>" + origin + route + "</loc>")]) assert(!hasApprovedAiToolsSitemap(entries.join("") + extra, origin));
 });
 
-
-test("Phase 3B reader-run guide pilot covers ten real profiles without changing indexing", async () => {
+test("Phase 3B approved profiles have distinct reader-run guides and audited sources", async () => {
   const { AI_PROFILE_GUIDES, getAiProfileGuide } = await loadTs("lib/ai-tools-profile-guides.ts");
   const expected = ["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"];
   assert.deepEqual(AI_PROFILE_GUIDES.map(guide => guide.slug), expected);
@@ -70,5 +77,8 @@ test("Phase 3B reader-run guide pilot covers ten real profiles without changing 
   assert.equal(getAiProfileGuide("not-a-real-tool"), undefined);
   const profile = await readFile(new URL("../app/ai-tools/[slug]/page.tsx", import.meta.url), "utf8");
   assert(profile.includes("robots: { index: false, follow: true }"));
+  assert(profile.includes("index: isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug))"));
+  const sitemap = await readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8");
+  assert(sitemap.includes("AI_TOOLS.filter(tool => isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug)))"));
   assert(profile.includes("not a test we have performed"));
 });
