@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+import { AI_TOOLS } from "@/lib/ai-tools";
+import { getAiProfileGuide } from "@/lib/ai-tools-profile-guides";
+import { isApprovedAiProfile } from "@/lib/ai-tools-index-policy";
 import { articles, getArticlesByCategory, getArticlesByContentType, getArticlesByTopic } from "@/lib/content";
 import { CATEGORY_DEFINITIONS, SITE_URL, TOPIC_HUBS } from "@/lib/site";
 
@@ -59,9 +62,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: .7,
     })),
-    // Phase 3A: only the canonical discovery directory is approved for indexing.
-    // No individual profiles, pricing, alternatives or comparison URLs.
+    // Phase 3B: root directory plus explicitly approved profiles with a decision guide.
+    // No pricing, alternatives, comparison or unapproved profile URLs.
     { url: `${SITE_URL}/ai-tools`, changeFrequency: "weekly" as const, priority: .8 },
+    ...AI_TOOLS.filter(tool => isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug))).map(tool => ({
+      url: `${SITE_URL}/ai-tools/${tool.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: .6,
+    })),
     ...articles.map((article) => ({
       url: `${SITE_URL}/articles/${article.slug}`,
       lastModified: article.updatedDate ?? article.publishedDate,
