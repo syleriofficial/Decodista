@@ -8,15 +8,15 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./ai-tools.css";
 
 const description =
-  "Explore a curated starter directory of AI assistants, research, coding, design, video, audio, writing, productivity, meeting and automation tools. Search by use case and compare two tools side by side.";
+  "Find AI tools by task, compare documented plans and explore alternatives across writing, coding, research, design, video, audio and more. Official sources and clear limitations.";
 
 export const metadata: Metadata = {
   title: "AI Tools Directory & Comparison",
   description,
   alternates: { canonical: "/ai-tools" },
-  // Keep this early directory noindex until individual claims and discovery content
-  // have passed the full editorial review process.
-  robots: { index: false, follow: true },
+  // Phase 3A: only the reviewed discovery directory is indexable.
+  // Individual profiles and other product routes remain noindex.
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     title: `AI Tools Directory | ${SITE_NAME}`,
@@ -81,12 +81,12 @@ export default function AIToolsPage() {
         <div className="ai-tools-method-head">
           <span className="ai-tools-eyebrow">A note on comparisons</span>
           <h2 id="ai-tools-method-title">What this directory does—and doesn&apos;t—measure</h2>
-          <p>Our starter comparison focuses on what each product is made for, not a universal &ldquo;best tool&rdquo; score.</p>
+          <p>Our source-based comparison focuses on what each product is made for, not a universal &ldquo;best tool&rdquo; score.</p>
         </div>
         <div className="ai-tools-method-grid">
           <article><span>01 / PURPOSE</span><h3>Find the job fit</h3><p>Start with the kind of work you want to complete. Different tools serve different workflows.</p></article>
           <article><span>02 / CONTEXT</span><h3>Know the caveats</h3><p>See practical notes and follow official links for the most current features, access and usage rights.</p></article>
-          <article><span>03 / TRANSPARENCY</span><h3>No untested verdicts</h3><p>These profiles do not imply benchmark testing, first-hand review or verified real-time subscription prices.</p></article>
+          <article><span>03 / TRANSPARENCY</span><h3>No untested verdicts</h3><p>These profiles use dated provider documentation, not benchmark testing, first-hand reviews or live subscription prices. Unavailable details are not treated as verified.</p></article>
         </div>
       </section>
 
@@ -94,10 +94,10 @@ export default function AIToolsPage() {
         <div>
           <span className="ai-tools-eyebrow">Also on DECODISTA</span>
           <h2 id="ai-tools-next-title">Go beyond the tool list.</h2>
-          <p>Explore AI news and practical guides separately from the directory.</p>
+          <p>Explore AI explainers and practical guides separately from the directory.</p>
         </div>
         <div className="ai-tools-next-links">
-          <Link href="/ai">AI reporting <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link href="/ai">AI explainers <ArrowUpRight size={16} aria-hidden="true" /></Link>
           <Link href="/how-to">How-To guides <ArrowUpRight size={16} aria-hidden="true" /></Link>
           <Link href="/review-methodology">Review methodology <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
