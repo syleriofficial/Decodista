@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { AiEvidenceStatus } from "@/components/ai-tools-evidence-status";
+import { getAiProfileGuide } from "@/lib/ai-tools-profile-guides";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
 import { getAiToolPricing, describeAiPricingAccess, describeAiPricingBilling } from "@/lib/ai-tools-pricing";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitCompareArrows, Info, ShieldCheck } from "lucide-react";
@@ -44,6 +45,7 @@ export default async function AiToolProfilePage({ params }: PageProps) {
   if (!tool) notFound();
 
   const source = getAiToolEvidence(tool.slug);
+  const guide = getAiProfileGuide(tool.slug);
   const pricing = getAiToolPricing(tool.slug);
   const alternatives = AI_TOOLS.filter((candidate) =>
     candidate.category === tool.category && candidate.slug !== tool.slug
@@ -149,6 +151,23 @@ export default async function AiToolProfilePage({ params }: PageProps) {
               <AiEvidenceStatus checkedOn={source.checkedOn} />
               <a className="ai-tools-evidence-source" href={source.sourceUrl} target="_blank" rel="noopener noreferrer">
                 {source.sourceLabel} <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </section>
+          )}
+          {guide && (
+            <section className="ai-tools-profile-panel" aria-labelledby="profile-decision-title">
+              <span className="ai-tools-eyebrow">Decision guide / Reader-run exercise</span>
+              <h2 id="profile-decision-title">{guide.heading}</h2>
+              <p>{guide.fit}</p>
+              <h3>Try a representative task</h3>
+              <p>{guide.trial}</p>
+              <h3>What to check</h3>
+              <p>{guide.criteria}</p>
+              <h3>When to consider a different workflow</h3>
+              <p>{guide.alternative}</p>
+              <p>This exercise is an editorial evaluation protocol, not a test we have performed. Provider information comes from the dated source review above.</p>
+              <a className="ai-tools-evidence-source" href={guide.sourceUrl} target="_blank" rel="noopener noreferrer">
+                Relevant provider policy or plan documentation <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </section>
           )}

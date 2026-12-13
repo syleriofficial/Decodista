@@ -52,3 +52,23 @@ test("Phase 3A permits only the root directory, with explicit index and no heade
   for (const extra of [entry, "<loc>" + origin + "/ai-tools/chatgpt</loc>", "<loc>" + origin + "/ai-tools?tool=chatgpt</loc>"]) assert(!hasApprovedAiToolsSitemap(entry + extra, origin));
   assert(!hasApprovedAiToolsSitemap("", origin));
 });
+
+
+test("Phase 3B reader-run guide pilot covers ten real profiles without changing indexing", async () => {
+  const { AI_PROFILE_GUIDES, getAiProfileGuide } = await loadTs("lib/ai-tools-profile-guides.ts");
+  const expected = ["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"];
+  assert.deepEqual(AI_PROFILE_GUIDES.map(guide => guide.slug), expected);
+  assert.equal(new Set(AI_PROFILE_GUIDES.map(guide => guide.trial)).size, 10);
+  const audit = await readFile(new URL("../docs/ai-tools-complete-audit.md", import.meta.url), "utf8");
+  for (const guide of AI_PROFILE_GUIDES) {
+    assert(findAiTool(guide.slug));
+    assert(getAiProfileGuide(guide.slug));
+    for (const key of ["heading", "fit", "trial", "criteria", "alternative"]) assert(guide[key].length > 20, guide.slug + " " + key);
+    assert.equal(new URL(guide.sourceUrl).protocol, "https:");
+    assert(audit.includes(guide.sourceUrl), guide.slug + " source must come from the dated audit");
+  }
+  assert.equal(getAiProfileGuide("not-a-real-tool"), undefined);
+  const profile = await readFile(new URL("../app/ai-tools/[slug]/page.tsx", import.meta.url), "utf8");
+  assert(profile.includes("robots: { index: false, follow: true }"));
+  assert(profile.includes("not a test we have performed"));
+});
