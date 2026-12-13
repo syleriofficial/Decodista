@@ -1,5 +1,5 @@
 import { mkdir, writeFile, readFile } from "node:fs/promises";
-import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, isApprovedAiToolsRoute } from "./ai-tools-seo-audit.mjs";
 
 // Network-only checks against the PUBLIC production deployment.
 // No Cloudflare credentials; no changes to the live site.
@@ -167,6 +167,9 @@ for (const path of seoInventory) {
   const seo = inspectAiToolsSeo(html, new URL(path, base).toString());
   check(path + " rendered SEO contract", seo.canonical && matchesAiToolsIndexPolicy(path, seo, snapshots[path]?.headers?.xRobotsTag ?? "") && seo.title && seo.description && seo.breadcrumb && !seoTitles.has(seo.titleText),
     JSON.stringify(seo));
+  if (path !== "/ai-tools") {
+    check(path + " decision guide boundary", html.includes('id="profile-decision-title"') === isApprovedAiToolsRoute(path), "Approved profiles must render their guide; other profiles remain unchanged");
+  }
   seoTitles.add(seo.titleText);
 }
 for (const path of ["/ai-tools/compare?first=lovable&second=bolt", "/ai-tools/alternatives?tool=claude"]) {
@@ -383,8 +386,8 @@ if (sitemap) {
   check("Sitemap contains Latest", sitemap.includes("https://decodista.com/latest"), "Latest archive must be discoverable");
   check("Sitemap contains review methodology", sitemap.includes("https://decodista.com/review-methodology"), "Trust page discoverability");
   for (const route of ["/tech-news","/weekly","/weekly/2026-11-01","/weekly/2026-11-11","/weekly/2026-11-16","/weekly/2026-11-22","/articles/apple-removes-talkie-app-store-child-safety"]) check("Sitemap excludes " + route, !sitemap.includes(base + route), "Retired route must not be indexed");
-  check("Sitemap contains only the approved AI Tools directory", hasApprovedAiToolsSitemap(sitemap, base), "Only canonical directory is approved in Phase 3A");
-  for (const path of seoInventory.filter(path => path !== "/ai-tools")) {
+  check("Sitemap contains exactly eleven approved AI Tools URLs", hasApprovedAiToolsSitemap(sitemap, base), "Directory and ten canonical profiles only");
+  for (const path of seoInventory.filter(path => !isApprovedAiToolsRoute(path))) {
     check("Sitemap excludes noindex path " + path,
       !sitemap.includes("<loc>" + base + path + "</loc>"),
       "Thin or unreviewed directory pages must not appear in XML sitemap");
