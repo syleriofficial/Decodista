@@ -24,9 +24,23 @@ export function inspectAiToolsSeo(html, expectedCanonical) {
   return {
     canonical: canonicals.length === 1 && canonicals[0] === expectedCanonical,
     noindex: robots.some(value => /\bnoindex\b/i.test(value)),
+    index: robots.some(value => /(?:^|[,\s])index(?:$|[,\s])/i.test(value)) && !robots.some(value => /\bnoindex\b/i.test(value)),
     description: descriptions.length === 1 && descriptions[0].trim().length > 0,
     title: titles.length === 1 && titles[0].length > 0,
     titleText: titles[0] ?? "",
     breadcrumb: /"@type"\s*:\s*"BreadcrumbList"/.test(html),
   };
+}
+
+// Indexing pilot is deliberately restricted to the canonical directory.
+export function matchesAiToolsIndexPolicy(route, seo, xRobotsTag = "") {
+  const headerNoindex = /\b(?:noindex|none)\b/i.test(xRobotsTag);
+  return route === "/ai-tools" ? seo.index && !seo.noindex && !headerNoindex : seo.noindex;
+}
+
+export function hasApprovedAiToolsSitemap(xml, origin) {
+  const expected = new URL("/ai-tools", origin).href;
+  const urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(match => match[1]);
+  const aiUrls = urls.filter(url => /\/ai-tools(?:[/?#]|$)/.test(url));
+  return aiUrls.length === 1 && aiUrls[0] === expected;
 }
