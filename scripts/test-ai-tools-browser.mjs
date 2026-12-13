@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import ts from "typescript";
 import { chromium } from "playwright";
-import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, isApprovedAiToolsRoute } from "./ai-tools-seo-audit.mjs";
 
 // Product-only browser audit against local preview. No production writes.
 const base = (process.env.HOMEPAGE_PREVIEW_URL ?? "http://localhost:5173").replace(/\/$/, "");
@@ -997,7 +997,9 @@ try {
         for (const route of seoInventory) {
           const response = await page.request.get(base + route);
           assert.equal(response.status(), 200, route);
-          const seo = inspectAiToolsSeo(await response.text(), canonicalOrigin + route);
+          const profileHtml = await response.text();
+          const seo = inspectAiToolsSeo(profileHtml, canonicalOrigin + route);
+          if (route !== "/ai-tools") assert.equal(profileHtml.includes('id="profile-decision-title"'), isApprovedAiToolsRoute(route), route + " decision guide boundary");
           for (const key of ["canonical", "title", "description", "breadcrumb"]) assert(seo[key], route + " SEO " + key);
           assert(matchesAiToolsIndexPolicy(route, seo, response.headers()["x-robots-tag"] ?? ""), route + " indexing policy");
           assert(!seoTitles.has(seo.titleText), route + " must have a unique title");
@@ -1019,7 +1021,7 @@ try {
         const sitemap = await page.request.get(base + "/sitemap.xml");
         assert.equal(sitemap.status(), 200);
         const xml = await sitemap.text();
-        assert(hasApprovedAiToolsSitemap(xml, canonicalOrigin), "Only approved root directory belongs in sitemap");
+        assert(hasApprovedAiToolsSitemap(xml, canonicalOrigin), "Exactly the directory and ten approved profiles belong in sitemap");
         assert(!xml.includes("/ai-tools/guides/") && !xml.includes("/ai-tools/workflows/"),
           "Sitemap must not advertise deleted editorial URLs");
         for (const route of ["/", "/ai"]) {
