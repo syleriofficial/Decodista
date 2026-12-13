@@ -1,5 +1,5 @@
 import { mkdir, writeFile, readFile } from "node:fs/promises";
-import { readAiToolsSeoInventory, inspectAiToolsSeo } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap } from "./ai-tools-seo-audit.mjs";
 
 // Network-only checks against the PUBLIC production deployment.
 // No Cloudflare credentials; no changes to the live site.
@@ -22,6 +22,7 @@ async function inspect(path) {
       cfRay: response.headers.get("cf-ray"),
       contentType: response.headers.get("content-type"),
       xContentTypeOptions: response.headers.get("x-content-type-options"),
+      xRobotsTag: response.headers.get("x-robots-tag"),
       strictTransportSecurity: response.headers.get("strict-transport-security"),
     },
   };
@@ -164,7 +165,7 @@ const seoTitles = new Set();
 for (const path of seoInventory) {
   const html = snapshots[path]?.body ?? "";
   const seo = inspectAiToolsSeo(html, new URL(path, base).toString());
-  check(path + " rendered SEO contract", seo.canonical && seo.noindex && seo.title && seo.description && seo.breadcrumb && !seoTitles.has(seo.titleText),
+  check(path + " rendered SEO contract", seo.canonical && matchesAiToolsIndexPolicy(path, seo, snapshots[path]?.headers?.xRobotsTag ?? "") && seo.title && seo.description && seo.breadcrumb && !seoTitles.has(seo.titleText),
     JSON.stringify(seo));
   seoTitles.add(seo.titleText);
 }
@@ -382,8 +383,8 @@ if (sitemap) {
   check("Sitemap contains Latest", sitemap.includes("https://decodista.com/latest"), "Latest archive must be discoverable");
   check("Sitemap contains review methodology", sitemap.includes("https://decodista.com/review-methodology"), "Trust page discoverability");
   for (const route of ["/tech-news","/weekly","/weekly/2026-11-01","/weekly/2026-11-11","/weekly/2026-11-16","/weekly/2026-11-22","/articles/apple-removes-talkie-app-store-child-safety"]) check("Sitemap excludes " + route, !sitemap.includes(base + route), "Retired route must not be indexed");
-  check("Sitemap excludes every unapproved AI Tools URL", !/<loc>[^<]*\/ai-tools(?:[/?<]|$)/.test(sitemap), "No AI Tools route may enter sitemap before editorial approval");
-  for (const path of seoInventory) {
+  check("Sitemap contains only the approved AI Tools directory", hasApprovedAiToolsSitemap(sitemap, base), "Only canonical directory is approved in Phase 3A");
+  for (const path of seoInventory.filter(path => path !== "/ai-tools")) {
     check("Sitemap excludes noindex path " + path,
       !sitemap.includes("<loc>" + base + path + "</loc>"),
       "Thin or unreviewed directory pages must not appear in XML sitemap");
