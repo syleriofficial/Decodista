@@ -32,15 +32,20 @@ export function inspectAiToolsSeo(html, expectedCanonical) {
   };
 }
 
-// Indexing pilot is deliberately restricted to the canonical directory.
+// Independent release-test expectation; adding a guide cannot silently expand this list.
+export const APPROVED_AI_TOOLS_ROUTES = Object.freeze(["/ai-tools", ...["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"].map(slug => "/ai-tools/" + slug)]);
+
+export function isApprovedAiToolsRoute(route) {
+  return APPROVED_AI_TOOLS_ROUTES.includes(route);
+}
 export function matchesAiToolsIndexPolicy(route, seo, xRobotsTag = "") {
   const headerNoindex = /\b(?:noindex|none)\b/i.test(xRobotsTag);
-  return route === "/ai-tools" ? seo.index && !seo.noindex && !headerNoindex : seo.noindex;
+  return isApprovedAiToolsRoute(route) ? seo.index && !seo.noindex && !headerNoindex : seo.noindex && !seo.index;
 }
 
 export function hasApprovedAiToolsSitemap(xml, origin) {
-  const expected = new URL("/ai-tools", origin).href;
+  const expected = APPROVED_AI_TOOLS_ROUTES.map(route => new URL(route, origin).href).sort();
   const urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(match => match[1]);
   const aiUrls = urls.filter(url => /\/ai-tools(?:[/?#]|$)/.test(url));
-  return aiUrls.length === 1 && aiUrls[0] === expected;
+  return aiUrls.length === expected.length && aiUrls.sort().every((url, i) => url === expected[i]);
 }

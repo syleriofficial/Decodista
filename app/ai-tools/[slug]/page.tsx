@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { AiEvidenceStatus } from "@/components/ai-tools-evidence-status";
 import { getAiProfileGuide } from "@/lib/ai-tools-profile-guides";
+import { isApprovedAiProfile } from "@/lib/ai-tools-index-policy";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
 import { getAiToolPricing, describeAiPricingAccess, describeAiPricingBilling } from "@/lib/ai-tools-pricing";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitCompareArrows, Info, ShieldCheck } from "lucide-react";
@@ -25,9 +26,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${tool.name} — Overview, Uses & Alternatives`,
     description,
     alternates: { canonical: `/ai-tools/${tool.slug}` },
-    // Introductory profiles are not independently evaluated product reviews.
-    // Keep out of search indexes and sitemaps until each page receives original research.
-    robots: { index: false, follow: true },
+    // Phase 3B: only explicitly approved, source-led decision guides may be indexed.
+    // This is not an endorsement or a claim of completed hands-on testing.
+    robots: { index: isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug)), follow: true },
     openGraph: {
       type: "website",
       title: `${tool.name} | AI Tools | ${SITE_NAME}`,
@@ -175,7 +176,7 @@ export default async function AiToolProfilePage({ params }: PageProps) {
             <span className="ai-tools-eyebrow">Editorial context</span>
             <h2 id="profile-method-title">How to read this profile</h2>
             <p>
-              This is a descriptive overview from DECODISTA&apos;s starter directory.
+              This is a source-based overview from DECODISTA&apos;s directory.
               It does not claim hands-on testing, rank this tool above competitors, or quote live subscription prices.
             </p>
             <Link href="/review-methodology" className="ai-tools-profile-text-link">
