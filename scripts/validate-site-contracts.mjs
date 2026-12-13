@@ -260,8 +260,8 @@ assert(aiToolsMeasurementPlaybook.includes("No paid connector: manual export fal
   aiToolsMeasurementPlaybook.includes("chart summary totals"),
   "The AI Tools measurement fallback must preserve source aggregates and avoid requiring a paid connector");
 
-assert(aiToolsPage.includes('title: "AI Tools Directory & Comparison"') && aiToolsPage.includes('index: false'),
-  "AI Tools starter directory must stay noindex until its editorial verification is complete");
+assert(aiToolsPage.includes('title: "AI Tools Directory & Comparison"') && aiToolsPage.includes('index: true'),
+  "Phase 3A directory is indexable after the source audit; other routes remain protected");
 assert(aiToolsPage.includes("<AiToolsExplorer />") && aiToolsPage.includes('href="/ai-tools/compare"'),
   "AI Tools directory must expose actual discovery and a comparison destination");
 assert(aiToolsCompare.includes('title: "Compare AI Tools"') && aiToolsCompare.includes('index: false'),
@@ -333,8 +333,9 @@ assert(aiToolsCss.includes('@media (max-width: 600px)') &&
   aiToolsCss.includes('.ai-tools-compare-table') && aiToolsCss.includes('.ai-tools-grid'),
   "AI Tools needs responsive directory and comparison styles");
 assert(packageScripts["release:check"].includes("npm run ai:seo:test") &&
-  [aiToolsPage, aiToolsCompare, aiToolsProfile, aiToolsPricing, aiToolsAlternatives].every(page => page.includes("BreadcrumbList") && page.includes("index: false")),
-  "All AI Tools route types must retain breadcrumbs and noindex until editorial approval");
+  aiToolsPage.includes("BreadcrumbList") && aiToolsPage.includes("index: true") &&
+  [aiToolsCompare, aiToolsProfile, aiToolsPricing, aiToolsAlternatives].every(page => page.includes("BreadcrumbList") && page.includes("index: false")),
+  "All AI Tools routes retain breadcrumbs; only the root is indexable in Phase 3A");
 assert(aiToolsProfile.includes("generateStaticParams()") &&
   aiToolsProfile.includes("notFound()") && aiToolsProfile.includes("index: false"),
   "Individual tool profile pages must exist, return real 404s and remain noindex pending original editorial research");
@@ -347,8 +348,8 @@ assert(aiToolsExplorer.includes('href={`/ai-tools/${tool.slug}`}') &&
   "Tool directory and comparison must link to individual tool profiles");
 assert(aiToolsCss.includes('.ai-tools-profile-body') && aiToolsCss.includes('.ai-tools-profile-related'),
   "Individual tool profiles require responsive content and related-tool styles");
-assert(!sitemap.includes('AI_TOOLS.map(') && !sitemap.includes('route: "/ai-tools"'),
-  "Introductory noindex AI Tools directory and tool profiles must stay out of sitemap");
+assert(!sitemap.includes('AI_TOOLS.map(') && sitemap.includes('${SITE_URL}/ai-tools`'),
+  "Only the approved root directory enters the sitemap; profiles stay excluded");
 assert(aiToolsPricing.includes('title: "AI Tool Pricing & Plans"') &&
   aiToolsPricing.includes('index: false') &&
   aiToolsPricing.includes('record.pricingUrl') &&
