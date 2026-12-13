@@ -91,7 +91,7 @@ export const AI_PROFILE_GUIDES = [
     "trial": "Use a fictional landscape prompt with a fixed subject, aspect ratio and two required visual details. Generate variations and attempt a revision that changes only the lighting.",
     "criteria": "Check whether the required details persist, compare the time and GPU allowance used, and assess whether the outputs suit your intended downstream editing process.",
     "alternative": "For confidential concepts, review visibility and shared-space rules first. If you need an editable layout or exact typography, compare a dedicated design workflow.",
-    "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/28014615315373-Keeping-Your-Creations-Private"
+    "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/28014645615373-Keeping-Your-Creations-Private"
   }
 ] as const;
 
