@@ -59,7 +59,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: .7,
     })),
-    // AI Tools is a product directory; no editorial guides or workflows enter the sitemap.
+    // Phase 3A: only the canonical discovery directory is approved for indexing.
+    // No individual profiles, pricing, alternatives or comparison URLs.
+    { url: `${SITE_URL}/ai-tools`, changeFrequency: "weekly" as const, priority: .8 },
     ...articles.map((article) => ({
       url: `${SITE_URL}/articles/${article.slug}`,
       lastModified: article.updatedDate ?? article.publishedDate,

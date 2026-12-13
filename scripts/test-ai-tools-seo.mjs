@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
-import { readAiToolsSeoInventory, inspectAiToolsSeo } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap } from "./ai-tools-seo-audit.mjs";
 async function loadTs(path) {
   const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -28,9 +28,27 @@ test("Rendered SEO audit detects absent and duplicate canonical tags", () => {
   const url = "https://decodista.com/ai-tools";
   const head = '<title>AI Tools</title><meta content="Description" name="description"><meta content="noindex, follow" name="robots"><link href="' + url + '" rel="canonical">';
   const tail = '</head><script type="application/ld+json">{"@type":"BreadcrumbList"}</script>';
-  assert.deepEqual(inspectAiToolsSeo(head + tail, url), { canonical: true, noindex: true, description: true, title: true, titleText: "AI Tools", breadcrumb: true });
+  assert.deepEqual(inspectAiToolsSeo(head + tail, url), { canonical: true, noindex: true, index: false, description: true, title: true, titleText: "AI Tools", breadcrumb: true });
   assert.equal(inspectAiToolsSeo(head + '<link rel="canonical" href="' + url + '">' + tail, url).canonical, false);
   assert.equal(inspectAiToolsSeo(head + tail, url + "/wrong").canonical, false);
   assert.equal(inspectAiToolsSeo(head.replace("noindex", "index") + tail, url).noindex, false);
   assert.equal(inspectAiToolsSeo(head + '</head>', url).breadcrumb, false);
+});
+
+test("Phase 3A permits only the root directory, with explicit index and no header conflict", () => {
+  const index = {index: true, noindex: false};
+  const noindex = {index: false, noindex: true};
+  assert(matchesAiToolsIndexPolicy("/ai-tools", index));
+  assert(!matchesAiToolsIndexPolicy("/ai-tools", noindex));
+  assert(!matchesAiToolsIndexPolicy("/ai-tools", index, "googlebot: noindex"));
+  assert(!matchesAiToolsIndexPolicy("/ai-tools", index, "none"));
+  for (const route of ["/ai-tools/chatgpt", "/ai-tools/compare", "/ai-tools/pricing", "/ai-tools/alternatives"]) {
+    assert(matchesAiToolsIndexPolicy(route, noindex));
+    assert(!matchesAiToolsIndexPolicy(route, index));
+  }
+  const origin = "https://decodista.com";
+  const entry = "<loc>" + origin + "/ai-tools</loc>";
+  assert(hasApprovedAiToolsSitemap(entry, origin));
+  for (const extra of [entry, "<loc>" + origin + "/ai-tools/chatgpt</loc>", "<loc>" + origin + "/ai-tools?tool=chatgpt</loc>"]) assert(!hasApprovedAiToolsSitemap(entry + extra, origin));
+  assert(!hasApprovedAiToolsSitemap("", origin));
 });
