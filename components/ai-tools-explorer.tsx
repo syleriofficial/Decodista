@@ -17,6 +17,8 @@ type PlanFilter = AiPricingFilter;
 const DIRECTORY_INDEX = createDirectoryIndex(AI_TOOLS, getCategoryLabel);
 const CATEGORY_COUNTS = Object.fromEntries(AI_TOOL_CATEGORIES.map(({slug}) => [slug, slug === "all" ? AI_TOOLS.length : AI_TOOLS.filter((tool) => tool.category === slug).length]));
 
+const SOURCE_DATE_FORMAT = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
 const SAVED_STORAGE_KEY = "decodista-ai-tools-saved-v1";
 const SAVED_UPDATED_EVENT = "decodista-ai-tools-saved-updated";
 const EMPTY_SAVED = "[]";
@@ -131,6 +133,7 @@ export function AiToolsExplorer() {
           <span className="ai-tools-eyebrow">The directory</span>
           <h2 id="ai-tools-directory-heading">Explore by what you want to do</h2>
           <p>Search by tool name, provider or task. Filter the directory, save a shortlist and compare tools using documented information.</p>
+          <p>Source dates show when official documentation was checked, not live provider data. Recheck with the provider for current details.</p>
         </div>
         <span className="ai-tools-count-label">{AI_TOOLS.length} tools · {AI_TOOL_CATEGORIES.length - 1} categories</span>
       </div>
@@ -318,7 +321,7 @@ export function AiToolsExplorer() {
                   {evidence ? (
                     <>
                       <BookOpen size={15} aria-hidden="true" />
-                      <span>Source checked <time dateTime={evidence.checkedOn}>{evidence.checkedOn}</time>. Not live data.</span>
+                      <span>Source checked · <time dateTime={evidence.checkedOn}>{SOURCE_DATE_FORMAT.format(new Date(`${evidence.checkedOn}T00:00:00Z`))}</time></span>
                       <a href={evidence.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`Read ${tool.name} documentation source (opens in new tab)`}>
                         Source <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
