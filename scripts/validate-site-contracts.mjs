@@ -335,8 +335,8 @@ assert(aiToolsCss.includes('@media (max-width: 600px)') &&
 assert(packageScripts["release:check"].includes("npm run ai:seo:test") &&
   aiToolsPage.includes("BreadcrumbList") && aiToolsPage.includes("index: true") &&
   aiToolsProfile.includes("BreadcrumbList") && aiToolsProfile.includes("index: isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug))") &&
-  [aiToolsCompare, aiToolsPricing, aiToolsAlternatives].every(page => page.includes("BreadcrumbList") && page.includes("index: false")),
-  "All AI Tools routes retain breadcrumbs; only the root and approved guided profiles are indexable");
+  aiToolsPricing.includes("BreadcrumbList") && [aiToolsCompare, aiToolsAlternatives].every(page => page.includes("BreadcrumbList") && page.includes("index: false")),
+  "All AI Tools routes retain breadcrumbs; only the root, pricing and approved guided profiles are indexable");
 assert(aiToolsProfile.includes("generateStaticParams()") &&
   aiToolsProfile.includes("notFound()") && aiToolsProfile.includes("index: false"),
   "Profile pages must return real 404s and default to noindex when not approved");
@@ -351,15 +351,15 @@ assert(aiToolsCss.includes('.ai-tools-profile-body') && aiToolsCss.includes('.ai
   "Individual tool profiles require responsive content and related-tool styles");
 assert(!sitemap.includes('AI_TOOLS.map(') && sitemap.includes('${SITE_URL}/ai-tools`') &&
   sitemap.includes('AI_TOOLS.filter(tool => isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug)))'),
-  "Only the root and explicitly approved guided profiles enter the sitemap");
+  "Only the root, pricing and explicitly approved guided profiles enter the sitemap");
 assert(aiToolsPricing.includes('title: "AI Tool Pricing & Plans"') &&
-  aiToolsPricing.includes('index: false') &&
+  aiToolsPricing.includes('robots: { index: true, follow: true }') &&
   aiToolsPricing.includes('record.pricingUrl') &&
   aiToolsPricing.includes('PRICING_LAST_EXPANDED_ON') &&
   aiToolsPricing.includes('dateTime={record.checkedOn}') &&
   aiToolsPricing.includes('source.findings.slice(0, 2)') &&
   aiToolsPricing.includes('id={`plan-${record.slug}`}'),
-  "Pricing product must disclose all dated provider sources, capability evidence, and noindex");
+  "Pricing product must disclose all dated provider sources, capability evidence, and explicit indexing");
 assert(aiToolsPricingData.includes('PRICING_CHECKED_ON = "2026-11-21"') &&
   aiToolsPricingData.includes('https://chatgpt.com/pricing/') &&
   aiToolsPricingData.includes('https://claude.com/pricing') &&
@@ -448,8 +448,8 @@ assert(aiToolsCss.includes('.ai-tools-price-grid') &&
   aiToolsCss.includes('.ai-tools-alternative-overlap') &&
   aiToolsCss.includes('.ai-tools-decision-links'),
   "Pricing and alternative pages need responsive scoped styles");
-assert(!sitemap.includes('route: "/ai-tools/pricing"') && !sitemap.includes('route: "/ai-tools/alternatives"'),
-  "Early-stage pricing and alternatives pages must remain outside the sitemap");
+assert(sitemap.includes('${SITE_URL}/ai-tools/pricing`') && !sitemap.includes('/ai-tools/alternatives') && !sitemap.includes('/ai-tools/compare'),
+  "Include pricing and exclude alternatives and comparison routes");
 assert(aiToolsEvidence.includes('AI_EVIDENCE_CHECKED_ON = "2026-11-21"') &&
   aiToolsEvidence.includes('AI_EVIDENCE_REVIEW_INTERVAL_DAYS = 30') &&
   aiToolsEvidence.includes('docs.github.com/en/copilot/get-started/plans') &&
