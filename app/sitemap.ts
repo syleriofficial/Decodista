@@ -65,6 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Phase 3B: root directory plus explicitly approved profiles with a decision guide.
     // No pricing, alternatives, comparison or unapproved profile URLs.
     { url: `${SITE_URL}/ai-tools`, changeFrequency: "weekly" as const, priority: .8 },
+    { url: `${SITE_URL}/ai-tools/pricing`, changeFrequency: "weekly" as const, priority: .7 },
     ...AI_TOOLS.filter(tool => isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug))).map(tool => ({
       url: `${SITE_URL}/ai-tools/${tool.slug}`,
       changeFrequency: "monthly" as const,
