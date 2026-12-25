@@ -33,14 +33,16 @@ function AlternativeCard({ selected, candidate, related }: {
   candidate: AiAlternativeMatch;
   related?: boolean;
 }) {
+  const outsideCategory = candidate.tool.category !== selected.category;
   const evidence = getAiToolEvidence(candidate.tool.slug);
   return (
     <article className={related
       ? "ai-tools-alternative-card ai-tools-alternative-secondary-card"
+      : outsideCategory ? "ai-tools-alternative-card ai-tools-alternative-cross-card"
       : "ai-tools-alternative-card ai-tools-alternative-match-card"}>
       <span className="ai-tools-eyebrow">{related ? "Different workflow focus" : "Shared listed use case"}</span>
       <h3><Link href={`/ai-tools/${candidate.tool.slug}`}>{candidate.tool.name}</Link></h3>
-      <p className="ai-tools-provider">By {candidate.tool.provider}</p>
+      <p className="ai-tools-provider">By {candidate.tool.provider}{outsideCategory && ` · ${getCategoryLabel(candidate.tool.category)}`}</p>
       <p>{candidate.tool.description}</p>
       {candidate.sharedJobs.length > 0 && (
         <div className="ai-tools-alternative-overlap">
@@ -87,8 +89,8 @@ function trialTask(job: keyof typeof AI_ALTERNATIVE_JOBS) {
 export default async function AlternativesPage({ searchParams }: { searchParams: SearchParams }) {
   const query = await searchParams;
   const selected = findAiTool(firstString(query.tool) ?? "") ?? findAiTool("chatgpt");
-  const { selectedJobs, selectedJob, matched, related } = getAlternativeGroups(selected, firstString(query.job));
-  const example = matched[0];
+  const { selectedJobs, selectedJob, matched, related, crossCategory } = getAlternativeGroups(selected, firstString(query.job));
+  const example = matched[0] ?? crossCategory[0];
   const exampleJob = example?.sharedJobs[0];
   const categoryLabel = getCategoryLabel(selected.category);
 
@@ -140,7 +142,7 @@ export default async function AlternativesPage({ searchParams }: { searchParams:
 
         <section aria-labelledby="ai-alternative-matched-title">
           <div className="ai-tools-section-heading ai-tools-alternatives-results-heading">
-            <div><span className="ai-tools-eyebrow">Workflow overlap · Not a ranking</span><h2 id="ai-alternative-matched-title">Options with shared stated uses</h2>
+            <div><span className="ai-tools-eyebrow">Workflow overlap · Not a ranking</span><h2 id="ai-alternative-matched-title">Options within {categoryLabel}</h2>
               <p>{selectedJob ? `Showing tools also listed for ${AI_ALTERNATIVE_JOBS[selectedJob].toLowerCase()}.` : "These tools share at least one curated task label with the starting product. That does not verify equal functionality."}</p></div>
             <span className="ai-tools-count-label">{matched.length} {matched.length === 1 ? "match" : "matches"}</span>
           </div>
@@ -150,11 +152,26 @@ export default async function AlternativesPage({ searchParams }: { searchParams:
             </div>
           ) : (
             <div className="ai-tools-alternatives-empty">
-              <h3>No documented task overlap in this starter directory</h3>
-              <p>We do not invent an alternative when the current evidence does not show the same task. Broader category options, where available, appear separately below.</p>
+              <h3>No documented task overlap within {categoryLabel}</h3>
+              <p>{crossCategory.length ? "Other categories have tools listed for the same task. See the options below." : "We found no shared task for this selection across the directory. Try a different task or starting tool."}</p>
             </div>
           )}
         </section>
+
+        {crossCategory.length > 0 && (
+          <section className="ai-tools-alternatives-secondary" aria-labelledby="other-category-title">
+            <div className="ai-tools-section-heading ai-tools-alternatives-results-heading">
+              <div>
+                <span className="ai-tools-eyebrow">Other categories</span>
+                <h2 id="other-category-title">Tools that share a task with {selected.name}</h2>
+                <p>Check the shared task on each card. These tools may handle different file types or offer different export options.</p>
+              </div>
+            </div>
+            <div className="ai-tools-alternatives-grid">
+              {crossCategory.map((candidate) => <AlternativeCard key={candidate.tool.slug} selected={selected} candidate={candidate} />)}
+            </div>
+          </section>
+        )}
 
         {related.length > 0 && (
           <section className="ai-tools-alternatives-secondary" aria-labelledby="ai-alternative-related-title">
@@ -187,7 +204,7 @@ export default async function AlternativesPage({ searchParams }: { searchParams:
 
       <section className="ai-tools-alternatives-note wrap">
         <strong>How alternatives are classified</strong>
-        <p>We compare tools within the same directory category. A tool in another category can serve the same purpose and still be absent from these results. DECODISTA manually assigns a small set of stated workflow labels based on the descriptions and dated official-source checks in its {AI_TOOLS.length}-tool directory. Matching labels show a shared type of work, not identical features, independently tested results, interchangeable plans or product rankings. Recheck official documents before switching.</p>
+        <p>We look for shared tasks in the starting category first. If no tool matches there, we check other categories for the same tasks. DECODISTA manually assigns a small set of stated workflow labels based on the descriptions and dated official-source checks in its {AI_TOOLS.length}-tool directory. Matching labels show a shared type of work, not identical features, independently tested results, interchangeable plans or product rankings. Recheck official documents before switching.</p>
         <Link href="/ai-tools/pricing">View source-linked pricing research <ArrowRight size={16} aria-hidden="true" /></Link>
       </section>
     </main>
