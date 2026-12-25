@@ -8,7 +8,7 @@ import { AI_TOOL_PRICING, PRICING_LAST_EXPANDED_ON, AI_PRICING_ACCESS_LABELS, de
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../ai-tools.css";
 
-const description = "Review sourced subscription plans and documented capabilities for the AI tools in the DECODISTA directory. Verify local costs and offers directly with providers.";
+const description = "Compare AI tool plans, free access and usage limits. Work out when annual billing saves money and check dated sources for each provider.";
 
 export const metadata: Metadata = {
   title: "AI Tool Pricing & Plans",
@@ -47,9 +47,22 @@ export default function AiToolsPricingPage() {
         <Link className="ai-tools-back" href="/ai-tools"><ArrowLeft size={17} aria-hidden="true" /> Back to AI Tools</Link>
         <span className="ai-tools-eyebrow">Pricing desk / Source-led research</span>
         <h1>Know the plan <em>before you pay.</em></h1>
-        <p>All {AI_TOOL_PRICING.length} listed AI tools now have dated official plan sources, with documented capabilities and clear limits. No scraped checkout totals, made-up discounts or universal &ldquo;best value&rdquo; labels.</p>
+        <p>Compare access, usage limits and billing terms across {AI_TOOL_PRICING.length} AI tools. Each entry links to the provider and shows when we checked its plans.</p>
         <div className="ai-tools-feature-meta"><CalendarClock size={17} aria-hidden="true" /> New sources added: <time dateTime={latestSourceDate}>{formatReviewDate(latestSourceDate)}</time> <span aria-hidden="true">·</span> Review dates shown separately on each provider <span aria-hidden="true">·</span> Not real-time pricing</div>
         <AiEvidenceStatus checkedOn={latestSourceDate} />
+      </section>
+
+      <section className="ai-tools-pricing-checklist wrap" aria-labelledby="billing-example">
+        <div>
+          <span className="ai-tools-eyebrow">Worked example · Illustrative prices</span>
+          <h2 id="billing-example">How many months will you use the tool?</h2>
+          <p>Suppose the same features cost $15 a month or $120 upfront for a year. The annual plan works out to $10 a month, but you pay for all twelve months even if your project ends early.</p>
+        </div>
+        <ol>
+          <li><strong>Three months of work</strong><span>Paying monthly costs $45. Cancel before the fourth payment and you keep $75.</span></li>
+          <li><strong>Eight months of work</strong><span>Both options cost $120. Divide the annual total by the monthly rate to find this break-even point for your own plan.</span></li>
+          <li><strong>A full year of work</strong><span>Monthly payments total $180. Annual billing saves $60 if seat counts, usage allowances and extra charges stay the same.</span></li>
+        </ol>
       </section>
 
       <section className="ai-tools-price-section wrap" aria-labelledby="ai-tools-pricing-title">
@@ -118,7 +131,7 @@ export default function AiToolsPricingPage() {
       </section>
       <section className="ai-tools-app-cost-link wrap" aria-labelledby="ai-tools-app-cost-link-title">
         <div><span className="ai-tools-eyebrow">Building an app?</span>
-        <h2 id="ai-tools-app-cost-link-title">Check credits, tokens and hosting—not just a plan price.</h2>
+        <h2 id="ai-tools-app-cost-link-title">How much will it cost to keep your app running?</h2>
         <p>Lovable, Bolt and Replit meter usage differently. Compare official billing mechanics before paying.</p></div>
         <Link href="/ai-tools/compare?first=lovable&second=bolt">Compare app-builder costs <ArrowRight size={17} aria-hidden="true" /></Link>
       </section>
@@ -129,8 +142,8 @@ export default function AiToolsPricingPage() {
           <p>A dated snapshot can help you shortlist, but your provider&apos;s checkout is the final source for the plan, limits, currency and taxes.</p>
         </div>
         <ol>
-          <li><strong>Choose a billing term.</strong><span>Monthly and annual commitments are not interchangeable.</span></li>
-          <li><strong>Check limits.</strong><span>Models, file uploads, voice, credits and automation access may differ by plan.</span></li>
+          <li><strong>Choose a billing term.</strong><span>Check the amount due today, the renewal date and whether you can cancel before a trial converts.</span></li>
+          <li><strong>Check limits.</strong><span>Estimate a busy month. For 40 exports at three credits each, you need 120 credits. Check what happens when you run out.</span></li>
           <li><strong>Verify your region.</strong><span>Currency, tax, availability and offers can change at checkout.</span></li>
         </ol>
       </section>

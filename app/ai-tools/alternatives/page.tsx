@@ -7,7 +7,7 @@ import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "../ai-tools.css";
 
-const description = "Explore tool alternatives by stated use cases, not just categories. See where documented workflows overlap and where tools serve different jobs.";
+const description = "Find AI tools for a specific task, compare shared uses within a category and try a sample assignment before switching.";
 
 export const metadata: Metadata = {
   title: "AI Tool Alternatives",
@@ -68,10 +68,28 @@ function AlternativeCard({ selected, candidate, related }: {
   );
 }
 
+function trialTask(job: keyof typeof AI_ALTERNATIVE_JOBS) {
+  switch (job) {
+    case "writing":
+      return "Rewrite a 200-word announcement in 80 words. Check that every date, name and deadline survives the edit.";
+    case "image-generation":
+      return "Create a wide banner with the subject on the right and room for a headline on the left. Check the crop at mobile size.";
+    case "coding-assistance":
+      return "Give both tools the same small function and failing test. Run the revised code in a sandbox and check the original tests too.";
+    case "web-research":
+    case "source-discovery":
+      return "Ask for the original source of a public statistic. Open each citation and check the year, population and figure against the source.";
+    default:
+      return "Choose a recent task with a known result. Give each tool the same non-sensitive input and specify the output format you need.";
+  }
+}
+
 export default async function AlternativesPage({ searchParams }: { searchParams: SearchParams }) {
   const query = await searchParams;
   const selected = findAiTool(firstString(query.tool) ?? "") ?? findAiTool("chatgpt");
   const { selectedJobs, selectedJob, matched, related } = getAlternativeGroups(selected, firstString(query.job));
+  const example = matched[0];
+  const exampleJob = example?.sharedJobs[0];
   const categoryLabel = getCategoryLabel(selected.category);
 
   return (
@@ -152,9 +170,24 @@ export default async function AlternativesPage({ searchParams }: { searchParams:
         )}
       </section>
 
+      {example && exampleJob && (
+        <section className="ai-tools-pricing-checklist wrap" aria-labelledby="alternative-trial">
+          <div>
+            <span className="ai-tools-eyebrow">Before you switch</span>
+            <h2 id="alternative-trial">Try the same task in both tools</h2>
+            <p>For example, {selected.name} and {example.tool.name} share a listed use for {AI_ALTERNATIVE_JOBS[exampleJob].toLowerCase()}. The first match appears here because the list is alphabetical.</p>
+          </div>
+          <ol>
+            <li><strong>Set one brief</strong><span>{trialTask(exampleJob)}</span></li>
+            <li><strong>Count the corrections</strong><span>Time the work through the final edit. Include retries, manual fixes and any credits spent on discarded results.</span></li>
+            <li><strong>Test the handoff</strong><span>Open the result in the app where you will use it. Check formatting and whether your intended plan allows the export and use you need.</span></li>
+          </ol>
+        </section>
+      )}
+
       <section className="ai-tools-alternatives-note wrap">
         <strong>How alternatives are classified</strong>
-        <p>DECODISTA manually assigns a small set of stated workflow labels based on the descriptions and dated official-source checks in its {AI_TOOLS.length}-tool directory. Matching labels show a shared type of work, not identical features, independently tested results, interchangeable plans or product rankings. Recheck official documents before switching.</p>
+        <p>We compare tools within the same directory category. A tool in another category can serve the same purpose and still be absent from these results. DECODISTA manually assigns a small set of stated workflow labels based on the descriptions and dated official-source checks in its {AI_TOOLS.length}-tool directory. Matching labels show a shared type of work, not identical features, independently tested results, interchangeable plans or product rankings. Recheck official documents before switching.</p>
         <Link href="/ai-tools/pricing">View source-linked pricing research <ArrowRight size={16} aria-hidden="true" /></Link>
       </section>
     </main>
