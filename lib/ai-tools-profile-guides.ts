@@ -362,6 +362,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "Verify the identified files and the proposed precedence rule. Run tests for missing and explicit values and review the diff. Check authentication and billing mode before the session and decline unnecessary network or secret access.",
     "alternative": "For bugs with unclear symptoms, compare with using a debugger or logging one failing execution before asking an agent to modify the implementation.",
     "sourceUrl": "https://claude.com/product/claude-code"
+  },
+  {
+    "slug": "cursor",
+    "heading": "Can an editor trace a changed function across files?",
+    "fit": "Try the desktop coding editor listed under Grok Build, formerly Cursor, on a small project you can share. Check the terms and privacy controls of the account you use.",
+    "trial": "Create a toy shop module that calculates item subtotals and exposes them through a summary function in a second file. Ask the editor to rename the subtotal function and update all of its callers while preserving the public summary output.",
+    "criteria": "Run the existing tests and search the repository for the old function name. Inspect imports, generated edits and any changes outside the two modules. Keep the project isolated from credentials and production services.",
+    "alternative": "If a rename is a purely mechanical change, compare the agent's work with the editor's symbol-rename action and the same test suite.",
+    "sourceUrl": "https://grok.com/news/cursor-is-now-grok-build"
+  },
+  {
+    "slug": "v0",
+    "heading": "Will a generated interface handle empty and crowded lists?",
+    "fit": "Try v0 for a small interface with a clear layout and interaction specification. Use sample data and a local or private preview.",
+    "trial": "Request a responsive task board with a heading, a status filter and a list of tasks. Test with zero items, one item and twelve items, including one with a long title. Ask for a usable keyboard focus order.",
+    "criteria": "Check the empty-state message, overflow at mobile widths, filter behaviour and navigation using Tab and Enter. Review generated dependencies, accessibility and the actual costs of any deployment you choose.",
+    "alternative": "If a project already has a component library, compare the generated screen with assembling its existing components and reuse the same accessibility checks.",
+    "sourceUrl": "https://v0.app/docs"
+  },
+  {
+    "slug": "kiro",
+    "heading": "Can a specification catch an edge case before implementation?",
+    "fit": "Consider Kiro when you want to define requirements before asking a coding agent to make changes.",
+    "trial": "In a disposable project, describe a coupon calculator. A discount applies only above a specified subtotal, cannot exceed that subtotal and must reject invalid input. Ask for requirements, a design and a test plan before implementing.",
+    "criteria": "Check whether the specification distinguishes a subtotal equal to the threshold from one above it. Verify that a discount larger than the subtotal is handled by the stated rule. Run tests covering these boundaries and inspect any automated actions.",
+    "alternative": "For a function with only a few rules, compare the generated specification with writing the boundary tests first, then implementing the smallest change.",
+    "sourceUrl": "https://kiro.dev/ide/"
+  },
+  {
+    "slug": "devin-desktop",
+    "heading": "Can two delegated changes be integrated safely?",
+    "fit": "Use Devin Desktop, the successor to Windsurf described in the dated source review, to explore coordination of tasks in a disposable codebase.",
+    "trial": "Create a tiny inventory project with a parser and a display module. Assign a parser test to one supported workflow and a display-format improvement to another, keeping their permitted files separate. Use only local dummy data.",
+    "criteria": "Inspect each proposed change independently, check that neither overwrites the other's work and run the combined tests. Confirm no external access or broad write permissions were granted unintentionally. Note any reconciliation effort and usage limits.",
+    "alternative": "If changes touch the same function or data contract, complete them sequentially and compare the amount of merge and regression work.",
+    "sourceUrl": "https://devin.ai/desktop"
+  },
+  {
+    "slug": "scite",
+    "heading": "Does citation context justify a claim about a paper?",
+    "fit": "Try Scite when you have found a paper and want to understand how later authors discuss it.",
+    "trial": "Choose an open-access paper on a familiar, low-stakes scientific topic. Examine a few citing passages with different classifications, where available. Open the original citing papers and record the precise proposition each passage discusses.",
+    "criteria": "Distinguish a citation about a method from one that evaluates the main result. Check whether the surrounding text changes the interpretation. A classification does not establish whether the underlying study is sound.",
+    "alternative": "For a literature review, combine citation-context reading with an independent database search and direct appraisal of study methods.",
+    "sourceUrl": "https://scite.ai/features"
+  },
+  {
+    "slug": "jasper",
+    "heading": "Can campaign drafts follow a factual brand brief?",
+    "fit": "Try Jasper for marketing copy that needs a consistent voice and a constrained set of approved claims. Use a fictional brand while testing.",
+    "trial": "Write a brief for a mock reusable notebook with three verified attributes and no environmental certifications. Request a product paragraph and a short email introduction with the same tone. Change one attribute and regenerate both.",
+    "criteria": "Check that both drafts reflect the new attribute and contain no invented certifications, testimonials or performance guarantees. Review word choice, factual consistency and manual corrections before publishing.",
+    "alternative": "For repeated campaigns with a stable offer, compare with a reviewed content template and a small set of approved phrases that editors can update directly.",
+    "sourceUrl": "https://www.jasper.ai/pricing"
+  },
+  {
+    "slug": "luma-ai",
+    "heading": "Can a sequence of shots tell one coherent story?",
+    "fit": "Consider Luma AI when exploring a short visual sequence from a fictional storyboard. Use assets you have rights to and review generation costs first.",
+    "trial": "Sketch three silent shots of a red toy boat: resting at a dock, moving across a pond and returning to the dock. Request short visual previews and keep the boat description consistent.",
+    "criteria": "Check the boat's colour, shape and direction from shot to shot. Look for continuity problems and count the output seconds that could be used without correction. Check the selected model, source rights and plan before commercial use.",
+    "alternative": "If continuity depends on an exact object, compare with shooting the physical model or rendering a consistent 3D scene.",
+    "sourceUrl": "https://lumalabs.ai/pricing"
+  },
+  {
+    "slug": "clickup-brain",
+    "heading": "Will a workspace answer respect task status?",
+    "fit": "Try ClickUp Brain on a test workspace when task information is spread across comments, assignments and status changes.",
+    "trial": "Create three fictional tasks with different owners. Mark one completed, move another to blocked and leave the third unassigned. Add a comment containing an outdated due date, then request a concise current status report.",
+    "criteria": "Check the exact current statuses, owners and due dates against the task records. The report should identify the missing owner and distinguish an old comment from the current task. Confirm that only permitted workspace information is accessible.",
+    "alternative": "For recurring status updates, compare the report with a filtered task view that displays owner, status and date directly.",
+    "sourceUrl": "https://clickup.com/brain"
+  },
+  {
+    "slug": "n8n",
+    "heading": "Will an automated import recover from a malformed record?",
+    "fit": "Consider n8n for a configurable data flow when you need to handle errors and verify each execution. Begin with a local or sandbox setup using synthetic records.",
+    "trial": "Build a test workflow that reads three records and writes valid entries to a dummy destination. Include one missing identifier. Simulate a temporary failure at the destination and test what happens when the workflow is run again.",
+    "criteria": "Inspect the execution history to confirm valid records are processed as intended, the malformed record is isolated and a retry does not duplicate completed writes. Check logging, resource needs and applicable deployment rights before hosting.",
+    "alternative": "For infrequent data transfers, compare with a validation script that produces a simple error report. For more complex automation, estimate execution and infrastructure costs separately.",
+    "sourceUrl": "https://docs.n8n.io/"
+  },
+  {
+    "slug": "dify",
+    "heading": "Can a knowledge-base assistant admit an unanswered question?",
+    "fit": "Try Dify for a small document-based assistant when you need to evaluate retrieval and generated answers together. Use fictional public-safe material.",
+    "trial": "Create a mock service FAQ listing opening hours, two supported languages and a cancellation deadline. Ask an answerable question about hours, another that combines two facts and a third about a fee not present in the FAQ.",
+    "criteria": "Check that the answers match the documents and identify the supporting passage where available. The fee question should be acknowledged as unanswered instead of receiving a fabricated amount. Review retrieval settings, model usage, app-run limits and logs.",
+    "alternative": "If all answers are fixed and easy to enumerate, compare the workflow with a searchable FAQ or deterministic response table.",
+    "sourceUrl": "https://dify.ai/dify-cloud"
   }
 ] as const;
 
