@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
-import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, APPROVED_AI_TOOLS_ROUTES } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, APPROVED_AI_TOOLS_ROUTES, GUIDED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
 async function loadTs(path) {
   const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -61,11 +61,20 @@ test("Phase 3F allows only thirteen canonical AI Tools URLs, with explicit index
   for (const extra of [entries[0], ...["/ai-tools/runway","/ai-tools/compare","/ai-tools/alternatives?tool=claude","/ai-tools/alternatives?job=writing","/ai-tools/pricing?ref=foo","/ai-tools?tool=chatgpt","/ai-tools/chatgpt?ref=foo"].map(route => "<loc>" + origin + route + "</loc>")]) assert(!hasApprovedAiToolsSitemap(entries.join("") + extra, origin));
 });
 
-test("Phase 3B approved profiles have distinct reader-run guides and audited sources", async () => {
+test("Phase 3G guided profiles have distinct reader-run guides and audited sources", async () => {
   const { AI_PROFILE_GUIDES, getAiProfileGuide } = await loadTs("lib/ai-tools-profile-guides.ts");
   const expected = ["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"];
-  assert.deepEqual(AI_PROFILE_GUIDES.map(guide => guide.slug), expected);
-  assert.equal(new Set(AI_PROFILE_GUIDES.map(guide => guide.trial)).size, 10);
+  const newSlugs = ["runway","otter-ai","lovable","bolt","replit","gamma","descript","deepl","grammarly","notion-ai"];
+  const { isApprovedAiProfile } = await loadTs("lib/ai-tools-index-policy.ts");
+  for (const slug of newSlugs) {
+    assert(!isApprovedAiProfile(slug));
+    assert(!APPROVED_AI_TOOLS_ROUTES.includes("/ai-tools/" + slug));
+    assert.equal(getAiProfileGuide(slug)?.sourceUrl, AI_TOOL_EVIDENCE.find(row => row.slug === slug)?.sourceUrl);
+  }
+  const allSlugs = [...expected, ...newSlugs];
+  assert.deepEqual(AI_PROFILE_GUIDES.map(guide => guide.slug), allSlugs);
+  assert.deepEqual(GUIDED_AI_PROFILE_ROUTES, allSlugs.map(slug => "/ai-tools/" + slug));
+  assert.equal(new Set(AI_PROFILE_GUIDES.map(guide => guide.trial)).size, 20);
   const audit = await readFile(new URL("../docs/ai-tools-complete-audit.md", import.meta.url), "utf8");
   for (const guide of AI_PROFILE_GUIDES) {
     assert(findAiTool(guide.slug));

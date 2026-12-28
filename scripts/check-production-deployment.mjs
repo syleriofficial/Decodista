@@ -1,5 +1,5 @@
 import { mkdir, writeFile, readFile } from "node:fs/promises";
-import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, isApprovedAiToolsRoute, APPROVED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, isApprovedAiToolsRoute, GUIDED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
 
 // Network-only checks against the PUBLIC production deployment.
 // No Cloudflare credentials; no changes to the live site.
@@ -168,7 +168,7 @@ for (const path of seoInventory) {
   check(path + " rendered SEO contract", seo.canonical && matchesAiToolsIndexPolicy(path, seo, snapshots[path]?.headers?.xRobotsTag ?? "") && seo.title && seo.description && seo.breadcrumb && !seoTitles.has(seo.titleText),
     JSON.stringify(seo));
   if (path !== "/ai-tools") {
-    check(path + " decision guide boundary", html.includes('id="profile-decision-title"') === APPROVED_AI_PROFILE_ROUTES.includes(path), "Approved profiles must render their guide; other profiles remain unchanged");
+    check(path + " decision guide boundary", html.includes('id="profile-decision-title"') === GUIDED_AI_PROFILE_ROUTES.includes(path), "Only guided profiles should render the decision exercise");
   }
   seoTitles.add(seo.titleText);
 }
