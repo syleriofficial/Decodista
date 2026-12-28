@@ -92,6 +92,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "Check whether the required details persist, compare the time and GPU allowance used, and assess whether the outputs suit your intended downstream editing process.",
     "alternative": "For confidential concepts, review visibility and shared-space rules first. If you need an editable layout or exact typography, compare a dedicated design workflow.",
     "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/28014645615373-Keeping-Your-Creations-Private"
+  },
+  {
+    "slug": "runway",
+    "heading": "Can a product shot survive camera movement?",
+    "fit": "Runway is worth trying for a short concept clip when you need to judge motion before committing to a shoot.",
+    "trial": "Use your own photo of a plain mug with a striped handle. Ask for a slow camera move to the right while the mug stays still. Try one more take with a smaller move, keeping the image and duration fixed.",
+    "criteria": "Pause at the start, middle and end. Count the stripes, check where the handle joins the mug and watch the shadow at normal speed. Divide the credits spent on both takes by the number of seconds you could actually use.",
+    "alternative": "If a label or product shape must stay exact, film a physical sample or animate the original still in a video editor. Compare the time spent fixing distorted frames.",
+    "sourceUrl": "https://help.runwayml.com/hc/en-us/articles/21664961171475-Which-plan-is-right-for-me"
+  },
+  {
+    "slug": "otter-ai",
+    "heading": "Will a meeting summary preserve a correction?",
+    "fit": "Try Otter for meetings where a missed change of owner or deadline would send a colleague down the wrong path.",
+    "trial": "With a willing colleague, stage a two-minute planning call using invented names. Assign a draft to Sam for Tuesday, then explicitly transfer it to Lee for Thursday. Leave the publication date undecided.",
+    "criteria": "Check the transcript for the speaker change and the summary for Lee and Thursday. Can you locate the correction quickly? A summary that turns a tentative publication date into a commitment needs manual review.",
+    "alternative": "If the team only needs final decisions, compare the cleanup time with typing a three-column list of tasks, owners and dates during the call.",
+    "sourceUrl": "https://otter.ai/pricing"
+  },
+  {
+    "slug": "lovable",
+    "heading": "Can a booking prototype keep the last seat?",
+    "fit": "Use Lovable to explore a form that must keep a shared count accurate across visits. Start with fictional bookings in a private preview.",
+    "trial": "Build a workshop sign-up with two seats. Book one seat, reload and check availability. Open two sessions and try to claim the last seat from each. Cancel one successful booking and reload both views.",
+    "criteria": "Count saved bookings separately from success messages. Two confirmed seats should close the workshop and one cancellation should reopen exactly one seat. Record the credits needed to fix any discrepancy.",
+    "alternative": "For an event with a fixed date, compare the prototype with a booking service that already manages capacity, cancellations and confirmation emails.",
+    "sourceUrl": "https://lovable.dev/build/web-app-builder"
+  },
+  {
+    "slug": "bolt",
+    "heading": "Can you revise a page without losing earlier work?",
+    "fit": "Bolt is a useful candidate for a small website when you expect several rounds of layout feedback and want to edit details yourself.",
+    "trial": "Create a three-item café menu with a vegetarian filter. Manually change one price. Then ask for a compact phone layout while keeping the items, prices and filter intact.",
+    "criteria": "Check the edited price after the redesign. Toggle the filter twice, then try it with a keyboard. At a narrow width, look for clipped prices and horizontal scrolling. Note how much usage the second request consumed.",
+    "alternative": "If the owner mainly changes prices and opening hours, compare the work with editing a menu in a simple content management system.",
+    "sourceUrl": "https://support.bolt.new/building/intro-bolt"
+  },
+  {
+    "slug": "replit",
+    "heading": "Could a teammate run your small utility?",
+    "fit": "Consider Replit for a shared data-cleaning task when someone else will need to run the project after you build it.",
+    "trial": "Ask for a CSV utility that totals quantities by item. Give it tea rows of 2 and 3, a coffee row of 4 and a blank quantity. Require a separate list of rejected rows. Restart the preview and run the same file twice.",
+    "criteria": "Expect tea 5, coffee 4 and one rejected row on each run. Check that totals never accumulate across runs. Ask a teammate to follow the saved instructions and distinguish build usage from any cost of keeping the app online.",
+    "alternative": "For a single monthly file, a spreadsheet pivot table may be easier to maintain. Compare how quickly a colleague can change the grouping column.",
+    "sourceUrl": "https://replit.com/products/agent"
+  },
+  {
+    "slug": "gamma",
+    "heading": "Can a short deck keep the numbers in context?",
+    "fit": "Try Gamma when you have a checked outline and want to turn it into a briefing another person can present.",
+    "trial": "Build four cards from a fictional update. Orders rose from 80 to 100, returns stayed at four and the reporting period was six weeks. Ask for a headline, a chart, a caveat and a next step.",
+    "criteria": "Check for 25% order growth and a return rate that falls from 5% to 4%. Make sure the chart labels the period and keeps counts separate from percentages. Open the intended delivery format and inspect the smallest labels.",
+    "alternative": "If your team edits charts in a required slide template, rebuild one card there. Compare the effort needed to update a number and keep the chart in sync.",
+    "sourceUrl": "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma"
+  },
+  {
+    "slug": "descript",
+    "heading": "Does a transcript cut sound natural?",
+    "fit": "Descript is a good candidate for trimming spoken explanations where the fastest way to find an edit is to read the words.",
+    "trial": "Record yourself repeating a sentence with a different ending. Include a short pause and a word beginning with a sharp consonant. Remove the first version through the transcript, then review the captions.",
+    "criteria": "Listen with headphones at normal speed before watching the video. Check the first consonant, the pause and any abrupt change in background sound. Confirm that the deleted words are gone from the captions and that the next line starts on time.",
+    "alternative": "If a cut crosses music or overlapping voices, try a timeline editor. Compare how easily you can move the audio boundary without disturbing the picture.",
+    "sourceUrl": "https://www.descript.com/video-editing"
+  },
+  {
+    "slug": "deepl",
+    "heading": "Will a translated instruction keep its exceptions?",
+    "fit": "Use DeepL for a first pass on recurring instructions when a bilingual reviewer can check the details that affect what people do.",
+    "trial": "Translate a short fictional delivery note containing a product code, a decimal weight and the sentence “Do not ship on Friday unless the buyer confirms.” Repeat the code in a small table and in the body text.",
+    "criteria": "Have a fluent reader explain when Friday shipping is allowed. Check both copies of the code, the decimal separator, the unit and the table alignment. A fluent sentence can still reverse the exception.",
+    "alternative": "If the same terminology recurs across many documents, compare the corrections with a translator using a maintained glossary and translation memory.",
+    "sourceUrl": "https://www.deepl.com/en/pro"
+  },
+  {
+    "slug": "grammarly",
+    "heading": "Can a friendlier rewrite keep a firm deadline?",
+    "fit": "Try Grammarly on routine correspondence when you want a warmer tone while preserving the exact commitment you can make.",
+    "trial": "Draft a reply saying a request must arrive by noon on Friday, approval is optional and shipping may take five working days. Apply suggestions one at a time and save the original beside the edit.",
+    "criteria": "Highlight every date, time and word expressing obligation or uncertainty. Reject edits that make approval mandatory or turn a delivery estimate into a guarantee. Count how many suggestions you keep without further rewriting.",
+    "alternative": "For recurring policy replies, compare your edited version with a reviewed template that leaves only names and dates to fill in.",
+    "sourceUrl": "https://www.grammarly.com/plans"
+  },
+  {
+    "slug": "notion-ai",
+    "heading": "Can a workspace answer point to the right decision?",
+    "fit": "Try Notion AI when project decisions are spread across notes and you need to trace an answer to the page that supports it.",
+    "trial": "Create two dummy project notes in a test workspace. An early proposal names April 2. A later signed-off note changes the launch to April 9 and leaves the budget open. Ask for the approved date, the budget and supporting passages.",
+    "criteria": "Look for April 9, an explicit statement that the budget is undecided and a reference you can open to verify the decision. Change the proposal title and see whether the answer still relies on the approved note.",
+    "alternative": "If the same question comes up every week, compare this search with a single maintained decision log containing status, owner, date and source.",
+    "sourceUrl": "https://www.notion.com/product/ai"
   }
 ] as const;
 
