@@ -78,7 +78,7 @@ const currentSections = ["/ai", "/how-to", "/security", "/digital-life"];
 const editorialSections = ["/reviews", "/science", "/apps-software"];
 const primaryNavigation = ["/ai-tools","/how-to","/reviews","/apps-software","/security","/latest"];
 const seoInventory = await readAiToolsSeoInventory();
-const aiToolsDiscoveryRoutes = ["/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/alternatives?tool=claude"];
+const aiToolsDiscoveryRoutes = ["/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/alternatives?tool=claude", "/ai-tools/alternatives?tool=perplexity"];
 const removedEditorialRoutes = [
   "/tech-news", "/weekly", "/weekly/2026-11-01", "/weekly/2026-11-11", "/weekly/2026-11-16", "/weekly/2026-11-22", "/articles/apple-removes-talkie-app-store-child-safety",
   "/ai-tools/guides", "/ai-tools/guides/chatgpt-vs-claude",
@@ -247,13 +247,24 @@ check("AI Tools pricing includes one hundred dated provider sources",
   pricingMismatches.length === 0,
   "Every dated provider card must match its ledger slug, review date and official pricing URL; mismatches: " + (pricingMismatches.join(", ") || "none"));
 check("AI Tools alternatives explains task overlap with dated evidence",
-  alternativesHtml.includes("Options with shared stated uses") &&
+  alternativesHtml.includes('id="ai-alternative-matched-title"') &&
+  alternativesHtml.includes("Shared work in the current directory") &&
+  alternativesHtml.includes("ai-tools-alternative-match-card") &&
   alternativesHtml.includes("ChatGPT") &&
   alternativesHtml.includes("Gemini") &&
   alternativesHtml.includes("Provider information checked") &&
   alternativesHtml.includes("Official source") &&
   !alternativesHtml.includes("AI Tools winner"),
   "Claude alternatives must show documented tasks and official evidence without a ranking");
+
+const perplexityHtml = snapshots["/ai-tools/alternatives?tool=perplexity"]?.body ?? "";
+const crossCards = [...perplexityHtml.matchAll(/<article\b[^>]*class="[^"]*ai-tools-alternative-cross-card[^"]*"[^>]*>[\s\S]*?<\/article>/g)].map(match => match[0]);
+check("Perplexity shows two separate cross-category alternatives",
+  perplexityHtml.includes('id="other-category-title"') &&
+  crossCards.length === 2 &&
+  ["microsoft-copilot", "mistral-vibe"].every(slug =>
+    crossCards.some(card => card.includes('href="/ai-tools/' + slug + '"') && card.includes("Official source"))),
+  "Both web research matches must have their own profile link and official evidence");
 
 for (const section of currentSections) {
   const html = snapshots[section]?.body ?? "";
