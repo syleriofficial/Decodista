@@ -272,6 +272,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "The valid code should produce the matching record. The ambiguous message should ask for the code, and the unrelated request should trigger no extra action. Inspect each tool call, reported credit consumption and malformed output.",
     "alternative": "If the input already contains a valid item code in a fixed format, compare the agent with a simple deterministic lookup scenario. This can reduce unnecessary model calls and simplify troubleshooting.",
     "sourceUrl": "https://www.make.com/ai-agents"
+  },
+  {
+    "slug": "pika",
+    "heading": "Does a short animation preserve its starting image?",
+    "fit": "Consider Pika when the first visual test is to see how a still scene might move. Use an image that you created and can share.",
+    "trial": "Start with your own illustration of a paper kite tied to a fence. Request a short animation in which only the kite sways. Repeat with the camera held still and the movement reduced.",
+    "criteria": "Check that the string stays attached, the fence remains straight and the kite keeps its shape. Compare the time and credits needed to obtain one usable clip. Review the selected model's output rights before sharing the result.",
+    "alternative": "For controlled movement where the original image must stay exact, animate the kite as a separate layer in a conventional editor.",
+    "sourceUrl": "https://pika.art/faq"
+  },
+  {
+    "slug": "leonardo-ai",
+    "heading": "Can reference-based images stay consistent?",
+    "fit": "Try Leonardo.Ai when you need several concept images with a common style or object. Use a nonconfidential reference you made yourself and check its visibility settings.",
+    "trial": "Create a reference sketch of a square ceramic pot with three leaf-shaped markings. Generate a front view and a three-quarter view using the available reference controls.",
+    "criteria": "Compare the outline, number of markings and colour in both images. Count how many attempts preserve the design while changing the viewpoint. Check the model's available controls and credit usage.",
+    "alternative": "If the object needs exact dimensions or a repeatable multi-angle view, compare with a simple 3D model or conventional illustration.",
+    "sourceUrl": "https://intercom.help/leonardo-ai/en/articles/11483692-using-omni-models-and-the-inline-editor"
+  },
+  {
+    "slug": "murf-ai",
+    "heading": "Can a voiceover fit without rushing the listener?",
+    "fit": "Try Murf for scripted narration when you can prepare and review the words before recording. Choose a stock voice for the exercise.",
+    "trial": "Write two short sentences announcing that a fictional exhibit opens at 10:30 and closes at 16:45. Generate an eligible preview with a pause between sentences, then adjust pacing to fit a 15-second slide.",
+    "criteria": "Ask a listener to repeat both times. Check whether the adjusted pacing clips any syllables or makes the second time difficult to understand. Review preview, export and usage terms before committing to a plan.",
+    "alternative": "When a script contains unfamiliar names or needs a more expressive reading, compare the corrections with recording your own narration.",
+    "sourceUrl": "https://murf.ai/text-to-speech"
+  },
+  {
+    "slug": "speechify-studio",
+    "heading": "How much work does a script correction require?",
+    "fit": "Consider Speechify Studio when you need several short voiceover segments that may change during editing. Use a stock voice and a fictional script.",
+    "trial": "Prepare three separate clips introducing a sample library, its opening hours and a collection reminder. Change only the opening hours and generate the revised segment.",
+    "criteria": "Listen to the segment boundaries for inconsistent loudness and pauses. Confirm that the other two messages remain unchanged. Check the generation credit history and whether your intended export is supported.",
+    "alternative": "If frequent last-minute changes are expected, compare the revised segment with a recording workflow that lets you replace individual sentences directly.",
+    "sourceUrl": "https://speechify.com/ai-voice-generator/"
+  },
+  {
+    "slug": "microsoft-copilot",
+    "heading": "Can a document summary distinguish a draft from an approval?",
+    "fit": "Try Microsoft Copilot for routine workplace reading. Check whether the account you plan to use supports the document integration you need.",
+    "trial": "Prepare a synthetic project document containing an early suggestion to buy six desks and a final decision approving four. Include a note that delivery is still undecided. Ask for a short status summary with supporting excerpts.",
+    "criteria": "Verify that the summary lists four desks, leaves delivery open and points to the approved decision. Check that no other document was accessed. Review account-specific data controls before using actual workplace files.",
+    "alternative": "If the source is a single short note, compare the result with maintaining a compact decision table inside the document.",
+    "sourceUrl": "https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365"
+  },
+  {
+    "slug": "grok",
+    "heading": "Do web answers distinguish the date of an event from an update?",
+    "fit": "Consider Grok when you want a starting point for exploring information from the web. Use a question whose answer can be checked against public records.",
+    "trial": "Ask for the first public release date of a well-documented software version, then ask when its documentation was last updated. Request a link for each date and open the source pages yourself.",
+    "criteria": "Check that the links actually support the two different dates. Record any cases where a later article or page update is mistaken for the original release. Do not treat a repeated claim as independent corroboration.",
+    "alternative": "If the answer depends on current policies or a specific release, compare the result with searching the provider's official archive and changelog directly.",
+    "sourceUrl": "https://grok.com/news/x-subscription"
+  },
+  {
+    "slug": "deepseek",
+    "heading": "Can an assistant expose a mistake in a calculation?",
+    "fit": "Try DeepSeek on a nonconfidential arithmetic or logic exercise when you can independently check the answer.",
+    "trial": "Give the assistant a fictional inventory with 18 pencils, 24 pens and 12 notebooks. Remove three pens, add six notebooks and pack as many groups containing two of each item as possible. Request the remaining quantities and calculation steps.",
+    "criteria": "Expect nine complete groups and no pencils, three pens and no notebooks left. Check that intermediate totals agree with the stated answer. Ask a follow-up changing one quantity and verify the recalculation independently.",
+    "alternative": "For repeated inventory calculations, implement the rule in a spreadsheet or script with test cases and use the assistant to explain unfamiliar formulas.",
+    "sourceUrl": "https://www.deepseek.com/en/download/"
+  },
+  {
+    "slug": "mistral-vibe",
+    "heading": "Can a document-to-task workflow preserve dependencies?",
+    "fit": "Try Mistral Vibe on a dummy project brief when you want help turning unstructured notes into work items. Keep connectors disconnected during the first test.",
+    "trial": "Provide a fictional brief requiring a draft before review and approval before printing. Add a note that the print date is unknown. Ask for an ordered checklist with dependencies and explicit unresolved questions.",
+    "criteria": "Check that no date or owner has been invented. Reject a sequence that schedules printing before approval. If you later use connected tooling, inspect each proposed action and confirm the relevant permissions and usage limits.",
+    "alternative": "For a project with fixed dependencies, compare the checklist with a manually maintained task board that clearly shows which step blocks the next.",
+    "sourceUrl": "https://mistral.ai/products/vibe/"
+  },
+  {
+    "slug": "openai-codex",
+    "heading": "Can an agent fix a regression while keeping scope small?",
+    "fit": "Consider Codex for a bounded code change in a disposable repository with automated tests and a clear definition of success.",
+    "trial": "Create a small function that divides a list into pages. Seed a failure for a list whose length is exactly divisible by the page size. Ask Codex to fix the failure, add a targeted test and leave unrelated files alone.",
+    "criteria": "Run the full suite yourself, inspect the diff and verify that the agent did not change expected behaviour for empty lists or smaller final pages. Check any commands that request broader access and record the usage needed for the task.",
+    "alternative": "For a one-line change you understand, compare with making it directly and running the same tests. Reserve broader delegation for changes where inspecting the resulting diff remains feasible.",
+    "sourceUrl": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+  },
+  {
+    "slug": "claude-code",
+    "heading": "Can a coding agent identify the cause before changing files?",
+    "fit": "Try Claude Code for a small debugging task with a reproducible error and a controlled permissions setup.",
+    "trial": "Use a synthetic command-line app with two settings sources and a test showing that the default unexpectedly overrides an explicit option. Ask the agent first to trace where precedence is decided, then to propose a minimal change and test it.",
+    "criteria": "Verify the identified files and the proposed precedence rule. Run tests for missing and explicit values and review the diff. Check authentication and billing mode before the session and decline unnecessary network or secret access.",
+    "alternative": "For bugs with unclear symptoms, compare with using a debugger or logging one failing execution before asking an agent to modify the implementation.",
+    "sourceUrl": "https://claude.com/product/claude-code"
   }
 ] as const;
 
