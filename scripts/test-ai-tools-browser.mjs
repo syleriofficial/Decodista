@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import ts from "typescript";
 import { chromium } from "playwright";
-import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, APPROVED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, GUIDED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
 
 // Product-only browser audit against local preview. No production writes.
 const base = (process.env.HOMEPAGE_PREVIEW_URL ?? "http://localhost:5173").replace(/\/$/, "");
@@ -1008,7 +1008,7 @@ try {
           assert.equal(response.status(), 200, route);
           const profileHtml = await response.text();
           const seo = inspectAiToolsSeo(profileHtml, canonicalOrigin + route);
-          if (route !== "/ai-tools") assert.equal(profileHtml.includes('id="profile-decision-title"'), APPROVED_AI_PROFILE_ROUTES.includes(route), route + " decision guide boundary");
+          if (route !== "/ai-tools") assert.equal(profileHtml.includes('id="profile-decision-title"'), GUIDED_AI_PROFILE_ROUTES.includes(route), route + " decision guide boundary");
           for (const key of ["canonical", "title", "description", "breadcrumb"]) assert(seo[key], route + " SEO " + key);
           assert(matchesAiToolsIndexPolicy(route, seo, response.headers()["x-robots-tag"] ?? ""), route + " indexing policy");
           assert(!seoTitles.has(seo.titleText), route + " must have a unique title");
