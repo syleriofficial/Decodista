@@ -182,6 +182,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "Look for April 9, an explicit statement that the budget is undecided and a reference you can open to verify the decision. Change the proposal title and see whether the answer still relies on the approved note.",
     "alternative": "If the same question comes up every week, compare this search with a single maintained decision log containing status, owner, date and source.",
     "sourceUrl": "https://www.notion.com/product/ai"
+  },
+  {
+    "slug": "elicit",
+    "heading": "Will a literature table preserve missing values?",
+    "fit": "Use Elicit when you need to extract comparable methods or results from a small set of research papers. Start with public papers you can read yourself.",
+    "trial": "Select three open-access papers about plant growth under different light conditions. Record each paper's sample size, light exposure and measurement period independently. Ask Elicit for the same columns, with a source passage for each entry.",
+    "criteria": "Check every cell against the methods or results section. A missing exposure value should remain missing. Record time spent correcting units and distinguishing individual plants from experimental groups.",
+    "alternative": "For a short reading list, compare extraction time with a spreadsheet filled from the original papers. For a systematic review, verify screening, duplicate handling and export requirements before choosing a workflow.",
+    "sourceUrl": "https://support.elicit.com/en/articles/14757543-getting-started-with-elicit-which-workflow-should-i-use"
+  },
+  {
+    "slug": "consensus",
+    "heading": "Do the citations support the strength of the answer?",
+    "fit": "Try Consensus when you have a focused scientific question and need a starting set of papers to examine.",
+    "trial": "Ask whether alternating light and darkness changes germination in one named plant species. Open three cited papers and note the species, conditions, comparator and measured outcome in your own table.",
+    "criteria": "Separate direct experiments from reviews and studies on other species. Check whether the answer overstates a mixed finding or treats an association as proof. Verify that the citations actually address your question.",
+    "alternative": "For a high-stakes decision or a comprehensive review, search subject-specific databases and assess the original study quality. Compare how many relevant papers a second search finds.",
+    "sourceUrl": "https://help.consensus.app/en/articles/9922673-how-consensus-works"
+  },
+  {
+    "slug": "researchrabbit",
+    "heading": "Can a citation map lead beyond the first paper?",
+    "fit": "Use ResearchRabbit to explore the literature surrounding a paper that you already consider relevant.",
+    "trial": "Choose two public papers on a narrow topic, such as urban tree shade. Start a collection with the first paper, record five promising results, then repeat with the second seed. Add one useful paper from each set.",
+    "criteria": "Check publication years, titles and the connection to each seed. Note which results appear in both sets and which introduce a new method or location. Test whether an exported reading list preserves the records you selected.",
+    "alternative": "If the map repeatedly returns the same authors, search an independent academic database with different keywords and add the relevant discoveries manually.",
+    "sourceUrl": "https://learn.researchrabbit.ai/en/articles/12454456-what-is-researchrabbit-and-how-does-it-use-the-citation-network"
+  },
+  {
+    "slug": "fireflies-ai",
+    "heading": "Can you find a decision across two meetings?",
+    "fit": "Try Fireflies for a project with recurring meetings where finding the original context matters as much as the meeting summary.",
+    "trial": "With consenting participants, record two short practice meetings using fictitious project names. In the first, decide on a blue mock-up. In the second, change the decision to green and leave the delivery date open. Search for the final colour decision.",
+    "criteria": "Open the matching transcript passages. Check the meeting date and speaker so the first decision does not appear final. Verify the summary, storage usage and who can open the recordings before sharing anything.",
+    "alternative": "If the team only needs current decisions, compare the search and review time with maintaining a shared decision log and linking each entry to its meeting notes.",
+    "sourceUrl": "https://fireflies.ai/pricing"
+  },
+  {
+    "slug": "heygen",
+    "heading": "Does a translated presenter video preserve the message?",
+    "fit": "Try HeyGen when a short internal explainer needs a script in more than one language. Use a stock presenter and fictional information while evaluating the workflow.",
+    "trial": "Write a 35-second instruction explaining where a mock parcel should be collected, including a made-up reference code and a time. Generate an eligible preview, then test translation into a language a fluent colleague can review.",
+    "criteria": "Ask the reviewer to repeat the location, code and collection time. Check captions, spoken numbers, pronunciation and visual timing. Note the generation credits used for revisions and review permitted uses before distributing a video.",
+    "alternative": "For instructions that require exact timing or sensitive details, compare the result with an original human voiceover and carefully checked subtitles.",
+    "sourceUrl": "https://help.heygen.com/en/articles/15125761-heygen-credit-based-pricing-plans-subscriptions-explained"
+  },
+  {
+    "slug": "synthesia",
+    "heading": "Will a training video be easy to update?",
+    "fit": "Consider Synthesia when the same short training lesson must be revised whenever a process changes.",
+    "trial": "Write a fictional three-step tutorial for checking a shared equipment cabinet. Create an eligible stock-avatar preview. Change the second step and one on-screen label, then generate the revised section.",
+    "criteria": "Check that the revised speech, visual labels and captions all match. See whether the first and last steps remain unchanged. Record the time, generation allowance and export terms needed to issue the revised lesson.",
+    "alternative": "If the audience must see an exact button or real sequence of actions, compare the avatar lesson with a screen recording that you can update in place.",
+    "sourceUrl": "https://help.synthesia.io/en/articles/15972650-what-are-synthesia-s-pricing-plans"
+  },
+  {
+    "slug": "photoroom",
+    "heading": "Can a cleaner product photo still show the real item?",
+    "fit": "Use Photoroom for a product image where a consistent background and accurate edges are important.",
+    "trial": "Photograph a household object with a small handle and a plain label. Remove the background, place it on a light grey canvas and compare the exported preview with the original at enlarged size.",
+    "criteria": "Inspect the handle opening, corners, printed letters and contact shadow. Ensure the object has not become larger or changed shape. Check export dimensions, available credits and commercial permissions before using the file in a listing.",
+    "alternative": "For a listing that must show exact condition or colour, compare the edited version with conventional photo cleanup and a neutral studio background.",
+    "sourceUrl": "https://help.photoroom.com/en/articles/6976012-what-are-photoroom-s-plans"
+  },
+  {
+    "slug": "ideogram",
+    "heading": "Can an image generator fit a readable headline?",
+    "fit": "Try Ideogram when you want a visual concept that includes short text and can be reviewed before a layout is finalized.",
+    "trial": "Request a square fictional event poster with the words “OPEN STUDIO” on one line and an empty lower third for later details. Try a second version with a simpler background while keeping the wording fixed.",
+    "criteria": "Read the title at thumbnail size. Look for doubled letters, missing characters and a background that reduces contrast. Track usable results per credit and check the visibility and use terms for the account.",
+    "alternative": "For a poster with a strict font, exact dates or lengthy copy, generate the background separately and add the final lettering in an editable design application.",
+    "sourceUrl": "https://ideogram.ai/features/faq/"
+  },
+  {
+    "slug": "zapier",
+    "heading": "Will a workflow handle the same event twice?",
+    "fit": "Consider Zapier for transferring structured information between applications. Use test accounts and harmless data when evaluating a workflow.",
+    "trial": "Prepare a test form that sends an order reference and status to a test table. Submit the same reference twice and then omit a required field. Try the supported preview or test mode and define the expected handling for duplicates and errors.",
+    "criteria": "Confirm that duplicates and incomplete records are handled as intended before enabling the workflow. Inspect the run history and account usage, including steps that fail or repeat. Keep real email recipients disconnected during testing.",
+    "alternative": "For a small transfer performed once daily, compare the workflow with importing a checked CSV file. For a business-critical transfer, confirm that the integration can recover from downtime.",
+    "sourceUrl": "https://zapier.com/pricing"
+  },
+  {
+    "slug": "make-ai-agents",
+    "heading": "Can an agent stop when it lacks a required field?",
+    "fit": "Use Make AI Agents for a workflow that requires interpreting a message before passing it to a structured tool. Limit the test to synthetic records and non-production connections.",
+    "trial": "Prepare three dummy messages asking for stock information: one with a valid item code, one with an ambiguous name and one that requests an unrelated action. Connect a read-only test table and instruct the agent to return a fixed set of fields.",
+    "criteria": "The valid code should produce the matching record. The ambiguous message should ask for the code, and the unrelated request should trigger no extra action. Inspect each tool call, reported credit consumption and malformed output.",
+    "alternative": "If the input already contains a valid item code in a fixed format, compare the agent with a simple deterministic lookup scenario. This can reduce unnecessary model calls and simplify troubleshooting.",
+    "sourceUrl": "https://www.make.com/ai-agents"
   }
 ] as const;
 
