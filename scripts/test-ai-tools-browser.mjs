@@ -1014,7 +1014,7 @@ try {
           assert(!seoTitles.has(seo.titleText), route + " must have a unique title");
           seoTitles.add(seo.titleText);
         }
-        for (const route of ["/ai-tools/compare?first=suno&second=udio", "/ai-tools/alternatives?tool=claude"]) {
+        for (const route of ["/ai-tools/compare?first=suno&second=udio", "/ai-tools/alternatives?tool=claude", "/ai-tools/alternatives?job=writing", "/ai-tools/alternatives?tool=claude&job=coding-assistance", "/ai-tools/alternatives?ref=test"]) {
           const response = await page.request.get(base + route);
           assert.equal(response.status(), 200, route);
           const seo = inspectAiToolsSeo(await response.text(), canonicalOrigin + route.split("?")[0]);
@@ -1030,7 +1030,7 @@ try {
         const sitemap = await page.request.get(base + "/sitemap.xml");
         assert.equal(sitemap.status(), 200);
         const xml = await sitemap.text();
-        assert(hasApprovedAiToolsSitemap(xml, canonicalOrigin), "Exactly the directory, pricing and ten approved profiles belong in sitemap");
+        assert(hasApprovedAiToolsSitemap(xml, canonicalOrigin), "Exactly the directory, pricing, alternatives and ten approved profiles belong in sitemap");
         assert(!xml.includes("/ai-tools/guides/") && !xml.includes("/ai-tools/workflows/"),
           "Sitemap must not advertise deleted editorial URLs");
         for (const route of ["/", "/ai"]) {
