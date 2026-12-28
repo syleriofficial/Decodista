@@ -78,7 +78,7 @@ const currentSections = ["/ai", "/how-to", "/security", "/digital-life"];
 const editorialSections = ["/reviews", "/science", "/apps-software"];
 const primaryNavigation = ["/ai-tools","/how-to","/reviews","/apps-software","/security","/latest"];
 const seoInventory = await readAiToolsSeoInventory();
-const aiToolsDiscoveryRoutes = ["/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/alternatives?tool=claude", "/ai-tools/alternatives?tool=perplexity"];
+const aiToolsDiscoveryRoutes = ["/ai-tools/pricing", "/ai-tools/alternatives", "/ai-tools/alternatives?tool=claude", "/ai-tools/alternatives?tool=perplexity", "/ai-tools/alternatives?job=writing", "/ai-tools/alternatives?tool=claude&job=coding-assistance", "/ai-tools/alternatives?ref=test"];
 const removedEditorialRoutes = [
   "/tech-news", "/weekly", "/weekly/2026-11-01", "/weekly/2026-11-11", "/weekly/2026-11-16", "/weekly/2026-11-22", "/articles/apple-removes-talkie-app-store-child-safety",
   "/ai-tools/guides", "/ai-tools/guides/chatgpt-vs-claude",
@@ -172,7 +172,7 @@ for (const path of seoInventory) {
   }
   seoTitles.add(seo.titleText);
 }
-for (const path of ["/ai-tools/compare?first=lovable&second=bolt", "/ai-tools/alternatives?tool=claude"]) {
+for (const path of ["/ai-tools/compare?first=lovable&second=bolt", "/ai-tools/alternatives?tool=claude", "/ai-tools/alternatives?job=writing", "/ai-tools/alternatives?tool=claude&job=coding-assistance", "/ai-tools/alternatives?ref=test"]) {
   const seo = inspectAiToolsSeo(snapshots[path]?.body ?? "", new URL(path.split("?")[0], base).toString());
   check(path + " parameterized SEO contract", seo.canonical && seo.noindex, JSON.stringify(seo));
 }
@@ -397,7 +397,7 @@ if (sitemap) {
   check("Sitemap contains Latest", sitemap.includes("https://decodista.com/latest"), "Latest archive must be discoverable");
   check("Sitemap contains review methodology", sitemap.includes("https://decodista.com/review-methodology"), "Trust page discoverability");
   for (const route of ["/tech-news","/weekly","/weekly/2026-11-01","/weekly/2026-11-11","/weekly/2026-11-16","/weekly/2026-11-22","/articles/apple-removes-talkie-app-store-child-safety"]) check("Sitemap excludes " + route, !sitemap.includes(base + route), "Retired route must not be indexed");
-  check("Sitemap contains exactly twelve approved AI Tools URLs", hasApprovedAiToolsSitemap(sitemap, base), "Directory, pricing and ten canonical profiles only");
+  check("Sitemap contains exactly thirteen approved AI Tools URLs", hasApprovedAiToolsSitemap(sitemap, base), "Directory, pricing, alternatives and ten canonical profiles only");
   for (const path of seoInventory.filter(path => !isApprovedAiToolsRoute(path))) {
     check("Sitemap excludes noindex path " + path,
       !sitemap.includes("<loc>" + base + path + "</loc>"),
