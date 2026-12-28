@@ -35,16 +35,16 @@ test("Rendered SEO audit detects absent and duplicate canonical tags", () => {
   assert.equal(inspectAiToolsSeo(head + '</head>', url).breadcrumb, false);
 });
 
-test("Phase 3B allows only eleven canonical AI Tools URLs, with explicit index and no header conflict", async () => {
+test("Phase 3E allows only twelve canonical AI Tools URLs, with explicit index and no header conflict", async () => {
   const { APPROVED_AI_PROFILE_SLUGS, isApprovedAiProfile } = await loadTs("lib/ai-tools-index-policy.ts");
   const expected = ["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"];
   assert.deepEqual(APPROVED_AI_PROFILE_SLUGS, expected);
-  assert.deepEqual(APPROVED_AI_TOOLS_ROUTES, ["/ai-tools", ...expected.map(slug => "/ai-tools/" + slug)]);
+  assert.deepEqual(APPROVED_AI_TOOLS_ROUTES, ["/ai-tools", "/ai-tools/pricing", ...expected.map(slug => "/ai-tools/" + slug)]);
   const index = {index: true, noindex: false};
   const noindex = {index: false, noindex: true};
   const inventory = await readAiToolsSeoInventory();
-  assert.equal(inventory.filter(route => APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 11);
-  assert.equal(inventory.filter(route => !APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 93);
+  assert.equal(inventory.filter(route => APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 12);
+  assert.equal(inventory.filter(route => !APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 92);
   for (const route of inventory) {
     const allowed = APPROVED_AI_TOOLS_ROUTES.includes(route);
     assert.equal(matchesAiToolsIndexPolicy(route, index), allowed, route);
@@ -58,7 +58,7 @@ test("Phase 3B allows only eleven canonical AI Tools URLs, with explicit index a
   const entries = APPROVED_AI_TOOLS_ROUTES.map(route => "<loc>" + origin + route + "</loc>");
   assert(hasApprovedAiToolsSitemap(entries.join(""), origin));
   for (const entry of entries) assert(!hasApprovedAiToolsSitemap(entries.filter(x => x !== entry).join(""), origin));
-  for (const extra of [entries[0], ...["/ai-tools/runway","/ai-tools/compare","/ai-tools/alternatives","/ai-tools/pricing","/ai-tools?tool=chatgpt","/ai-tools/chatgpt?ref=foo"].map(route => "<loc>" + origin + route + "</loc>")]) assert(!hasApprovedAiToolsSitemap(entries.join("") + extra, origin));
+  for (const extra of [entries[0], ...["/ai-tools/runway","/ai-tools/compare","/ai-tools/alternatives","/ai-tools/pricing?ref=foo","/ai-tools?tool=chatgpt","/ai-tools/chatgpt?ref=foo"].map(route => "<loc>" + origin + route + "</loc>")]) assert(!hasApprovedAiToolsSitemap(entries.join("") + extra, origin));
 });
 
 test("Phase 3B approved profiles have distinct reader-run guides and audited sources", async () => {

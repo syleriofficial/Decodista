@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "AI Tool Pricing & Plans",
   description,
   alternates: { canonical: "/ai-tools/pricing" },
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     title: `AI Tool Pricing & Plans | ${SITE_NAME}`,

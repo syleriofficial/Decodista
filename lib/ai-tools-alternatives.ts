@@ -215,9 +215,13 @@ export function getAlternativeGroups(selected: AiTool, requestedJob?: string) {
   const matched: AiAlternativeMatch[] = [];
   const related: AiAlternativeMatch[] = [];
 
-  for (const tool of sameCategory) {
+  function overlap(tool: AiTool) {
     const common = getAiToolJobs(tool.slug).filter((job) => selectedJobs.includes(job));
-    const selectedOverlap = selectedJob ? common.filter((job) => job === selectedJob) : common;
+    return { common, selectedOverlap: selectedJob ? common.filter((job) => job === selectedJob) : common };
+  }
+
+  for (const tool of sameCategory) {
+    const { common, selectedOverlap } = overlap(tool);
     if (selectedOverlap.length > 0) {
       matched.push({ tool, sharedJobs: selectedOverlap });
     } else {
@@ -225,5 +229,14 @@ export function getAlternativeGroups(selected: AiTool, requestedJob?: string) {
       related.push({ tool, sharedJobs: common });
     }
   }
-  return { selectedJobs, selectedJob, matched, related };
+  const crossCategory: AiAlternativeMatch[] = [];
+  if (matched.length === 0) {
+    for (const tool of AI_TOOLS) {
+      if (tool.category === selected.category) continue;
+      const { selectedOverlap } = overlap(tool);
+      if (selectedOverlap.length) crossCategory.push({ tool, sharedJobs: selectedOverlap });
+    }
+    crossCategory.sort((a, b) => a.tool.name.localeCompare(b.tool.name, "en"));
+  }
+  return { selectedJobs, selectedJob, matched, related, crossCategory };
 }

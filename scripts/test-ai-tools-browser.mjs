@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import ts from "typescript";
 import { chromium } from "playwright";
-import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, isApprovedAiToolsRoute } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, APPROVED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
 
 // Product-only browser audit against local preview. No production writes.
 const base = (process.env.HOMEPAGE_PREVIEW_URL ?? "http://localhost:5173").replace(/\/$/, "");
@@ -867,6 +867,15 @@ try {
         "Other research tools may appear as related research, not interchangeable matches");
       assert((await page.locator(".ai-tools-alternatives-empty").innerText()).includes("No documented task overlap"));
 
+      const outside = page.locator(".ai-tools-alternative-cross-card");
+      assert.equal(await outside.count(), 2);
+      for (const slug of ["microsoft-copilot", "mistral-vibe"]) {
+        assert.equal(await outside.locator('h3 a[href="/ai-tools/' + slug + '"]').count(), 1);
+      }
+      await noOverflow(page, "perplexity-alternatives", view.width);
+      await navigate(page, "/ai-tools/alternatives?tool=perplexity&job=source-discovery");
+      assert.equal(await outside.count(), 0);
+
       await navigate(page, "/ai-tools/alternatives?tool=adobe-firefly");
       assert.deepEqual((await page.locator(".ai-tools-alternative-match-card h3").allInnerTexts()).sort(), ["Adobe Express", "Ideogram", "Leonardo.Ai", "Midjourney", "Photoroom", "Pixelcut"],
         "Image generation or creative editing is a genuine listed common use");
@@ -999,7 +1008,7 @@ try {
           assert.equal(response.status(), 200, route);
           const profileHtml = await response.text();
           const seo = inspectAiToolsSeo(profileHtml, canonicalOrigin + route);
-          if (route !== "/ai-tools") assert.equal(profileHtml.includes('id="profile-decision-title"'), isApprovedAiToolsRoute(route), route + " decision guide boundary");
+          if (route !== "/ai-tools") assert.equal(profileHtml.includes('id="profile-decision-title"'), APPROVED_AI_PROFILE_ROUTES.includes(route), route + " decision guide boundary");
           for (const key of ["canonical", "title", "description", "breadcrumb"]) assert(seo[key], route + " SEO " + key);
           assert(matchesAiToolsIndexPolicy(route, seo, response.headers()["x-robots-tag"] ?? ""), route + " indexing policy");
           assert(!seoTitles.has(seo.titleText), route + " must have a unique title");
@@ -1021,7 +1030,7 @@ try {
         const sitemap = await page.request.get(base + "/sitemap.xml");
         assert.equal(sitemap.status(), 200);
         const xml = await sitemap.text();
-        assert(hasApprovedAiToolsSitemap(xml, canonicalOrigin), "Exactly the directory and ten approved profiles belong in sitemap");
+        assert(hasApprovedAiToolsSitemap(xml, canonicalOrigin), "Exactly the directory, pricing and ten approved profiles belong in sitemap");
         assert(!xml.includes("/ai-tools/guides/") && !xml.includes("/ai-tools/workflows/"),
           "Sitemap must not advertise deleted editorial URLs");
         for (const route of ["/", "/ai"]) {
