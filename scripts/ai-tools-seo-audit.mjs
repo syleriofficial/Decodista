@@ -40,6 +40,7 @@ export const GUIDED_AI_PROFILE_ROUTES = Object.freeze([
   ...["runway","otter-ai","lovable","bolt","replit","gamma","descript","deepl","grammarly","notion-ai"].map(slug => "/ai-tools/" + slug),
   ...["elicit","consensus","researchrabbit","fireflies-ai","heygen","synthesia","photoroom","ideogram","zapier","make-ai-agents"].map(slug => "/ai-tools/" + slug),
   ...["pika","leonardo-ai","murf-ai","speechify-studio","microsoft-copilot","grok","deepseek","mistral-vibe","openai-codex","claude-code"].map(slug => "/ai-tools/" + slug),
+  ...["cursor","v0","kiro","devin-desktop","scite","jasper","luma-ai","clickup-brain","n8n","dify"].map(slug => "/ai-tools/" + slug),
 ]);
 export const APPROVED_AI_TOOLS_ROUTES = Object.freeze(["/ai-tools", "/ai-tools/pricing", "/ai-tools/alternatives", ...APPROVED_AI_PROFILE_ROUTES]);
 
