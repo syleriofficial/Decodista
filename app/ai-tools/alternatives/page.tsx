@@ -9,11 +9,10 @@ import "../ai-tools.css";
 
 const description = "Find AI tools for a specific task, compare shared uses within a category and try a sample assignment before switching.";
 
-export const metadata: Metadata = {
+const pageMetadata: Metadata = {
   title: "AI Tool Alternatives",
   description,
   alternates: { canonical: "/ai-tools/alternatives" },
-  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     title: `AI Tool Alternatives | ${SITE_NAME}`,
@@ -24,6 +23,14 @@ export const metadata: Metadata = {
 };
 
 type SearchParams = Promise<{ tool?: string | string[]; job?: string | string[] }>;
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const query = await searchParams;
+  return {
+    ...pageMetadata,
+    robots: { index: Object.keys(query).length === 0, follow: true },
+  };
+}
+
 function firstString(input: string | string[] | undefined) {
   return typeof input === "string" ? input : Array.isArray(input) ? input[0] : undefined;
 }
