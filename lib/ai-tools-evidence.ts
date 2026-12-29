@@ -477,7 +477,7 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     sourceLabel: "Fathom official individual plan feature guide",
     checkedOn: "2026-12-11",
     findings: ["Captures meetings and provides transcripts, summaries and searchable recordings.","Free includes limited advanced templates; Premium expands AI features.","Team plans add collaborative search and CRM workflows; bot-free availability varies."],
-    caveat: "Fathom uses de-identified customer data to improve its own AI models; individual and organization opt-out controls are available. Its AI subprocessors are contractually prohibited from training on customer data. Free includes limited advanced summary templates and time-limited MCP access. Obtain recording consent, review sharing defaults and connected assistant policies, and verify meeting summaries.",
+    caveat: "Fathom uses de-identified customer data to improve its own AI models; individual and organization opt-out controls are available. Its AI subprocessors are contractually prohibited from training on customer data. Free has limited advanced summary templates. MCP access depends on account and email domain; some free users receive a time-limited trial. Usage and rate limits may still apply. Obtain recording consent, review sharing defaults and connected assistant policies, and verify meeting summaries.",
   },
   {
     slug: "krisp",

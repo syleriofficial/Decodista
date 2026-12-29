@@ -542,6 +542,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "Check that task durations are preserved, no tasks overlap the meeting, and the deadline-constrained task still fits. Note whether the plan makes an impossible deadline visible. Review calendar permissions before connecting actual accounts.",
     "alternative": "For a small number of daily tasks, compare the revised schedule with moving blocks manually on a calendar. Assess whether the automated plan saves enough adjustment time.",
     "sourceUrl": "https://www.usemotion.com/features/ai-task-manager"
+  },
+  {
+    "slug": "scispace",
+    "heading": "Can a literature search distinguish a directly relevant study from a near match?",
+    "fit": "Try SciSpace when a narrow research question has many superficially related publications. Prepare inclusion criteria before searching.",
+    "trial": "Choose a public research question about how light affects seed germination. Specify the plant species, measured outcome and study type. Run a search and select five results, including one that appears to miss a criterion. Read the accessible abstracts or papers.",
+    "criteria": "Build a small screening table with title, species, measured outcome and reason for inclusion. Verify every extracted detail against the source. Mark inaccessible papers separately rather than guessing. Check whether search or agent usage affects the chosen account allowance.",
+    "alternative": "If a review needs reproducible and comprehensive coverage, compare with a documented search in subject databases and independent manual screening.",
+    "sourceUrl": "https://scispace.com/literature-review"
+  },
+  {
+    "slug": "fathom",
+    "heading": "Can a meeting summary distinguish a proposal from an agreed decision?",
+    "fit": "Consider Fathom when you want searchable meeting material and summaries for follow-up. Use a mock call with informed participants rather than customer recordings.",
+    "trial": "With a consenting colleague, hold a short fictional planning call. Propose Tuesday, reject it, agree on Thursday and assign one task to a named participant. Review the available summary and transcript after the call.",
+    "criteria": "Verify that the final date and owner are correct, that the rejected option is not presented as an agreement and that the relevant transcript passage can be found. Check which summary options are available on the account and who can access the recording.",
+    "alternative": "For brief meetings with straightforward decisions, compare with a shared action log that the participants approve before leaving.",
+    "sourceUrl": "https://help.fathom.video/en/articles/5290881"
+  },
+  {
+    "slug": "krisp",
+    "heading": "Can transcription remain intelligible when background noise is present?",
+    "fit": "Consider Krisp for calls where speech clarity is more important than a studio-quality recording. Confirm that the target device and meeting application are supported.",
+    "trial": "Create a consenting practice call with a short script of fictional names, numbers and directions. Read it once in a quiet room and once with a fan running, at a comfortable volume. Compare available noise suppression and transcription settings using the same microphone.",
+    "criteria": "Count substitutions and missed words against the script, especially numbers and names. Ask the other participant whether both versions are comfortably audible. Check recording consent, device processing and cloud storage for the enabled features.",
+    "alternative": "If microphone placement or room noise is the main issue, compare with moving closer to the microphone or using a quieter room before paying for a processing tool.",
+    "sourceUrl": "https://help.krisp.ai/hc/en-us/articles/8214720684956-AI-Meeting-Assistant-overview"
+  },
+  {
+    "slug": "tldv",
+    "heading": "Will the notes cover a decision made near the end of a meeting?",
+    "fit": "Try tl;dv when you need to revisit discussion across meetings, and verify whether the selected plan covers the full conversation.",
+    "trial": "Arrange a consenting fictional planning session longer than ten minutes. Make an initial proposal near the start and a different final decision after minute ten. Compare the automatic notes with the transcript and save a manual timestamp for the later decision where available.",
+    "criteria": "Check whether the final decision is captured or only recoverable from the transcript. Note which plan limits affect coverage and retrieval, and check archival, deletion and download windows before using it for records you must retain.",
+    "alternative": "For an occasional longer meeting, compare with manually timestamped minutes saved in an approved shared location.",
+    "sourceUrl": "https://support.tldv.io/en/articles/8919450-what-are-the-limits-of-the-free-plan"
+  },
+  {
+    "slug": "adobe-podcast",
+    "heading": "Does speech enhancement improve clarity without changing the delivery?",
+    "fit": "Use Adobe Podcast for a spoken-word recording with room echo or background noise, keeping a copy of the original audio.",
+    "trial": "Record your own 40-second voice passage containing quiet words, a proper name and two deliberately emphasized phrases. Process it with Enhance Speech and listen to the original and result at similar playback levels.",
+    "criteria": "Check intelligibility and compare consonants, pauses and emphasis. Reject processing that appears to alter words or introduces distracting artifacts. Confirm the selected plan's enhancement and download controls.",
+    "alternative": "When speech is already clear, compare with a modest equalization and noise-reduction pass in an audio editor.",
+    "sourceUrl": "https://podcast.adobe.com/en/features"
+  },
+  {
+    "slug": "audo-ai",
+    "heading": "Can loudness balancing make a two-level voice recording easier to follow?",
+    "fit": "Try Audo when an independently recorded spoken passage has noticeable volume changes between sections. Use personal test audio and avoid uploading private conversation.",
+    "trial": "Read a fictional notice in two parts, deliberately changing microphone distance between them. Save the raw file, then use the available loudness or enhancement controls on a short excerpt. Check the full-file processing estimate before spending credits.",
+    "criteria": "Listen for consistency at a fixed playback volume, clipping, distracting jumps and unnatural artifacts. Confirm that the softer part is understandable and that the complete output preserves the original wording.",
+    "alternative": "For regular recordings from a known microphone setup, compare with matching clip gain and a repeatable limiter preset in an offline audio editor.",
+    "sourceUrl": "https://audo.ai/about"
+  },
+  {
+    "slug": "cleanvoice-ai",
+    "heading": "Can automatic filler removal preserve a useful pause?",
+    "fit": "Try Cleanvoice for an owned speech recording with distracting hesitations, while keeping expressive pauses intact.",
+    "trial": "Record a short fictional interview answer that includes two filler sounds, a pause before an important phrase and an intentionally repeated word. Run the available filler or pause removal and keep the unedited recording beside the result.",
+    "criteria": "Compare the edit at each hesitation. Verify that the deliberate pause and repeated word still serve their purpose, the cut sounds natural and no meaningful words disappeared. Review export and usage allowance.",
+    "alternative": "When a recording contains emotional delivery or nuanced silence, compare with manually marking each edit and listening through the joins.",
+    "sourceUrl": "https://cleanvoice.ai/"
+  },
+  {
+    "slug": "clipchamp",
+    "heading": "Can a simple captioned video meet the delivery requirements?",
+    "fit": "Consider Clipchamp for assembling original clips into a straightforward video with readable captions and a defined export target.",
+    "trial": "Record three short clips explaining a fictional museum exhibit. Assemble them in order, add a heading and captions, and export in the resolution needed for your intended use. Use your own footage and avoid premium stock for the initial test.",
+    "criteria": "Play the exported file outside the editor. Check the caption timing, the spelling of the exhibit name, audio continuity, resolution and any watermark. Check which plan entitlements were required.",
+    "alternative": "For a longer project with extensive color or sound work, compare the same editing sequence with a desktop timeline editor before moving all media.",
+    "sourceUrl": "https://clipchamp.com/en/pricing/"
+  },
+  {
+    "slug": "kapwing",
+    "heading": "Can a horizontal tutorial become a vertical video without losing important text?",
+    "fit": "Try Kapwing when a video must be adapted to a different viewing format and the original has on-screen instructions.",
+    "trial": "Capture an original short screen tutorial with a fictional interface. Place a key label at each horizontal edge. Resize the video to a vertical layout and add captions, adjusting the framing to keep necessary interface details visible.",
+    "criteria": "Watch the export on a phone-sized display. Check whether edge labels survive cropping, captions obscure any controls, and the selected workspace allows the required resolution and export duration. Inspect access settings before collaborating.",
+    "alternative": "If automatic resizing removes essential screen details, compare with arranging the original view and enlarged callouts in a manually designed vertical layout.",
+    "sourceUrl": "https://www.kapwing.com/video-editor"
+  },
+  {
+    "slug": "opusclip",
+    "heading": "Can an automatically selected short clip retain the condition attached to a statement?",
+    "fit": "Consider OpusClip for repurposing a longer recording when you own the material and can review each proposed cut.",
+    "trial": "Record an original three-minute fictional presentation that states a recommendation and immediately explains when it does not apply. Generate short clips where available, then compare each relevant clip with the surrounding source recording.",
+    "criteria": "Check that the recommendation still includes its exception, captions match the audio and the crop keeps the speaker or demonstration visible. Reject misleading cuts regardless of predicted engagement. Confirm editing and export access before relying on the workflow.",
+    "alternative": "For explanations with important qualifications, compare with manually selecting one complete question-and-answer segment and writing a caption that describes its scope.",
+    "sourceUrl": "https://www.opus.pro/pricing"
   }
 ] as const;
 

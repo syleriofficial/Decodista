@@ -598,7 +598,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "meetings",
     description: "Meeting capture and note-taking workspace for recording conversations, generating transcripts and reviewing AI summaries.",
     useCases: ["Meeting transcription","Meeting summaries","Action items"],
-    practicalNote: "Fathom uses de-identified customer data to improve its own AI models; individual and organization opt-out controls are available. Its AI subprocessors are contractually prohibited from training on customer data. Free includes limited advanced summary templates and time-limited MCP access. Obtain recording consent, review sharing defaults and connected assistant policies, and verify meeting summaries.",
+    practicalNote: "Fathom uses de-identified customer data to improve its own AI models; individual and organization opt-out controls are available. Its AI subprocessors are contractually prohibited from training on customer data. Free has limited advanced summary templates. MCP access depends on account and email domain; some free users receive a time-limited trial. Usage and rate limits may still apply. Obtain recording consent, review sharing defaults and connected assistant policies, and verify meeting summaries.",
     officialUrl: "https://www.fathom.ai/",
   },
   {
