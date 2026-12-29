@@ -80,3 +80,10 @@ Add new assets and evidence before editorial approval; update this register when
 | --- | --- | --- |
 | public/images/uploads/whatsapp-storage-full.webp | Original OpenAI-generated neutral editorial image, generation ID d41859e7-7415-44ef-9b00-51f963049f62; [release record](editorial-whatsapp-storage-release-qa.md) contains verified hashes, creation evidence, and visual review. [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/), effective Jan 1 2026, checked Dec 6 2026, provide output ownership as between user and OpenAI subject to law and terms. Optimized WebP; AI origin disclosed. Intended ad-supported editorial use; no recognizable third-party logo or depicted person identified. No guarantee of exclusive copyright or non-infringement. | Cleared for this editorial use on the documented basis, subject to final rendered review |
 | public/images/uploads/decodista-whatsapp-phone-vs-backup.webp and decodista-whatsapp-safe-cleanup.webp | Prior generated graphics with reconstructed third-party logos; removed from candidate. | Replace/remove |
+
+## Lost Android phone guide — 29 December 2026
+
+| Tracked file | Source / provenance | Rights decision |
+| --- | --- | --- |
+| `public/images/uploads/lost-android-phone-find-lock-erase.webp` | Original ChatGPT image generation created for DECODISTA on 29 December 2026 from a text-only prompt. Unbranded unattended phone and café cup; no supplied third-party photograph, logo, person, interface or screenshot. Optimized and metadata-stripped 1600×900 WebP; original SHA-256 `b7e746d355b0268b880cd90b087ee3b85895f1df8f931273786821da290c6665`, WebP SHA-256 `794d0561976f374519b5d106402e613f59f4b682cf5b347253383645d904a598`. AI origin disclosed in alt and article verification notes. [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) checked 29 December 2026: ownership of generated output as between the user and OpenAI, subject to applicable law and terms; no guarantee of exclusive rights or non-infringement. | Cleared on this documented editorial-use basis, subject to owner approval and final rendered visual review. |
+
