@@ -61,10 +61,10 @@ test("Phase 3F allows only thirteen canonical AI Tools URLs, with explicit index
   for (const extra of [entries[0], ...["/ai-tools/runway","/ai-tools/compare","/ai-tools/alternatives?tool=claude","/ai-tools/alternatives?job=writing","/ai-tools/pricing?ref=foo","/ai-tools?tool=chatgpt","/ai-tools/chatgpt?ref=foo"].map(route => "<loc>" + origin + route + "</loc>")]) assert(!hasApprovedAiToolsSitemap(entries.join("") + extra, origin));
 });
 
-test("Phase 3N guided profiles have distinct reader-run guides and audited sources", async () => {
+test("Phase 3O guided profiles have distinct reader-run guides and audited sources", async () => {
   const { AI_PROFILE_GUIDES, getAiProfileGuide } = await loadTs("lib/ai-tools-profile-guides.ts");
   const expected = ["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"];
-  const newSlugs = ["runway","otter-ai","lovable","bolt","replit","gamma","descript","deepl","grammarly","notion-ai","elicit","consensus","researchrabbit","fireflies-ai","heygen","synthesia","photoroom","ideogram","zapier","make-ai-agents","pika","leonardo-ai","murf-ai","speechify-studio","microsoft-copilot","grok","deepseek","mistral-vibe","openai-codex","claude-code","cursor","v0","kiro","devin-desktop","scite","jasper","luma-ai","clickup-brain","n8n","dify","wordtune","languagetool","prowritingaid","hemingway-editor-plus","quillbot","jenni-ai","napkin-ai","beautiful-ai","slidesai","motion","scispace","fathom","krisp","tldv","adobe-podcast","audo-ai","cleanvoice-ai","clipchamp","kapwing","opusclip","removal-ai","pixelcut","adobe-express","prezi","reclaim-ai","trevor-ai","scholarcy","explainpaper","humata","activepieces","gumloop","relevance-ai","meetgeek","sembly-ai","avoma","hyperwrite","vidu","invideo-ai","d-id","coda-ai"];
+  const newSlugs = ["runway","otter-ai","lovable","bolt","replit","gamma","descript","deepl","grammarly","notion-ai","elicit","consensus","researchrabbit","fireflies-ai","heygen","synthesia","photoroom","ideogram","zapier","make-ai-agents","pika","leonardo-ai","murf-ai","speechify-studio","microsoft-copilot","grok","deepseek","mistral-vibe","openai-codex","claude-code","cursor","v0","kiro","devin-desktop","scite","jasper","luma-ai","clickup-brain","n8n","dify","wordtune","languagetool","prowritingaid","hemingway-editor-plus","quillbot","jenni-ai","napkin-ai","beautiful-ai","slidesai","motion","scispace","fathom","krisp","tldv","adobe-podcast","audo-ai","cleanvoice-ai","clipchamp","kapwing","opusclip","removal-ai","pixelcut","adobe-express","prezi","reclaim-ai","trevor-ai","scholarcy","explainpaper","humata","activepieces","gumloop","relevance-ai","meetgeek","sembly-ai","avoma","hyperwrite","vidu","invideo-ai","d-id","coda-ai","suno","udio","meta-ai","asana-ai","todoist-assist","aiva","mubert","soundraw","reflect","superhuman-email-assistant"];
   const { isApprovedAiProfile } = await loadTs("lib/ai-tools-index-policy.ts");
   for (const slug of newSlugs) {
     assert(!isApprovedAiProfile(slug));
@@ -73,9 +73,12 @@ test("Phase 3N guided profiles have distinct reader-run guides and audited sourc
   }
   const allSlugs = [...expected, ...newSlugs];
   assert.deepEqual(AI_PROFILE_GUIDES.map(guide => guide.slug), allSlugs);
+  assert.equal(allSlugs.length, 100);
+  assert.equal(new Set(allSlugs).size, 100);
+  assert.deepEqual([...allSlugs].sort(), AI_TOOLS.map(tool => tool.slug).sort(), "Every catalog tool must have exactly one guide");
   assert.deepEqual(GUIDED_AI_PROFILE_ROUTES, allSlugs.map(slug => "/ai-tools/" + slug));
   for (const key of ["heading", "fit", "trial", "criteria", "alternative"]) {
-    assert.equal(new Set(AI_PROFILE_GUIDES.map(guide => guide[key])).size, 90, "Guides must have distinct " + key);
+    assert.equal(new Set(AI_PROFILE_GUIDES.map(guide => guide[key])).size, 100, "Guides must have distinct " + key);
   }
   const audit = await readFile(new URL("../docs/ai-tools-complete-audit.md", import.meta.url), "utf8");
   for (const guide of AI_PROFILE_GUIDES) {

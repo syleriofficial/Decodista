@@ -812,6 +812,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "Verify each notice against its own row, including the changed capacity. Check that no other row's details appear and that missing fields are not invented. Review doc access, refresh behavior and account credits before applying the pattern at scale.",
     "alternative": "If each notice follows a fixed pattern, compare with a formula-based text column that produces exactly the specified fields and updates deterministically.",
     "sourceUrl": "https://help.coda.io/hc/en-us/articles/39555802361613-Coda-AI-features"
+  },
+  {
+    "slug": "suno",
+    "heading": "Does your intended song project fit the generation, download and rights allowances?",
+    "fit": "Consider Suno for an original song concept using lyrics you wrote and a general musical brief. Decide whether you need a private experiment or an eligible commercial deliverable before choosing a tier.",
+    "trial": "Write a short original lyric about a fictional journey, without references to existing songs, artists or voices. Outline two intended uses on paper, then check the account's generation and export limits and whether those uses are permitted. If you choose to preview your own original project, keep it private until the rights are confirmed.",
+    "criteria": "Record generation credits separately from available downloads. Check the license applicable at creation and download, consent and submission-training terms, and whether your intended use permits monetization. A preview or subscription alone is not proof of commercial eligibility.",
+    "alternative": "If precise editing and a clear rights chain are essential, compare with writing and recording your own original song in an editor before committing to a subscription.",
+    "sourceUrl": "https://suno.com/"
+  },
+  {
+    "slug": "udio",
+    "heading": "Is an in-service song preview enough for your delivery workflow?",
+    "fit": "Consider Udio for experimenting with original musical ideas inside the service, where an exported production asset is not essential. Check current official help for download availability before paying.",
+    "trial": "Prepare a fictional project brief for an original, non-imitation instrumental concept and a checklist of required deliverables. Review the creation, variation and extension controls, then compare the available export controls with the checklist. Do not attempt to bypass unavailable export features.",
+    "criteria": "Distinguish in-service generation from permission and practical ability to download audio, video or stems. The dated official help audit reports disabled downloads; reconfirm this and the relevant rights before purchase. Note any unanswered privacy or commercial-use questions.",
+    "alternative": "For a deliverable that requires editable local files, compare an original composition workflow where you control the source project and export format.",
+    "sourceUrl": "https://help.udio.com/en/articles/10716509-explore-the-udio-interface"
+  },
+  {
+    "slug": "meta-ai",
+    "heading": "Can a general assistant preserve the constraints of an everyday task?",
+    "fit": "Try Meta AI for low-sensitivity everyday questions when it is offered in your region and preferred app. Do not assume that all interfaces expose the same features or privacy settings.",
+    "trial": "Invent a weekend plan with four locations, a fixed lunch break and a maximum walking time. Ask for a schedule, then change one constraint and ask the assistant to check the revision. Use fictional locations and no real contact details.",
+    "criteria": "Check that the updated plan preserves the unchanged requirements, identifies any missing travel time and does not turn assumptions into facts. Confirm feature availability and distinguish ordinary AI interactions from the specific scope of Incognito Chats.",
+    "alternative": "For a task requiring verified places, times and sources, use an official timetable or map directly and compare it with the assistant's draft.",
+    "sourceUrl": "https://ai.meta.com/meta-ai/assistant/"
+  },
+  {
+    "slug": "asana-ai",
+    "heading": "Can a project summary separate blocked tasks from completed work?",
+    "fit": "Assess Asana AI when team work is already organized into projects and you need a useful status draft, rather than an automatic declaration that a project is on track.",
+    "trial": "In a restricted sample project, add five invented tasks with owners, dates and statuses. Give one open task a dependency that is blocked and another a completed milestone. Request an available smart summary or status draft, then check the results against the project.",
+    "criteria": "Verify the dependency, responsible owner and overdue date; check that a completed milestone is not mistaken for completion of the whole project. Confirm plan access and organization permissions before enabling AI workflows or approvals.",
+    "alternative": "If a project uses consistent structured fields and only requires a predictable status dashboard, compare a saved project view or rule-based report.",
+    "sourceUrl": "https://help.asana.com/s/article/get-started-with-asana-ai"
+  },
+  {
+    "slug": "todoist-assist",
+    "heading": "Does task capture preserve deadlines and separate independent actions?",
+    "fit": "Try Todoist AI tools if unstructured notes often need to become actionable tasks. Feature availability and session limits may matter more than the size of a task list.",
+    "trial": "Create a fictional note containing three different actions, one explicit due date and a reminder with no specified date. Use an available task-capture feature to propose tasks in a practice project; review them before saving. If available, try a natural-language filter for that practice project.",
+    "criteria": "Check for duplicated or missing tasks, correct date interpretation, and whether the undated action stays undated. Compare the generated filter with a manually constructed view and note any feature-specific limits.",
+    "alternative": "If your own notes routinely follow a template, compare ordinary task entry and saved filters without AI.",
+    "sourceUrl": "https://www.todoist.com/ai-tools"
+  },
+  {
+    "slug": "aiva",
+    "heading": "Which composition and editing exports are actually available on your plan?",
+    "fit": "Consider AIVA for planning an original instrumental project where editable music data could matter as much as rendered audio. Upload no reference material unless you can license it under the provider's terms.",
+    "trial": "Define a fictional original cue with a target duration, intended use and desired editable export format. Review the available style and editing controls and plan-specific format list without uploading any reference track. If evaluating a permitted original project yourself, keep a copy of its provenance and check whether it can be edited.",
+    "criteria": "Check format availability, download limits, attribution and allowed distribution against the intended use. Review the Upload Influence license before supplying any material; a contractual rights assignment is not a guarantee of copyright protection.",
+    "alternative": "If you need to retain complete control of note-level source files without an upload license, compare composing your own original cue directly in a notation or MIDI editor.",
+    "sourceUrl": "https://www.aiva.ai/"
+  },
+  {
+    "slug": "mubert",
+    "heading": "Does a background cue license cover the finished project you intend to distribute?",
+    "fit": "Consider Mubert Render when planning original background music for a defined media project. First distinguish a personal non-monetized project, a monetized channel, a client deliverable and standalone music distribution.",
+    "trial": "Create a mock project sheet for a one-minute fictional nature explainer, with a specified duration and distribution channel. Review generation and download allowances, then compare the applicable licensing category with a second hypothetical client-owned project. No actual publication is needed for this evaluation.",
+    "criteria": "Check that the intended media and ownership are within the plan, whether attribution applies, and what happens to an eligible project after subscription expiry. Do not assume standalone distribution or Content ID registration is allowed.",
+    "alternative": "If the project requires standalone music distribution or broader reusable rights, compare commissioning or creating an original cue under an agreement that explicitly covers those uses.",
+    "sourceUrl": "https://mubert.com/render/faq"
+  },
+  {
+    "slug": "soundraw",
+    "heading": "Is the intended use background scoring or distribution of a modified original song?",
+    "fit": "Assess SOUNDRAW by the actual publication model: eligible background scoring and distribution of sufficiently modified songs have different requirements. A preview does not establish download or publication rights.",
+    "trial": "Make two hypothetical project briefs: a fictional tutorial requiring background scoring and an original songwriter's release requiring an editable production workflow. Compare the official Creator and Artist license scopes, modification requirements and any subscription-dependent conditions before selecting a plan.",
+    "criteria": "Check the precisely permitted media, modification and distribution requirements, ongoing subscription obligations and Content ID restrictions. Verify the final project type rather than relying on a generic royalty-free description.",
+    "alternative": "If you need rights outside the offered license, use an original composition you control or arrange a project-specific license instead of assuming a background subscription covers the release.",
+    "sourceUrl": "https://soundraw.io/license"
+  },
+  {
+    "slug": "reflect",
+    "heading": "Can a note answer be traced to the right local Markdown sources?",
+    "fit": "Consider Reflect Open if local Markdown and backlinks suit your note-taking habits. Its optional AI and separate provider billing need to be evaluated independently from the notes themselves.",
+    "trial": "Create three fictional linked notes: a workshop agenda, a conflicting old agenda and a private practice note. Check the backlinks and Markdown files, then if you enable AI in the test vault, ask which agenda is current and inspect the cited source notes.",
+    "criteria": "Confirm that the cited passage supports the answer and that the private note is excluded from AI note access as described for your version. Review sync and backup separately, and check key billing and provider data handling before storing sensitive notes.",
+    "alternative": "If search and backlinks are sufficient, compare the same local Markdown workflow without enabling AI or connected synchronization.",
+    "sourceUrl": "https://reflect.app/blog/reflect-open"
+  },
+  {
+    "slug": "superhuman-email-assistant",
+    "heading": "Can inbox prioritization distinguish an urgent request from an informational message?",
+    "fit": "Try the dedicated Superhuman Email Assistant only with an eligible Gmail or Outlook test account when inbox triage and reviewed reply drafts are the priority. Keep permissions restricted to what the test needs.",
+    "trial": "Prepare a test inbox with six invented messages: a deadline, an overdue reply, a newsletter, a closed conversation and two ordinary updates. Review proposed labels, priorities and follow-up reminders, and inspect a draft without sending it.",
+    "criteria": "Check the deadline and recipient, make sure closed conversations do not become unnecessary reminders, and ensure a draft does not invent a commitment. Review connector scopes and product-specific data terms before connecting a real mailbox.",
+    "alternative": "If the main goal is consistent sorting rather than drafting, compare ordinary inbox rules, labels and manual reminders with the same fictional messages.",
+    "sourceUrl": "https://superhuman.com/agents/email-assistant"
   }
 ] as const;
 
