@@ -632,6 +632,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "Check that the recommendation still includes its exception, captions match the audio and the crop keeps the speaker or demonstration visible. Reject misleading cuts regardless of predicted engagement. Confirm editing and export access before relying on the workflow.",
     "alternative": "For explanations with important qualifications, compare with manually selecting one complete question-and-answer segment and writing a caption that describes its scope.",
     "sourceUrl": "https://www.opus.pro/pricing"
+  },
+  {
+    "slug": "removal-ai",
+    "heading": "Can background removal preserve thin edges in a transparent PNG?",
+    "fit": "Try Removal.AI on a photo when the exported transparency matters more than a decorative background. Keep the original and use a non-sensitive photograph you took.",
+    "trial": "Photograph a small houseplant against a contrasting wall, with several narrow stems and spaces between leaves. Remove the background, download an available PNG and place it on both dark and light solid canvases in an image editor.",
+    "criteria": "Look for clipped stems, opaque gaps, fringe colors and visible halos. Confirm actual pixel dimensions and alpha transparency, not only the on-site preview. Obtain clarification of applicable commercial-use terms before publishing.",
+    "alternative": "For a subject with fine translucent detail, compare with a manual mask using a zoomed edge view and estimate touch-up time.",
+    "sourceUrl": "https://removal.ai/faq/"
+  },
+  {
+    "slug": "pixelcut",
+    "heading": "Can a generated product setting leave the product itself unchanged?",
+    "fit": "Consider Pixelcut if you need varied settings for photographs of a real object. Use an unbranded item you own for the first experiment.",
+    "trial": "Photograph an ordinary ceramic mug with a distinctive pattern and a small chip. Make two alternative product-photo backgrounds using the available tools, one on a tabletop and another in a simple studio setting.",
+    "criteria": "Check that the pattern, chip, handle and relative dimensions match the original. Reject generated details that misrepresent the item. Compare perceived lighting, output size and credits required for a repeatable set of images.",
+    "alternative": "If accuracy takes priority over scene variety, compare with photographing the item on a real backdrop using consistent lighting and a fixed camera position.",
+    "sourceUrl": "https://www.pixelcut.ai/about-us"
+  },
+  {
+    "slug": "adobe-express",
+    "heading": "Can a short campaign keep its visual identity across two formats?",
+    "fit": "Try Adobe Express for a small set of related designs that need consistent typography and a clear message. Use only assets you own or are licensed to use.",
+    "trial": "Create a fictional community workshop announcement from an available template with a simple color palette and exact registration instructions. Adapt it to a portrait poster and a square social image, using the available editing or resizing features.",
+    "criteria": "Inspect both files at intended display size. Confirm color consistency, text hierarchy, registration information and safe margins. Note any template elements or format changes that require a different plan or asset license.",
+    "alternative": "When a campaign already has a detailed brand system, compare with reusable master layouts in your existing design application.",
+    "sourceUrl": "https://www.adobe.com/express"
+  },
+  {
+    "slug": "prezi",
+    "heading": "Can an interactive presentation make a topic hierarchy easy to follow?",
+    "fit": "Consider Prezi when an overview and its subtopics are easier to explain spatially than in a strictly linear deck. Use fictional content and check visibility before publishing.",
+    "trial": "Prepare a short outline about a fictional community garden with an overview, three distinct areas and one shared rule. Create a draft presentation with the available AI tools, then arrange the sequence to explain each area and return to the overview.",
+    "criteria": "Ask a viewer to identify how each topic relates to the whole. Check whether transitions distract from the explanation, labels stay readable and the intended delivery mode works. Review visibility, credit consumption and export permissions before sharing.",
+    "alternative": "If the audience needs a printable handout or a direct sequence of steps, compare with a conventional slide deck or labeled diagram.",
+    "sourceUrl": "https://support.prezi.com/hc/en-us/articles/35653601291543-How-do-Prezi-AI-credits-work"
+  },
+  {
+    "slug": "reclaim-ai",
+    "heading": "Can flexible habits coexist with protected focus time and meeting buffers?",
+    "fit": "Try Reclaim for recurring routines that compete with busy calendar periods. First use an empty test calendar rather than granting access to real work events.",
+    "trial": "Create a fictional workweek with two recurring routines, a desired focus block and consecutive mock meetings. Set boundaries for the routines and a buffer preference where available, then examine the proposed weekly layout.",
+    "criteria": "Verify that routines stay within their specified availability, that fixed meetings are unchanged and that the focus block remains useful. Make one mock day fully booked to see how unmet goals appear. Check account scheduling horizon and calendar sharing settings.",
+    "alternative": "For a predictable weekly routine, compare with recurring calendar events and manually reserved buffers before automating calendar access.",
+    "sourceUrl": "https://reclaim.ai/"
+  },
+  {
+    "slug": "trevor-ai",
+    "heading": "Do suggested task durations improve a realistic daily time budget?",
+    "fit": "Try Trevor for turning an unstructured personal task list into time blocks. Use a dummy calendar with no invitations or real commitments.",
+    "trial": "Enter five fictional tasks with different complexity, such as reading a short manual, organizing 12 files and drafting a 100-word message. Compare available duration predictions with your own estimates, then manually adjust two tasks and schedule them in a practice day.",
+    "criteria": "Calculate how much of the day each plan reserves and whether the adjusted blocks stay synchronized with calendar entries. Compare actual completion durations for the simple tasks, and check which scheduling functions your account supports.",
+    "alternative": "If your tasks have predictable lengths or must remain offline, compare with a paper planner or a locally maintained time-block template.",
+    "sourceUrl": "https://docs.trevorai.com/"
+  },
+  {
+    "slug": "scholarcy",
+    "heading": "Does a structured summary retain the authors' limitations?",
+    "fit": "Consider Scholarcy when you need a first-pass reading aid for a paper you are permitted to upload. Keep the original methods and discussion sections available.",
+    "trial": "Choose an open-access paper with an explicit limitations paragraph in a non-sensitive topic such as materials testing. Record the research objective, one result and two limitations in your own notes, then create and read the available summary cards.",
+    "criteria": "Locate each summarized finding in the source and check whether conditions and limitations are retained. Note omitted or overstated details and use the original text for any quotation or citation. Review library and export access.",
+    "alternative": "For a paper central to a formal review, compare with a manual reading sheet that documents methods, evidence quality and limitations independently.",
+    "sourceUrl": "https://www.scholarcy.com/article-summarizer"
+  },
+  {
+    "slug": "explainpaper",
+    "heading": "Can a plain-language explanation preserve the technical meaning of a highlighted term?",
+    "fit": "Try Explainpaper when a specific passage is difficult to understand, rather than substituting a summary for the full publication. Use a public paper whose upload terms permit this use.",
+    "trial": "Choose a passage about measurement uncertainty in an open-access physics or engineering article. Highlight the term and its surrounding sentence, request an explanation and ask for a simple example. Compare the response with the paper's own definition.",
+    "criteria": "Check that the explanation distinguishes the measured quantity from its uncertainty and respects the units and assumptions in the text. Verify the example independently and mark any extra claims that the paper does not support. Avoid confidential drafts while data terms are unresolved.",
+    "alternative": "If the topic requires precise notation, compare with a textbook definition and work through an elementary example before returning to the article.",
+    "sourceUrl": "https://www.explainpaper.com/"
+  },
+  {
+    "slug": "humata",
+    "heading": "Can document answers identify which revision contains an instruction?",
+    "fit": "Try Humata when readers need to locate a rule in a known document collection. Start with deliberately fictional files and a separate test workspace.",
+    "trial": "Make two short mock equipment-loan handbooks, labeled version A and version B, with different borrowing periods and distinct effective dates. Upload them and ask for the rule as of a specified date, requesting the matching filename and supporting page.",
+    "criteria": "Open the referenced page and verify both the date and period. Check whether the answer distinguishes the two revisions and whether a question without a date reveals the ambiguity. Review workspace permissions and file deletion before using actual policies.",
+    "alternative": "For frequently updated authoritative policies, compare with maintaining a single version-controlled reference document and linking readers directly to the relevant section.",
+    "sourceUrl": "https://docs.humata.ai/guides/humata-api/how-to-ask"
+  },
+  {
+    "slug": "activepieces",
+    "heading": "Will a draft update wait for explicit human approval?",
+    "fit": "Consider Activepieces when an agent should prepare a change but a person must decide whether it happens. Use a sandbox with no connection to real accounts or production records.",
+    "trial": "Build a practice workflow that proposes a category change for one synthetic inventory row. Limit the agent to a test table, configure an approval gate before any write, and run one approved case and one rejected case. Inspect the mock record before and after each decision.",
+    "criteria": "Confirm that the row remains unchanged while approval is pending and after rejection, and that only the intended test row changes after approval. Inspect permissions, action history and usage costs. Keep external messages and live integrations disconnected.",
+    "alternative": "For a recurring rule with no need for generative judgment, compare with a deterministic rule that creates a review queue and requires a manual confirmation.",
+    "sourceUrl": "https://www.activepieces.com/product/ai-agent-builder"
   }
 ] as const;
 
