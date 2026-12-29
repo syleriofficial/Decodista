@@ -722,6 +722,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "Confirm that the row remains unchanged while approval is pending and after rejection, and that only the intended test row changes after approval. Inspect permissions, action history and usage costs. Keep external messages and live integrations disconnected.",
     "alternative": "For a recurring rule with no need for generative judgment, compare with a deterministic rule that creates a review queue and requires a manual confirmation.",
     "sourceUrl": "https://www.activepieces.com/product/ai-agent-builder"
+  },
+  {
+    "slug": "gumloop",
+    "heading": "Can a reusable agent handle differently structured input without requesting extra access?",
+    "fit": "Consider Gumloop when a repeatable information task spans more than one source format. Test with a restricted sandbox and non-sensitive inputs, especially if using a self-serve account.",
+    "trial": "Prepare two fictional project updates containing the same three fields, one as a short paragraph and one as a small table. Configure an available agent or skill to return the fields in a common structure, without permission to send messages or change source records.",
+    "criteria": "Compare field values and missing-data handling across the two runs. Check the execution trace for unexpected connector calls and record usage costs. Verify the selected account's data terms and tool permissions before introducing work material.",
+    "alternative": "If the input structure is predictable, compare the exercise with a simple parsing rule and schema validator that do not need external model calls.",
+    "sourceUrl": "https://www.gumloop.com/"
+  },
+  {
+    "slug": "relevance-ai",
+    "heading": "Can two specialist agents hand off a result without losing its evidence?",
+    "fit": "Try Relevance AI for a multi-step business task that needs a traceable intermediate result. Use fictional organizations and an isolated environment with outbound actions disabled.",
+    "trial": "Give one test agent a small invented supplier table and ask it to produce a list of suppliers meeting two explicit conditions. Give a second stage the results to prepare a decision brief, including the reason for each inclusion. Include one record with an unknown condition.",
+    "criteria": "Compare both stages with your own classification. Check that the unknown condition remains unresolved, excluded suppliers do not reappear in the brief, and the intermediate record can be traced. Review available approval, logging and usage controls.",
+    "alternative": "For stable qualification rules, compare with a filtered spreadsheet and a fixed report template that can be audited without an agent handoff.",
+    "sourceUrl": "https://relevanceai.com/"
+  },
+  {
+    "slug": "meetgeek",
+    "heading": "Can a searchable transcript recover an exact reference mentioned only once?",
+    "fit": "Try MeetGeek when an important detail is easy to miss while taking notes. Use a consented practice recording without customer names or account information.",
+    "trial": "Stage a short planning call where participants mention an invented asset identifier once, describe its location earlier and discuss an unrelated item with a similar name. After the call, search the transcript for the identifier and inspect the surrounding passage and available notes.",
+    "criteria": "Verify the spelling of the identifier, the associated location and whether the search result points to the correct speaker or timestamp. Check access and retention settings for the recording, and estimate the plan allowance needed for the intended meeting frequency.",
+    "alternative": "When only a few precise references matter, compare with copying those references into a shared, participant-verified note during the call.",
+    "sourceUrl": "https://meetgeek.ai/"
+  },
+  {
+    "slug": "sembly-ai",
+    "heading": "Can meeting task extraction leave an unassigned action visibly unresolved?",
+    "fit": "Consider Sembly Notes when a discussion may produce action items that need to be reviewed after the meeting. Check recording consent and the selected plan's capture and upload allowances.",
+    "trial": "Stage a consented fictional conversation with a named owner for one task, another task needing a volunteer, and an informal suggestion that no one agrees to undertake. Review its available task list and ask one question about that meeting.",
+    "criteria": "Check that the assigned task retains its owner, that the volunteer task is not given an invented owner, and that the informal suggestion is not treated as a commitment. Compare each item with the transcript and check the meeting history access period.",
+    "alternative": "If task ownership is crucial, compare with an explicit action register that participants complete and confirm together rather than accepting automatically inferred assignments.",
+    "sourceUrl": "https://help.sembly.ai/en/articles/87-free-plan-conditions-for-notes"
+  },
+  {
+    "slug": "avoma",
+    "heading": "Can an automated follow-up email avoid promising something that was only requested?",
+    "fit": "Try Avoma for reviewing a draft follow-up to a customer-style conversation. Use a mock meeting with consenting participants and keep real CRM and outbound email disconnected.",
+    "trial": "Hold a fictional product demonstration in which a participant asks for a feature by Monday, the presenter only agrees to investigate it, and both confirm a separate follow-up call. Review any generated follow-up draft and meeting notes without sending or syncing anything.",
+    "criteria": "Check that the draft records the confirmed call, distinguishes the feature request from an actual promise and does not invent a price, delivery date or purchase commitment. Verify who can view recordings and which recorder and draft features the account offers.",
+    "alternative": "For conversations with contractual or customer commitments, compare with a human-written recap checked against the transcript and approved before sending.",
+    "sourceUrl": "https://www.avoma.com/ai-meeting-assistant"
+  },
+  {
+    "slug": "hyperwrite",
+    "heading": "Can predictive writing continue a draft without adding unsupported product details?",
+    "fit": "Consider HyperWrite when the challenge is moving from a short outline to usable prose. Work with an original fictional brief rather than sensitive documents or someone else's unpublished text.",
+    "trial": "Create a three-point outline for an invented desk lamp, listing only its color, switch location and cord length. Write the first sentence yourself and review the available predictive completions for the next sentences. Accept or reject suggestions one at a time.",
+    "criteria": "Count accepted words that preserve the three facts and unsupported additions such as warranty, energy savings or materials. Measure editing time against writing the paragraph directly. Check extension access and account data terms before using real drafts.",
+    "alternative": "When the facts must be tightly constrained, compare with drafting each sentence from a fact sheet and asking for feedback only after the full draft is written.",
+    "sourceUrl": "https://www.hyperwriteai.com/"
+  },
+  {
+    "slug": "vidu",
+    "heading": "Can reference-guided video keep two objects distinct during an interaction?",
+    "fit": "Try Vidu for a short original visual concept where two objects must remain distinguishable. Use your own reference images and avoid real people, protected characters or trademarked imagery.",
+    "trial": "Draw two simple original paper shapes, a blue triangle and a yellow circle. Use an available reference-guided or image-to-video mode to animate the triangle sliding past the circle, with the circle staying fixed. Keep the scene silent and generate a short preview if access permits.",
+    "criteria": "Inspect the beginning, middle and end for shape, color and position stability. Reject merged objects, unwanted camera changes or extra objects. Record the model, settings, required credits and export watermark or rights restrictions.",
+    "alternative": "If exact shape and timing are essential, compare with a two-layer keyframe animation in a conventional editor.",
+    "sourceUrl": "https://www.vidu.com/ai-video-generator"
+  },
+  {
+    "slug": "invideo-ai",
+    "heading": "Can a generated explainer follow a supplied visual sequence and avoid unsupported footage?",
+    "fit": "Consider invideo for drafting a short video from a structured original brief. Start with a fictional project and explicitly request no background music or copyrighted clips.",
+    "trial": "Prepare a silent three-scene storyboard for organizing craft supplies: show labeled empty boxes, group the items, then show the completed shelf. Include only three original on-screen captions and provide your own reference images. Request a preview and revise one scene where available.",
+    "criteria": "Confirm the intended scene order, that the labels remain legible, and that no unrelated footage or unrequested audio was introduced. Check whether you can correct a particular scene and verify the usage allowance and asset rights before export.",
+    "alternative": "When a tutorial depends on exact real footage, compare with filming the three steps yourself and assembling them using a simple timeline.",
+    "sourceUrl": "https://invideo.io/make/ai-video-generator/"
+  },
+  {
+    "slug": "d-id",
+    "heading": "Can a digital presenter read a short script with accurate names and numbers?",
+    "fit": "Try D-ID with a licensed stock avatar or your own explicitly authorized likeness when you need a virtual spoken presenter. Avoid imitating someone else or implying an actual endorsement.",
+    "trial": "Write a 25-second fictional announcement with an invented place name, a reference number and two different times. Use an eligible presenter and voice from the service, generate a preview and listen alongside the written script. Do not publish the practice output.",
+    "criteria": "Check every name, number and time, and inspect mouth movement, pacing and any unintended word changes. Verify access, watermark and plan-specific rights for the chosen face and voice before considering distribution.",
+    "alternative": "If a script needs uncommon names or careful delivery, compare with recording a consenting human narrator and editing the timing manually.",
+    "sourceUrl": "https://www.d-id.com/creative-reality-studio/"
+  },
+  {
+    "slug": "coda-ai",
+    "heading": "Can an AI column respond to a changed record without confusing neighboring rows?",
+    "fit": "Consider Coda AI for repetitive text tasks that use information already present in a table. Start with an empty test doc containing invented records and no connected company data.",
+    "trial": "Create a table with three fictional workshop listings, each with its own room, capacity and registration status. Configure an available AI column to draft a one-sentence notice using only that row. Change the capacity of one row and refresh the affected output as supported.",
+    "criteria": "Verify each notice against its own row, including the changed capacity. Check that no other row's details appear and that missing fields are not invented. Review doc access, refresh behavior and account credits before applying the pattern at scale.",
+    "alternative": "If each notice follows a fixed pattern, compare with a formula-based text column that produces exactly the specified fields and updates deterministically.",
+    "sourceUrl": "https://help.coda.io/hc/en-us/articles/39555802361613-Coda-AI-features"
   }
 ] as const;
 
