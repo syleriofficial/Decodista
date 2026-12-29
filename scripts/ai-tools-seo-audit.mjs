@@ -33,10 +33,11 @@ export function inspectAiToolsSeo(html, expectedCanonical) {
 }
 
 // Independent release-test expectation; adding a guide cannot silently expand this list.
-export const APPROVED_AI_PROFILE_ROUTES = Object.freeze(["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"].map(slug => "/ai-tools/" + slug));
+export const SEARCH_REVIEWED_AI_PROFILE_ROUTES = Object.freeze(["deepl","notion-ai","elicit","consensus","gamma","descript","languagetool","adobe-podcast","clipchamp","n8n"].map(slug => "/ai-tools/" + slug));
+export const APPROVED_AI_PROFILE_ROUTES = Object.freeze([...["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"].map(slug => "/ai-tools/" + slug), ...SEARCH_REVIEWED_AI_PROFILE_ROUTES]);
 // Editorial coverage can grow independently of search approval.
 export const GUIDED_AI_PROFILE_ROUTES = Object.freeze([
-  ...APPROVED_AI_PROFILE_ROUTES,
+  ...["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"].map(slug => "/ai-tools/" + slug),
   ...["runway","otter-ai","lovable","bolt","replit","gamma","descript","deepl","grammarly","notion-ai"].map(slug => "/ai-tools/" + slug),
   ...["elicit","consensus","researchrabbit","fireflies-ai","heygen","synthesia","photoroom","ideogram","zapier","make-ai-agents"].map(slug => "/ai-tools/" + slug),
   ...["pika","leonardo-ai","murf-ai","speechify-studio","microsoft-copilot","grok","deepseek","mistral-vibe","openai-codex","claude-code"].map(slug => "/ai-tools/" + slug),

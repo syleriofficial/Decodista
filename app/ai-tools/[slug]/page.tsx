@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/components/app-link";
 import { AiEvidenceStatus } from "@/components/ai-tools-evidence-status";
 import { getAiProfileGuide } from "@/lib/ai-tools-profile-guides";
-import { isApprovedAiProfile } from "@/lib/ai-tools-index-policy";
+import { getAiProfileSearchReview, isApprovedAiProfile } from "@/lib/ai-tools-index-policy";
 import { getAiToolEvidence } from "@/lib/ai-tools-evidence";
 import { getAiToolPricing, describeAiPricingAccess, describeAiPricingBilling } from "@/lib/ai-tools-pricing";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, GitCompareArrows, Info, ShieldCheck } from "lucide-react";
@@ -21,21 +21,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const tool = findAiTool(slug);
   if (!tool) return { title: "Tool not found", robots: { index: false, follow: true } };
-  const description = `${tool.description} Explore common uses, key considerations and similar AI tools on DECODISTA.`;
+  const searchReview = getAiProfileSearchReview(tool.slug);
+  const title = searchReview?.title ?? `${tool.name} — Overview, Uses & Alternatives`;
+  const description = searchReview?.description ?? `${tool.description} Explore common uses, key considerations and similar AI tools on DECODISTA.`;
   return {
-    title: `${tool.name} — Overview, Uses & Alternatives`,
+    title,
     description,
     alternates: { canonical: `/ai-tools/${tool.slug}` },
-    // Phase 3B: only explicitly approved, source-led decision guides may be indexed.
+    // Only explicitly approved, source-led decision guides may be indexed.
     // This is not an endorsement or a claim of completed hands-on testing.
     robots: { index: isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug)), follow: true },
     openGraph: {
       type: "website",
-      title: `${tool.name} | AI Tools | ${SITE_NAME}`,
+      title: searchReview?.title ?? `${tool.name} | AI Tools | ${SITE_NAME}`,
       description,
       url: `/ai-tools/${tool.slug}`,
     },
-    twitter: { card: "summary", title: `${tool.name} | ${SITE_NAME}`, description },
+    twitter: { card: "summary", title: searchReview?.title ?? `${tool.name} | ${SITE_NAME}`, description },
   };
 }
 
@@ -48,6 +50,7 @@ export default async function AiToolProfilePage({ params }: PageProps) {
   const source = getAiToolEvidence(tool.slug);
   const guide = getAiProfileGuide(tool.slug);
   const pricing = getAiToolPricing(tool.slug);
+  const searchReview = getAiProfileSearchReview(tool.slug);
   const alternatives = AI_TOOLS.filter((candidate) =>
     candidate.category === tool.category && candidate.slug !== tool.slug
   );
@@ -166,6 +169,15 @@ export default async function AiToolProfilePage({ params }: PageProps) {
               <p>{guide.criteria}</p>
               <h3>When to consider a different workflow</h3>
               <p>{guide.alternative}</p>
+              {searchReview && pricing && (
+                <>
+                  <h3 id="profile-plan-check-title">Before choosing a plan</h3>
+                  <p>{searchReview.planCheck}</p>
+                  <a className="ai-tools-evidence-source" href={pricing.pricingUrl} target="_blank" rel="noopener noreferrer">
+                    Check current provider plans <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </>
+              )}
               <p>This exercise is an editorial evaluation protocol, not a test we have performed. Provider information comes from the dated source review above.</p>
               <a className="ai-tools-evidence-source" href={guide.sourceUrl} target="_blank" rel="noopener noreferrer">
                 Relevant provider policy or plan documentation <ArrowUpRight size={16} aria-hidden="true" />

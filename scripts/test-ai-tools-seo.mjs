@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
-import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, APPROVED_AI_TOOLS_ROUTES, GUIDED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
+import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, APPROVED_AI_TOOLS_ROUTES, GUIDED_AI_PROFILE_ROUTES, SEARCH_REVIEWED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
 async function loadTs(path) {
   const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -35,16 +35,17 @@ test("Rendered SEO audit detects absent and duplicate canonical tags", () => {
   assert.equal(inspectAiToolsSeo(head + '</head>', url).breadcrumb, false);
 });
 
-test("Phase 3F allows only thirteen canonical AI Tools URLs, with explicit index and no header conflict", async () => {
+test("Phase 4A allows only twenty-three canonical AI Tools URLs, with explicit index and no header conflict", async () => {
   const { APPROVED_AI_PROFILE_SLUGS, isApprovedAiProfile } = await loadTs("lib/ai-tools-index-policy.ts");
-  const expected = ["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney"];
+  const expected = ["chatgpt","claude","gemini","perplexity","notebooklm","github-copilot","canva","adobe-firefly","elevenlabs","midjourney","deepl","notion-ai","elicit","consensus","gamma","descript","languagetool","adobe-podcast","clipchamp","n8n"];
   assert.deepEqual(APPROVED_AI_PROFILE_SLUGS, expected);
+  assert.equal(new Set(APPROVED_AI_PROFILE_SLUGS).size, 20);
   assert.deepEqual(APPROVED_AI_TOOLS_ROUTES, ["/ai-tools", "/ai-tools/pricing", "/ai-tools/alternatives", ...expected.map(slug => "/ai-tools/" + slug)]);
   const index = {index: true, noindex: false};
   const noindex = {index: false, noindex: true};
   const inventory = await readAiToolsSeoInventory();
-  assert.equal(inventory.filter(route => APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 13);
-  assert.equal(inventory.filter(route => !APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 91);
+  assert.equal(inventory.filter(route => APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 23);
+  assert.equal(inventory.filter(route => !APPROVED_AI_TOOLS_ROUTES.includes(route)).length, 81);
   for (const route of inventory) {
     const allowed = APPROVED_AI_TOOLS_ROUTES.includes(route);
     assert.equal(matchesAiToolsIndexPolicy(route, index), allowed, route);
@@ -67,8 +68,8 @@ test("Phase 3O guided profiles have distinct reader-run guides and audited sourc
   const newSlugs = ["runway","otter-ai","lovable","bolt","replit","gamma","descript","deepl","grammarly","notion-ai","elicit","consensus","researchrabbit","fireflies-ai","heygen","synthesia","photoroom","ideogram","zapier","make-ai-agents","pika","leonardo-ai","murf-ai","speechify-studio","microsoft-copilot","grok","deepseek","mistral-vibe","openai-codex","claude-code","cursor","v0","kiro","devin-desktop","scite","jasper","luma-ai","clickup-brain","n8n","dify","wordtune","languagetool","prowritingaid","hemingway-editor-plus","quillbot","jenni-ai","napkin-ai","beautiful-ai","slidesai","motion","scispace","fathom","krisp","tldv","adobe-podcast","audo-ai","cleanvoice-ai","clipchamp","kapwing","opusclip","removal-ai","pixelcut","adobe-express","prezi","reclaim-ai","trevor-ai","scholarcy","explainpaper","humata","activepieces","gumloop","relevance-ai","meetgeek","sembly-ai","avoma","hyperwrite","vidu","invideo-ai","d-id","coda-ai","suno","udio","meta-ai","asana-ai","todoist-assist","aiva","mubert","soundraw","reflect","superhuman-email-assistant"];
   const { isApprovedAiProfile } = await loadTs("lib/ai-tools-index-policy.ts");
   for (const slug of newSlugs) {
-    assert(!isApprovedAiProfile(slug));
-    assert(!APPROVED_AI_TOOLS_ROUTES.includes("/ai-tools/" + slug));
+    assert.equal(isApprovedAiProfile(slug), SEARCH_REVIEWED_AI_PROFILE_ROUTES.includes("/ai-tools/" + slug));
+    assert.equal(APPROVED_AI_TOOLS_ROUTES.includes("/ai-tools/" + slug), SEARCH_REVIEWED_AI_PROFILE_ROUTES.includes("/ai-tools/" + slug));
     assert.equal(getAiProfileGuide(slug)?.sourceUrl, AI_TOOL_EVIDENCE.find(row => row.slug === slug)?.sourceUrl);
   }
   const allSlugs = [...expected, ...newSlugs];
@@ -95,4 +96,34 @@ test("Phase 3O guided profiles have distinct reader-run guides and audited sourc
   const sitemap = await readFile(new URL("../app/sitemap.ts", import.meta.url), "utf8");
   assert(sitemap.includes("AI_TOOLS.filter(tool => isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug)))"));
   assert(profile.includes("not a test we have performed"));
+});
+
+
+test("Phase 4A search-reviewed profiles have independent scoped metadata, plan checks and audited source records", async () => {
+  const { AI_PROFILE_SEARCH_REVIEWS, getAiProfileSearchReview, isApprovedAiProfile } = await loadTs("lib/ai-tools-index-policy.ts");
+  const { getAiProfileGuide } = await loadTs("lib/ai-tools-profile-guides.ts");
+  const expected = ["deepl","notion-ai","elicit","consensus","gamma","descript","languagetool","adobe-podcast","clipchamp","n8n"];
+  assert.deepEqual(AI_PROFILE_SEARCH_REVIEWS.map(row => row.slug), expected);
+  assert.deepEqual(SEARCH_REVIEWED_AI_PROFILE_ROUTES, expected.map(slug => "/ai-tools/" + slug));
+  const audit = await readFile(new URL("../docs/ai-tools-complete-audit.md", import.meta.url), "utf8");
+  for (const key of ["title", "description", "planCheck"]) assert.equal(new Set(AI_PROFILE_SEARCH_REVIEWS.map(row => row[key])).size, expected.length);
+  for (const tool of AI_TOOLS) {
+    const review = getAiProfileSearchReview(tool.slug);
+    assert.equal(Boolean(review), expected.includes(tool.slug));
+    if (!review) continue;
+    assert(isApprovedAiProfile(tool.slug));
+    assert(review.title.startsWith(tool.name) || review.title.toLowerCase().startsWith(tool.name.toLowerCase()));
+    assert(review.title.length <= 70 && review.description.length >= 90 && review.description.length <= 180);
+    assert(review.planCheck.length >= 100);
+    const guide = getAiProfileGuide(tool.slug);
+    const evidence = AI_TOOL_EVIDENCE.find(row => row.slug === tool.slug);
+    const pricing = AI_TOOL_PRICING.find(row => row.slug === tool.slug);
+    assert(guide && evidence && pricing);
+    assert.equal(guide.sourceUrl, evidence.sourceUrl);
+    assert(audit.includes(evidence.sourceUrl) && audit.includes(pricing.pricingUrl));
+  }
+  assert.equal(getAiProfileSearchReview("not-a-real-tool"), undefined);
+  const profile = await readFile(new URL("../app/ai-tools/[slug]/page.tsx", import.meta.url), "utf8");
+  assert(profile.includes('searchReview?.title') && profile.includes('searchReview?.description') && profile.includes('searchReview.planCheck'));
+  assert(profile.includes('id="profile-plan-check-title"') && profile.includes('href={pricing.pricingUrl}'));
 });
