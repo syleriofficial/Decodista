@@ -693,7 +693,7 @@ export const AI_TOOL_PRICING: readonly AiToolPricingRecord[] = [
     pricingUrl: "https://www.fathom.ai/pricing",
     planNames: ["Free","Premium","Team","Business","Enterprise"],
     priceSummary: "USD monthly per user: Premium $20, Team $19, Business $34; annual equivalents $16, $15 and $25 respectively. Team and Business require at least two users; Enterprise custom.",
-    evidence: "Free includes unlimited recordings and transcripts, general summaries, advanced templates for first five calls monthly and 30-day MCP access. Premium includes advanced summaries and MCP access; Team and Business expand shared search, collaboration and CRM features.",
+    evidence: "Free includes unlimited recordings and transcripts, general summaries and limited advanced templates; free MCP duration depends on account and business-email domain eligibility. Premium includes advanced summaries and MCP access; Team and Business expand shared search, collaboration and CRM features.",
     caution: "Bot-free capture is beta and availability depends on platform and account. MCP access remains subject to usage and rate limits. Confirm regional checkout, consent and shared-recording controls.",
   },
   {
