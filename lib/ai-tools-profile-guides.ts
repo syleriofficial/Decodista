@@ -452,6 +452,96 @@ export const AI_PROFILE_GUIDES = [
     "criteria": "Check that the answers match the documents and identify the supporting passage where available. The fee question should be acknowledged as unanswered instead of receiving a fabricated amount. Review retrieval settings, model usage, app-run limits and logs.",
     "alternative": "If all answers are fixed and easy to enumerate, compare the workflow with a searchable FAQ or deterministic response table.",
     "sourceUrl": "https://dify.ai/dify-cloud"
+  },
+  {
+    "slug": "wordtune",
+    "heading": "Can a rewrite keep a deliberately cautious claim?",
+    "fit": "Try Wordtune when your sentence is clumsy but the qualifications matter. Use an original practice paragraph without confidential facts.",
+    "trial": "Write a fictional product note saying a prototype worked in four of five tests and might need another battery. Request two revisions in different tones and compare both with the original.",
+    "criteria": "Check that four of five remains four of five and that the battery change is still uncertain. Count any corrections needed to restore meaning before approving a rewrite.",
+    "alternative": "If the text contains several technical qualifications, compare the suggested edits with a sentence-by-sentence manual revision that marks every fact to preserve.",
+    "sourceUrl": "https://support.wordtune.com/en/articles/9024394-wordtune-editor-writing-features"
+  },
+  {
+    "slug": "languagetool",
+    "heading": "Will spelling suggestions respect the intended language?",
+    "fit": "Consider LanguageTool for documents that use more than one locale. Check which surfaces and languages your account supports.",
+    "trial": "Prepare two short versions of a fictional shop announcement, one using British spelling and one using American spelling. Include a name and an intentional quoted term. Review suggestions for each version under the corresponding language setting.",
+    "criteria": "Check whether a suggestion changes a valid regional spelling or a name. Record helpful corrections separately from stylistic choices and see whether a shared rule can prevent a repeated false correction.",
+    "alternative": "If the document is produced within an existing publishing workflow, compare with a locale-specific dictionary and an editorial checklist.",
+    "sourceUrl": "https://help.languagetool.org/hc/en-us/articles/39254502438551-What-features-are-available-in-the-new-premium-only-version-of-the-LanguageTool-browser-extension"
+  },
+  {
+    "slug": "prowritingaid",
+    "heading": "Can editing reports reveal repeated patterns without flattening a narrator's voice?",
+    "fit": "Try ProWritingAid for revising an original scene after you have decided what its narrator should sound like.",
+    "trial": "Write a 300-word fictional scene that repeats a descriptive phrase and includes one intentionally short sentence. Review the available style reports, then revise only the repetition you find distracting.",
+    "criteria": "Compare each changed sentence against the intended mood. Check that intentional fragments and dialogue remain intact. Record which edits you accepted without further work and which needed a manual adjustment.",
+    "alternative": "For a scene where rhythm matters more than standard style, compare the report-led revision with reading the draft aloud and asking a human reader where attention drops.",
+    "sourceUrl": "https://help.prowritingaid.com/article/95-what-is-the-difference-between-free-premium-premium-pro"
+  },
+  {
+    "slug": "hemingway-editor-plus",
+    "heading": "Can simpler language preserve the steps and exceptions?",
+    "fit": "Consider Hemingway Editor Plus for making instructions easier to read while keeping their complete meaning.",
+    "trial": "Write a practice instruction with three steps for returning a borrowed book. Include an exception for a closed library and a deadline. Review the readability highlights and revise the longest sentence using available suggestions.",
+    "criteria": "Ask a reader to explain what to do if the library is closed. Check that every step and deadline remains present. A lower reading-grade estimate is useful only if the instruction is still correct.",
+    "alternative": "When an important condition cannot be simplified safely, split the instructions into a short decision tree or checklist and retain the exact condition.",
+    "sourceUrl": "https://hemingwayapp.com/help/docs/intro"
+  },
+  {
+    "slug": "quillbot",
+    "heading": "Does a paraphrase preserve the boundary of the request?",
+    "fit": "Try QuillBot on your own draft when you want to explore alternative phrasing without changing its factual meaning.",
+    "trial": "Write a 55-word fictional service notice that contains a date, a numerical limit and a condition for accepting returns. Paraphrase it in Standard and Fluency where offered, keeping the same input.",
+    "criteria": "Read both versions beside the original. Verify the date, limit and return condition, and count any extra edits needed to recover the intended meaning. Check the active surface's limits before testing longer text.",
+    "alternative": "For an academic passage, create your own explanation from the sources and retain appropriate citations. Paraphrasing alone does not establish originality or accuracy.",
+    "sourceUrl": "https://help.quillbot.com/hc/en-us/articles/35855733045143-What-is-the-difference-between-free-and-Premium-in-the-Quillbot-Paraphraser"
+  },
+  {
+    "slug": "jenni-ai",
+    "heading": "Does a proposed citation support the sentence it follows?",
+    "fit": "Try Jenni AI for drafting a research paragraph when you already have access to the papers and can review the references.",
+    "trial": "Pick two public papers on a small non-sensitive research topic. Write one sentence describing each paper's actual result and ask for a draft paragraph with references. Review any proposed citation.",
+    "criteria": "Open each cited paper, confirm its authors and title and find the passage supporting the adjacent claim. Note any unsupported suggestions or references you cannot verify. Check export and citation formatting.",
+    "alternative": "For a formal literature review, compare with drafting from an independently maintained reference library. Preserve the link between each claim and the source you have actually read.",
+    "sourceUrl": "https://jenni.ai/"
+  },
+  {
+    "slug": "napkin-ai",
+    "heading": "Can an automatically drawn process show the correct branch?",
+    "fit": "Consider Napkin AI when a paragraph describes a process that would benefit from a diagram.",
+    "trial": "Use a fictional library checkout process: verify the card, check availability, and either issue the item or offer a reservation. Generate a visual explanation and revise the branch labels if needed.",
+    "criteria": "Trace both paths from the first step. Confirm that reservation follows an unavailable item and that the diagram does not invent a payment step. Inspect text readability and the intended export format.",
+    "alternative": "For a process where exact symbols or formal notation matter, compare with drawing the branches in a dedicated diagram editor.",
+    "sourceUrl": "https://help.napkin.ai/en/articles/15923738-getting-started-with-napkin-ai"
+  },
+  {
+    "slug": "beautiful-ai",
+    "heading": "Can a Smart Slide handle a later content change?",
+    "fit": "Try Beautiful.ai for a small presentation whose layout must accommodate changing amounts of content.",
+    "trial": "Create a three-slide fictional quarterly update. On one slide include three milestones. Add two more milestones and replace a short label with a longer one while keeping the data unchanged.",
+    "criteria": "Inspect whether labels remain legible, alignment stays consistent and the visual hierarchy still makes the key point clear. Open the intended presentation format to check that it remains suitable for editing and sharing.",
+    "alternative": "For an organization with a fixed template or unusual layout rules, compare the time required to make the same changes in the established slide editor.",
+    "sourceUrl": "https://www.beautiful.ai/presentation-software"
+  },
+  {
+    "slug": "slidesai",
+    "heading": "Will a presentation generated from notes keep the outline intact?",
+    "fit": "Try SlidesAI when you have structured notes and need a first slide draft for an existing presentation workflow.",
+    "trial": "Write a short outline of a hypothetical museum visit with two galleries, one break and a return time. Request five slides from the notes and edit the third slide in the presentation application you plan to use.",
+    "criteria": "Compare slide order, locations and timing with the original outline. Check that the break was not dropped or turned into another gallery visit. Record any missing information, added claims and manual formatting work.",
+    "alternative": "If your notes already have a stable slide-by-slide structure, compare generation with inserting the headings into a reusable slide template yourself.",
+    "sourceUrl": "https://www.slidesai.io/"
+  },
+  {
+    "slug": "motion",
+    "heading": "Can an automatically scheduled day absorb a calendar change?",
+    "fit": "Consider Motion when your task list has deadlines and differing durations. Start with a separate dummy calendar to avoid changing real commitments.",
+    "trial": "Create three tasks needing 25, 40 and 60 minutes within a three-hour fictional work block. Add a fixed 30-minute meeting, then move it later and inspect the proposed task schedule.",
+    "criteria": "Check that task durations are preserved, no tasks overlap the meeting, and the deadline-constrained task still fits. Note whether the plan makes an impossible deadline visible. Review calendar permissions before connecting actual accounts.",
+    "alternative": "For a small number of daily tasks, compare the revised schedule with moving blocks manually on a calendar. Assess whether the automated plan saves enough adjustment time.",
+    "sourceUrl": "https://www.usemotion.com/features/ai-task-manager"
   }
 ] as const;
 
