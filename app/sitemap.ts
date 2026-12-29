@@ -62,8 +62,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: .7,
     })),
-    // Phase 3B: root directory plus explicitly approved profiles with a decision guide.
-    // No pricing, alternatives, comparison or unapproved profile URLs.
+    // Directory, unfiltered pricing and alternatives, plus explicitly approved guided profiles.
+    // Exclude comparison, parameterized routes and unapproved profile URLs.
     { url: `${SITE_URL}/ai-tools`, changeFrequency: "weekly" as const, priority: .8 },
     { url: `${SITE_URL}/ai-tools/pricing`, changeFrequency: "weekly" as const, priority: .7 },
     { url: `${SITE_URL}/ai-tools/alternatives`, changeFrequency: "weekly" as const, priority: .7 },
