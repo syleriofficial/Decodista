@@ -45,6 +45,7 @@ export const GUIDED_AI_PROFILE_ROUTES = Object.freeze([
   ...["scispace","fathom","krisp","tldv","adobe-podcast","audo-ai","cleanvoice-ai","clipchamp","kapwing","opusclip"].map(slug => "/ai-tools/" + slug),
   ...["removal-ai","pixelcut","adobe-express","prezi","reclaim-ai","trevor-ai","scholarcy","explainpaper","humata","activepieces"].map(slug => "/ai-tools/" + slug),
   ...["gumloop","relevance-ai","meetgeek","sembly-ai","avoma","hyperwrite","vidu","invideo-ai","d-id","coda-ai"].map(slug => "/ai-tools/" + slug),
+  ...["suno","udio","meta-ai","asana-ai","todoist-assist","aiva","mubert","soundraw","reflect","superhuman-email-assistant"].map(slug => "/ai-tools/" + slug),
 ]);
 export const APPROVED_AI_TOOLS_ROUTES = Object.freeze(["/ai-tools", "/ai-tools/pricing", "/ai-tools/alternatives", ...APPROVED_AI_PROFILE_ROUTES]);
 
