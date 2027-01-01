@@ -91,9 +91,9 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     slug: "elevenlabs",
     sourceUrl: "https://elevenlabs.io/pricing",
     sourceLabel: "ElevenLabs official pricing and capabilities",
-    checkedOn: "2026-12-10",
-    findings: ["Supports speech synthesis, voice cloning, dubbing and audio production.","Credits vary by model and feature, and paid plans add voice and export capabilities.","Free and paid content licenses differ; voice use requires permission."],
-    caveat: "Free audio output is noncommercial with attribution; paid content has commercial rights subject to product-specific terms and third-party rights. Obtain necessary voice permissions. Data use settings exclude newly submitted data from training after opt-out; Enterprise data is excluded by default except as needed to provide its services.",
+    checkedOn: "2027-01-01",
+    findings: ["Supports speech synthesis, voice cloning, dubbing and audio production.","Credits vary by model and feature, and paid plans add voice and export capabilities.","For ordinary speech, upgrading does not give an earlier free take commercial rights. Beta output is excluded from commercial and production use."],
+    caveat: "Confirm rights to the script and voice. Check separate terms for music. A training opt-out applies to new submissions. ElevenLabs excludes Enterprise data from training by default except as needed to provide services.",
   },
   {
     slug: "midjourney",
