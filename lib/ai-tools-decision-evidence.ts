@@ -128,9 +128,9 @@ export const AI_DECISION_EVIDENCE: readonly AiDecisionEvidence[] = [
   {
     "slug": "elevenlabs",
     "dimension": "rights",
-    "summary": "Free-generated material is non-commercial and requires attribution. Paid-plan output carries commercial rights under applicable terms; voice permissions remain separate.",
-    "sourceUrl": "https://elevenlabs.io/docs/overview/administration/billing",
-    "checkedOn": "2026-12-05"
+    "summary": "For speech, check the plan when each take was generated. Upgrading leaves old free takes noncommercial. Eligible paid takes can remain usable after cancellation. Voice permissions still apply.",
+    "sourceUrl": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+    "checkedOn": "2027-01-01"
   },
   {
     "slug": "otter-ai",

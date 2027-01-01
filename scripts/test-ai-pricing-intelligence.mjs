@@ -170,3 +170,12 @@ test("Perplexity separates free search, included Computer usage and optional pur
   assert.match(record.accessSource.url, /11187416/);
   assert.match(record.pricingUrl, /11680686/);
 });
+
+test("ElevenLabs distinguishes speech rights after cancellation from music and beta terms", () => {
+  const record = getAiToolPricing("elevenlabs");
+  assert(matchesAiPricingFilter(record, "named-free"));
+  assert.match(record.restriction, /Free text-to-speech.*noncommercial/i);
+  assert.match(record.restriction, /paid voiceovers.*after the plan ends/i);
+  assert.match(record.restriction, /music and beta/i);
+  assert.equal(record.pricingUrl, "https://elevenlabs.io/pricing");
+});

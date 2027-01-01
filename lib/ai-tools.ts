@@ -88,7 +88,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "audio",
     description: "AI audio platform for text-to-speech, voice and dubbing workflows.",
     useCases: ["Voiceovers", "Text to speech", "Dubbing"],
-    practicalNote: "Free audio output is noncommercial with attribution; paid content has commercial rights subject to product-specific terms and third-party rights. Obtain necessary voice permissions. Data use settings exclude newly submitted data from training after opt-out; Enterprise data is excluded by default except as needed to provide its services.",
+    practicalNote: "Check when you generated each voiceover. Eligible paid takes can remain in commercial use after cancellation, but file access on Free is uncertain. Download your final takes before the paid period ends.",
     officialUrl: "https://elevenlabs.io/",
   },
   {

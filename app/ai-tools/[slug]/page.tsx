@@ -10,6 +10,7 @@ import { AI_TOOLS, findAiTool, getCategoryLabel } from "@/lib/ai-tools";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { notFound, permanentRedirect } from "next/navigation";
 import "../ai-tools.css";
+import { ElevenLabsVoiceovers } from "./elevenlabs-voiceovers";
 import { PerplexityUsage } from "./perplexity-usage";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -88,6 +89,11 @@ export default async function AiToolProfilePage({ params }: PageProps) {
             </div>
             <p className="ai-tools-profile-provider">By {tool.provider}</p>
             <p className="ai-tools-profile-lede">{tool.description}</p>
+            {tool.slug === "elevenlabs" && (
+              <Link className="ai-tools-profile-text-link" href="#elevenlabs-cancellation">
+                Using voiceovers after cancellation ↓
+              </Link>
+            )}
             <div className="ai-tools-profile-actions">
               <a className="ai-tools-primary-action" href={tool.officialUrl} target="_blank" rel="noopener noreferrer">
                 Official website <ArrowUpRight size={17} aria-hidden="true" />
@@ -160,6 +166,7 @@ export default async function AiToolProfilePage({ params }: PageProps) {
               </a>
             </section>
           )}
+          {tool.slug === "elevenlabs" && <ElevenLabsVoiceovers />}
           {guide && (
             <section className="ai-tools-profile-panel" aria-labelledby="profile-decision-title">
               <span className="ai-tools-eyebrow">Decision guide / Reader-run exercise</span>
