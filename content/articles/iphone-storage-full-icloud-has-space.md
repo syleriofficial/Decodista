@@ -92,6 +92,8 @@ Optimization is not an instant deletion command. The phone can retain recent or 
 
 **Do not use Download and Keep Originals** as a strategy to clear local space: it asks the device to retain full-size files and can increase storage use. [2]
 
+Already paying for two cloud plans? [Compare iCloud+ and Google One storage costs](/articles/google-photos-vs-icloud-iphone#storage-prices) before buying more space.
+
 ## Step 4: Offload unused apps before deleting their data
 
 Open **Settings > General > iPhone Storage**, choose a large app and examine your options. [3]

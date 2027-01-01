@@ -132,6 +132,8 @@ Uploads of new photos, edits, and deletions no longer sync between this iPhone a
 
 Do not assume the photo has another cloud copy unless a separate, verified backup or transfer includes it.
 
+If you’re moving to Google Photos, [check which photos and albums can be left behind](/articles/google-photos-vs-icloud-iphone#transfer-limits) before switching off sync.
+
 ## iCloud Photos vs iCloud Backup
 
 **iCloud Photos** continuously syncs the photo library. **iCloud Backup** periodically backs up eligible device information not already syncing to iCloud. [6]

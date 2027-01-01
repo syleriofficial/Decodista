@@ -67,6 +67,8 @@ A **local copy** is a file on your phone. A **cloud copy** is saved to your Goog
 
 Free up space targets backed-up device copies. Google’s Android route is your profile picture or initial → **Free up space on this device**. Review the estimate before confirming. [1]
 
+On an iPhone with iCloud Photos turned on, removing the device copy can also remove it from iCloud. See [what each Google Photos delete option does on iPhone](/articles/google-photos-vs-icloud-iphone#what-gets-deleted).
+
 ## What disappears from your phone
 
 The removed files no longer occupy local storage. They may disappear from your built-in Gallery, and you should not expect offline access to them. Connected galleries are an exception to a simple “Gallery means local” rule; see below. [1][6]

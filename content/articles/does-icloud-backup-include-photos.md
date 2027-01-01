@@ -117,6 +117,8 @@ If you want a folder of pictures you can open without restoring a phone, export 
 
 Already deleted something? Check **Photos → Collections → Utilities → Recently Deleted** immediately. Unlock the album if asked. Open the item, tap **Recover** and confirm. For several items, select them and use **More → Recover**. The usual recovery window is 30 days. For a Shared Library item, the person who added it must recover it. See Apple’s [recovery steps](<https://support.apple.com/en-us/124460>) and [Shared Library limits](<https://support.apple.com/en-us/104967>).
 
+If you also use Google Photos, [check which account holds the original](/articles/google-photos-vs-icloud-iphone#check-both-copies) before clearing your library.
+
 ### Optimize Storage or Download and Keep Originals? {#optimize-vs-originals}
 
 If you just need room on your phone, [check which storage is full](/articles/iphone-storage-full-icloud-has-space). With iCloud Photos enabled, **Optimize Storage** can save local space while keeping full-resolution originals in iCloud. In iCloud’s Photos settings on iOS 27 or later, tap **iPhone Storage** to find the option. On earlier versions, look for **Optimize iPhone Storage** on the Photos screen. [Apple’s storage guide](<https://support.apple.com/en-us/108782>) shows the choices.
