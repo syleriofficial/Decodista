@@ -138,7 +138,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "research",
     description: "AI-assisted answer and research service that can present linked sources.",
     useCases: ["Web research", "Source discovery", "Follow-up questions"],
-    practicalNote: "Consumer AI Data Retention can be disabled to opt out of model improvement; memory settings are separate. The provider says Enterprise memory content is not used for model improvement. Check connected-app and third-party terms, and open cited sources to verify claims.",
+    practicalNote: "For a source check, follow a citation to the original document. Look for the publication date, the country it covers and any exceptions that would change the answer.",
     officialUrl: "https://www.perplexity.ai/",
   },
   {

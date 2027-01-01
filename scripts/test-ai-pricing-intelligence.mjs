@@ -160,3 +160,13 @@ test("Music and productivity access distinguishes limited free downloads, separa
   assert(soundraw.caution.includes("active subscription"));
   assert(soundraw.caution.includes("Content ID is prohibited"));
 });
+
+test("Perplexity separates free search, included Computer usage and optional purchases", () => {
+  const record = getAiToolPricing("perplexity");
+  for (const filter of ["named-free", "subscription", "allowance", "usage"]) {
+    assert(matchesAiPricingFilter(record, filter), filter);
+  }
+  assert.match(record.caution, /auto-refill/i);
+  assert.match(record.accessSource.url, /11187416/);
+  assert.match(record.pricingUrl, /11680686/);
+});

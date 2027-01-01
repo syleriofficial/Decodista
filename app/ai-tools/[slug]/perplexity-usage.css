@@ -1,0 +1,19 @@
+.ai-tools-profile-panel.perplexity-usage { max-width: 48rem; overflow-wrap: anywhere; }
+.perplexity-usage h3 { margin: 1.75rem 0 .6rem; font-size: 1.22rem; line-height: 1.35; }
+.ai-tools-profile-panel.perplexity-usage > p,
+.perplexity-usage li { color: var(--ink); font-size: 1rem; line-height: 1.7; }
+.perplexity-usage a { color: var(--signal); text-decoration: underline; text-underline-offset: .16em; }
+.perplexity-usage .perplexity-refill { padding: .9rem 1rem; border-left: 3px solid var(--signal); background: var(--edition-panel); }
+.perplexity-usage table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .95rem; line-height: 1.55; }
+.perplexity-usage th, .perplexity-usage td { text-align: left; vertical-align: top; padding: .8rem; border-bottom: 1px solid var(--line); }
+.perplexity-usage th:first-child { width: 36%; }
+.perplexity-usage thead { background: var(--edition-panel); border-top: 1px solid var(--line); }
+.perplexity-usage ul, .perplexity-usage ol { padding-left: 1.3rem; }
+.perplexity-usage ul { list-style: disc; }
+.perplexity-usage ol { list-style: decimal; }
+.perplexity-usage li + li { margin-top: .55rem; }
+.ai-tools-profile-panel.perplexity-usage > .perplexity-disclosure { margin-top: 1.4rem; font-size: .9rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .perplexity-usage th, .perplexity-usage td { padding: .65rem .35rem; }
+  .perplexity-usage th:first-child { width: 38%; }
+}

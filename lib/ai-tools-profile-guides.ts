@@ -37,7 +37,7 @@ export const AI_PROFILE_GUIDES = [
     "trial": "Choose a public product policy with a recent revision. Ask for the date, a concise explanation and links to the primary policy. Open each link yourself and locate the supporting passage.",
     "criteria": "Check the publication dates, whether each citation supports the exact claim and whether the answer distinguishes conflicting sources. Track missing or paywalled evidence.",
     "alternative": "For private-document-only analysis or substantial offline drafting, compare tools designed for those tasks instead of paying for search capacity you do not need.",
-    "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you"
+    "sourceUrl": "https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity"
   },
   {
     "slug": "notebooklm",
