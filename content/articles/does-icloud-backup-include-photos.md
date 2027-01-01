@@ -1,7 +1,7 @@
 ---
-title: Does iCloud Backup Include Photos? It Depends on iCloud Photos
+title: Does iCloud Backup Include Photos? How to Check on Your iPhone
 slug: does-icloud-backup-include-photos
-deck: Your photo recovery route depends on whether iCloud Photos is enabled. Check what is synced, what is backed up and which copies to verify before an iPhone upgrade.
+deck: A successful backup can still leave your newest video on just one phone. Check where it went before you erase or trade in your iPhone.
 primaryCategory: digital-life
 contentType: explainer
 topics:
@@ -15,210 +15,154 @@ heroImage: /images/icloud-backup-photos.webp
 heroImageAlt: Generic smartphone photo library linked separately to a blue cloud sync layer and an amber device backup archive
 heroImageWidth: 1672
 heroImageHeight: 941
-shortAnswer: "**If iCloud Photos is on, your synced photos are stored in iCloud Photos and are not duplicated inside your normal iCloud device backup. If iCloud Photos is off, iCloud Backup may include the photos and videos stored on your iPhone.** Inclusion depends on your backup settings and a successful backup. [Apple’s explanation of backup contents](<https://support.apple.com/en-us/108770>), [photo-library backup controls](<https://support.apple.com/en-us/108922>)"
+shortAnswer: |-
+  **If iCloud Photos is on, iCloud Backup skips your photos and videos.** They sync separately. **If iCloud Photos is off, the backup can include them** when Photo Library is enabled and the backup finishes. Check **Settings → [your name] → iCloud → Photos → Sync this iPhone** to see which applies. [Apple explains what iCloud Backup saves](<https://support.apple.com/en-us/108770>).
 keyTakeaways:
-  - Check **iCloud Photos** and **iCloud Backup** separately.
-  - A photo visible on your phone is not proof that its original has finished uploading or downloading.
-  - Sync can help after device loss, but it can also carry a deletion to your other devices.
-  - Keep an independent archive of irreplaceable pictures before cleanup or a phone reset.
-introduction: That means replacing a phone and recovering an accidentally deleted photo are different problems. Before relying on either service, check which copies actually exist.
+  - With sync on, look for the specific photo on another synced device or in Photos on iCloud.com.
+  - With sync off, check Photo Library for the right iPhone and compare the backup time with when you saved the photo.
+  - Before deleting anything important, open a separate copy outside your synced library.
+introduction: |-
+  You record a video at 8 p.m. At 11 p.m., your iPhone finishes an iCloud backup. Can you safely hand in the phone the next morning? The answer depends on what happened in Photos, even if the backup succeeded.
 publishedAt: 2026-09-20
-informationCheckedAt: 2026-09-18
+updatedAt: 2027-01-01
+informationCheckedAt: 2027-01-01
 author: DECODISTA Editorial
-readingTime: 12
+readingTime: 7
 featured: true
 editorsPick: false
-seoTitle: Does iCloud Backup Include Photos? On vs Off Explained
-metaDescription: With iCloud Photos on, synced photos aren't in iCloud device backups. With it off, iCloud Backup may include them. Here's what to check before deleting.
+seoTitle: Does iCloud Backup Include Photos? How to Check on iPhone
+metaDescription: With iCloud Photos on, your library syncs separately. With it off, a backup can include photos. Check your newest pictures before erasing your iPhone.
 relatedArticles:
   - turn-off-icloud-photos-without-losing-photos-iphone
   - iphone-storage-full-icloud-has-space
+  - lost-iphone-find-my-lost-mode
 faqs:
-  - question: Does iCloud Backup include photos if iCloud Photos is off?
+  - question: Does iCloud Backup include photos if I just turned off iCloud Photos?
     id: photos-off
-    answer: It may include eligible photos stored on the device. Check Photo Library inclusion and confirm that the backup completed.
-  - question: Can I recover a deleted synced photo from an old device backup?
+    answer: |-
+      Changing the switch cannot add photos to a backup that already finished. Verify that the originals you want are on the phone, check Photo Library in this iPhone’s backup settings and let a new backup finish. Keep an exported copy while you make the change.
+  - question: Can an old iCloud backup bring back a deleted photo?
     id: deleted-photo-backup
-    answer: Do not assume so. Check Recently Deleted promptly, then any independent archives. The normal synced setup does not create a second photo copy inside device backup.
-  - question: Will my photos survive losing my iPhone?
+    answer: |-
+      If iCloud Photos was on, the device backup did not keep a second copy. Check Recently Deleted first. If sync was off, an available backup would need to contain the photo from before you deleted it. Protect newer data before considering a restore.
+  - question: Will I get my photos back if I lose my iPhone?
     id: lost-iphone
-    answer: Photos already uploaded to iCloud Photos, included in an available backup or exported separately provide recovery routes. A picture stored only on the lost phone has no verified second copy through those routes.
-  - question: Does optimisation reduce the quality of the cloud originals?
+    answer: |-
+      Start by [finding and locking the missing iPhone](/articles/lost-iphone-find-my-lost-mode). Look for uploaded photos on another device signed in to the same Apple Account. For photos that never synced, check for a backup that included them or an export you saved elsewhere.
+  - question: Does Optimize Storage reduce the quality of my iCloud originals?
     id: optimization-quality
-    answer: No. The space-saving versions are for device storage; iCloud Photos keeps the originals at full resolution. [Apple’s storage explanation](<https://support.apple.com/en-us/105061>)
-  - question: Does Download and Keep Originals make a separate backup?
+    answer: |-
+      No. iCloud Photos keeps the originals at full resolution. Your iPhone can keep smaller versions when it needs space.
+  - question: Does Download and Keep Originals give me a separate backup?
     id: downloaded-originals-backup
-    answer: No. It changes local storage within the synced setup. Use the archive workflow for a separate copy.
+    answer: |-
+      No. A full-size file in a synced library still follows library changes. Export it to a folder outside the library if you want a copy that survives a synced deletion.
 sourcesVerification: |-
-  Checked on **18 September 2026 (UTC)** against current Apple Support documentation. The links throughout the article support the product behaviour; the checklists and archive-verification advice are DECODISTA recommendations.
+  DECODISTA reviewed Apple’s documentation on **1 January 2027**. This is desk research. We did not perform a device restore, trade-in or deletion test. The evening video is an example. The file checks are our editorial recommendations.
 
-  This article is based on documentation review. No device migration, deletion or restoration test was performed, and no screenshots are presented as captured evidence.
+  The instructions use English iPhone labels. Menus can vary by software version. If you cannot access Photos on the web, use another trusted device already syncing with the same Apple Account.
 ---
 
-> **DECODISTA callout — Before deleting, clearing storage or erasing a phone:**
->
-> Verify the copies you depend on. Open important exported files from their destination and check recent uploads or the completed backup. Do not delete valuable photos to test whether another copy survives.
+## How to check whether your iPhone photos are backed up {#check-setup}
+
+### 1. Find the switch that decides where to look {#check-photo-sync}
+
+In **Settings**, tap **your name → iCloud → Photos**. Read the setting next to **Sync this iPhone**. Leave it as it is while you check. If you changed it recently, the current setting alone cannot tell you what an older backup contains.
+
+### 2. If sync is on, check the upload {#check-sync-status}
+
+1. Open **Photos → Collections** and tap your profile button. Check the library status under your name. On iOS 18, look for the profile button in Photos. On iOS 17 or earlier, scroll to the bottom of **Library → All Photos**.
+2. On another synced device or at [iCloud.com/photos](<https://www.icloud.com/photos/>), use the same Apple Account. Find the 8 p.m. video by date and play it. If you use a Shared Library, check which library you are viewing.
+3. If it is missing, keep the phone. Connect it to power and Wi-Fi and read the status message. A full iCloud account can stop uploads. [Apple’s sync troubleshooting guide](<https://support.apple.com/en-us/101559>) explains what to do for each message.
+
+**If uploads have been paused since 7 p.m.**, the 11 p.m. backup tells you nothing about the 8 p.m. video. Check the video itself before handing over the phone.
+
+### 3. If sync is off, check the backup {#check-device-backup}
+
+1. Go to **Settings → [your name] → iCloud → Storage**. Some versions say **Manage Account Storage**. Tap **Backups** and choose the iPhone you used to take the video.
+2. Look for **Photo Library** and check whether it is included. If you cannot confirm inclusion, copy the video separately before proceeding. See [Apple’s Photo Library instructions](<https://support.apple.com/en-us/108922>).
+3. Return to **Settings → [your name] → iCloud → iCloud Backup**. Read the date and time under **Back Up Now**. If the backup is too old and the video is still on your phone, [run a fresh backup on Wi-Fi](<https://support.apple.com/en-us/108366>) and wait for the time to update.
+
+**If the last backup finished at 7 p.m.**, it cannot contain the 8 p.m. video. An 11 p.m. backup could contain it if the library was included. The timestamp alone cannot confirm an individual file.
 
 ## iCloud Photos on vs off {#icloud-photos-on-vs-off}
 
-| Question | iCloud Photos ON | iCloud Photos OFF |
+| What you find | Where the photo could be | What to do next |
 | --- | --- | --- |
-| Where is the cloud photo collection? | In iCloud Photos, once uploads finish | Eligible on-device photos may be inside a completed device backup |
-| Are those photos also duplicated in normal iCloud Backup? | No | They can be included; check the device’s Photo Library backup setting |
-| How do photos return after replacement? | Through photo sync with the same Apple Account | Through restoration of a backup that contains them, or another verified transfer |
-| What should you verify first? | Sync status and actual cloud contents | Photo inclusion and the last successful backup |
-| Does this create an independent archive? | No | A device backup is a restore resource; do not treat it as a permanent photo archive |
+| Sync on, upload complete | In iCloud Photos | Open the item on a second device or the web. |
+| Sync on, upload paused | The newest file may still be only on this phone. | Resolve the pause or export the file directly. |
+| Sync off, Photo Library included | In a completed device backup made while the file was present | Check the backup date and keep the phone until you verify the transfer. |
+| Sync off, Photo Library excluded | New photos have no backup through these two services. | Copy the originals elsewhere before making changes. |
 
-The distinction comes from Apple’s [backup-contents documentation](<https://support.apple.com/en-us/108770>) and [guidance on photos after restoration](<https://support.apple.com/en-us/102325>). The practical checks are DECODISTA recommendations.
+## Why is Photo Library in Backups when iCloud.com looks empty? {#photos-vs-backup}
 
-## What iCloud Photos does—and what iCloud Backup does {#photos-vs-backup}
+[Photos on iCloud.com](<https://support.apple.com/guide/icloud/view-your-photos-and-videos-mm73262d11fe/icloud>) shows the library synced through iCloud Photos. A **Photo Library** entry under **Backups** describes photo data in a device backup. You cannot open that backup as an album on the website.
 
-**iCloud Photos** maintains a photo library across your devices. It stores originals at full resolution in iCloud, while changes made in Photos are synchronised. Uploading takes time, so enabling the feature is not the same as completing an upload. [Apple’s iCloud Photos guide](<https://support.apple.com/en-us/108782>)
+If sync was off, an empty web library is consistent with a backup that contains photos. If sync was on, check the account, library view and upload status before assuming anything is lost.
 
-**iCloud Backup** makes a restorable copy of eligible device information, such as settings and data that are not already synchronised to iCloud. It does not create another copy of the synced photo library. [Apple’s backup explanation](<https://support.apple.com/en-us/108770>)
+## Does an iPhone backup on a Mac or PC include photos? {#computer-backup}
 
-The relationship is:
+A computer backup can include photos taken on the iPhone and stored locally when iCloud Photos is off. [Apple lists two important exclusions](<https://support.apple.com/en-us/108771>) for computer backups.
 
-- **Photos ON:** iPhone photo library ↔ iCloud Photos. **iCloud Backup stores other eligible device data; synced photos are excluded.**
-- **Photos OFF:** eligible local iPhone photos → completed iCloud device backup, when included.
-- **Independent archive:** exported photo files → a separate computer or external drive outside the active synced library.
+- Photos already synced and stored in iCloud Photos are excluded.
+- Photos you synced **from** a Mac or PC to the iPhone are also excluded. Keep the source files on the computer.
 
-There is no extra photo-backup stage at the end of “iPhone → iCloud Photos → iCloud Backup”.
+If you want a folder of pictures you can open without restoring a phone, export the files separately.
 
-If the goal is to stop syncing photos on **one iPhone** while keeping the cloud library, the next decision is different: read [how to turn off iCloud Photos without losing photos](</articles/turn-off-icloud-photos-without-losing-photos-iphone>) before changing the device’s sync setting.
+## What happens if you delete a photo? {#deleting-a-photo}
 
-## What happens when you delete a photo? {#deleting-a-photo}
+> **DECODISTA callout — Before you delete a photo**
+>
+> With iCloud Photos on, a deletion reaches iCloud and your other synced devices. Apple warns that if you are over your iCloud storage limit, deleted items can disappear immediately, even from Recently Deleted. [Check the storage warning](<https://support.apple.com/en-us/108922>) and save a separate copy first.
 
-With iCloud Photos enabled, deleting an item in Photos also removes it from iCloud Photos and other devices using that synced library. Having a Mac or iPad connected to the same library does not, by itself, preserve a separate copy. [Apple’s deletion guidance](<https://support.apple.com/en-us/104967>)
+Already deleted something? Check **Photos → Collections → Utilities → Recently Deleted** immediately. Unlock the album if asked. Open the item, tap **Recover** and confirm. For several items, select them and use **More → Recover**. The usual recovery window is 30 days. For a Shared Library item, the person who added it must recover it. See Apple’s [recovery steps](<https://support.apple.com/en-us/124460>) and [Shared Library limits](<https://support.apple.com/en-us/104967>).
 
-The usual recovery route is **Recently Deleted**, where items are normally recoverable for 30 days. Permanently deleting them there removes that recovery option. [Apple’s recovery and deletion instructions](<https://support.apple.com/en-us/104967>)
+### Optimize Storage or Download and Keep Originals? {#optimize-vs-originals}
 
-**Important exception:** Apple’s current storage-management page says that if you exceed your iCloud storage limit, deleted photos and videos are removed immediately and are unavailable in Recently Deleted. Do not rely on a guaranteed 30-day safety window when cleaning up an over-limit account. [Apple’s storage warning](<https://support.apple.com/en-us/108922>)
+If you just need room on your phone, [check which storage is full](/articles/iphone-storage-full-icloud-has-space). With iCloud Photos enabled, **Optimize Storage** can save local space while keeping full-resolution originals in iCloud. In iCloud’s Photos settings on iOS 27 or later, tap **iPhone Storage** to find the option. On earlier versions, look for **Optimize iPhone Storage** on the Photos screen. [Apple’s storage guide](<https://support.apple.com/en-us/108782>) shows the choices.
 
-If iCloud Photos was off when a particular backup was made, that backup might contain an earlier photo. Its contents and availability still need verification. **Do not erase your current phone to investigate an old backup without first protecting its current data.** Apple likewise advises backing up current data before trying another restoration. [Apple’s missing-data guidance](<https://support.apple.com/en-us/102325>)
+Choose **Download and Keep Originals** if you have room for full-size files on the phone. Allow the downloads to finish. If you plan to stop syncing, follow our [guide to turning off iCloud Photos safely](/articles/turn-off-icloud-photos-without-losing-photos-iphone) before changing the switch.
 
-For synced photos, a successful device-backup message should never be your reason for assuming deletion is safe.
+## How to make a separate copy you can open {#independent-archive}
 
-## Optimize iPhone Storage vs Download and Keep Originals {#optimize-vs-originals}
+### Download to a computer or copy from the phone {#download-to-computer}
 
-| Setting | What it does | What it does not establish |
-| --- | --- | --- |
-| **Optimize iPhone Storage** | Lets the phone use smaller local versions when space is needed; full-resolution originals remain in iCloud Photos | That every original is available locally, especially offline |
-| **Download and Keep Originals** | Requests full-resolution copies on the iPhone as well as in iCloud | That downloading is finished, or that the copies are independent of library sync |
+For items already uploaded, open **iCloud.com/photos** on a computer. Select up to 1,000 items at a time. For files as captured, use **More → More Download Options → Unmodified Originals**. Save the download outside your synced photo library, preferably on a separate drive. If an edit matters, save the edited version too.
 
-These storage options are documented in Apple’s [photo-storage guide](<https://support.apple.com/en-us/105061>) and [archive instructions](<https://support.apple.com/en-us/108306>).
+For an item still on your iPhone, connect a compatible external drive. In Photos, select the item, tap **Share → Export Unmodified Originals**, then go back to **Locations** in Files if it opens in iCloud Drive. Choose the external drive and tap **Save**. [Apple’s download instructions](<https://support.apple.com/en-us/111762>) cover both routes.
 
-**DECODISTA recommendation:** For phone-space pressure, consider optimisation after checking uploads. Allow enough device capacity and download time if you need local originals. Neither choice should replace an independent archive. If your iPhone remains full despite unused iCloud capacity, see [why iPhone storage and iCloud storage differ](</articles/iphone-storage-full-icloud-has-space>) before buying more cloud storage.
+### Verify the files {#verify-archive}
 
-Changing this storage preference does not turn the iPhone’s Photos library into a separate collection immune to synced deletions.
+Open the destination folder directly. Unpack any ZIP files. Check an older photo, the newest photo and every irreplaceable item. Play a long video near the beginning and the end, with sound. A thumbnail alone cannot tell you whether the whole video opens.
 
-## What protects against what? {#protection-comparison}
+### Which copy protects against which loss? {#protection-comparison}
 
-This is DECODISTA’s practical interpretation of the documented behaviour. “Independent archive” means verified exported files stored separately, without automatically mirroring deletions from Photos.
+A synced library helps when a phone disappears. A device backup helps when you need to restore data it contains. A separate export protects the version you saved if you later delete the synced item by mistake.
 
-| Situation | iCloud Photos | Device backup with photos included | Independent archive |
-| --- | --- | --- | --- |
-| Phone lost, damaged or erased | Can supply photos already uploaded, provided you regain account access | Can restore photos actually present in that backup | Can supply the files you exported |
-| Photo deleted accidentally | Deletion syncs; recovery has the limits described above | An earlier copy may help, but do not assume it exists or remains available | Can preserve an exported copy if the archive itself was not changed |
-| Recent photos never uploaded or backed up | Does not establish a cloud copy of those items | Does not establish a copy of items absent from the backup | Helps only if those items were exported |
-| You want a fixed collection before cleanup | The active library continues changing | Check the particular backup; it is not a guaranteed permanent archive | A dated, verified export is suited to this purpose |
+## How to get your photos on a new iPhone {#new-iphone}
 
-No single “on” switch proves that all your pictures are recoverable.
+### If iCloud Photos was on {#new-iphone-with-photos}
 
-## What happens when you move to a new iPhone? {#new-iphone}
+Sign in to the same Apple Account and enable iCloud Photos on the replacement. Leave it on Wi-Fi and power while the library syncs. If older photos appear first, check [Apple’s guide to missing content after a restore](<https://support.apple.com/en-us/102325>) before trying another restore.
 
-### If you use iCloud Photos {#new-iphone-with-photos}
+### If iCloud Photos was off {#new-iphone-without-photos}
 
-Sign in to the same Apple Account and enable iCloud Photos. Your cloud library becomes available through Photos. It comes from the sync service, even if you also restored the phone’s settings and other data from a device backup. [Apple’s photo-access instructions](<https://support.apple.com/en-us/111762>)
+**Protect any new data on the replacement first.** Restoring an iCloud backup to an already configured iPhone requires erasing that phone. Avoid doing this just to check for one image.
 
-Keep the phone connected while the library loads. Photos can continue downloading after the initial device restoration. [Apple’s explanation of photos after restoration](<https://support.apple.com/en-us/102325>)
+During setup, go to **Transfer Your Apps & Data → From iCloud Backup**. Sign in and check the dates and sizes before selecting the backup from the old iPhone. Keep the replacement connected to Wi-Fi and power as it restores. [Apple’s restore guide](<https://support.apple.com/en-us/118105>) also covers computer backups.
 
-### If you do not use iCloud Photos {#new-iphone-without-photos}
+### Before you erase the old phone {#erase-vs-delete}
 
-Use a completed backup that includes the pictures, or a verified transfer from the old phone. During iPhone setup, Apple’s iCloud restoration flow lets you choose a backup by date and size. Content can continue restoring in the background. [Apple’s restoration instructions](<https://support.apple.com/en-us/118105>)
+Wait until you have opened the important photos and videos on the replacement. For a trade-in, follow [Apple’s handover steps](<https://support.apple.com/en-us/109511>). **Erase All Content and Settings** wipes the device and leaves your content in iCloud. Manually deleting synced photos can remove them everywhere.
 
-A backup made before an important event cannot establish that the event’s later photos were saved. Check dates, then inspect the new phone before retiring the old one.
+## Common mistakes when checking a backup {#common-mistakes}
 
-### Erasing the old phone is different from deleting its photos {#erase-vs-delete}
+- **Checking the wrong device.** Two iPhones on the same account can have separate backups. Match the device and date.
+- **Relying on a photo’s original date.** A picture taken last year but saved to this phone today could be missing from yesterday’s backup.
+- **Counting two synced screens as two independent copies.** Both screens can reflect the same deletion.
 
-Apple says **Erase All Content and Settings** removes the device’s content without deleting content already in iCloud. Manually deleting synced photos is different: it changes the cloud library too. Follow Apple’s handover procedure only after verifying your copies and the new phone. [Apple’s pre-sale and trade-in guidance](<https://support.apple.com/en-us/109511>)
+## Before a reset or trade-in {#pre-cleanup-checklist}
 
-Photos that never left the old phone still need protection before erasure.
-
-## How to check your current setup {#check-setup}
-
-Start with observation. Do not toggle sync off simply to see what happens.
-
-### 1. Check photo sync and local storage {#check-photo-sync}
-
-Open **Settings → your name → iCloud → Photos** and check the switch for syncing this iPhone.
-
-Apple’s current instructions put the storage choices under **iPhone Storage** on iOS 27 or later. On iOS 26 or earlier, the optimisation option appears directly in the Photos settings. Check whether you use optimisation or downloaded originals. [Apple’s current Photos settings](<https://support.apple.com/en-us/108782>), [storage settings](<https://support.apple.com/en-us/105061>)
-
-### 2. Check whether syncing has finished {#check-sync-status}
-
-On the current Photos interface, open **Collections**, then the profile button, and read the library status. A pause, storage warning or upload problem needs attention. Apple advises against turning iCloud Photos off as a sync fix. [Apple’s sync-status guidance](<https://support.apple.com/en-us/101559>)
-
-**DECODISTA recommendation:** Also inspect recent and important pictures at [iCloud Photos on the web](<https://www.icloud.com/photos/>) or another trusted synced device. Open several photos and play videos. A sample is a useful check, not proof that every item is present.
-
-### 3. Check the device backup {#check-device-backup}
-
-Open **Settings → your name → iCloud → iCloud Backup**. Check the last completed backup date. If you need a fresh backup, use **Back Up Now** on Wi-Fi and wait for completion. [Apple’s backup instructions](<https://support.apple.com/en-us/108366>)
-
-With iCloud Photos off, inspect **iCloud → Storage** or **Manage Account Storage → Backups → this iPhone → Photo Library** to check its backup inclusion. [Apple’s photo-library backup controls](<https://support.apple.com/en-us/108922>)
-
-A completed device backup and completed photo sync are separate checks.
-
-## How to create an independent photo archive {#independent-archive}
-
-The goal is a copy you can open outside the live Photos library.
-
-### A straightforward option: download to a computer {#download-to-computer}
-
-1. On your computer, sign in to [iCloud Photos](<https://www.icloud.com/photos/>).
-2. Select the photos and videos you want to preserve.
-3. Use the download options. Choose **Unmodified Originals** when you want the files as captured or imported.
-4. Save the downloaded files to a clearly named local folder, then copy that folder to an external drive.
-
-Apple documents browser downloads and their available formats. [Apple’s download guide](<https://support.apple.com/en-us/111762>)
-
-For an iPhone-to-drive route, Apple also documents downloading originals and exporting selected items to connected external storage. On a Mac, its archive guide describes exporting from Photos. [Apple’s archive instructions](<https://support.apple.com/en-us/108306>)
-
-### Verify the archive before relying on it {#verify-archive}
-
-**DECODISTA recommendations:**
-
-- Choose an actual local or external destination. Check that you have not simply saved into iCloud Drive by default.
-- Open files from that destination with the network disconnected. Play exported videos as well as opening photos.
-- Review the expected date range and look for failed or missing downloads.
-- If edits matter, preserve and inspect an edited version as well as the original.
-- Keep a second archive copy for irreplaceable material, preferably stored separately.
-- Record the export date and scope. Update the archive as new pictures arrive.
-
-An exported folder is not a promise to preserve the complete Photos experience, including every album, edit history or sharing feature. Decide whether you need the image files, the edited results or a fuller library backup before starting a large export.
-
-For Android and Google Photos—not Apple Photos—see how to [understand cloud and device copies in Google Photos](</articles/google-photos-android-undo-backup-keep-phone-photos>).
-
-## Pre-cleanup and pre-upgrade checklist {#pre-cleanup-checklist}
-
-- ☐ I know whether iCloud Photos is on.
-- ☐ I checked sync status and resolved outstanding warnings.
-- ☐ If I rely on device backup for photos, I checked photo inclusion and a completed backup date.
-- ☐ I can access the Apple Account and its verification methods during the move.
-- ☐ I exported irreplaceable items and opened the resulting files independently.
-- ☐ I checked recent and older photos, and played important videos on the destination.
-- ☐ I will keep the old phone intact until the new setup is verified.
-- ☐ I will use Apple’s handover procedure rather than manually deleting the synced library.
-
-If the move also affects two-factor authentication, [verify your authenticator before retiring a phone](</articles/google-authenticator-new-phone-codes-missing>).
-
-If a check fails, stop the cleanup and resolve it first.
-
-## Common mistakes {#common-mistakes}
-
-- **Seeing two iCloud switches and assuming two photo backups.** Check what each service contains.
-- **Treating thumbnails as proof of local originals.** Verify actual downloads.
-- **Deleting pictures to free phone space while expecting them to remain in iCloud Photos.** Consider the local storage setting instead.
-- **Assuming downloaded originals cannot be deleted through sync.** Export a separate archive.
-- **Testing with family photos.** Use a disposable image only.
-- **Changing sync settings immediately before a reset.** Establish and verify the intended recovery route first.
+1. Open your newest and most important files away from the old phone.
+2. Confirm that any separate export opens from its destination.
+3. Check for new photos or videos saved since the last transfer. If anything is missing or still uploading, keep the phone until you have a verified copy.
