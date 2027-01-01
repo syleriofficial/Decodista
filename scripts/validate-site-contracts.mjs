@@ -94,14 +94,15 @@ const notFound = read("app/not-found.tsx");
 const staticHeaders = read("public/_headers");
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { articles } = loadArticles(projectRoot);
-const icloudMetadataExperiment = read("content/articles/does-icloud-backup-include-photos.md");
-assert(icloudMetadataExperiment.includes("seoTitle: Does iCloud Backup Include Photos? On vs Off Explained") &&
-  icloudMetadataExperiment.includes("With iCloud Photos on, synced photos aren't in iCloud device backups.") &&
-  icloudMetadataExperiment.includes("With it off, iCloud Backup may include them."),
-  "iCloud search snippet must give the qualified on/off answer from Apple support");
-assert(icloudMetadataExperiment.includes("publishedAt: 2026-09-20") &&
-  icloudMetadataExperiment.includes("informationCheckedAt: 2026-09-18"),
-  "Metadata-only experiment must not falsify original publish or review dates");
+const icloudGuide = articles.find(article => article.slug === "does-icloud-backup-include-photos");
+assert(icloudGuide, "The iCloud Backup guide must remain available at its original URL");
+assert.equal(icloudGuide.seoTitle, "Does iCloud Backup Include Photos? How to Check on iPhone");
+assert.equal(icloudGuide.description,
+  "With iCloud Photos on, your library syncs separately. With it off, a backup can include photos. Check your newest pictures before erasing your iPhone.",
+  "The iCloud search snippet must explain both sync settings and qualify backup inclusion");
+assert.equal(icloudGuide.publishedDate, "2026-09-20", "Preserve the original iCloud guide publication date");
+assert.equal(icloudGuide.checkedDate, "2027-01-01", "Keep the verified Apple source review date");
+assert.equal(icloudGuide.updatedDate, "2027-01-01", "Record the substantive iCloud guide revision");
 
 const chromeSeoExperiment = read("content/articles/chrome-enhanced-protection-vs-standard-protection.md");
 assert(chromeSeoExperiment.includes('seoTitle: "Chrome Enhanced vs Standard Protection: Which Is Better?"') &&
