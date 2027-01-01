@@ -48,11 +48,11 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
   },
   {
     slug: "perplexity",
-    sourceUrl: "https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you",
-    sourceLabel: "Perplexity official plan comparison",
-    checkedOn: "2026-12-10",
-    findings: ["Standard offers basic search with limited advanced searches and uploads.","Pro expands research, model choice, file analysis and file/app creation.","Max extends advanced access; API access is billed separately."],
-    caveat: "Consumer AI Data Retention can be disabled to opt out of model improvement; memory settings are separate. The provider says Enterprise memory content is not used for model improvement. Check connected-app and third-party terms, and open cited sources to verify claims.",
+    sourceUrl: "https://www.perplexity.ai/help-center/en/articles/13838041-how-credits-work-on-perplexity",
+    sourceLabel: "Perplexity’s guide to credits and weekly usage",
+    checkedOn: "2027-01-01",
+    findings: ["Search uses no Computer credits. On paid individual Pro, check Usage → Included in Pro → Weekly limit for the percentage remaining and the next reset.","On Pro, Auto-refill is off by default. If enabled, its trigger is 500 credits. The refill amount controls each purchase, while the monthly refill limit controls total automatic purchases.","On paid individual Pro, once weekly usage runs out, Computer spends bonus credits before purchased credits. Check bonus expiry dates on the Usage page."],
+    caveat: "Check each citation against the original source. Before uploading private documents, review memory and AI Data Retention separately. On consumer accounts you can opt out of model improvement through AI Data Retention.",
   },
   {
     slug: "github-copilot",

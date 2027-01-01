@@ -10,6 +10,7 @@ import { AI_TOOLS, findAiTool, getCategoryLabel } from "@/lib/ai-tools";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { notFound, permanentRedirect } from "next/navigation";
 import "../ai-tools.css";
+import { PerplexityUsage } from "./perplexity-usage";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -120,6 +121,7 @@ export default async function AiToolProfilePage({ params }: PageProps) {
 
       <section className="ai-tools-profile-body wrap" aria-label={`${tool.name} profile details`}>
         <div className="ai-tools-profile-main">
+          {tool.slug === "perplexity" && <PerplexityUsage />}
           <section className="ai-tools-profile-panel" aria-labelledby="profile-uses-title">
             <span className="ai-tools-eyebrow">01 / Use cases</span>
             <h2 id="profile-uses-title">What people use {tool.name} for</h2>
