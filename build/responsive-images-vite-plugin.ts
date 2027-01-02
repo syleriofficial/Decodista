@@ -52,7 +52,10 @@ async function createVariants() {
 
     const originalBytes = (await stat(file)).size;
     const variants: Variant[] = [];
-    const candidateWidths = BREAKPOINTS.filter(size => size < width);
+    // Narrow reference photos can still serve a smaller image in a two-column layout.
+    const candidateWidths = width > 160 && width <= BREAKPOINTS[0]
+      ? [160]
+      : BREAKPOINTS.filter(size => size < width);
     for (const targetWidth of candidateWidths) {
       const relativeOutput = relative.replace(/\.webp$/i, "-w" + targetWidth + ".webp");
       const output = path.join(OUTPUT_DIR, relativeOutput);
