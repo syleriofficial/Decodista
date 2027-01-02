@@ -99,9 +99,9 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     slug: "midjourney",
     sourceUrl: "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
     sourceLabel: "Midjourney official plan comparison",
-    checkedOn: "2026-12-10",
-    findings: ["Generates images and videos from prompts.","Fast GPU allowances and Relax access vary by plan.","Stealth is limited to Pro and Mega and does not conceal creations in shared Discord rooms."],
-    caveat: "Creations are public and remixable by default. Pro and Mega offer Stealth, but shared Discord spaces remain visible and Stealth is not a no-training commitment. Midjourney discloses training on user text/image interactions and receives a broad perpetual license to inputs and outputs. Businesses above US$1 million annual revenue require Pro or Mega for asset ownership under the terms; third-party rights and legal copyright eligibility still apply.",
+    checkedOn: "2027-01-02",
+    findings: ["Create images from prompts and animate images into videos.","Fast GPU time and access to Relax mode vary by plan.","Only Pro and Mega include Stealth; shared Discord channels remain visible to participants."],
+    caveat: "Midjourney’s terms grant it a broad, perpetual licence covering inputs and outputs. Pro or Mega is required for asset ownership if you’re a company with annual revenue above US$1 million or an employee of one. Local law and other people’s rights still apply. Stealth controls public visibility and does not promise exclusion from model training.",
   },
   {
     slug: "notebooklm",

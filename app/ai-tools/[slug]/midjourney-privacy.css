@@ -1,0 +1,17 @@
+.midjourney-privacy { min-width: 0; }
+.midjourney-privacy h2 { scroll-margin-top: 7rem; }
+.midjourney-privacy h3 { margin: 1.4rem 0 .65rem; line-height: 1.35; font-size: 1.12rem; }
+.midjourney-privacy a { color: var(--signal); text-decoration: underline; text-underline-offset: 3px; }
+.midjourney-privacy table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 1.15rem 0; font-size: .88rem; line-height: 1.6; }
+.midjourney-privacy caption { text-align: left; font-weight: 700; margin-bottom: .65rem; }
+.midjourney-privacy th, .midjourney-privacy td { padding: .8rem; border: 1px solid var(--line); vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+.midjourney-privacy thead th { background: var(--edition-panel); }
+.midjourney-privacy thead th:first-child { width: 36%; }
+.midjourney-privacy tbody th { font-weight: 700; }
+.midjourney-privacy ol { padding-left: 1.3rem; margin: 1rem 0; font-size: .94rem; line-height: 1.75; }
+.midjourney-privacy li + li { margin-top: .65rem; }
+.midjourney-privacy .midjourney-warning { padding: .9rem 1rem; border-left: 3px solid var(--signal); background: var(--edition-panel); }
+.midjourney-privacy .midjourney-disclosure { font-size: .83rem; }
+@media (max-width: 420px) {
+  .midjourney-privacy th, .midjourney-privacy td { padding: .55rem .45rem; font-size: .82rem; }
+}

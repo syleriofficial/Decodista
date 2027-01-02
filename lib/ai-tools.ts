@@ -118,7 +118,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI image and video generation platform with plan-dependent GPU allowances and privacy controls.",
     useCases: ["Concept art", "Visual exploration", "Image generation"],
-    practicalNote: "Creations are public and remixable by default. Pro and Mega offer Stealth, but shared Discord spaces remain visible and Stealth is not a no-training commitment. Midjourney discloses training on user text/image interactions and receives a broad perpetual license to inputs and outputs. Businesses above US$1 million annual revenue require Pro or Mega for asset ownership under the terms; third-party rights and legal copyright eligibility still apply.",
+    practicalNote: "Upgrading to Pro or Mega won’t hide your old Midjourney images. Even with Stealth enabled for new prompts, earlier public work stays public until you change its visibility. Shared Discord channels remain visible to participants.",
     officialUrl: "https://www.midjourney.com/",
   },
   {

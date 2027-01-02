@@ -12,6 +12,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import "../ai-tools.css";
 import { ElevenLabsVoiceovers } from "./elevenlabs-voiceovers";
 import { PerplexityUsage } from "./perplexity-usage";
+import { MidjourneyPrivacy, midjourneyPrivacyMetadata } from "./midjourney-privacy";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -24,8 +25,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const tool = findAiTool(slug);
   if (!tool) return { title: "Tool not found", robots: { index: false, follow: true } };
   const searchReview = getAiProfileSearchReview(tool.slug);
-  const title = searchReview?.title ?? `${tool.name} — Overview, Uses & Alternatives`;
-  const description = searchReview?.description ?? `${tool.description} Explore common uses, key considerations and similar AI tools on DECODISTA.`;
+  const privacyMetadata = tool.slug === "midjourney" ? midjourneyPrivacyMetadata : undefined;
+  const title = privacyMetadata?.title ?? searchReview?.title ?? `${tool.name} — Overview, Uses & Alternatives`;
+  const description = privacyMetadata?.description ?? searchReview?.description ?? `${tool.description} Explore common uses, key considerations and similar AI tools on DECODISTA.`;
   return {
     title,
     description,
@@ -35,11 +37,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     robots: { index: isApprovedAiProfile(tool.slug) && Boolean(getAiProfileGuide(tool.slug)), follow: true },
     openGraph: {
       type: "website",
-      title: searchReview?.title ?? `${tool.name} | AI Tools | ${SITE_NAME}`,
+      title: privacyMetadata?.title ?? searchReview?.title ?? `${tool.name} | AI Tools | ${SITE_NAME}`,
       description,
       url: `/ai-tools/${tool.slug}`,
     },
-    twitter: { card: "summary", title: searchReview?.title ?? `${tool.name} | ${SITE_NAME}`, description },
+    twitter: { card: "summary", title: privacyMetadata?.title ?? searchReview?.title ?? `${tool.name} | ${SITE_NAME}`, description },
   };
 }
 
@@ -92,6 +94,11 @@ export default async function AiToolProfilePage({ params }: PageProps) {
             {tool.slug === "elevenlabs" && (
               <Link className="ai-tools-profile-text-link" href="#elevenlabs-cancellation">
                 Using voiceovers after cancellation ↓
+              </Link>
+            )}
+            {tool.slug === "midjourney" && (
+              <Link className="ai-tools-profile-text-link" href="#midjourney-image-privacy">
+                Make older images private ↓
               </Link>
             )}
             <div className="ai-tools-profile-actions">
@@ -151,6 +158,7 @@ export default async function AiToolProfilePage({ params }: PageProps) {
               Offerings and regional access can change.
             </p>
           </section>
+          {tool.slug === "midjourney" && <MidjourneyPrivacy />}
           {source && (
             <section className="ai-tools-profile-panel ai-tools-profile-evidence-panel" aria-labelledby="profile-sources-title">
               <span className="ai-tools-eyebrow">03 / Provider documentation</span>
@@ -160,6 +168,11 @@ export default async function AiToolProfilePage({ params }: PageProps) {
                 {source.findings.map((finding) => <li key={finding}>{finding}</li>)}
               </ul>
               <p className="ai-tools-evidence-caveat">{source.caveat}</p>
+              {tool.slug === "midjourney" && (
+                <a className="ai-tools-evidence-source" href="https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service" target="_blank" rel="noopener noreferrer">
+                  Midjourney terms of service <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              )}
               <AiEvidenceStatus checkedOn={source.checkedOn} />
               <a className="ai-tools-evidence-source" href={source.sourceUrl} target="_blank" rel="noopener noreferrer">
                 {source.sourceLabel} <ArrowUpRight size={16} aria-hidden="true" />

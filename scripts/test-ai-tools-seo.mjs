@@ -127,3 +127,21 @@ test("Phase 4A search-reviewed profiles have independent scoped metadata, plan c
   assert(profile.includes('searchReview?.title') && profile.includes('searchReview?.description') && profile.includes('searchReview.planCheck'));
   assert(profile.includes('id="profile-plan-check-title"') && profile.includes('href={pricing.pricingUrl}'));
 });
+
+test("Midjourney privacy guidance preserves its index-approved profile and dated plan source", async () => {
+  const profile = await readFile(new URL("../app/ai-tools/[slug]/page.tsx", import.meta.url), "utf8");
+  const privacy = await readFile(new URL("../app/ai-tools/[slug]/midjourney-privacy.tsx", import.meta.url), "utf8");
+  assert(profile.includes('tool.slug === "midjourney" && <MidjourneyPrivacy />'));
+  assert(profile.includes('tool.slug === "midjourney" ? midjourneyPrivacyMetadata : undefined'));
+  assert(profile.includes('href="#midjourney-image-privacy"'));
+  assert(privacy.includes('id="midjourney-image-privacy"'));
+  assert(privacy.includes('href="/ai-tools/pricing#plan-midjourney"'));
+  assert(privacy.includes('32019750070669-Stealth-Mode'));
+  assert(privacy.includes('has not tested these controls in a paid account'));
+  const price = AI_TOOL_PRICING.find(row => row.slug === "midjourney");
+  const evidence = AI_TOOL_EVIDENCE.find(row => row.slug === "midjourney");
+  assert.equal(price.checkedOn, "2027-01-02");
+  assert.equal(evidence.checkedOn, price.checkedOn);
+  assert(price.caution.includes("older public images manually"));
+  assert(findAiTool("midjourney").practicalNote.includes("earlier public work stays public"));
+});
