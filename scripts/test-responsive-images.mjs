@@ -27,7 +27,8 @@ for (const [src, entry] of assets) {
   for (const variant of variants) {
     assert(!seen.has(variant.width), "No duplicate srcset widths");
     seen.add(variant.width);
-    assert([320, 640, 960, 1280].includes(variant.width), "Width must be a supported breakpoint");
+    const supported = original.width <= 320 ? [160] : [320, 640, 960, 1280];
+    assert(supported.includes(variant.width), "Width must be a supported breakpoint for this source");
     assert(variant.width < original.width, "Do not upscale a source image");
     assert(variant.url.startsWith("/images/responsive/"), "Generated image path must be inside public/images/responsive");
     const relative = variant.url.slice(1);
