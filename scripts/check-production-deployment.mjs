@@ -1,3 +1,4 @@
+import { icloudGuideMetadata } from "./icloud-guide-contract.mjs";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { readAiToolsSeoInventory, inspectAiToolsSeo, matchesAiToolsIndexPolicy, hasApprovedAiToolsSitemap, isApprovedAiToolsRoute, GUIDED_AI_PROFILE_ROUTES, SEARCH_REVIEWED_AI_PROFILE_ROUTES } from "./ai-tools-seo-audit.mjs";
 
@@ -73,7 +74,7 @@ try {
 }
 const articlePath = "/articles/gmail-not-receiving-emails-google-storage-full";
 const chromeExperimentPath = "/articles/chrome-enhanced-protection-vs-standard-protection";
-const icloudExperimentPath = "/articles/does-icloud-backup-include-photos";
+const icloudExperimentPath = "/articles/" + icloudGuideMetadata.slug;
 const currentSections = ["/ai", "/how-to", "/security", "/digital-life"];
 const editorialSections = ["/reviews", "/science", "/apps-software"];
 const primaryNavigation = ["/ai-tools","/how-to","/reviews","/apps-software","/security","/latest"];
@@ -295,20 +296,24 @@ if (softwareHtml) {
   }
 }
 
-const icloudExperimentHtml = snapshots[icloudExperimentPath]?.body ?? "";
-if (icloudExperimentHtml) {
-  const head = icloudExperimentHtml.split("</head>", 1)[0];
-  check("iCloud Backup title answers on/off question",
-    /<title>[^<]*Does iCloud Backup Include Photos\? On vs Off Explained/.test(head),
-    "Search intent metadata must be readable from the response head");
+{
+  const icloudExperimentHtml = snapshots[icloudExperimentPath]?.body ?? "";
+  const canonical = new URL(icloudExperimentPath, base).toString();
+  const head = icloudExperimentHtml.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? "";
+  const seo = inspectAiToolsSeo(head, canonical);
+  const expectedTitle = icloudGuideMetadata.seoTitle + " | DECODISTA";
+  const descriptionTag = (head.match(/<meta\b[^>]*>/gi) ?? [])
+    .find(tag => /\sname=["']description["']/i.test(tag));
+  const description = descriptionTag?.match(/\scontent=(["'])(.*?)\1/i)?.[2];
+  check("iCloud Backup title matches the reviewed guide",
+    seo.title && seo.titleText === expectedTitle,
+    JSON.stringify({ expected: expectedTitle, actual: seo.titleText }));
   check("iCloud Backup description gives a qualified answer",
-    head.includes("With iCloud Photos on, synced photos aren") &&
-    head.includes("With it off, iCloud Backup may include them."),
-    "Description must distinguish syncing from conditional device backup inclusion");
+    seo.description && description === icloudGuideMetadata.description,
+    JSON.stringify({ expected: icloudGuideMetadata.description, actual: description ?? null }));
   check("iCloud original guide remains indexable with self-canonical",
-    head.includes('href="' + base + icloudExperimentPath + '"') &&
-    !/<meta\b[^>]*name="robots"[^>]*content="[^"]*noindex/.test(head),
-    "Metadata-only edit must preserve indexed URL and canonical");
+    seo.canonical && !seo.noindex,
+    "The guide must retain its canonical URL and allow indexing");
 }
 
 const chromeExperimentHtml = snapshots[chromeExperimentPath]?.body ?? "";

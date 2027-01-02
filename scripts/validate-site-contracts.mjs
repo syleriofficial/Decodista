@@ -1,3 +1,4 @@
+import { icloudGuideMetadata } from "./icloud-guide-contract.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -94,11 +95,10 @@ const notFound = read("app/not-found.tsx");
 const staticHeaders = read("public/_headers");
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const { articles } = loadArticles(projectRoot);
-const icloudGuide = articles.find(article => article.slug === "does-icloud-backup-include-photos");
+const icloudGuide = articles.find(article => article.slug === icloudGuideMetadata.slug);
 assert(icloudGuide, "The iCloud Backup guide must remain available at its original URL");
-assert.equal(icloudGuide.seoTitle, "Does iCloud Backup Include Photos? How to Check on iPhone");
-assert.equal(icloudGuide.description,
-  "With iCloud Photos on, your library syncs separately. With it off, a backup can include photos. Check your newest pictures before erasing your iPhone.",
+assert.equal(icloudGuide.seoTitle, icloudGuideMetadata.seoTitle);
+assert.equal(icloudGuide.description, icloudGuideMetadata.description,
   "The iCloud search snippet must explain both sync settings and qualify backup inclusion");
 assert.equal(icloudGuide.publishedDate, "2026-09-20", "Preserve the original iCloud guide publication date");
 assert.equal(icloudGuide.checkedDate, "2027-01-01", "Keep the verified Apple source review date");
