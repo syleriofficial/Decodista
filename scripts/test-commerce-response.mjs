@@ -53,3 +53,21 @@ test("multi-retailer response includes only validated selected-market offers", a
   const gb = await commerceResponse(req("market=GB"),combined,article).json();
   assert.deepEqual(gb.products[0].offers.map(offer=>offer.merchant),["Amazon"]);
 });
+
+test("keep capacity variants separate across markets and hide every pending listing", async () => {
+  const review = { category: "reviews", commerceProductIds: ["phone-256", "phone-512", "phone-pending"] };
+  const variants = [
+    { id: "phone-256", name: "Phone 256GB", offers: [catalog[0].offers[0]] },
+    { id: "phone-512", name: "Phone 512GB", offers: [catalog[0].offers[1]] },
+    { id: "phone-pending", name: "Pending", offers: [] }
+  ];
+  const read = async market => (await commerceResponse(req("market=" + market), variants, review).json()).products;
+  const us = await read("US");
+  const uk = await read("GB");
+  assert.deepEqual(us.map(p => p.id), ["phone-256", "phone-512"]);
+  assert.deepEqual(us.map(p => p.offers.length), [1, 0]);
+  assert.deepEqual(uk.map(p => p.offers.length), [0, 1]);
+  assert.deepEqual((await read("IN")).map(p => p.offers.length), [0, 0]);
+  const pending = variants.map(p => ({ ...p, offers: [] }));
+  assert.deepEqual((await commerceResponse(req("", "US"), pending, review).json()).products, []);
+});
