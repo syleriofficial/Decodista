@@ -56,9 +56,9 @@ export const AI_PROFILE_SEARCH_REVIEWS = [
   },
   {
     "slug": "gamma",
-    "title": "Gamma: AI Presentations, Export Formats & Credit Limits",
-    "description": "Evaluate Gamma for a short data-backed presentation. Check chart accuracy, editable delivery formats, branding and initial or recurring credit allowances.",
-    "planCheck": "Confirm whether the finished presentation must be editable in another application or may be delivered by link. Separate ordinary exports and revisions from generated changes; check which ones consume credits on your selected tier."
+    "title": "Gamma AI Presentations: PowerPoint Export & Watermark Fixes",
+    "description": "Export Gamma to PowerPoint or PDF, fix the watermark after upgrading, and check editable tables, fonts, credits and the right workspace.",
+    "planCheck": "Check the plan of the workspace that contains the presentation, the intended delivery format and whether the exported file must be unbranded. Ordinary exports and manual edits do not use AI credits."
   },
   {
     "slug": "descript",

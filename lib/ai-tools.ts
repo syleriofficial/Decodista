@@ -168,7 +168,7 @@ export const AI_TOOLS: readonly AiTool[] = [
     category: "design",
     description: "AI-assisted visual communication workspace for presentations, documents and web pages.",
     useCases: ["Presentations","Document layouts","Web pages"],
-    practicalNote: "Free starts with 400 non-renewing AI credits; manual editing and ordinary exports do not consume credits. Paid credits refill monthly with up to twice the plan allocation in rollover. Individual workspaces allow AI training by default and offer opt-out in Data Controls; Business and Enterprise exclude training automatically. Verify generated facts, asset rights and sharing settings.",
+    practicalNote: "Free starts with 400 non-renewing AI credits. Manual editing and ordinary exports do not use AI credits. Paid plan credits refill monthly, with unused plan credits rolling over up to twice the monthly allocation. Branding follows the presentation's workspace plan at export. Check data controls, asset rights and the accuracy of generated facts.",
     officialUrl: "https://gamma.app/",
   },
   {

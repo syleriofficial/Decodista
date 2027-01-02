@@ -131,9 +131,9 @@ export const AI_TOOL_EVIDENCE: readonly AiToolEvidence[] = [
     slug: "gamma",
     sourceUrl: "https://help.gamma.app/en/articles/7838093-how-do-i-create-a-new-presentation-document-or-webpage-in-gamma",
     sourceLabel: "Gamma Help: create presentations, documents and webpages",
-    checkedOn: "2026-12-10",
+    checkedOn: "2027-01-02",
     findings: ["Supports AI-generated presentations, documents, webpages and other visual assets.","Free supports up to ten slides per prompt and ordinary exports.","Paid tiers expand monthly AI credits, models, branding and publishing options."],
-    caveat: "Free starts with 400 non-renewing AI credits; manual editing and ordinary exports do not consume credits. Paid credits refill monthly with up to twice the plan allocation in rollover. Individual workspaces allow AI training by default and offer opt-out in Data Controls; Business and Enterprise exclude training automatically. Verify generated facts, asset rights and sharing settings.",
+    caveat: "Individual Free, Plus, Pro and Ultra workspaces allow model training by default and offer an opt-out for future use. Gamma excludes Team, Business and Enterprise workspace content from training. Check the applicable data controls and sharing permissions before uploading sensitive material.",
   },
   {
     slug: "lovable",
