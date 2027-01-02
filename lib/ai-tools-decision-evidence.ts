@@ -93,16 +93,16 @@ export const AI_DECISION_EVIDENCE: readonly AiDecisionEvidence[] = [
   {
     "slug": "midjourney",
     "dimension": "privacy",
-    "summary": "Stealth Mode is available on Pro and Mega plans. It concerns creation visibility, not a general promise of confidentiality or model-training exclusion.",
-    "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
-    "checkedOn": "2026-12-05"
+    "summary": "Stealth Mode is available on Pro and Mega plans. Website visibility must be changed manually for older public work. Shared Discord channels remain visible to participants. Stealth does not promise exclusion from training.",
+    "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/32019750070669-Stealth-Mode",
+    "checkedOn": "2027-01-02"
   },
   {
     "slug": "midjourney",
     "dimension": "rights",
-    "summary": "General commercial terms apply to subscriptions; businesses above US$1 million annual gross revenue require Pro or Mega for commercial use. Read the full terms before use.",
-    "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
-    "checkedOn": "2026-12-05"
+    "summary": "The terms require Pro or Mega for asset ownership if a company has annual revenue above US$1 million or the creator works for one. Local law and third-party rights still apply.",
+    "sourceUrl": "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
+    "checkedOn": "2027-01-02"
   },
   {
     "slug": "midjourney",

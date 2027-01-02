@@ -724,7 +724,19 @@ try {
       await noOverflow(page, "profile", view.width);
       await page.screenshot({ path: outputDir + "/" + view.label + "-profile.png", fullPage: true });
 
+      assert.equal(await page.locator(".midjourney-privacy").count(), 0);
+      await navigate(page, "/ai-tools/midjourney");
+      assert.equal(await page.locator("main h1").innerText(), "Midjourney");
+      const privacy = page.locator(".midjourney-privacy");
+      assert.equal(await privacy.count(), 1);
+      assert.equal(await privacy.locator("table tbody tr").count(), 3);
+      assert.equal(await privacy.locator('a[href="/ai-tools/pricing#plan-midjourney"]').count(), 1);
+      assert.equal(await page.locator('a[href="#midjourney-image-privacy"]').count(), 1);
+      assert((await page.title()).includes("How to Make Old Images Private"));
+      assert((await privacy.innerText()).includes("if you downgrade or cancel"));
+      await noOverflow(page, "Midjourney privacy", view.width);
       await navigate(page, "/ai-tools/pricing");
+      assert((await page.locator("#plan-midjourney").innerText()).includes("older public images manually"));
       assert.equal(await page.locator(".ai-tools-price-card").count(), 100,
         "Show all one hundred official-source pricing snapshots");
       assert.equal(await page.locator(".ai-tools-price-card .ai-tools-price-reviewed time").count(), 100,
