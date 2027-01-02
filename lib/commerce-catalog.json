@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "apple-iphone-17-256gb",
+    "name": "Apple iPhone 17 (256GB, new, unlocked)",
+    "offers": []
+  },
+  {
+    "id": "apple-iphone-17e-512gb",
+    "name": "Apple iPhone 17e (512GB, new, unlocked)",
+    "offers": []
+  },
+  {
+    "id": "apple-iphone-17e-256gb",
+    "name": "Apple iPhone 17e (256GB, new, unlocked)",
+    "offers": []
+  },
+  {
+    "id": "apple-iphone-17-512gb",
+    "name": "Apple iPhone 17 (512GB, new, unlocked)",
+    "offers": []
+  }
+]

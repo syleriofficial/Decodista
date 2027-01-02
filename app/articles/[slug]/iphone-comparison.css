@@ -1,0 +1,65 @@
+/* Confine the charts and calculator to the iPhone buying comparison. */
+.ip-review { --ip-blue: #2658cd; --ip-teal: #007d73; --ip-tint: color-mix(in srgb,var(--signal) 6%,var(--surface)); }
+html[data-theme="dark"] .ip-review { --ip-blue: #95afff; --ip-teal: #58d2bd; }
+.ip-review .ip-specs, .ip-review .ip-tool, .ip-review .ip-battery {
+  margin: 1.4rem 0 1.8rem; background:var(--surface); border:1px solid var(--line); padding:clamp(.8rem,3vw,1.5rem);
+  color:var(--ink); font:400 1rem/1.55 var(--font-ui); font-variant-numeric:tabular-nums; text-align:left;
+}
+.ip-review figcaption, .ip-review .ip-note, .ip-credit {
+  color:var(--muted); font:400 .875rem/1.55 var(--font-ui); margin:.85rem 0 0;
+}
+.ip-review .ip-note:first-child {margin:0 0 .8rem}
+.ip-pair,.ip-specs dl>div,.ip-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem}
+.ip-pair {text-align:center}
+.ip-photo {position:relative;aspect-ratio:3/4;background:var(--paper); margin-bottom:.65rem}
+.ip-photo img {object-fit:contain}
+.ip-pair strong {font-size:clamp(1.1rem,2vw,1.28rem)}
+.ip-credit {font-size:.79rem;margin-top:.1rem}
+.ip-specs dl {margin:.9rem 0 0;text-align:center}
+.ip-specs dl>div {row-gap:.22rem;border-top:1px solid var(--line);padding:.7rem 0}
+.ip-specs dd {margin:0;font-size:.95rem;font-weight:600;overflow-wrap:anywhere}
+.ip-specs dt {grid-column:1/-1; font-size:.82rem;color:var(--muted)}
+.ip-sr {position:absolute; width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ip-review .ip-tool {border-top:4px solid var(--ip-blue)}
+.ip-presets {display:flex;gap:.55rem;flex-wrap:wrap;margin:1rem 0}
+.ip-presets button {background:var(--ip-tint);border:1px solid var(--line);border-radius:.3rem;min-height:44px;cursor:pointer;color:var(--signal);font:650 .9rem/1.35 var(--font-ui);padding:.5rem .8rem}
+.ip-presets button:hover {border-color:var(--signal)}
+.ip-fields label {font-size:.87rem;font-weight:650;display:flex;flex-direction:column;justify-content:space-between;gap:.25rem}
+.ip-fields input,.ip-fields select {appearance:auto;display:block;width:100%;min-width:0;height:46px;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:.25rem;font:500 1rem/1.3 var(--font-ui);padding:8px 10px}
+.ip-tool :is(input,select,button):focus-visible { outline:3px solid var(--signal);outline-offset:3px }
+.ip-fields label:last-child {grid-column:1/-1}
+.ip-result {display:grid;gap:.3rem;margin:1.1rem 0 0;padding:1rem;background:var(--ip-tint);font-size:.95rem}
+.ip-result strong {color:var(--signal);font-size:1.2rem;line-height:1.3}
+.ip-scale {position:relative;height:12px;background:var(--line);margin-top:1.25rem}
+.ip-scale::after {content:"";position:absolute;top:-3px;bottom:-3px;left:50%;border-left:2px solid var(--ink)}
+.ip-scale>span,.ip-row div>span {height:100%;display:block;background:var(--ip-blue)}
+.ip-scale-labels {display:grid; grid-template-columns:repeat(3,1fr);font-size:.78rem;font-weight:650;margin-top:.3rem}
+.ip-scale-labels span:nth-child(2){text-align:center}
+.ip-scale-labels span:last-child{text-align:right}
+.ip-cap {display:flex; flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.3rem}
+.ip-cap strong {font-size:1.2rem}
+.ip-cap span {color:var(--muted);font-size:.82rem}
+.ip-test {border-top:1px solid var(--line);margin:.9rem 0;padding:.75rem 0 0}
+.ip-row {display:grid;grid-template-columns:6.2em 1fr 5.6em;align-items:center;gap:.6rem;margin-top:.45rem;font-size:.89rem}
+.ip-row div {background:var(--line);height:.78rem}
+.ip-row:last-child div>span {background:var(--ip-teal)}
+.ip-row b {text-align:right;white-space:nowrap}
+.ip-review .table-figure {margin:1.25rem 0;max-width:100%}
+.ip-review .table-scroll table {width:100%;min-width:0;table-layout:auto}
+.ip-review .table-scroll th,.ip-review .table-scroll td {padding:clamp(.36rem,1.5vw,.8rem);line-height:1.45}
+.ip-review .table-scroll td:first-child {font-weight:650}
+.ip-review .table-scroll td a {white-space:nowrap;display:inline-block;padding-block:.4rem}
+.ip-review .table-scroll-hint {display:none}
+@media(max-width:540px) {
+  .ip-review .ip-row {font-size:.8rem;gap:.3rem}
+  .ip-review .table-scroll table {font-size:.79rem}
+  .ip-review .table-scroll td:first-child {max-width:6rem}
+  .ip-specs dd {font-size:.86rem}
+  .ip-review .ip-presets button {font-size:.81rem;padding:.45rem .52rem;flex:1}
+  .ip-fields {gap:.6rem}
+  .ip-fields label {font-size:.81rem}
+}
+@media print {
+  .ip-tool, .ip-specs, .ip-battery { break-inside: avoid; print-color-adjust:exact }
+  .ip-presets {display:none}
+}

@@ -87,3 +87,18 @@ Add new assets and evidence before editorial approval; update this register when
 | --- | --- | --- |
 | `public/images/uploads/lost-android-phone-find-lock-erase.webp` | Original ChatGPT image generation created for DECODISTA on 29 December 2026 from a text-only prompt. Unbranded unattended phone and café cup; no supplied third-party photograph, logo, person, interface or screenshot. Optimized and metadata-stripped 1600×900 WebP; original SHA-256 `b7e746d355b0268b880cd90b087ee3b85895f1df8f931273786821da290c6665`, WebP SHA-256 `794d0561976f374519b5d106402e613f59f4b682cf5b347253383645d904a598`. AI origin disclosed in alt and article verification notes. [OpenAI Terms of Use](https://openai.com/policies/terms-of-use/) checked 29 December 2026: ownership of generated output as between the user and OpenAI, subject to applicable law and terms; no guarantee of exclusive rights or non-infringement. | Cleared on this documented editorial-use basis, subject to owner approval and final rendered visual review. |
 | `public/images/uploads/lost-iphone-find-my-lost-mode.webp` | Original ChatGPT image generation for DECODISTA, 1 January 2027, from a text prompt. An unbranded phone, lock and location pin on an imaginary street map. No third-party image, identifiable location, person or Apple interface. AI origin disclosed in alt text and verification notes. Original SHA-256 `68e951d848c79f06386568103504fec72489a1cda4ebb4464745b9158489c5a9`, optimized 1600×900 WebP SHA-256 `a8e9ba3cc0ce4412c6613e999d76662512a044b64111b180561bc4f209dc72e6`. | Created for editorial use on the lost iPhone guide. |
+
+## iPhone 17 and 17e comparison — January 2, 2027
+
+The original illustration for `public/images/uploads/iphone-17-vs-17e-256gb-vs-512gb.webp` was generated from a text prompt with OpenAI image generation. Its stylized phones, landscape and photo prints convey the choice between camera options and local storage. The illustration shows no identifiable people, logos, manufacturer UI or real camera samples. AI origin is disclosed in the article. Source PNG SHA-256 `064a73d01c7220633b7d8a3ef6fc0ed2acb0360a1ed2128f28199ded7a619a6a`. The optimized 1600×900 WebP has SHA-256 `3bae34586cf121b59236cbab7cb1c9b1964e28fae03f976a3218f70952668d51`.
+
+[OpenAI’s applicable terms](https://openai.com/policies/terms-of-use/) address output ownership between the user and OpenAI subject to applicable law and warn that similar outputs are possible. This record makes no claim of exclusivity or endorsement by Apple. Review the original and its crops before public release.
+
+### Rear-camera photographs · 2 January 2027
+
+These are separate reference photos from Wikimedia Commons. Each is shown uncropped and has its own author, source link and license in the figure. The files were retrieved at preview resolution and converted to WebP. No generative edits were made. No affiliation with Apple or photographer endorsement is implied.
+
+| Published asset | Photo and creator | Reuse and processing |
+| --- | --- | --- |
+| `public/images/editorial/iphone-17-rear.webp` | [IPhone 17 (Lavender) - Backside.jpg](https://commons.wikimedia.org/wiki/File:IPhone_17_(Lavender)_-_Backside.jpg) by AzureSaturn, December 23, 2025 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). WebP 717×1000, SHA-256 `1930ef84e79a4314c7c7167f63af0a457e08d3f770f08106527d50ce7252bc7c`. |
+| `public/images/editorial/iphone-17e-rear.webp` | [IPhone 17e backside.jpg](https://commons.wikimedia.org/wiki/File:IPhone_17e_backside.jpg) by 茅野ふたば, March 12, 2026 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This resized WebP and all its responsive sizes retain CC BY-SA 4.0. WebP 750×1000, SHA-256 `37c93395034355c245deb0be5c8910444c8a40030dac00498dc89612d58cae76`. |

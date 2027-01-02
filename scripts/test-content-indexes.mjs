@@ -77,3 +77,49 @@ test("Reused UTC date formatter preserves published date labels", () => {
     assert.equal(formatDate(date), expected);
   }
 });
+
+const calculator = await import(dataUrl(transpile(await readFile(new URL("../lib/phone-storage.ts", import.meta.url), "utf8"))));
+const { storageEstimate, examples } = calculator;
+
+test("Phone storage examples agree with both worked totals in the review", () => {
+  assert.match(storageEstimate(examples.weekend).detail, /170GB peak use .* 190GB/);
+  assert.match(storageEstimate(examples.travel).detail, /270GB peak use .* 290GB/);
+  assert.match(storageEstimate(["150", "15", "5", "35", "0"]).title, /512GB/);
+});
+test("Phone storage estimate treats capacity boundaries and decimals consistently", () => {
+  const answer = n => storageEstimate([n, "0", "1", "0", "0"]);
+  assert.match(answer("256").title, /fits 256GB/);
+  assert.match(answer("256.1").title, /Plan for 512GB/);
+  assert.match(answer("256,1").title, /Plan for 512GB/);
+  assert.match(answer("512").detail, /exactly/);
+  assert.match(answer("512.1").title, /exceeds 512GB/);
+  assert.equal(answer("9999").percent, 100);
+  assert.equal(answer("0").percent, 0);
+});
+test("Phone storage never recommends a model with invalid inputs", () => {
+  for (const v of ["", " ", "NaN", "-1", "Infinity", "1e2", "3.21", "256GB"]) {
+    assert.equal(storageEstimate([v, "10", "3", "0", "0"]).title, "Check your entries");
+  }
+  for (const years of ["0", "2.5", "8"]) {
+    assert.equal(storageEstimate(["100", "10", years, "0", "0"]).title, "Check your entries");
+  }
+});
+test("The iPhone review retains its section anchors and compatible product IDs", () => {
+  const item = getArticle("iphone-17-vs-17e-256gb-vs-512gb");
+  assert.equal(item.category, "reviews");
+  assert.ok(item.tags.includes("review-category:phones") && item.tags.includes("review-format:research-based"));
+  assert.ok(!item.tags.includes("review-format:hands-on"));
+  for (const id of ["phones-side-by-side", "storage-calculator", "battery-tests"]) {
+    assert.equal(item.content.filter(b => b.type === "heading" && b.level === 2 && b.id === id).length, 1);
+  }
+  for (const id of ["apple-iphone-17-256gb", "apple-iphone-17-512gb", "apple-iphone-17e-256gb", "apple-iphone-17e-512gb"]) {
+    assert.ok(item.commerceProductIds.includes(id));
+  }
+});
+test("Phone comparison photos remain locally available as WebP", async () => {
+  for (const name of ["iphone-17-rear", "iphone-17e-rear"]) {
+    const bytes = await readFile(new URL("../public/images/editorial/" + name + ".webp", import.meta.url));
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+    assert.ok(bytes.length > 1024);
+  }
+});

@@ -25,11 +25,15 @@ export function CommerceOffers({ articleSlug }: { articleSlug: string }) {
   if (!result?.products.length) return null;
   const markets = [...new Set(result.products.flatMap(product => product.markets))].sort();
   const selected = market ?? result.market ?? "";
+  const visibleOffers = result.products.flatMap(product => product.offers.filter(offer => offer.market === selected));
+  const disclosures = [...new Set(visibleOffers.map(offer => offer.disclosure))];
   return (
     <aside className="article-callout" aria-label="Where to buy">
       <h2>Where to buy</h2>
-      <p>We may earn a commission from qualifying purchases made through these links.</p>
-      {result.products.some(product => product.offers.some(offer => offer.merchant === "Amazon")) && <p>As an Amazon Associate we earn from qualifying purchases.</p>}
+      {disclosures.length > 0 && <div aria-live="polite">
+        <p><strong>Ad · Affiliate links</strong></p>
+        {disclosures.map(disclosure => <p key={disclosure}>{disclosure}</p>)}
+      </div>}
       <label>Shopping country{" "}
         <select value={markets.includes(selected) ? selected : ""} onChange={event => {
           setResult(previous => previous ? { ...previous, products: previous.products.map(product => ({ ...product, offers: [] })) } : null);
@@ -44,7 +48,7 @@ export function CommerceOffers({ articleSlug }: { articleSlug: string }) {
           <strong>{product.name}</strong>{" — "}
           {product.offers.some(offer => offer.market === selected)
             ? product.offers.filter(offer => offer.market === selected).map(offer =>
-              <div key={offer.merchant}><a href={offer.href} rel={offer.rel} target="_blank">Check price on {offer.merchant} ({regionNames.of(offer.market)})</a></div>)
+              <div key={offer.merchant}><a href={offer.href} rel={offer.rel} target="_blank">Check price on {offer.merchant} ({regionNames.of(offer.market)}) · Ad</a></div>)
             : "No verified purchase link for this market."}
         </li>)}
       </ul>

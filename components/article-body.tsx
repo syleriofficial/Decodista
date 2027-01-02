@@ -1,5 +1,5 @@
 import { ResponsiveImage } from "@/components/responsive-image";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "@/components/app-link";
 import type { ContentBlock, RichText } from "@/lib/content";
 
@@ -28,13 +28,13 @@ export function RichTextContent({ content }: { content: RichText }) {
   });
 }
 
-export function ArticleBody({ blocks, className = "" }: { blocks: ContentBlock[]; className?: string }) {
+export function ArticleBody({ blocks, className = "", afterHeading }: { blocks: ContentBlock[]; className?: string; afterHeading?: Record<string, ReactNode> }) {
   return (
     <div className={`article-prose ${className}`.trim()}>
       {blocks.map((block, index) => {
         switch (block.type) {
           case "heading":
-            return block.level === 2 ? <h2 key={block.id} id={block.id}>{block.text}</h2> : <h3 key={block.id} id={block.id}>{block.text}</h3>;
+            return block.level === 2 ? <Fragment key={block.id}><h2 id={block.id}>{block.text}</h2>{afterHeading && Object.hasOwn(afterHeading, block.id) ? afterHeading[block.id] : null}</Fragment> : <h3 key={block.id} id={block.id}>{block.text}</h3>;
           case "paragraph":
             return <p key={index}><RichTextContent content={block.text} /></p>;
           case "list": {

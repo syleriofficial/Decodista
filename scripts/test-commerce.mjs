@@ -100,3 +100,15 @@ test("eBay strict destination and tracking validation", () => {
   const de = {...ebay, market:"DE", url:ebay.url.replace("www.ebay.com","www.ebay.de").replace("711-53200-19255-0","707-53477-19255-0")};
   assert.equal(validateOffer(de).market,"DE");
 });
+
+test("Amazon US simple text link keeps only the reviewed path, ASIN and tag", () => {
+  const direct = { ...us, url: us.url.replace("?tag=", "/ref=nosim?tag=") };
+  const result = validateOffer(direct);
+  assert.equal(result.href, direct.url);
+  assert.equal(result.disclosure, "As an Amazon Associate I earn from qualifying purchases.");
+  for (const url of [direct.url + "&extra=1", direct.url.replace("nosim", "other"),
+      direct.url.replace("nosim", "nosim/redirect"), direct.url.replace(us.asin, gb.asin)]) {
+    assert.equal(validateOffer({ ...direct, url }), null);
+  }
+  assert.equal(validateOffer({ ...gb, url: gb.url.replace("?tag=", "/ref=nosim?tag=") }), null);
+});

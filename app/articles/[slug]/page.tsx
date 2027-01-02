@@ -4,10 +4,15 @@ import Link from "@/components/app-link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ArticleBody, RichTextContent } from "@/components/article-body";
+import { iphoneReviewFigures } from "@/components/iphone-review-figures";
+import "./iphone-comparison.css";
 import { CommerceOffers } from "@/components/commerce-offers";
 import { ArticleCard } from "@/components/article-card";
 import { articles, formatDate, getArticle, getArticleTopicHubs, getRelatedArticles } from "@/lib/content";
 import { CATEGORY_MAP, CONTENT_TYPE_MAP, SITE_NAME, SITE_URL } from "@/lib/site";
+
+// Keep archive filter keys out of visible topics, Open Graph and Article keywords.
+const publicTopics = (tags: string[]) => tags.filter(tag => !/^review-(category|format):/i.test(tag.trim()));
 
 export function generateStaticParams() {
   return articles.map(({ slug }) => ({ slug }));
@@ -32,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ...(hasMeaningfulUpdate ? { modifiedTime: article.updatedDate } : {}),
       authors: [article.author],
       section: CATEGORY_MAP[article.category].name,
-      tags: article.tags,
+      tags: publicTopics(article.tags),
       images: [{
         url: article.featuredImage,
         alt: article.featuredImageAlt,
@@ -63,10 +68,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const category = CATEGORY_MAP[article.category];
   const contentType = CONTENT_TYPE_MAP[article.contentType];
+  const phoneReview = article.slug === "iphone-17-vs-17e-256gb-vs-512gb";
+  const researchReview = article.category === "reviews" && article.tags.includes("review-format:research-based");
   const heroCaptionSeparator = /[.!?…]$/.test(article.featuredImageAlt) ? " " : ". ";
   // Editorial art illustrates a subject; it is not photographic evidence or
   // a screenshot of the product. Incident illustrations need extra precision.
-  const artworkDisclosure = article.slug === "openai-agent-leak-53-chatgpt-user-images"
+  const artworkDisclosure = phoneReview ? "AI-generated cover illustration. Product photographs appear below." : article.slug === "openai-agent-leak-53-chatgpt-user-images"
     ? "This is fictional artwork, not a photograph or depiction of actual OpenAI facilities or systems."
     : article.slug === "best-pdf-editors-without-subscription"
       ? "AI-generated editorial illustration: Decodista / OpenAI image generation. Not an authentic software screenshot or evidence of product testing."
@@ -118,7 +125,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     },
     mainEntityOfPage: `${SITE_URL}/articles/${article.slug}`,
     articleSection: category.name,
-    keywords: article.tags.join(", "),
+    keywords: publicTopics(article.tags).join(", "),
     isAccessibleForFree: true,
     inLanguage: "en",
   };
@@ -145,7 +152,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <Link className="category-label" href={`/${article.category}`}>{category.name}</Link>
             {article.contentType === "how-to"
               ? <Link className="content-type-label" href="/how-to">{contentType.name}</Link>
-              : <span className="content-type-label">{contentType.name}</span>}
+              : <span className="content-type-label">{researchReview ? "Research-based review" : contentType.name}</span>}
           </div>
           <h1>{article.title}</h1>
           <p className="standfirst">{article.standfirst}</p>
@@ -186,7 +193,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <strong>In this article</strong>
               <ol>{toc.map((item) => item.type === "heading" && <li key={item.id}><a href={`#${item.id}`}>{item.text}</a></li>)}</ol>
             </nav>}
-            <ArticleBody blocks={mainBlocks} />
+            <ArticleBody blocks={mainBlocks} className={phoneReview ? "ip-review" : ""} afterHeading={phoneReview ? iphoneReviewFigures() : undefined} />
             <aside className="article-side-note"><span>DECODISTA</span><p>Clear context. Practical choices. No manufactured urgency.</p></aside>
           </div>
 
@@ -225,7 +232,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
 
         <footer className="article-footer wrap">
-          <div className="tag-list" aria-label="Article topics">{article.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+          <div className="tag-list" aria-label="Article topics">{publicTopics(article.tags).map((tag) => <span key={tag}>{tag}</span>)}</div>
           {(newer || older) && <nav className="article-navigation" aria-label="Newer and older articles">
             {newer ? <Link href={`/articles/${newer.slug}`}><ArrowLeft aria-hidden="true" /><span><small>Newer article</small>{newer.title}</span></Link> : <span />}
             {older && <Link href={`/articles/${older.slug}`}><span><small>Older article</small>{older.title}</span><ArrowRight aria-hidden="true" /></Link>}
