@@ -145,3 +145,26 @@ test("Midjourney privacy guidance preserves its index-approved profile and dated
   assert(price.caution.includes("older public images manually"));
   assert(findAiTool("midjourney").practicalNote.includes("earlier public work stays public"));
 });
+
+test("Gamma export and watermark guide preserves the approved profile and separate source evidence", async () => {
+  const profile = await readFile(new URL("../app/ai-tools/[slug]/page.tsx", import.meta.url), "utf8");
+  const exportGuide = await readFile(new URL("../app/ai-tools/[slug]/gamma-export.tsx", import.meta.url), "utf8");
+  const { getAiProfileSearchReview, isApprovedAiProfile } = await loadTs("lib/ai-tools-index-policy.ts");
+  const { getAiProfileGuide } = await loadTs("lib/ai-tools-profile-guides.ts");
+  assert(isApprovedAiProfile("gamma"));
+  assert.equal(getAiProfileSearchReview("gamma").title, "Gamma AI Presentations: PowerPoint Export & Watermark Fixes");
+  assert(profile.includes('tool.slug === "gamma" && <GammaExport />'));
+  assert(profile.includes('href="#gamma-export"') && profile.includes('href="#gamma-watermark"'));
+  assert(exportGuide.includes('id="gamma-export"') && exportGuide.includes('id="gamma-watermark"'));
+  assert(exportGuide.includes('href="/ai-tools/pricing#plan-gamma"'));
+  assert(exportGuide.includes("8022861-what-s-the-easiest-way-to-export-my-gamma"));
+  assert(exportGuide.includes("11047226-how-do-collaboration-and-sharing-settings-work-in-gamma"));
+  assert(exportGuide.includes("Decodista has not tested exports in a signed-in Gamma workspace."));
+  const evidence = AI_TOOL_EVIDENCE.find(row => row.slug === "gamma");
+  const price = AI_TOOL_PRICING.find(row => row.slug === "gamma");
+  assert.equal(evidence.sourceUrl, getAiProfileGuide("gamma").sourceUrl);
+  assert.equal(evidence.checkedOn, "2027-01-02");
+  assert.equal(price.checkedOn, evidence.checkedOn);
+  assert.equal(price.access, "free");
+  assert(price.caution.includes("An upgrade will not change old downloads"));
+});

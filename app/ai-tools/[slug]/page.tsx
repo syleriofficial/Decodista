@@ -13,6 +13,7 @@ import "../ai-tools.css";
 import { ElevenLabsVoiceovers } from "./elevenlabs-voiceovers";
 import { PerplexityUsage } from "./perplexity-usage";
 import { MidjourneyPrivacy, midjourneyPrivacyMetadata } from "./midjourney-privacy";
+import { GammaExport } from "./gamma-export";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -101,6 +102,12 @@ export default async function AiToolProfilePage({ params }: PageProps) {
                 Make older images private ↓
               </Link>
             )}
+            {tool.slug === "gamma" && (
+              <nav className="gamma-export-jumps" aria-label="Gamma export guide">
+                <Link className="ai-tools-profile-text-link" href="#gamma-export">PowerPoint and PDF exports ↓</Link>
+                <Link className="ai-tools-profile-text-link" href="#gamma-watermark">Fix watermark after upgrading ↓</Link>
+              </nav>
+            )}
             <div className="ai-tools-profile-actions">
               <a className="ai-tools-primary-action" href={tool.officialUrl} target="_blank" rel="noopener noreferrer">
                 Official website <ArrowUpRight size={17} aria-hidden="true" />
@@ -159,6 +166,7 @@ export default async function AiToolProfilePage({ params }: PageProps) {
             </p>
           </section>
           {tool.slug === "midjourney" && <MidjourneyPrivacy />}
+          {tool.slug === "gamma" && <GammaExport />}
           {source && (
             <section className="ai-tools-profile-panel ai-tools-profile-evidence-panel" aria-labelledby="profile-sources-title">
               <span className="ai-tools-eyebrow">03 / Provider documentation</span>
