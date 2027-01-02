@@ -26,7 +26,8 @@ export function storageEstimate(values: string[]) {
 
 // Restrict all reads and writes to this widget. No storage, analytics or network requests.
 export function connectStorage(root: HTMLElement) {
-  const fields = Array.from(root.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-storage-field]"));
+  // Input and select controls share a value, but DOM and Workers disagree on select.remove().
+  const fields = Array.from(root.querySelectorAll<HTMLElement & { value: string }>("[data-storage-field]"));
   const heading = root.querySelector<HTMLElement>("[data-result-title]")!;
   const detail = root.querySelector<HTMLElement>("[data-result-detail]")!;
   const fill = root.querySelector<HTMLElement>("[data-estimate-fill]")!;
