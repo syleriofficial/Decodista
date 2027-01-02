@@ -6,6 +6,9 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ArticleBody, RichTextContent } from "@/components/article-body";
 import { iphoneReviewFigures } from "@/components/iphone-review-figures";
 import "./iphone-comparison.css";
+import { PsCalculator } from "@/components/ps5-calculator";
+import { PsPhotos } from "@/components/ps5-photos";
+import "./ps5-cost.css";
 import { CommerceOffers } from "@/components/commerce-offers";
 import { ArticleCard } from "@/components/article-card";
 import { articles, formatDate, getArticle, getArticleTopicHubs, getRelatedArticles } from "@/lib/content";
@@ -69,11 +72,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const category = CATEGORY_MAP[article.category];
   const contentType = CONTENT_TYPE_MAP[article.contentType];
   const phoneReview = article.slug === "iphone-17-vs-17e-256gb-vs-512gb";
+  const psReview = article.slug === "ps5-disc-vs-digital";
+  const figures = psReview ? { "cost-calculator": <PsCalculator />, "adding-a-drive": <PsPhotos /> } : phoneReview ? iphoneReviewFigures() : undefined;
   const researchReview = article.category === "reviews" && article.tags.includes("review-format:research-based");
   const heroCaptionSeparator = /[.!?…]$/.test(article.featuredImageAlt) ? " " : ". ";
   // Editorial art illustrates a subject; it is not photographic evidence or
   // a screenshot of the product. Incident illustrations need extra precision.
-  const artworkDisclosure = phoneReview ? "AI-generated cover illustration. Product photographs appear below." : article.slug === "openai-agent-leak-53-chatgpt-user-images"
+  const artworkDisclosure = psReview ? "AI-generated editorial illustration by DECODISTA using OpenAI." : phoneReview ? "AI-generated cover illustration. Product photographs appear below." : article.slug === "openai-agent-leak-53-chatgpt-user-images"
     ? "This is fictional artwork, not a photograph or depiction of actual OpenAI facilities or systems."
     : article.slug === "best-pdf-editors-without-subscription"
       ? "AI-generated editorial illustration: Decodista / OpenAI image generation. Not an authentic software screenshot or evidence of product testing."
@@ -193,7 +198,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <strong>In this article</strong>
               <ol>{toc.map((item) => item.type === "heading" && <li key={item.id}><a href={`#${item.id}`}>{item.text}</a></li>)}</ol>
             </nav>}
-            <ArticleBody blocks={mainBlocks} className={phoneReview ? "ip-review" : ""} afterHeading={phoneReview ? iphoneReviewFigures() : undefined} />
+            <ArticleBody blocks={mainBlocks} className={psReview ? "ps-review" : phoneReview ? "ip-review" : ""} afterHeading={figures} />
             <aside className="article-side-note"><span>DECODISTA</span><p>Clear context. Practical choices. No manufactured urgency.</p></aside>
           </div>
 

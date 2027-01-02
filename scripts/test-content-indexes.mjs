@@ -123,3 +123,98 @@ test("Phone comparison photos remain locally available as WebP", async () => {
     assert.ok(bytes.length > 1024);
   }
 });
+
+const { psPrices, psCost, psSample } = await import(dataUrl(transpile(await readFile(new URL("../lib/ps5-cost.ts", import.meta.url), "utf8"))));
+
+test("PS5 calculator picks the cheaper digital sale on both consoles", () => {
+  const {hardware} = psPrices.US;
+  const games = psPrices.US.games.slice(0,6);
+  const a = psCost("US", hardware, games);
+  assert.equal(a.digital, "$699.57");
+  assert.equal(a.disc, "$739.57");
+  assert.equal(a.title, "Digital Edition saves $40");
+  assert.equal(a.percent, 20);
+  assert.match(a.later, /\$679\.98.*\$29\.99/);
+  const tie = psCost("US", hardware, [...games,"40","0",""]);
+  assert.equal(tie.title, "Both cost the same");
+  assert.equal(tie.disc, tie.digital);
+  assert.equal(tie.percent, 100);
+});
+test("PS5 calculator distinguishes missing discs, free discs and net resale", () => {
+  const cost = (...games) => psCost("US", psPrices.US.hardware, games);
+  assert.equal(cost("80","","").title,"Digital Edition saves $50");
+  assert.equal(cost("80","0","").title,"Disc model saves $30");
+  assert.equal(cost("80","75","45.01").title,"Disc model saves $0.01");
+  assert.equal(cost("80","75","44.99").title,"Digital Edition saves $0.01");
+  assert.equal(cost("30","40","").percent,0);
+  assert.equal(cost("1000","0","").percent,100);
+  assert.equal(cost("","","").digital,"$599.99");
+});
+test("UK and custom console price differences stay independent of the US sample", () => {
+  const uk=psCost("UK",psPrices.UK.hardware,[]);
+  assert.match(uk.later,/£589\.98.*£19\.99/);
+  assert.deepEqual(Object.keys(psPrices), ["US", "UK"]);
+  const tie = psCost("UK", psPrices.UK.hardware, Array(5).fill(["30","20",""]).flat());
+  assert.equal(tie.title, "Both cost the same");
+  assert.equal(tie.disc, "£669.99");
+  assert.equal(psCost("UK", ["550","450",""], []).title, "Disc model saves £100");
+  assert.equal(psCost("UK", ["550","450",""], []).later, "");
+  assert.equal(psCost("UK",["450","450",""],[]).title,"Both cost the same");
+  assert.equal(psCost("US",["0","79.99",""],Array(8).fill(["20","10",""]).flat()).title,"Disc model saves $0.01");
+});
+test("PS5 calculator rejects incomplete amounts, invalid resale and malformed entries", () => {
+  for (const row of [["","34",""],["90","","1"],["99","30","60"],["1","2"],["1e9","",""],["-4","0","0"],["5.055","",""],["1,000","50",""]]) {
+    assert.equal(psCost("US",psPrices.US.hardware,row).title,"Check the prices");
+  }
+  assert.equal(psCost("US",["","500",""],[]).title,"Check the prices");
+});
+test("PS5 article is a Gaming research comparison with an accessible calculator fallback", () => {
+  const a=getArticle("ps5-disc-vs-digital");
+  assert.equal(a.category,"reviews");
+  assert.ok(["review-category:gaming","review-format:comparisons","review-format:research-based"].every(t=>a.tags.includes(t)));
+  assert.ok(!a.tags.includes("review-format:hands-on"));
+  assert.equal(a.content.filter(b=>b.type==="heading"&&b.id==="cost-calculator"&&b.level===2).length,1);
+  assert.match(JSON.stringify(a.content),/work it out by hand/);
+});
+test("PS5 six-game costs accumulate once and match the linked price table", () => {
+  const {hardware, games} = psPrices.US;
+  const a = psCost("US", hardware, games);
+  assert.equal(a.title, "Disc model saves $40.60");
+  assert.deepEqual(a.timeline.map(x=>[x.digital,x.disc,x.lead]), [
+    ["$699.57", "$739.57", "Digital by $40"],
+    ["$836.15", "$804.55", "Disc by $31.60"],
+    ["$915.13", "$874.53", "Disc by $40.60"],
+  ]);
+  assert.equal(a.timeline[2].digitalBar,100);
+  assert.equal(a.timeline[2].disc,a.disc);
+  assert.ok(Math.abs(a.timeline[0].discBar - 100*73957/91513)<1e-7);
+  const table = getArticle("ps5-disc-vs-digital").content.filter(x=>x.type==="table")[1];
+  assert.equal(table.rows.length,6);
+  for (const [i,[name,download,used]] of psSample.entries()) {
+    assert.ok(JSON.stringify(table.rows[i][0]).includes(name));
+    assert.ok(JSON.stringify(table.rows[i][1]).includes("$"+download));
+    assert.ok(JSON.stringify(table.rows[i][3]).includes("$"+used));
+  }
+});
+test("PS5 totals survive removing sale titles and expose the price at which the choice changes", () => {
+  const {hardware, games} = psPrices.US;
+  const skip = indices => psCost("US", hardware, games.map((v,i)=>indices.includes(Math.floor(i/3)+1)?"":v));
+  assert.equal(skip([4]).title,"Digital Edition saves $6");
+  assert.equal(skip([2,5,6]).title,"Disc model saves $31.60");
+  assert.equal(skip([1,3,4,5]).title,"Digital Edition saves $46");
+  const custom = [...games];
+  custom[9]="29.39";
+  assert.equal(psCost("US", hardware, custom).title,"Disc model saves $3.40");
+  custom[9]="25.99";
+  assert.equal(psCost("US", hardware, custom).title,"Both cost the same");
+  custom[9]="25.98";
+  assert.equal(psCost("US", hardware, custom).title,"Digital Edition saves $0.01");
+});
+test("PS5 year three supports extra games, blanks, zero prices, and invalid input", () => {
+  const game8 = [...Array(21).fill(""),"80","0",""];
+  const uk=psCost("UK", psPrices.UK.hardware, game8);
+  assert.deepEqual(uk.timeline.map(x=>x.lead),["Digital by £50","Digital by £50","Disc by £30"]);
+  const zero=psCost("US",["0","0",""],[]);
+  assert.ok(zero.timeline.every(x=>x.lead==="Tie" && x.digitalBar===0 && x.discBar===0));
+  assert.deepEqual(psCost("US",["0","0",""],["10","5","11"]).timeline,[]);
+});

@@ -102,3 +102,19 @@ These are separate reference photos from Wikimedia Commons. Each is shown uncrop
 | --- | --- | --- |
 | `public/images/editorial/iphone-17-rear.webp` | [IPhone 17 (Lavender) - Backside.jpg](https://commons.wikimedia.org/wiki/File:IPhone_17_(Lavender)_-_Backside.jpg) by AzureSaturn, December 23, 2025 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). WebP 717×1000, SHA-256 `1930ef84e79a4314c7c7167f63af0a457e08d3f770f08106527d50ce7252bc7c`. |
 | `public/images/editorial/iphone-17e-rear.webp` | [IPhone 17e backside.jpg](https://commons.wikimedia.org/wiki/File:IPhone_17e_backside.jpg) by 茅野ふたば, March 12, 2026 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This resized WebP and all its responsive sizes retain CC BY-SA 4.0. WebP 750×1000, SHA-256 `37c93395034355c245deb0be5c8910444c8a40030dac00498dc89612d58cae76`. |
+
+## PS5 Disc vs Digital • 2 January 2027
+
+The editorial cover at `public/images/uploads/ps5-disc-vs-digital.webp` was generated with OpenAI image generation for DECODISTA using an original text prompt. A stylized controller sits between an optical disc and a download arrow. There is no game art, identifiable person, manufacturer logo or sourced photograph. The caption and verification notes disclose AI illustration. The image is conceptual and makes no claim of device testing or manufacturer endorsement.
+
+- Source PNG SHA-256 `41adea99723da7c594ad9920258a4b486d635803be76699fd71f58901f5f09b6`.
+- 1600 × 900 WebP derivative SHA-256 `ed215a85d62c4b31bd25eeb611c00623042f9166b97e49db53b6b729b1eacea3`. Retain the article credit with any reuse.
+
+### Identifying a used PS5
+
+The article compares prices for two slim models. The photo guide identifies the older full-size Digital Edition and a slim console with a drive. The caption makes the generations explicit and points to the two current Sony listings. The two independent photographs are shown at different scales and retain their individual terms. Wikimedia Commons images were obtained at the available preview resolution on January 2, 2027, then converted to WebP. No generative changes or endorsement are implied.
+
+| File | Author and source | License and derivative |
+| --- | --- | --- |
+| `public/images/editorial/ps5-original-digital.webp` | [PS5DigitalEdition.png](https://commons.wikimedia.org/wiki/File:PS5DigitalEdition.png) by Wfrmsf | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized preview, converted to WebP. The 600 × 1000 image and its responsive derivatives remain under CC BY-SA 4.0. SHA-256 `efd1b6edd669a65d1a4aedd0c08e9780f85bc0757c53ded94256b4af4ac6db1b`. |
+| `public/images/editorial/ps5-slim-drive.webp` | [Playstation 5 modèle slim](https://commons.wikimedia.org/wiki/File:Playstation_5_mod%C3%A8le_slim_%28%C3%A9dition_standard_avec_lecteur_de_disque_amovible.png) by Back to our history | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Converted to WebP at 304 × 487. SHA-256 `a3e3e48e877921266ede804512c7d0626d893ab818822e1ba75bbb21d91db70f`. |
